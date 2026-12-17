@@ -1,0 +1,207 @@
+# AltirOS · Hoja de ruta y sistema de plugins
+
+**17 de diciembre de 2026 · Base 0.8.0 completa · Meta 1.0.0**
+
+Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. Las funciones modulares descritas aquí están propuestas y pendientes de desarrollo. Las casillas permiten seguir el avance.
+
+## Objetivo
+
+Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin conectar el reloj por USB ni recompilar el firmware cada vez. El núcleo seguirá funcionando aunque se eliminen todos los plugins. Una función que necesite capacidades nuevas del núcleo podrá requerir actualizar AltirOS.
+
+## Hoja de ruta
+
+- [ ] **0.8.1 · Estabilización.** Corregir errores, auditar la flash y medir la RAM libre durante el portal, las consultas HTTPS y el dibujo. Registrar autonomía de referencia.
+- [ ] **0.9.0 · Arquitectura modular.** Separar el núcleo de los módulos y habilitar el sistema de archivos. Verificar espacio útil y recuperación antes de decidir si se cambian las particiones.
+- [ ] **0.9.1 · Plugins declarativos.** Definir el paquete `.altiro`, el manifiesto, las instrucciones gráficas, los eventos y la primera esfera de prueba.
+- [ ] **Antes de la 0.9.2 o como parte de ella · Diseño de esferas.** Refinar la composición, la tipografía, los márgenes y el contraste para que cada esfera tenga identidad propia y la hora se lea de un vistazo en tinta electrónica de 200 × 200 a 1 bit.
+  - [ ] Rediseñar Analógica, Compañero, Cuenta regresiva, Principal, Clásica, Resumen, Lunar y Actividad.
+  - [ ] Dar un retoque sutil a Minimal. Conservar su sencillez y afinar proporciones, alineación y espacios.
+  - Mantener sin cambios Pixel, Cumbre, Terminal, Pokémon y Tarot.
+- [ ] **0.9.2 · Gestor web, clima y cronómetro.** Instalar, configurar, actualizar, activar, desactivar y desinstalar paquetes desde el celular.
+  - [ ] **Clima.** Mostrar en la pantalla principal la máxima y la mínima previstas para hoy en °C junto a la temperatura actual. Conservar el pronóstico de los tres días siguientes.
+  - [ ] **Cronómetro.** Mostrar el tiempo en formato `HH:MM:SS:XX`, con dos cifras para las centésimas de segundo (00 a 99), al consultar, pausar o marcar una vuelta. Refrescar la pantalla solo al pulsar un botón. Verificar en el reloj la precisión real de la medición, incluso tras el sueño profundo.
+- [ ] **0.9.3 · Esferas.** Migrar las esferas existentes y comprobar su legibilidad, personalización y consumo. Mantener una esfera integrada de recuperación.
+- [ ] **0.9.4 · Aplicaciones.** Migrar las aplicaciones compatibles y separar los recursos que puedan actualizarse de forma independiente.
+- [ ] **0.9.5 · Seguridad y recuperación.** Probar paquetes dañados, incompatibilidades, cortes de alimentación, falta de espacio y arranque con plugins desactivados.
+- [ ] **0.9.6 · Scripts.** Evaluar Lua y Berry. Decidir según RAM máxima, latencia, autonomía y capacidad de restringir lo que ejecuta cada plugin.
+- **0.9.7 · Reservada.** Alcance por definir.
+- [ ] **0.9.8 · SDK, documentación y editor visual de esferas.** Publicar la especificación del formato, la API, ejemplos, herramientas de validación y una guía para desarrolladores.
+  - [ ] Añadir comentarios breves y precisos para facilitar la lectura del código a desarrolladores y asistentes de IA.
+    - Al inicio de cada archivo, resumir en una o dos líneas su objetivo y su responsabilidad dentro de AltirOS.
+    - Antes de cada función o método, indicar qué hace y qué significan sus parámetros. Aclarar unidades, valor de retorno y efectos secundarios cuando sean relevantes. Evitar repetir lo evidente.
+  - [ ] Integrar en el simulador un editor web para crear esferas sin programar, con un lienzo de 200 × 200 píxeles y vista previa en tiempo real a 1 bit.
+  - [ ] Permitir arrastrar y ordenar por capas la hora, textos, imágenes, figuras e indicadores de batería, pasos, clima y astronomía. Ofrecer selección de tipografías y tamaños.
+  - [ ] Convertir imágenes a 1 bit y mostrar el tamaño estimado del paquete.
+  - [ ] Importar, editar, validar y exportar archivos `.altiro`.
+- [ ] **0.9.9 · Candidato estable.** Medir estabilidad, autonomía, suspensión, compatibilidad y recuperación en el reloj físico.
+- [ ] **1.0.0 · Primera versión estable.** Cerrar la API compatible, distribuir el núcleo, los plugins validados, el manual y las instrucciones de actualización y recuperación.
+
+### Después de la 1.0.0 · Sin versión asignada
+
+- [ ] Integrar Bluetooth y las notificaciones del teléfono en AltirOS. Medir el impacto en la autonomía y comprobar la convivencia con WiFi.
+- [ ] Planificar una app complementaria para Android e iOS con Flutter como tecnología propuesta. Evaluar en cada plataforma los permisos y las opciones de conexión y entrega de notificaciones.
+
+## Presupuesto de memoria
+
+La compilación 0.8.0 completa usa el esquema Huge APP sin OTA de Espressif 4.0.0. Las cifras provienen de la compilación local y de la tabla de particiones `huge_app.csv`.
+
+| Recurso | Capacidad o consumo |
+|---|---:|
+| Flash física | 4 MiB |
+| Partición de aplicación | 3.145.728 bytes |
+| Firmware actual | 1.450.218 bytes · 46 % |
+| Margen en la partición de aplicación | 1.695.510 bytes · 1,62 MiB |
+| Partición de archivos SPIFFS | 917.504 bytes · 896 KiB |
+| Presupuesto orientativo para SPIFFS | 672 KiB antes de descontar otros archivos y reservas |
+| RAM global estática | 58.096 de 327.680 bytes · 17 % según el compilador |
+
+El espacio libre de la partición de aplicación no se suma automáticamente al almacenamiento de plugins. [Espressif estima que SPIFFS puede aprovechar de manera fiable alrededor del 75 % de su partición](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/spiffs.html). Antes de asignar cuotas hay que medir la ocupación real y reservar espacio para actualizaciones y recuperación. La RAM estática tampoco refleja el pico de consumo de WiFi, TLS, JSON, imágenes o un intérprete.
+
+La modularidad permite elegir qué instalar. El motor de plugins y los paquetes instalados también consumen flash. Conviene medir el ahorro real antes de modificar la tabla de particiones y preparar una migración que proteja ajustes y mascotas.
+
+## Arquitectura propuesta
+
+### Núcleo permanente
+
+- Pantalla, motor gráfico, refresco, botones y vibración.
+- Reloj, fecha, batería, acelerómetro, energía y suspensión profunda.
+- Configuración, WiFi, servidor web y, cuando esté disponible, Bluetooth.
+- Sistema de archivos, gestor de plugins, permisos, API y recuperación.
+- Esfera predeterminada y acceso a Ajustes incluso si falla un paquete.
+
+### Cinco familias de plugins
+
+| Familia | Ejemplos |
+|---|---|
+| Esferas | Terminal, analógica, Pokémon, Tarot |
+| Aplicaciones | Calendario, mascota virtual, astronomía |
+| Widgets | Batería, pasos, temperatura, fase lunar |
+| Paquetes gráficos | Iconos, fuentes, ilustraciones, razas de mascotas |
+| Servicios | Proveedores de clima, sincronización, notificaciones |
+
+Una aplicación podrá incluir su propia esfera. Separar ilustraciones y lógica permitirá cambiar la baraja del Tarot o añadir mascotas sin reemplazar el motor correspondiente.
+
+### Elección del motor
+
+| Opción | Ventajas | Límites y decisión |
+|---|---|---|
+| Declarativa | Poco uso de RAM, instrucciones acotadas, distribución sencilla | Primera etapa. El núcleo debe conocer cada operación |
+| Scripts con Lua o Berry | Reglas, condiciones y estados propios | Segunda etapa si las pruebas permiten limitar CPU, RAM y permisos |
+| Módulos nativos compilados | Máxima flexibilidad y rendimiento potencial | Aplazados por compatibilidad binaria, acceso al hardware y recuperación |
+
+El enfoque recomendado es híbrido. Empezar con un formato declarativo para texto, hora, fecha, imágenes, formas y datos compartidos. Evaluar scripts después, por ejemplo para reglas de evolución de una mascota.
+
+### Estimaciones iniciales por paquete
+
+Son aproximaciones en KB, no límites ni mediciones de paquetes terminados. Dependen de la compresión, los recursos y las funciones que comparta el núcleo.
+
+| Paquete | KB estimados |
+|---|---:|
+| Terminal | 2–5 |
+| Analógica | 3–8 |
+| Pokémon | 5–15 |
+| Tarot | 65–85 |
+| Mascota virtual | 15–35 |
+| Astronomía | 15–30 |
+| Clima | 5–15 |
+| Calendario | 3–8 |
+| Actividad física | 5–15 |
+| 18 SEP | 2–5 |
+| Colección de iconos | 5–20 |
+
+Como referencia real, los 22 mapas de bits actuales de Tarot ocupan 63.536 bytes a 152 × 152 píxeles y un bit por píxel, sin contar textos ni código.
+
+## Instalación desde el teléfono
+
+1. Descargar el archivo `.altiro` en el teléfono antes de conectarse a la red temporal del reloj.
+2. Abrir **Ajustes → WiFi → Configurar**, pulsar Arriba y escanear el QR. También se podrá usar la clave temporal.
+3. Abrir **http://192.168.4.1/** y entrar en la futura sección **Plugins**.
+4. Pulsar **Instalar plugin** y seleccionar el archivo. Revisar versión, tamaño, permisos, compatibilidad y espacio restante.
+5. Validar el paquete antes de activarlo. Si una actualización falla, conservar la última versión funcional.
+6. Elegir su posición o configurarlo y cerrar la red para volver al modo de bajo consumo.
+
+El gestor mostrará almacenamiento ocupado y disponible, nombre, versión, tamaño y estado de cada plugin. Permitirá actualizar, configurar, activar, desactivar, desinstalar, reordenar, exportar la configuración y restaurar valores iniciales. Desactivar conserva el archivo. Desinstalar libera espacio y debe aclarar qué sucede con los datos guardados.
+
+## Formato conceptual .altiro
+
+Ejemplo para una futura versión con soporte de scripts. En la primera etapa se usaría una descripción declarativa en lugar de `main.script`. El contenedor, el esquema definitivo y el mecanismo de firma quedan por definir.
+
+```text
+Tarot.altiro
+├── manifest.json
+├── icon.bmp
+├── settings.json
+├── main.script
+├── assets/
+│   ├── el_loco.bmp
+│   ├── el_mago.bmp
+│   └── la_papisa.bmp
+└── textos/
+    └── significados.json
+```
+
+Ejemplo de manifiesto
+
+```json
+{
+  "name": "Tarot",
+  "id": "tarot",
+  "version": "1.0.0",
+  "author": "Relojes Altiro",
+  "minimumOS": "1.0.0",
+  "type": ["application", "watchface"],
+  "permissions": ["clock", "storage"],
+  "refresh": "minute"
+}
+```
+
+Validar el identificador, la versión del sistema, las rutas internas, los tamaños, los recursos, los permisos solicitados y la integridad antes de instalar. Para distribuir paquetes de terceros, definir cómo autenticar su origen y revocar versiones defectuosas. Mantener los datos de cada plugin separados de las credenciales y preferencias del reloj.
+
+## API propuesta para desarrolladores
+
+| Funciones conceptuales | Responsabilidad |
+|---|---|
+| `clock.time()`, `clock.date()` | Hora y fecha locales |
+| `battery.level()`, `activity.steps()` | Batería y pasos |
+| `weather.current()`, `moon.phase()` | Último clima guardado y fase lunar |
+| `screen.text()`, `screen.image()`, `screen.circle()` | Texto, mapas de bits y figuras |
+| `motor.vibrate()` | Solicitar vibración dentro de la política del sistema |
+| `storage.save()`, `storage.load()` | Preferencias y datos privados del plugin |
+| `buttons.onPress()` | Recibir pulsaciones autorizadas |
+
+Los plugins reutilizarán servicios del núcleo. Por ejemplo, una esfera que muestre temperatura debe leer la caché compartida sin abrir una conexión WiFi cada minuto.
+
+## Eventos y autonomía
+
+| Evento | Cuándo se ejecuta |
+|---|---|
+| `onOpen` | Al abrir la aplicación |
+| `onClose` | Al salir |
+| `onButton` | Al pulsar un botón |
+| `onMinute` | Al cambiar el minuto con la esfera visible |
+| `onDay` | Al procesar el cambio de fecha en un despertar oportuno |
+| `onSync` | Durante una sincronización autorizada |
+| `onAlarm` | Al vencer una alarma |
+
+El núcleo decidirá cuándo despertar y refrescar la tinta electrónica. Un plugin inactivo no debe mantener despierto el ESP32. Limitar tiempo de ejecución, RAM, almacenamiento, red, vibraciones y frecuencia de refresco. Mantener el regreso al reloj tras dos minutos de inactividad, con la excepción explícita del portal WiFi. Conservar avisos puntuales como el refresco al terminar Timer.
+
+## Catálogo y herramientas futuras
+
+Un repositorio gratuito en GitHub podría organizar las descargas sin mantener un servidor propio.
+
+```text
+AltirOS-Plugins/
+├── watchfaces/
+├── applications/
+├── widgets/
+├── themes/
+├── services/
+└── catalog.json
+```
+
+Primero se descargarían los paquetes al teléfono. Más adelante, el panel podría mostrar un catálogo con vistas previas y compatibilidad. Habrá que resolver el acceso a internet cuando el celular esté conectado a la red temporal del reloj.
+
+
+## Primera prueba recomendada
+
+Tras la auditoría, instalar una esfera declarativa sencilla desde el celular. Comprobar que puede mostrar hora, fecha y batería, conservar sus ajustes al reiniciar, respetar la suspensión y desinstalarse sin afectar al reloj. Repetir con un paquete corrupto y una actualización interrumpida. Comparar el consumo con la 0.8.0 antes de migrar las aplicaciones restantes.

@@ -1,0 +1,113 @@
+#pragma once
+#include "Icons.h"
+void launcher(){
+ int list[appCount05],n=0,cursor=0;
+ for(int i:menu08)if(daily.visible(i)){
+  if(i==ui.pos)cursor=n;
+  list[n++]=i;
+ }
+ int base=cursor/9*9;
+ label("Aplicaciones",7,6);label(String(base/9+1)+"/"+String((n+8)/9),170,9,1);
+ surface().drawFastHLine(8,26,184,fg);
+ for(int j=0;j<9&&base+j<n;j++){
+  int i=list[base+j];
+  const bool on=ui.pos==i;int x=34+66*(j%3),y=30+56*(j/3);
+  if(on)epd.fillRoundRect(x-30,y,61,54,7,fg);
+  if(i==5){
+   // 36 x 24 Chilean flag. Keep the white star legible when selected.
+   const uint8_t star[]={8,8,127,62,28,54,34};
+   int left=x-18,top=y+8;
+   surface().fillRect(left,top,36,24,GxEPD_WHITE);
+   surface().drawRect(left,top,36,24,GxEPD_BLACK);
+   surface().fillRect(left,top,12,12,GxEPD_BLACK);
+   for(int r=0;r<7;r++)for(int c=0;c<7;c++)
+    if(star[r]&(64>>c))surface().drawPixel(left+3+c,top+2+r,GxEPD_WHITE);
+   for(int r=12;r<23;r++)for(int c=1;c<35;c++)
+    if(r==12||(r+c)%2==0)surface().drawPixel(left+c,top+r,GxEPD_BLACK);
+   if(on!=dataOS.dark)surface().drawRect(left-1,top-1,38,26,GxEPD_WHITE);
+  }else for(int r=0;r<14;r++)for(int c=0;c<14;c++)
+   if(icons[i][r]&(1u<<(13-c)))epd.fillRect(x-14+2*c,y+6+2*r,2,2,on?bg:fg);
+  label(modules09[i].name,x-3*glyphCount(modules09[i].name),y+40,1,on);
+ }
+ if(base&&n<=15){
+  surface().drawFastHLine(10,145,180,fg);
+  mid(modules09[ui.pos].name,154);mid("OK abrir     Atrás salir",181,1);
+ }
+}
+void facePreview(){
+ uint8_t saved=dataOS.face;
+ GFXcanvas1 thumb(200,200);
+ if(!thumb.getBuffer()){title("Esferas");mid(faces[ui.pos],84);mid("OK elegir",158);return;}
+ target03=&thumb;dataOS.face=ui.pos;
+ const bool dark=dataOS.dark^(ui.pos==1)^bool(ui.pos<13&&(style08.look[ui.pos]&1));
+ fg=dark?1:0;bg=dark?0:1;
+ thumb.fillScreen(bg);thumb.setTextWrap(false);homeView(&thumb);
+ dataOS.face=saved;target03=&epd;fg=dataOS.dark?1:0;bg=dataOS.dark?0:1;
+ for(int y=0;y<152;y++)for(int x=0;x<152;x++){
+  epd.drawPixel(24+x,3+y,thumb.getPixel(x*200/152,y*200/152)?GxEPD_WHITE:GxEPD_BLACK);
+ }
+ epd.drawFastHLine(8,158,184,fg);
+ mid(faces[ui.pos],164);
+ mid(String(ui.pos+1)+"/"+String(faceCount)+(ui.pos==saved?"   Actual":"   OK elegir"),186,1);
+}
+String settingValue(int i){
+ if(i==0)return cfg.h12?"12 h":"24 h";
+ if(i==1)return dataOS.dark?"Oscuro":"Claro";
+ if(i==2)return vibeNames[cfg.vibe];
+ if(i==3)return String(rates[cfg.rate])+" min";
+ if(i==13)return daily.weight?String(int(daily.weight))+" kg":"Sin definir";
+ if(i==9)return String(int(daily.goal));
+ if(i==10)return String(int(daily.stride))+" cm";
+ if(i==11)return daily.low?String(int(daily.low))+"%":"Apagado";
+ if(i==12)return "Editar";
+ if(i==8)return chime04[schedule04.chime];
+ if(i>=14)return "Abrir";
+ if(i==7)return "Editar";
+ return modules09[cfg.links[i-4]].name;
+}
+void settingsView(){
+ title("Ajustes");
+ int start=constrain(int(ui.pos)-1,0,13);
+ for(int j=0;j<4;j++){
+  int i=start+j,y=31+39*j;bool on=i==ui.pos;
+  if(on)epd.fillRoundRect(6,y,188,37,4,fg);
+  label(settingNames[i],13,y+4,1,on);
+  label(settingValue(i),13,y+17,2,on);
+  if(on)label(">",173,y+13,2,true);
+ }
+ mid("OK cambiar    Atrás salir",191,1);
+}
+#include "AuditViews081.h"
+void diagnostics(){
+ if(ui.pos){auditView081();return;}
+ title("AltirOS 0.9.1");
+ const int id=accelId();
+ label("RTC",9,39,1);label(chip.rtcType==PCF8563?"PCF8563":chip.rtcType==DS3231?"DS3231":"Sin RTC",9,51);
+ label("Acelerómetro",9,77,1);label(id==0x13?String("BMA423"):id<0?String("Sin respuesta"):String("ID 0x")+String(id,HEX),9,89);
+ label("RAM libre / Flash programa",9,114,1);
+ label(String(ESP.getFreeHeap()/1024)+" / "+String(ESP.getSketchSize()/1024)+" K",9,127);
+ mid("Watchy v2.0",158);mid("1/5   ^ v páginas   OK salir",184,1);
+}
+void testView(){
+ title("Pruebas");
+ if(ui.page==KeysPage){
+  mid("Pulsa los cuatro",36,1);
+  const char* names[]={"Arriba","Abajo","OK","Atrás"};
+  for(int i=0;i<4;i++){
+   // Key order is Up, Down, Accept, Back. Keep the bit mask in that order.
+   int x=i<2?103:9, y=(i==0||i==3)?56:105;
+   bool hit=keyMask&(1u<<i);
+   if(hit)epd.fillRect(x,y,88,42,fg);else epd.drawRect(x,y,88,42,fg);
+   label(names[i],x+44-6*glyphCount(names[i]),y+14,2,hit);
+  }
+  mid("Mantener Atrás para salir",172,1);
+ }else{
+  for(int j=0;j<2;j++){
+   int y=44+j*47;
+   if(j==ui.pos)epd.fillRoundRect(9,y,182,40,5,fg);
+   mid(j?"Vibración":"Botones",y+13,2,j==ui.pos);
+  }
+  mid(testMotor?"Pulso enviado":keyMask==15?"4 de 4 botones":"OK probar",152);
+  mid("Atrás para salir",180,1);
+ }
+}
