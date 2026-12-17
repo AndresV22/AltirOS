@@ -1,0 +1,126 @@
+// Sustitutos locales de NVS y SPIFFS para el banco de pruebas.
+#include <stdint.h>
+#include <cassert>
+#include <cstring>
+bool reject=false;
+#include <string>
+#include <map>
+#include <vector>
+#include <fstream>
+std::map<std::string,std::vector<uint8_t>> prefs;
+struct Preferences{
+ bool isKey(const char *key){return prefs.count(key);}
+ bool remove(const char *key){return prefs.erase(key);}
+ bool begin(const char*,bool){return true;}
+ size_t putBytes(const char*k,const void*p,size_t n){
+  if(reject)return 0;
+  auto first=(const uint8_t*)p;prefs[k].assign(first,first+n);return n;
+ }
+ size_t getBytesLength(const char*k){return isKey(k)?prefs[k].size():0;}
+ size_t getBytes(const char*k,void*p,size_t n){
+  if(getBytesLength(k)!=n)return 0;
+  memcpy(p,prefs[k].data(),n);return n;
+ }
+ void end(){}
+};
+#include <unistd.h>
+#define RTC_DATA_ATTR
+enum {ESP_OK, ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_DATA_SPIFFS};
+struct Part{size_t address=0x310000,size=0xe0000;bool encrypted=false;} part;
+struct esp_vfs_spiffs_conf_t{const char *base_path,*partition_label;int max_files;bool format_if_mount_failed;};
+bool foreign=false,ready=false,mounted=false,fail=false;
+int formats=0,used=0;
+Part* esp_partition_find_first(int,int,const char*){return &part;}
+int esp_partition_read(Part*,size_t off,void* b,size_t n){
+ memset(b,255,n);if(foreign&&off+n==part.size)((char*)b)[n-1]=1;return fail;
+}
+int esp_vfs_spiffs_register(esp_vfs_spiffs_conf_t *c){assert(!c->format_if_mount_failed&&!mounted);mounted=ready;return !mounted;}
+int esp_vfs_spiffs_unregister(const char*){assert(mounted);mounted=false;return 0;}
+bool esp_spiffs_mounted(const char*){return mounted;}
+int esp_spiffs_info(const char*,size_t*t,size_t*u){assert(mounted);*t=800*1024;*u=used;return 0;}
+int esp_spiffs_format(const char*){assert(!foreign&&!fail);formats++;ready=true;return 0;}
+#ifdef __APPLE__
+#include <CommonCrypto/CommonDigest.h>
+#else
+#include <openssl/sha.h>
+#define CC_SHA256 SHA256
+#endif
+#define PSA_SUCCESS 0
+#define PSA_ALG_SHA_256 0
+int psa_crypto_init(){return 0;}
+int psa_hash_compare(int,const uint8_t*p,size_t n,const uint8_t*d,int){uint8_t out[32]; CC_SHA256(p,n,out);return memcmp(out,d,32);}
+#include <zlib.h>
+#define TINFL_FLAG_PARSE_ZLIB_HEADER 1
+size_t tinfl_decompress_mem_to_mem(uint8_t*p,size_t n,const uint8_t*s,size_t l,int){unsigned long cap=n;return uncompress(p,&cap,s,l)==Z_OK?cap:0;}
+#include <dirent.h>
+#include <sys/stat.h>
+#include <cerrno>
+static bool failScan=false;
+static dirent *nextEntry95(DIR *d){
+ auto e=readdir(d);
+ if(!e&&failScan)errno=EIO;
+ return e;
+}
+#define readdir nextEntry95
+#include "Storage09.cpp"
+#undef readdir
+
+int main(int argc,char **argv){
+ using namespace manager092;
+ assert(argc==2);
+ load();foreign=true;provision();assert(!formats&&!catalog.length);
+ foreign=false;provision();assert(factoryReady95()&&catalog.length==5&&catalog.active==5);
+ // Sin publicación no se debe sembrar, migrar ni limpiar sobre los archivos vivos.
+ auto meta=prefs["catalog94"];prefs.erase("catalog94");
+ load();provision();assert(!healthy()&&!prefs.count("catalog94")&&orphans95(true)<0);
+ auto bad=index94;memcpy(&bad,meta.data(),sizeof bad);bad.length=bad.active=0;bad.crc=0;
+ prefs["catalog94"]=meta;memcpy(prefs["catalog94"].data(),&bad,sizeof bad);
+ load();assert(!healthy()&&orphans95(true)<0);
+ prefs["catalog94"]=meta;load();assert(healthy()&&factoryReady95());
+ reject=true;assert(!disable()&&catalog.active==5);reject=false;
+ auto web=[](std::string cmd){return webCommand95((uint8_t*)cmd.data(),cmd.size());};
+ auto token=[](int i){
+  auto &s=catalog.slots[i];auto v=s.version;
+  return std::to_string(i)+":"+s.id+"@"+std::to_string(v[0])+"."+std::to_string(v[1])+"."+std::to_string(v[2]);
+ };
+ assert(strcmp(web("X0"),"OK")&&strcmp(web("X0:otro@1.0.0"),"OK"));
+ assert(!strcmp(web("A"+token(0)),"OK"));
+ // Simular un destino no escribible sin dañar el banco publicado.
+ auto target=indexPath(index94.bank^1);
+ assert(!remove(target)&&!mkdir(target,0700));
+ load();assert(healthy()&&mirrorFailed95);
+ assert(!rmdir(target));load();assert(healthy()&&!mirrorFailed95);
+ assert(!strcmp(action('X',1),"OK"));
+ load();provision();assert(catalog.slots[0].enabled()&&!catalog.slots[1].size);
+ provision(true);assert(factoryReady95());
+ std::ifstream file(argv[1],std::ios::binary);
+ std::string bytes((std::istreambuf_iterator<char>(file)),{});
+ assert(bytes.size()>44);
+ auto p=(uint8_t*)bytes.data();size_t n=bytes.size();
+ used=599*1024;assert(strstr(command(p,n),"Espacio"));used=0;
+ p[10]=7;assert(strstr(command(p,n),"posterior"));p[10]=5;
+ p[6]|=8;assert(strstr(command(p,n),"Permisos"));p[6]&=7;
+ assert(strstr(command(p,n-2),"CRC"));
+ auto sign=[&](){uint32_t c=plugin091::crc(p,n-4);memcpy(p+n-4,&c,4);};
+ sign();assert(!strcmp(command(p,n),"OK"));
+ auto oldToken=token(5);
+ ++p[13];sign();reject=true;assert(strcmp(command(p,n),"OK"));reject=false;
+ assert(mirrorFailed95);load();assert(!mirrorFailed95);auto previous=read(5);assert(previous&&previous[13]+1==p[13]);free(previous);
+ assert(!strcmp(webCommand95(p,n),"OK"));
+ assert(strcmp(web("X"+oldToken),"OK")&&catalog.slots[5].size);
+ assert(!strcmp(web("X"+token(5)),"OK"));
+ std::ofstream("os92_121.altiro")<<"fragmento";
+ std::ofstream("os92_991.altiro")<<"fragmento";
+ std::ofstream("otro.altiro")<<"conservar";
+ failScan=true;assert(orphans95(true)<0);failScan=false;
+ assert(orphans95(false)==2&&orphans95(true)==2&&orphans95(false)==0&&std::ifstream("otro.altiro"));
+ std::ofstream(indexPath(index94.bank))<<"corrupto";
+ load();assert(healthy()&&recovered95&&factoryReady95());
+ assert(retire95(false)&&!catalog.active&&!catalog.slots[0].enabled());
+ prefs["profile06"]={1};prefs["ajeno"]={2};
+ assert(reset95()&&!prefs.count("profile06")&&prefs.count("ajeno"));
+ load();provision();assert(factoryReady95()&&catalog.active==5);
+ for(int bank:{0,1})std::ofstream(indexPath(bank))<<"corrupto";
+ load();assert(!healthy()&&!retire95(true)&&orphans95(true)<0);
+ puts("OK · recuperación y almacenamiento");
+}

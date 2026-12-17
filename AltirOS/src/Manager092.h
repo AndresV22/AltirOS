@@ -22,11 +22,17 @@ static_assert(sizeof(Slot)==24,"legacy slot layout");
 extern Catalog catalog;
 extern uint16_t counts94[physicalSlots];
 void load(bool first=true);
-void provision();
+void provision(bool missing=false);
+bool factoryReady95();
+bool retire95(bool all);
+bool reset95();
+int orphans95(bool erase);
+extern bool safe95,recovered95,mirrorFailed95;
 bool healthy();
 size_t available(size_t budget);
 const char *action(char op,int i);
 bool disable();
 uint8_t *read(int i);
+const char *webCommand95(uint8_t *data,size_t size);
 const char *command(uint8_t *data,size_t size);
 }

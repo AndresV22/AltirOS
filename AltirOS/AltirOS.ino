@@ -1,4 +1,4 @@
-// AltirOS 0.9.4, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
+// AltirOS 0.9.6, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
 #include <Arduino.h>
 #include <sys/time.h>
 #include "src/TimeTools.h"
@@ -130,13 +130,28 @@ void waitForPortal072(){
   delay(8);
  }
 }
+// El marcador solo permanece armado si un despertar termina de forma anormal.
+RTC_NOINIT_ATTR uint32_t guard95;
+static bool bootSafe95(){
+ const auto reason=esp_reset_reason();
+ bool crash=reason==ESP_RST_PANIC||reason==ESP_RST_TASK_WDT||reason==ESP_RST_INT_WDT||reason==ESP_RST_WDT;
+ unsigned strikes=crash&&(guard95&0xffffff00u)==0xa195a500u?(guard95&255)+1:0;
+ guard95=0xa195a500u|min(strikes,3u);
+ pinMode(BACK_BTN_PIN,INPUT);pinMode(MENU_BTN_PIN,INPUT);
+ bool manual=digitalRead(BACK_BTN_PIN)&&digitalRead(MENU_BTN_PIN);
+ if(manual){delay(100);manual=digitalRead(BACK_BTN_PIN)&&digitalRead(MENU_BTN_PIN);}
+ return manual||strikes>=3;
+}
 void setup(){
  Wire.begin(SDA,SCL);chip.init();
  auto why=esp_sleep_get_wakeup_cause();
  const bool first=why!=ESP_SLEEP_WAKEUP_EXT1&&why!=ESP_SLEEP_WAKEUP_TIMER;
+ if(first)manager092::safe95=bootSafe95();
+ else guard95=0xa195a500u;
  manager092::load(first);
+ if(!manager092::healthy())manager092::safe95=true;
  if(first){
-  manager092::provision();
+  if(!manager092::safe95)manager092::provision();
   style08.reset();audit081=Audit081{};adjust06=0;load06(net06);
   daily.init();sensor05=Sensor05{};
   schedule04.init();tools04=Tools04{};
@@ -163,6 +178,7 @@ void setup(){
    storage.end();
   }else failed=true;
   if(manager092::healthy())normalize94();
+  if(manager092::safe95)enterRescue95();
  }
  readClock();pressTime=millis();
  for(auto pin:pins)pinMode(pin,INPUT);
@@ -208,6 +224,7 @@ void setup(){
   if(ui.page!=ChronoPage)now04=elapsedClock04();
   input(k);if(feedback)buzz(cfg.vibe);
  }
+ if(restart95){guard95=0;ESP.restart();return;}
  if(fs09::requested){
   bool prepare=fs09::report.status==fs09::Blank;
   if(prepare){
@@ -216,7 +233,7 @@ void setup(){
    epd.display(true);epd.hibernate();
   }
   fs09::inspect(prepare||fs09::report.status==fs09::Ready);
-  manager092::provision();
+  if(!manager092::safe95)manager092::provision();
   tools04.homeAt=elapsedClock04()+120000;
  }
  if(request06){
@@ -287,6 +304,26 @@ void setup(){
   run.sample(elapsedClock04(),mv05,pct05,batteryToggle081);
   saveRun=wasRunning&&run.phase==2;
  }
+ auto persist95=[&](){
+  if(dirty||cfgDirty||save04||save05||styleChanged||saveRun){
+   if(storage.begin("altir02",false)){
+    if(dirty){
+     failed|=storage.putBytes("state",&dataOS,sizeof(dataOS))!=sizeof(dataOS);
+    }
+    if(saveRun)failed|=storage.putBytes("run081",&run,sizeof(run))!=sizeof(run);
+    if(styleChanged)failed|=storage.putBytes("look08",&style08,sizeof(style08))!=sizeof(style08);
+    if(save05)failed|=storage.putBytes("daily05",&daily,sizeof(daily))!=sizeof(daily);
+    if(save04)failed|=storage.putBytes("schedule04",&schedule04,sizeof(schedule04))!=sizeof(schedule04);
+    if(cfgDirty)failed|=storage.putBytes("prefs03",&cfg,sizeof(cfg))!=sizeof(cfg);
+    storage.end();}
+   else failed=true;
+  }
+ };
+ bool savedDefaults=ui.page==Rescue95&&ui.pos==Defaults95&&ui.field==3;
+ if(savedDefaults){
+  persist95();
+  if(failed)ui.field=4;
+ }
  bool full=first;
  if(minuteWake&&++homeTicks>=rates[cfg.rate])full=true;
  if(full)homeTicks=0;
@@ -310,19 +347,7 @@ void setup(){
   pressTime=millis();tools04.homeAt=elapsedClock04()+120000;
   epd.epd2.initWatchy();epd.setFullWindow();epd.epd2.asyncPowerOn();paint();epd.display(true);epd.hibernate();
  }
- if(dirty||cfgDirty||save04||save05||styleChanged||saveRun){
-  if(storage.begin("altir02",false)){
-   if(dirty){
-    failed=storage.putBytes("state",&dataOS,sizeof(dataOS))!=sizeof(dataOS);
-   }
-   if(saveRun)failed|=storage.putBytes("run081",&run,sizeof(run))!=sizeof(run);
-   if(styleChanged)failed|=storage.putBytes("look08",&style08,sizeof(style08))!=sizeof(style08);
-   if(save05)failed|=storage.putBytes("daily05",&daily,sizeof(daily))!=sizeof(daily);
-   if(save04)failed|=storage.putBytes("schedule04",&schedule04,sizeof(schedule04))!=sizeof(schedule04);
-   if(cfgDirty)failed|=storage.putBytes("prefs03",&cfg,sizeof(cfg))!=sizeof(cfg);
-   storage.end();}
-  else failed=true;
- }
+ if(!savedDefaults)persist95();
  uint64_t mask=BTN_PIN_MASK;
  for(auto pin:pins){
   while(digitalRead(pin)&&millis()-pressTime<6000)delay(10);
@@ -342,6 +367,6 @@ void setup(){
   }
  }
  uint64_t waitMs=tools04.nextWake(t,deadline,schedule04.duration);
- esp_sleep_enable_timer_wakeup(waitMs*1000ULL);esp_deep_sleep_start();
+ esp_sleep_enable_timer_wakeup(waitMs*1000ULL);guard95=0;esp_deep_sleep_start();
 }
 void loop(){}

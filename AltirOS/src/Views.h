@@ -140,6 +140,7 @@ void homeView(GFXcanvas1 *reuse=nullptr){
 #include "TimeViews.h"
 #include "OnlineViews.h"
 
+#include "RescueView95.h"
 void paint(){
  Scope081 drawing(ui.page==PortalPage?-1:2);
  bool dark=!(ui.page==PortalPage&&ui.pos)&&(dataOS.dark^(ui.page==Home&&!manager092::catalog.active&&((dataOS.face==1)^bool(dataOS.face<13&&(style08.look[dataOS.face]&1)))));
@@ -152,14 +153,21 @@ void paint(){
  case PortalPage:wifiView06();break;
  case NoticePage:notice04();break;
 
+ case Rescue95:rescueView95();break;
  case Home:{
+  if(manager092::safe95){
+   mid("MODO SEGURO",27);
+   mid(clockOK?two(shownHour())+":"+two(stamp.Minute):String("--:--"),74,5);
+   mid("Plugins en pausa",137);
+   mid("Ajustes > Sistema > Recuperar",173,1);break;
+  }
   int id=int(manager092::catalog.active)-1;
   if(id<0||id>=manager092::catalog.length||!clockOK){homeView();break;}
   auto b=manager092::read(id);
   if(!b){homeView();break;}
   auto &slot=manager092::catalog.slots[id];
   if(slot.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
-  plugin091::render(b,slot.size,plugin091::event);
+  plugin091::renderVerified(b,slot.size,plugin091::event);
   free(b);break;}
 
  case Plugins94:{
@@ -204,7 +212,7 @@ void paint(){
   ui.values[1]=b[15]&7;ui.field%=ui.values[1];
   if(s.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
   if(!clockOK&&(b[6]&1))mid("Revisar RTC",82);
-  else plugin091::render(b,s.size,plugin091::Event(1<<ui.field),manager092::counts94[i]);
+  else plugin091::renderVerified(b,s.size,plugin091::Event(1<<ui.field),manager092::counts94[i]);
   free(b);break;}
  case Menu:launcher();break;
 
@@ -217,7 +225,7 @@ void paint(){
   mid("OK guardar",149);mid("Atrás cancelar",179,1);break;
  case VisibilityPage:visibility05();break;
 
- case Credits:mid("AltiroOS 0.9.4",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
+ case Credits:mid("AltiroOS 0.9.6",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
  default:homeView();break;
  }
  if(failed){surface().fillRect(0,180,200,20,bg);mid("Error al guardar",183);}

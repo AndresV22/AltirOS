@@ -2,6 +2,24 @@
 
 Las entradas anteriores al primer commit se reconstruyeron a partir de los paquetes locales y las notas de desarrollo. Los planes futuros están en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.6 · Primera integración de Berry
+
+- Motor Berry con una expresión autorizada para esferas y aplicaciones de formato 1. [Medianoche](Plugins/Medianoche.altiro) es opcional. Se conservan los cinco paquetes de fábrica y las particiones.
+- Actualiza primero el firmware con Huge APP y borrado total desactivado. Los plugins anteriores siguen siendo compatibles. No se admiten scripts libres.
+- El banco de seguridad independiente superó 13 casos en el Watchy. Se probaron localmente los 1440 minutos, el validador, el almacenamiento y el simulador. Falta validar la esfera integrada en hardware y medir la autonomía.
+
+## 0.9.5 · Seguridad y recuperación
+
+- La limpieza se detiene si faltan metadatos necesarios o falla la lectura del directorio. Recuperación avisa si falta la réplica del índice.
+- El panel valida el paquete antes de modificarlo. Recarga las pestañas de Plugins abiertas antes de actualizar. Ajustes iniciales comprueba el guardado antes de mostrar «Listo». [Informe de revisión y pruebas](INFORME-REVISION-0.9.5.md).
+
+- Modo seguro manual con Atrás + OK al arrancar y automático tras tres reinicios consecutivos detectados por pánico o vigilancia. Los plugins quedan en pausa.
+- Ajustes → Sistema → Recuperación incorpora desactivación conjunta, recuperación de los cinco paquetes originales, limpieza de restos, ajustes iniciales y restablecimiento de fábrica con dos confirmaciones.
+- Copia redundante del índice con comprobación CRC. Se protege la escritura si fallan las dos copias. Mensajes diferenciados para permisos, formato, tamaño, integridad y versión.
+- Personalización y Plugins muestran ocupación, reserva, espacio disponible y contadores. El simulador incorpora la navegación y confirmaciones de Recuperación.
+- Al actualizar desde 0.9.4 conserva Huge APP y desactiva el borrado completo. La lectura de la copia redundante requiere un índice publicado válido en NVS.
+- Compilado para Watchy v2.0. Se probaron almacenamiento simulado, cancelación, actualización fallida, índice corrupto, espacio bajo y panel web local. Quedan pendientes pruebas de reinicios, cortes de corriente, autonomía y memoria dinámica en hardware.
+
 ## 0.9.4 · Aplicaciones externas
 
 - Edición modular previa a la 0.9.5. Cumbre se instala activa por defecto. Mascota, Astro, 18 SEP y Tarot se instalan desactivados. Cada módulo incluye sus esferas y se administra desde el reloj o el teléfono.

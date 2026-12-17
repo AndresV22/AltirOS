@@ -1,7 +1,7 @@
 #pragma once
 static const char studioHtml[] PROGMEM=R"studio(<!doctype html><html lang="es"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AltirOS · Diseño</title><a href="/">← Volver a conexión</a><section id="studio">
 <style>#studio{font:15px system-ui;color:#163a31;background:#f4f7f3;padding:16px;border-radius:15px;margin:16px auto;max-width:480px}#studio select,#studio button{font:inherit;padding:10px;border:1px solid #afc4bd;border-radius:8px;width:100%;margin:4px 0 12px}#studio select{background:white;color:#163a31}#studio button{background:#12604f;color:white}#studio .duo{display:flex;gap:6px}#studio h3{margin:8px 0}#studio small{display:block;margin:6px 0 14px}</style>
-<h2>Personalización</h2><p id="space94" role="status">Consultando memoria…</p><a href="/plugins">Gestionar plugins</a>
+<h2>Personalización</h2><progress id="meter95" style="width:100%;accent-color:#126b58" aria-label="Espacio ocupado"></progress><small id="stats95"></small><p id="space94" role="status">Consultando memoria…</p><a href="/plugins">Gestionar plugins</a>
 <label>Esfera disponible<select id="sf"></select></label>
 <small>Elige una esfera para editar su diseño. Cada una conserva sus ajustes. Las esferas externas se gestionan en Plugins.</small>
 <label>Contraste<select id="si"><option>Original</option><option>Invertido</option></select></label>
@@ -48,6 +48,9 @@ window.addEventListener('pageshow',()=>fetch('/datos',{cache:'no-store'}).then(a
  const s=await r.text();if(!r.ok||!(/^[A-W]{31}$/).test(s))throw Error();return s
 }).then(async s=>{
  const c=await (await fetch('/catalogo',{cache:'no-store'})).json();
+ const meter=document.getElementById('meter95'),stats=document.getElementById('stats95');
+ meter.max=c.total||1;meter.value=c.used;meter.hidden=!c.ready;
+ stats.textContent=c.ready?(c.safe?'Modo seguro · Plugins en pausa · ':'')+c.items.length+' instalados · '+(c.safe?0:c.items.filter(v=>v[4]).length)+' activos · '+Math.max(0,c.total-c.used-Math.floor(c.available/1024))+' KiB de reserva':'';
  let out=document.getElementById('space94'),kb=Math.floor(c.available/1024);
  out.textContent=!c.ready?'Comprueba Archivos en Ajustes → Sistema.':c.used+' / '+c.total+' KiB en uso · '+kb+' KiB para instalar.'+(kb<64?' Poco espacio. Elimina paquetes si el próximo archivo supera el espacio disponible.':'');
  if(kb<64||!c.ready)out.style.color='#9a350c';

@@ -1,4 +1,4 @@
-# AltirOS 0.9.4 · Documentación técnica
+# AltirOS 0.9.6 · Documentación técnica
 
 ## Plataforma y compilación
 
@@ -10,19 +10,43 @@ Con las dependencias GxEPD2, Adafruit GFX, Time, DS3232RTC y Rtc_Pcf8563 instala
 arduino-cli compile --fqbn esp32:esp32:watchy:Revision=v20,PartitionScheme=huge_app,UploadSpeed=115200 AltirOS
 ```
 
-La compilación final ocupa 1.496.070 de 3.145.728 bytes de aplicación y 58.064 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
+La compilación final ocupa 1.582.358 de 3.145.728 bytes de aplicación y 58.128 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
 
-## Auditoría 0.9.4
+## Berry en la 0.9.6
 
-| Medida | 0.9.3 | 0.9.4 |
+La compilación añade 76.944 bytes de programa y 24 de RAM estática sobre la 0.9.5. Quedan 1.563.370 bytes de aplicación. El binario empaquetado ocupa 1.587.664 bytes. Las medidas posteriores de la auditoría 0.9.5 son históricas.
+
+[Berry](AltirOS/src/berry/LICENSE) procede de la revisión 9f6fbc97da31881e12391b1c2812bd0b33500c12. El [perfil](tests/motores/perfil.py) y los [ensayos](tests/motores/README.md) documentan los límites. El gestor valida por coincidencia exacta el texto de la operación 13. El motor ejecuta la copia constante de la expresión y solo recibe el minuto del día. Se crea y destruye una VM por dibujo de este componente. No añade despertares. La cuota de 32 KiB se aplica a las asignaciones del motor, sin incluir pila nativa. Se corta la ejecución a los 16 controles de 1024 instrucciones.
+
+El [registro físico](tests/motores/seguridad-watchy.csv) muestra 13 casos superados por el banco independiente. El pico de 32.156 B corresponde al agotamiento deliberado de la cuota. No representa el uso normal de Medianoche. Ejecutar `python3 tests/berry96.py` para validar el motor incluido y las restricciones de formato. La prueba integrada en el Watchy sigue pendiente.
+
+## Auditoría 0.9.5
+
+| Medida | 0.9.4 | 0.9.5 |
 |---|---:|---:|
-| Programa según Arduino CLI | 1.509.358 B | 1.496.070 B |
-| RAM global estática | 58.056 B | 58.064 B |
-| Margen de aplicación según compilador | 1.636.370 B | 1.649.658 B |
+| Programa según Arduino CLI | 1.496.070 B | 1.505.414 B |
+| RAM global estática | 58.064 B | 58.104 B |
+| Margen de aplicación según compilador | 1.649.658 B | 1.640.314 B |
 
-El archivo de aplicación .bin ocupa 1.501.376 B con su empaquetado. El reloj usa ESP.getSketchSize() y redondea los KiB. Se mantiene la tabla de particiones. Huge APP asigna 3.072 KiB de aplicación, 896 KiB SPIFFS, 20 KiB NVS, 8 KiB de datos OTA y 64 KiB de volcado. El resto corresponde a los 36 KiB iniciales reservados.
+El archivo de aplicación .bin ocupa 1.510.720 B con su empaquetado. El reloj usa ESP.getSketchSize() y redondea los KiB. Se mantiene la tabla de particiones. Huge APP asigna 3.072 KiB de aplicación, 896 KiB SPIFFS, 20 KiB NVS, 8 KiB de datos OTA y 64 KiB de volcado. El resto corresponde a los 36 KiB iniciales reservados.
 
-La compilación usa 13.288 bytes menos que la 0.9.3 y 18.764 menos que la primera 0.9.4. Las copias de instalación están incluidas en esa medida. Queda medir picos de RAM y autonomía física.
+La compilación añade 9.344 bytes de programa y 40 bytes estáticos respecto a la 0.9.4 modular. Las copias de instalación están incluidas en esa medida. Queda medir picos de RAM y autonomía física.
+
+## Recuperación de la 0.9.5
+
+El primer arranque con un catálogo válido comprueba la réplica y la escribe si falta o difiere. Cada cambio de filas se prepara en el banco alterno. Se verifica antes de publicar los metadatos en NVS. Después se replica el índice en el banco anterior. Los cambios que solo seleccionan otra esfera actualizan NVS. Una interrupción durante la réplica puede dejar una única copia actual. El próximo arranque intentará repararla. Solo se acepta un banco cuyo tamaño y CRC coincidan con los metadatos publicados. El mecanismo no restaura archivos individuales dañados ni reconstruye NVS.
+
+Si falta catalog94 y aún existen bancos del índice, se bloquean los cambios. La limpieza utiliza un mapa de 448 bytes y requiere completar el listado antes de borrar. El portal envía cada orden como operación, posición, dos puntos e identificador con versión, por ejemplo `X0:mascota@1.0.0`. Véase el [informe de revisión](INFORME-REVISION-0.9.5.md).
+
+Recovery95.h limita la limpieza a los nombres canónicos de bancos de AltirOS sin referencia en el índice de un volumen verificado. Rescue95.h controla la navegación y las confirmaciones. El restablecimiento completo elimina datos de AltirOS por clave y no formatea toda la flash. No es una operación atómica frente a cortes de alimentación.
+
+El marcador de arranque en RTC_NOINIT se arma en cada despertar y se limpia antes del sueño profundo. Cuenta pánicos y reinicios por watchdog consecutivos, sin escritura periódica de preferencias. El modo seguro omite la ejecución de módulos, la instalación automática y las esferas externas. El usuario puede operar el gestor y conservar los paquetes.
+
+La lectura validada evita repetir el CRC en el dibujo declarativo. Los paquetes de formato 2 conservan la verificación SHA-256. Tarot sigue siendo el mayor y necesita una reserva contigua para el paquete además de la máquina de ejecución. Medir en el dispositivo los mínimos del heap, el tiempo de SPIFFS y el consumo de cada esfera antes de atribuir mejoras de autonomía.
+
+### Prueba local reproducible
+
+Desde la raíz ejecuta `python3 tests/storage95.py`. Requiere C++17, zlib y CommonCrypto en macOS u OpenSSL en Linux. El banco sustituye NVS y SPIFFS en un directorio temporal. Comprueba memoria ajena, preinstalación, archivos inválidos, falta de espacio, publicación interrumpida, eliminación, recuperación de una copia y bloqueo de ambas. No accede al dispositivo.
 
 ## Paquetes preinstalados
 

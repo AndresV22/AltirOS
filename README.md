@@ -1,8 +1,22 @@
-# AltirOS 0.9.4
+# AltirOS 0.9.6
 
 AltirOS es un sistema en español para el reloj Watchy. Puedes cambiar la esfera, consultar el tiempo, contar pasos, programar alarmas y cuidar una mascota virtual con cuatro botones. La pantalla de tinta electrónica conserva la imagen mientras el reloj duerme.
 
 ![Nueve esferas de AltirOS, desde Minimal hasta Actividad](Esferas.png)
+
+## Nueva esfera Medianoche
+
+[Descarga Medianoche.altiro](Plugins/Medianoche.altiro) en el teléfono. Sigue los pasos de instalación de plugins que aparecen más abajo y elige **medianoche** en Esferas. A las 23:59 verás 0001 minuto hasta el día siguiente. A las 00:00 vuelve a 1440. Es la primera esfera que usa el motor Berry incluido en AltirOS. No necesitas instalar bibliotecas adicionales para Berry.
+
+## Si el reloj se reinicia
+
+Si aparece **Índice dañado**, evita borrar la memoria. El reloj bloquea los cambios para proteger los plugins. Consulta la [guía de recuperación](Manual.md#recuperación).
+
+Mantén **Atrás y OK** pulsados al arrancar el reloj. Son los dos botones de la izquierda. En modo seguro verás la hora y podrás revisar los plugins sin ejecutarlos. Para volver al modo normal entra en **Ajustes → Sistema**, pulsa dos veces Arriba y abre **Recuperación**.
+
+**Restablecer de fábrica** borra los datos personales y los plugins añadidos, y recupera los cinco paquetes originales en la instalación estándar. Para resolver un problema con una esfera, prueba primero a desactivarla desde Ajustes → Plugins.
+
+[Ver opciones de recuperación](Manual.md#recuperación)
 
 ## Cinco plugins de fábrica
 
@@ -27,7 +41,7 @@ Al encender el reloj por primera vez, verás **Cumbre**. Si ya usabas otra esfer
 ![Menú con dos aplicaciones, contador, ajustes y las tres páginas del panel](Aplicaciones.png)
 
 1. Guarda [Contador.altiro](Plugins/Contador.altiro) y [Panel.altiro](Plugins/Panel.altiro) en el teléfono. En GitHub usa el botón de descarga del archivo.
-2. Con AltirOS 0.9.4 instalado, comprueba que **Ajustes → Sistema → Arriba → Archivos** indique «Verificado». Si indica «Sin inicializar» o «Disponible», pulsa OK.
+2. Con AltirOS 0.9.6 instalado, comprueba que **Ajustes → Sistema → Arriba → Archivos** indique «Verificado». Si indica «Sin inicializar» o «Disponible», pulsa OK.
 3. Abre **Ajustes → WiFi → Configurar** y pulsa Arriba para conectarte por QR. Mantén la conexión aunque no tenga Internet.
 4. Abre Chrome o Safari fuera de la ventana automática del WiFi. En [Gestionar plugins](http://192.168.4.1/plugins), elige un archivo, pulsa **Revisar paquete** y confirma. Espera «Cambios guardados» antes de instalar el siguiente.
 5. Sal de la red con Atrás en el reloj. Abre el menú y pulsa Arriba desde el primer icono para ir al final. Allí aparecen las aplicaciones instaladas. Mantén OK dentro de una aplicación para configurarla.

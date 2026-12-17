@@ -4,11 +4,12 @@
 #include "Bundles94.h"
 // Built-in IDs stay stable. External IDs point to occupied catalog slots.
 int currentFace093(){
+ if(manager092::safe95)return 0;
  int i=int(manager092::catalog.active)-1;
  return i>=0&&i<manager092::catalog.length&&manager092::catalog.slots[i].size?faceCount+i:dataOS.face;
 }
 bool listed093(int id){
- return id<faceCount?faceAvailable94(id):id<faceCount+manager092::catalog.length&&manager092::catalog.slots[id-faceCount].size&&!manager092::catalog.slots[id-faceCount].app();
+ return id<faceCount?faceAvailable94(id):!manager092::safe95&&id<faceCount+manager092::catalog.length&&manager092::catalog.slots[id-faceCount].size&&!manager092::catalog.slots[id-faceCount].app();
 }
 // Recorre el índice sin reservar una lista proporcional al número de paquetes.
 template<typename Visitor> int visit94(Visitor visit){
@@ -16,7 +17,7 @@ template<typename Visitor> int visit94(Visitor visit){
  for(int i:menu08)if(available94(i)&&daily.visible(i))visit(n++,i);
  for(int i=0;i<manager092::catalog.length;i++){
   const auto &s=manager092::catalog.slots[i];
-  if(s.enabled()&&!s.module())visit(n++,appCount05+i);
+  if(!manager092::safe95&&s.enabled()&&!s.module())visit(n++,appCount05+i);
  }
  return n;
 }
@@ -122,6 +123,7 @@ void manage94(Key k,int step){
   ui.field=!strcmp(result,"OK")?Deleted94:Partial94;
  }else ui.field=!strcmp(result,"OK")?Browse94:Error94;
 }
+#include "Rescue95.h"
 void input(Key k){
  int step=k==Up?-1:k==Down?1:0;
  if(tools04.ring&&ui.page!=PortalPage){
@@ -140,6 +142,7 @@ void input(Key k){
  }
  if(k==Both){ui.go(Credits);return;}
  if(k==HoldBack){ui.go(Home);return;}
+ if(ui.page==Rescue95){repairKey95(k,step);return;}
  if(ui.page==Plugins94){manage94(k,step);return;}
  if(ui.page==External94||ui.page==Options94){
   int i=ui.pos;

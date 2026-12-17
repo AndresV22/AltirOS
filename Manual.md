@@ -1,4 +1,4 @@
-# AltirOS 0.9.4 · Manual de usuario
+# AltirOS 0.9.6 · Manual de usuario
 
 Pulsa el botón inferior izquierdo para abrir el menú. Los dos de la derecha mueven la selección. Confirma con el inferior izquierdo y retrocede con el superior izquierdo. Mantén OK para abrir Ajustes desde la esfera.
 
@@ -71,6 +71,29 @@ Cumbre se instala automáticamente en la memoria de archivos. Puedes retirarla y
 
 Comprueba que los pasos coincidan con Actividad y que el reloj recuerde la esfera que elijas después de reiniciar.
 
+## Recuperación
+
+Mantén **OK** para entrar en Ajustes. Desde Formato pulsa Arriba y confirma Sistema. Desde Diagnóstico pulsa dos veces Arriba y confirma Recuperación. Usa las flechas para elegir una acción y pulsa OK. Cada confirmación empieza en **Cancelar**. Pulsa Abajo y OK solo si quieres continuar.
+
+![Recuperación, confirmaciones y modo seguro en pantallas simuladas](Recuperacion.png)
+
+| Opción | Qué cambia |
+|---|---|
+| Modo seguro | Muestra la hora y pausa los plugins hasta salir del modo seguro o reiniciar normalmente. Mantiene los archivos y su selección. |
+| Desactivar todo | Desactiva las aplicaciones y la esfera externa. Los archivos quedan disponibles para reactivarlos uno a uno. |
+| Recuperar cinco | Reinstala los paquetes de fábrica ausentes cuando el firmware incluye el instalador. Respeta los que ya existen. Revisa la esfera activa si recuperaste Cumbre. |
+| Limpiar restos | Cuenta los archivos de instalación sin referencia. Confirma para eliminar únicamente esos restos. |
+| Ajustes iniciales | Restablece esfera, diseño, atajos, vibración, formato y preferencias de actividad. Conserva WiFi, alarmas, mascotas, historial y paquetes. |
+| Restablecer de fábrica | Borra WiFi, ubicación, clima, mascotas, alarmas, historial, ajustes y plugins del usuario. El reloj se reinicia y en la edición estándar recupera Cumbre activa y los otros cuatro paquetes desactivados. |
+
+**Si el reloj falla al iniciar**, mantén los dos botones izquierdos, Atrás y OK, durante el arranque. Tras tres reinicios consecutivos por fallo de programa o temporizador de vigilancia, el reloj intenta entrar automáticamente en modo seguro. Una desconexión de batería puede reiniciar ese recuento.
+
+Para aislar el fallo, abre Ajustes → Plugins y desactiva el paquete sospechoso. Vuelve a Recuperación y selecciona Salir del modo seguro. Si aparece «Índice dañado», el reloj bloquea los cambios en los paquetes. Evita borrar la memoria y conserva el mensaje para diagnóstico.
+
+«Sin copia del índice» indica que falta la copia de respaldo. Reinicia y revisa Recuperación antes de modificar plugins. Si el navegador dice «El catálogo cambió», recarga Plugins y comprueba el nombre y la versión antes de repetir la acción.
+
+**Antes de restablecer de fábrica**, guarda los archivos que quieras reinstalar. Se requieren dos confirmaciones independientes. En la última, la opción **Borrar mis datos** es irreversible. Si compilaste la edición ligera sin instalador, vuelve a cargar la edición estándar para recuperar los paquetes de fábrica. El simulador solo modifica su propio estado.
+
 ## Diagnóstico y prueba de autonomía
 
 Mantén OK para abrir Ajustes. Desde la primera fila pulsa Arriba una vez y confirma Sistema. Con los atajos de fábrica también puedes pulsar Atrás desde la esfera. Las flechas recorren cinco páginas. Atrás sale.
@@ -81,9 +104,9 @@ Mantén OK para abrir Ajustes. Desde la primera fila pulsa Arriba una vez y conf
 | 2 · RAM libre | Mínimos de memoria dinámica interna libre registrados al usar el portal, hacer solicitudes HTTPS y dibujar |
 | 3 · Flash | Programa, margen de la partición Huge APP y capacidad asignada a SPIFFS. Los 896 KiB son capacidad asignada, no espacio libre medido |
 | 4 · Autonomía | Duración de una prueba manual y lecturas inicial y final de batería |
-| 5 · Archivos | Estado de SPIFFS, capacidad útil y margen prudente |
+| 5 · Recuperación | Modo seguro, plugins, limpieza y restauración |
+| 6 · Archivos | Estado de SPIFFS, capacidad útil y margen prudente |
 
-**Primera comprobación de archivos.** Entra en Ajustes → Sistema y pulsa Arriba una vez. Si aparece «Sin inicializar», OK prepara la partición vacía y prueba la escritura. Si aparece «Disponible», pulsa OK para hacer la prueba. Espera a que termine sin desconectar ni reiniciar el reloj. Esta función es opcional.
 **Primera comprobación.** El instalador prepara automáticamente una partición correcta que esté completamente vacía. En una memoria ya verificada añade los paquetes pendientes sin reemplazar los existentes. Si faltan paquetes, entra en Ajustes → Sistema, pulsa Arriba y revisa Archivos. Si indica Disponible o Sin inicializar, pulsa OK para preparar y volver a intentar. No borres la flash. Si eliminaste voluntariamente un paquete, el reinicio respeta tu elección.
 - **Verificado** indica que se leyó la marca de prueba. Al crearla se vuelve a montar SPIFFS antes de comprobarla. OK revisa la marca sin reescribirla.
 - **Recuperado** indica que se completó una marca pendiente válida. La siguiente revisión debería indicar «Verificado».
@@ -97,7 +120,7 @@ El margen prudente se calcula restando lo ocupado al 75 % de la capacidad útil 
 
 **RAM.** Visita Esferas y prueba una con franja. Abre Ajustes → WiFi → Configurar, carga el panel desde el celular y cierra la red temporal. Ejecuta Sincronizar. Vuelve a Sistema y pulsa Abajo para consultar los mínimos. Un guion doble indica que no hay medición. Si HTTPS sigue vacío, comprueba que la red y la sincronización de hora hayan funcionado. Las cifras de la imagen son ejemplos.
 
-**Autonomía.** Carga el reloj y desconecta el USB. Deja estabilizar el voltaje unos minutos. Desde la primera página de Sistema pulsa Arriba dos veces y luego OK para iniciar. Sal con Atrás y usa el reloj como de costumbre. Tras 24 horas o el intervalo que quieras comparar, vuelve a la cuarta página y pulsa OK para terminar antes de conectar el cargador. Guarda una foto del resultado y anota la esfera, el intervalo de refresco, la actividad y las sincronizaciones.
+**Autonomía.** Carga el reloj y desconecta el USB. Deja estabilizar el voltaje unos minutos. Desde la primera página de Sistema pulsa Abajo tres veces y luego OK para iniciar. Sal con Atrás y usa el reloj como de costumbre. Tras 24 horas o el intervalo que quieras comparar, vuelve a la cuarta página y pulsa OK para terminar antes de conectar el cargador. Guarda una foto del resultado y anota la esfera, el intervalo de refresco, la actividad y las sincronizaciones.
 
 El resultado mide un intervalo real, sin extrapolar la duración de una carga completa. El porcentaje procede del voltaje y puede fluctuar. «Posible recarga» indica un aumento de al menos 150 mV sobre el mínimo observado. Si aparece, repite la prueba para obtener una referencia limpia. La prueba en curso sobrevive al sueño profundo, pero se pierde al reiniciar o reprogramar. Se conserva la última prueba terminada que se haya guardado correctamente. OK inicia otra cuando no hay una activa.
 
@@ -125,7 +148,13 @@ Desde Esferas puedes volver al Tarot conservando el modo anterior. [Ver los 22 d
 
 En AltirOS.html busca Personalización al final de Ajustes. Guarda los cambios con el botón de esa sección. La simulación es local e independiente del reloj.
 
-## Menú de la versión 0.9.4
+## Probar Berry con Medianoche
+
+Guarda [Medianoche.altiro](Plugins/Medianoche.altiro) en el teléfono. Conecta el teléfono desde Ajustes → WiFi → Configurar y abre [Plugins](http://192.168.4.1/plugins) en el navegador completo. Revisa y confirma la instalación. Sal del panel y elige **medianoche** en Esferas. El paquete opcional requiere permiso de reloj y batería.
+
+El valor inferior indica los minutos hasta la próxima medianoche según la hora local, sobre un día de 1440 minutos sin ajustes por cambio horario. Si ves cuatro guiones, la ejecución falló. Cambia a otra esfera y desactiva el paquete desde Ajustes → Plugins. El simulador reproduce el cálculo con JavaScript.
+
+## Menú de la versión 0.9.6
 
 ![Ejemplos con datos simulados](Pantallas.png)
 

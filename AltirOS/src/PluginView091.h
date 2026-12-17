@@ -4,8 +4,9 @@
 #include "LCD093.h"
 namespace plugin091 {
 static Event event=Open;
-bool render(const uint8_t *p,size_t size,Event reason,int count=0){
- if(!valid(p,size))return false;
+// manager092::read ya comprobó el CRC y los límites de cada instrucción.
+bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0){
+ if(!p||size<44||p[4]!=1)return false;
  const auto assets=p+32+8*p[14];
  int steps=(p[6]&ActivityData)?daily.count(today05):-1;
  for(int i=0;i<p[14];i++){
@@ -17,6 +18,9 @@ bool render(const uint8_t *p,size_t size,Event reason,int count=0){
   const auto data=assets+offset(q);
   String s;
   switch(q[0]){
+   case BerryMinutes:{
+    int v=minutes96(stamp.Hour*60+stamp.Minute);
+    s=v<0?String("----"):two(v/100)+two(v%100);break;}
    case Counter:s=two(count/100)+two(count%100);break;
    case Rect:surface().fillRect(x,y,a,b,color);continue;
    case Text:{char t[34];memcpy(t,data,b);t[b]=0;s=String(t);break;}

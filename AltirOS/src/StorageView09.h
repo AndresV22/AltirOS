@@ -17,5 +17,5 @@ void filesView09(){
   mid("Sin borrado automático",107,1);
  }
  mid(report.status==Blank?"OK preparar":report.status==Ready?"OK probar":"OK revisar",148);
- mid("5/5   ^ v páginas   Atrás",182,1);
+ mid("6/6   ^ v páginas   Atrás",182,1);
 }

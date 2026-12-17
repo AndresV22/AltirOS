@@ -55,7 +55,7 @@ void facePreview(){
   uint8_t saved=dataOS.face;dataOS.face=id;homeView(&thumb);dataOS.face=saved;
  }else{
   auto b=clockOK?manager092::read(slot):nullptr;
-  if(b)plugin091::render(b,manager092::catalog.slots[slot].size,plugin091::Preview);
+  if(b)plugin091::renderVerified(b,manager092::catalog.slots[slot].size,plugin091::Preview);
   else mid(clockOK?"Error al leer":"Revisar RTC",90);
   free(b);
  }
@@ -97,13 +97,13 @@ void settingsView(){
 #include "AuditViews081.h"
 void diagnostics(){
  if(ui.pos){auditView081();return;}
- title("AltirOS 0.9.4");
+ title("AltirOS 0.9.6");
  const int id=accelId();
  label("RTC",9,39,1);label(chip.rtcType==PCF8563?"PCF8563":chip.rtcType==DS3231?"DS3231":"Sin RTC",9,51);
  label("Acelerómetro",9,77,1);label(id==0x13?String("BMA423"):id<0?String("Sin respuesta"):String("ID 0x")+String(id,HEX),9,89);
  label("RAM libre / Flash programa",9,114,1);
  label(String(ESP.getFreeHeap()/1024)+" / "+String(ESP.getSketchSize()/1024)+" K",9,127);
- mid("Watchy v2.0",158);mid("1/5   ^ v páginas   OK salir",184,1);
+ mid("Watchy v2.0",158);mid("1/6   ^ v páginas   OK salir",184,1);
 }
 void testView(){
  title("Pruebas");

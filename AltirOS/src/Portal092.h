@@ -3,7 +3,7 @@
 #include "Storage09.h"
 static const char page092[]=R"web(<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AltirOS · Plugins</title>
 <style>body{background:#eef3ef;color:#12352e;font:16px system-ui;margin:24px auto;max-width:480px;padding:0 16px}section,article{padding:16px;margin:12px 0;background:white;border-radius:16px}button,input{font:inherit;max-width:100%;margin:6px 4px 0 0}button{padding:10px;border:0;border-radius:9px;color:#075748;background:#deeee8}button:first-of-type{background:#116451;color:white}a{color:#116451}small{display:block;margin:6px 0}#msg{font-weight:bold}</style>
-<a href="/">‹ Conexión</a><h1>Plugins</h1><p id="space"></p>
+<a href="/">‹ Conexión</a><h1>Plugins</h1><progress id="meter95" style="width:100%;accent-color:#126b58" aria-label="Espacio ocupado"></progress><small id="stats95"></small><p id="space"></p>
 <section><b>Instalar o actualizar</b><p>Elige un archivo .altiro de hasta 8 KiB o un módulo oficial de hasta 65.535 bytes. Para actualizar, usa el mismo identificador y una versión superior.</p><input type=file id=file accept=".altiro"><button id=send>Revisar paquete</button></section>
 <p role=status id=msg></p><div id=list></div><p>Espera la confirmación y cierra la red con Atrás. Las aplicaciones aparecen en el menú y las esferas en Esferas.</p>
 <script>
@@ -13,16 +13,19 @@ async function run(body){
  try{
  if(body){let res=await fetch('/plugins',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body});let t=await res.text();if(t!=='OK')throw Error(t)}
  let r=await fetch('/catalogo');let c=await r.json();
+ const meter=document.getElementById('meter95'),stats=document.getElementById('stats95');
+ meter.max=c.total||1;meter.value=c.used;meter.hidden=!c.ready;
+ stats.textContent=c.ready?(c.safe?'Modo seguro · Plugins en pausa · ':'')+c.items.length+' instalados · '+(c.safe?0:c.items.filter(v=>v[4]).length)+' activos · '+Math.max(0,c.total-c.used-Math.floor(c.available/1024))+' KiB de reserva':'';
  room=c.ready?c.available:0;el('space').textContent=c.ready?'En uso '+c.used+' / '+c.total+' KiB · Disponible para instalar '+Math.floor(room/1024)+' KiB'+(room<65536?' · Poco espacio. Elimina paquetes antes de instalar uno que supere el margen.':''):'Antes de instalar, verifica Ajustes → Sistema → Archivos en el reloj.';
  el('list').replaceChildren();
  for(let [i,id,v,n,on,inv,app,step,module] of c.items){
- let card=document.createElement('article');card.textContent=(app?'App · ':'Esfera · ')+id+' · '+v+(on?' · Activa':'');
+ let card=document.createElement('article');card.textContent=(app?'App · ':'Esfera · ')+id+' · '+v+(on?(c.safe?' · Pausada':' · Activa'):' · Inactiva');
  let info=document.createElement('small');info.textContent=n+' bytes · '+(inv?'Invertida':'Normal');card.append(info);
  for(let [op,name] of [[on?'D':'A',on?'Desactivar':'Activar'],...(module?[]:[['I','Invertir tono']]),...(step?[['S','Paso '+step+' · cambiar']]:[]),['X','Eliminar']]){
- let b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(op!=='X'||confirm('¿Eliminar '+id+' del reloj?'))run(new TextEncoder().encode(op+i))};card.append(b)}
+ let b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(op!=='X'||confirm('¿Eliminar '+id+' del reloj?'))run(new TextEncoder().encode(op+i+':'+id+'@'+v))};card.append(b)}
  el('list').append(card)}
  el('msg').textContent=body?'Cambios guardados.':c.items.length?'':'Aún no hay extensiones.';
- }catch(e){el('msg').textContent=e.message+' Revisa la conexión con el reloj.'}finally{busy=false}
+ }catch(e){el('msg').textContent=e instanceof TypeError?'Se perdió la conexión. Vuelve a abrir Plugins y verifica el catálogo.':e.message}finally{busy=false}
 }
 el('send').onclick=async()=>{
  let f=el('file').files[0];if(!f||f.size<44||f.size>65535){el('msg').textContent='Selecciona un paquete de 44 a 65535 bytes.';return}
@@ -38,7 +41,7 @@ el('send').onclick=async()=>{
 </script></html>)web";
 static esp_err_t catalog092(httpd_req_t*r){
  fs09::inspect(false);auto f=fs09::report;
- String s="{\"ready\":"+String(int(f.status==fs09::Verified&&manager092::healthy()))+",\"used\":"+String((f.used+1023)/1024)+",\"total\":"+String(f.total/1024)+",\"free\":"+String(f.budget/1024)+",\"available\":"+String(manager092::available(f.budget))+",\"items\":[";
+ String s="{\"safe\":"+String(int(manager092::safe95))+",\"ready\":"+String(int(f.status==fs09::Verified&&manager092::healthy()))+",\"used\":"+String((f.used+1023)/1024)+",\"total\":"+String(f.total/1024)+",\"free\":"+String(f.budget/1024)+",\"available\":"+String(manager092::available(f.budget))+",\"items\":[";
  httpd_resp_set_type(r,"application/json");
  httpd_resp_set_hdr(r,"Cache-Control","no-store");
  auto &c=manager092::catalog;bool first=true;
@@ -68,6 +71,6 @@ static esp_err_t upload092(httpd_req_t*r){
   int got=httpd_req_recv(r,(char*)b+pos,n-pos);
   if(got<=0)break;pos+=got;
  }
- auto msg=pos==n?manager092::command(b,n):"Carga incompleta.";
+ auto msg=pos==n?manager092::webCommand95(b,n):"Carga incompleta.";
  free(b);return reply06(r,strcmp(msg,"OK")?"400 Bad Request":"200 OK",plain06,msg);
 }

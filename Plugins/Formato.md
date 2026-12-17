@@ -65,3 +65,7 @@ El formato 1 se conserva para paquetes declarativos. La variante 2 usa el encabe
 Esta primera variante admite exclusivamente Mascota, Astro, 18 SEP y Tarot. Cada una entrega su interfaz y recursos a un intérprete RV32IM con acceso acotado a dibujo, fecha y cálculos. La configuración y la selección se integran mediante los ID reservados en el núcleo. No hay soporte abierto para código de terceros ni para aplicaciones arbitrarias en el mismo archivo.
 
 Para regenerar usa `python3 Plugins/modulos/build.py` con el compilador de Espressif esp-rv32 2512. Si está fuera de Arduino en macOS, define `RV_PREFIX` con la ruta al prefijo `riscv32-esp-elf-`. Se actualizan paquetes, huellas, copias comprimidas y simulador. Cambiar el binario requiere recompilar el firmware y revisar las versiones instaladas. Las cuatro aplicaciones ya vienen generadas.
+
+## Operación 13 en 0.9.6
+
+BerryMinutes requiere permiso 1, versión mínima declarada 0.9.6, escala 1 a 6 y espacio para cuatro dígitos. Solo se admite una operación por paquete. El campo b contiene la longitud y el desplazamiento apunta al texto ASCII exacto `return 1440-minute` sin terminador. El reloj valida el texto y ejecuta su propia copia revisada. Ver [generador de Medianoche](medianoche.py).

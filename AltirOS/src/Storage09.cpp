@@ -5,6 +5,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
+#include <dirent.h>
+#include <initializer_list>
 namespace fs09 {
 RTC_DATA_ATTR Report report;
 bool requested=false;
@@ -99,6 +101,7 @@ static bool openFS(){
 struct Close {~Close(){esp_vfs_spiffs_unregister(fs09::label);}};
 #include "Index94.h"
 static void path(char *p,int i,int bank){snprintf(p,32,"/altir/os92_%d%d.altiro",i,bank);}
+#include "Recovery95.h"
 static bool matches(const char *name,const Slot &s,uint8_t *b){
  FILE *f=fopen(name,"rb");if(!f)return false;
  bool ok=fread(b,1,s.size,f)==s.size&&fgetc(f)==EOF&&!ferror(f);
@@ -118,6 +121,10 @@ const char *action(char op,int i){
  if(blocked||i<0||i>=catalog.length)return err;
  Slot s=catalog.slots[i];int active=catalog.active;
   if(!s.size)return "Ranura vacía.";
+  if((op=='A'&&s.enabled())||(op=='D'&&s.app()&&!s.enabled()))return "OK";
+  if(op=='A'&&s.app()){
+   auto p=read(i);if(!p)return "No se pudo validar la aplicación.";free(p);
+  }
   if(s.app()&&(op=='A'||op=='D')){
    if(op=='A')s.flags&=~4;else s.flags|=4;
   }else if(op=='S'&&s.counter())s.flags^=16;
@@ -130,7 +137,7 @@ const char *action(char op,int i){
    Close guard;char name[32];path(name,i,s.bank);
    if(active==i+1)active=0;
    s={};if(!commit(i,s,active))return err;
-   return remove(name)==0?"OK":"Retirado del catálogo. No se pudo borrar el archivo.";
+   return (remove(name)==0||errno==ENOENT)?"OK":"Retirado del catálogo. No se pudo borrar el archivo.";
   }else return "Acción inválida.";
   if(op=='A'&&!s.app())return activate(active)?"OK":err;
   if(op=='D'&&!s.app())return disable()?"OK":err;
@@ -146,8 +153,18 @@ static const char *install(uint8_t *b,size_t n,bool factory){
   }
   return action(b[0],i);
  }
+ if(n<44||n>65535||memcmp(b,"ALTR",4))return "Cabecera o tamaño inválido.";
+ if(b[8]||b[9]>9||(b[9]==9&&b[10]>6))return "El paquete necesita una versión posterior de AltirOS.";
+ if(b[4]!=1&&b[4]!=2)return "Formato desconocido.";
+ if(b[4]==1){
+  if(n>8192)return "El formato 1 admite hasta 8 KiB.";
+  if(b[6]&~7)return "Permisos no admitidos.";
+  uint32_t sum=plugin091::crc(b,n-4);
+  if(memcmp(&sum,b+n-4,4))return "CRC incorrecto. Descarga el archivo de nuevo.";
+ }
  bool bundle=approved(b,n);
- if(!bundle&&!plugin091::valid(b,n))return "Paquete inválido o incompatible.";
+ if(!bundle&&b[4]==2)return "El módulo no coincide con la huella de este firmware.";
+ if(!bundle&&!plugin091::valid(b,n))return "Revisa los límites de dibujo, eventos y permisos.";
  int i=-1;
  for(int j=0;j<catalog.length;j++){
   if(!strcmp(catalog.slots[j].id,(char*)b+16)){i=j;break;}
@@ -167,7 +184,7 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  char old[32],name[32];path(old,i,s.bank);s.bank^=1;path(name,i,s.bank);
  memcpy(s.id,b+16,16);memcpy(s.version,b+11,3);s.size=n;
  FILE *f=fopen(name,"rb");
- if(f){fclose(f);return "Destino ocupado. Se conservó el archivo.";}
+ if(f){fclose(f);return "Banco ocupado. Usa Recuperación > Limpiar restos.";}
  if(errno!=ENOENT)return err;
  f=fopen(name,"wb");if(!f)return err;
  bool ok=fwrite(b,1,n,f)==n;
@@ -179,21 +196,50 @@ static const char *install(uint8_t *b,size_t n,bool factory){
 }
 }
 namespace manager092 {
+// Las pestañas abiertas pueden referirse a posiciones ya reutilizadas.
+const char *webCommand95(uint8_t *b,size_t n){
+ if(n>=44)return install(b,n,false);
+ const char *stale="El catálogo cambió. Recarga Plugins.";
+ if(blocked||n<3||!strchr("ADXIS",b[0])||!b[0])return stale;
+ size_t j=1;int i=0;
+ while(j<n&&b[j]>='0'&&b[j]<='9'){
+  i=i*10+b[j++]-'0';if(i>=catalog.length)return stale;
+ }
+ if(j==1||j>=n||b[j++]!=':')return stale;
+ auto &s=catalog.slots[i];if(!s.size)return stale;
+ char token[32];
+ int len=snprintf(token,sizeof token,"%s@%u.%u.%u",s.id,unsigned(s.version[0]),unsigned(s.version[1]),unsigned(s.version[2]));
+ if(len<0||size_t(len)>=sizeof token||n-j!=size_t(len)||memcmp(b+j,token,len))return stale;
+ return action(b[0],i);
+}
 const char *command(uint8_t *b,size_t n){return install(b,n,false);}
 #if ALTIR_PREINSTALL
 struct Seed94 {const uint8_t *data;size_t packed,bytes;};
 #include "FactoryData94.h"
 #endif
-void provision(){
+bool factoryReady95(){
+ for(auto name:{"mascota","astro","18-sep","tarot","cumbre"}){
+  bool found=false;
+  for(int i=0;i<catalog.length;i++){
+   const auto &s=catalog.slots[i];
+   if(s.size&&!strcmp(name,s.id)&&(s.module()||(!s.app()&&!strcmp(name,"cumbre")))){
+    auto p=read(i);if(p){free(p);found=true;}break;
+   }
+  }
+  if(!found)return false;
+ }
+ return true;
+}
+void provision(bool missing){
 #if ALTIR_PREINSTALL
  // Los bits 1 a 5 persisten incluso al desinstalar. Nunca reactivar en un reinicio.
- if(blocked||(index94.version&62)==62)return;
+ if(blocked||(!missing&&(index94.version&62)==62))return;
  fs09::inspect(false);
  if(fs09::report.status==fs09::Blank)fs09::inspect(true);
  if(fs09::report.status!=fs09::Verified)return;
  for(int i=0;i<5;i++){
   int bit=2<<i;
-  if(index94.version&bit)continue;
+  if(!missing&&(index94.version&bit))continue;
   const auto &seed=seeds94[i];
   uint8_t *buf=(uint8_t*)malloc(seed.bytes);
   if(!buf)break;
@@ -201,7 +247,7 @@ void provision(){
    bool exists=false;
    for(int j=0;j<catalog.length;j++)if(!strcmp(catalog.slots[j].id,(char*)buf+16)){
     exists=true;
-    if(openFS()){Close guard;commit(j,catalog.slots[j],i==4&&!catalog.active&&!catalog.slots[j].app()?j+1:catalog.active,bit);}
+    if(!(index94.version&bit)&&openFS()){Close guard;commit(j,catalog.slots[j],i==4&&!catalog.active&&!catalog.slots[j].app()?j+1:catalog.active,bit);}
     break;
    }
    if(!exists)install(buf,seed.bytes,true);
@@ -210,5 +256,16 @@ void provision(){
  }
  fs09::inspect(false);
 #endif
+}
+}
+namespace manager092 {
+// Solo se invoca tras las dos confirmaciones. Mantiene el índice vacío y la marca del volumen.
+bool reset95(){
+ if(!retire95(true))return false;
+ Preferences n;if(!n.begin("altir02",false))return false;
+ bool ok=true;
+ for(auto key:{"state","prefs03","schedule04","daily05","look08","weather92","profile06","run081","plugins92","cumbre091","apKey061"})
+  if(n.isKey(key)&&!n.remove(key))ok=false;
+ n.end();return ok;
 }
 }

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AltirOS 0.9.4 · Simulador</title>
+<title>AltirOS 0.9.6 · Simulador</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#192923;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--teal:#086555;--edge:#dce2dd}header,main,footer{max-width:1150px;margin:auto;padding:0 28px}header,footer,.row,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:90px}h1{font-size:23px;letter-spacing:-.8px;margin:0}h1 span,.mono,kbd,.tag{font:12px ui-monospace,Menlo,monospace;letter-spacing:0}h1 span{background:#dcece5;color:#175d50;vertical-align:middle;padding:4px 7px;border-radius:5px;margin-left:4px}small,.sub,footer{font-size:13px;color:#586861;line-height:1.55}main{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(365px,1fr);gap:22px}section{border-radius:21px;border:1px solid var(--edge);overflow:hidden;background:white}.stage{display:flex;flex-direction:column;background:#e7eeea;position:relative}.bar{padding:21px 24px;font-weight:600;z-index:1}.tag{color:#3e574d}.device{flex:1;min-height:496px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(#78988840 .85px,transparent 1px) center/15px 15px;isolation:isolate}.device:before{content:"";width:194px;height:100%;position:absolute;background:linear-gradient(90deg,#181b1b,#353938 5%,#202322 12%,#282a2a 50%,#171a19 94%,#333635 98%,#101212);box-shadow:11px 10px 25px #233d3433;mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent)}
 .case{position:relative;background:linear-gradient(132deg,#434747,#191c1b 28%,#242726 59%,#101211);width:328px;height:356px;border-radius:43px;box-shadow:inset 1px 2px 2px #ffffff46,inset 0 0 0 4px #141616,0 6px 0 #101212,0 20px 32px #12241d47,0 4px 8px #132a2444;display:grid;place-items:center}
@@ -9,7 +9,7 @@ canvas{width:264px;height:264px;image-rendering:auto;border-radius:6px;box-shado
 button,input,select{font:inherit;color:inherit;border:1px solid #d3ddd7;background:white;border-radius:9px;padding:10px 12px;min-width:0}button,select{cursor:pointer}button:hover{background:#edf5f0}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #e8953b;outline-offset:3px}.side{position:absolute;left:-30px;top:51px;width:43px;height:74px;background:none!important;border:0;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}.side:before{content:"";position:absolute;top:10px;right:13px;width:12px;height:49px;background:linear-gradient(#676d69,#eaede5 12%,#969e98 27%,#b8bfbc 75%,#606562);border:2px solid #464944;border-radius:4px 0 0 4px;box-shadow:0 3px 2px #0003}.right{left:auto;right:-30px}.right:before{transform:scaleX(-1);left:13px}.low{top:auto;bottom:51px}.side span{position:absolute;right:40px;top:15px;font-size:12px;color:#44544e;white-space:nowrap}.right span{right:auto;left:40px}.keys button.pressed{background:#5bc4a7}.side:active:before,.side.pressed:before{background:#5bc4a7}kbd{background:#fff9;padding:4px 7px;border-radius:5px;display:block;width:fit-content;margin:0 auto 5px;box-shadow:0 1px 2px #0002}.keys{display:flex;gap:7px;padding:0 20px 14px}.keys button{touch-action:none;-webkit-user-select:none;user-select:none;flex:1;font-size:13px;padding:11px 4px;background:#ffffffa8}.status{padding:16px 22px;background:#dce7e1;font-size:13px}.dot{display:inline-block;background:#188465;width:8px;height:8px;border-radius:100%;margin-right:7px}.panel{padding:22px;min-height:630px}nav{background:#f0f3f0;padding:4px;border-radius:11px;gap:2px}nav button{border:0;background:none;flex:1;font-size:14px;padding:10px 3px;font-weight:500}nav button.active{background:white;box-shadow:0 1px 4px #132a2420;color:var(--teal);font-weight:650}h2{font-size:21px;letter-spacing:-.6px;margin:25px 0 6px}p{margin:6px 0 16px;line-height:1.5}label{display:block;font-size:13px;font-weight:600;margin:17px 0 0}select,input{width:100%;margin-top:7px;font-weight:400;font-size:15px;height:42px}input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal);margin:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{background:var(--teal);border:0;color:white;width:100%;font-weight:600;margin:20px 0 10px;padding:13px}.primary:hover{background:#104b41}.check{font-weight:450;font-size:14px}.line{border-bottom:1px solid var(--edge);padding:13px 0;font-size:14px}.line b{font-weight:550;text-align:right}.actions{display:flex;gap:8px;margin:14px 0}.actions button{flex:1;font-size:14px;padding:10px 3px}#log{font:12px/1.75 ui-monospace,monospace;color:#2b5246;white-space:pre-wrap}.note{background:#f1f6f2;border-radius:10px;padding:12px;font-size:13px;color:#34574a;margin:16px 0}.quiet{background:none;border:0;color:var(--teal);font-size:13px;padding:6px}footer{padding:18px 28px 28px;flex-wrap:wrap}summary{cursor:pointer} [hidden]{display:none!important}
 @media(max-width:1070px){.side span{display:none}.case{zoom:.9}main{gap:12px;padding:0 14px}}@media(max-width:790px){main{grid-template-columns:1fr;max-width:600px}.device{min-height:395px}.panel{min-height:0}header{height:68px;padding:0 18px}.bar{padding:15px 18px}.case{zoom:.85}.panel{padding:18px}.keys{padding:0 10px 12px}.status{padding:14px}.keys button{font-size:12px}.tag{font-size:11px}}@media(max-width:365px){.case{zoom:.72}.device{min-height:335px}}
 </style>
-<header><h1>AltirOS <span>0.9.4</span></h1><div class="sub">Simulador local · Watchy</div></header>
+<header><h1>AltirOS <span>0.9.6</span></h1><div class="sub">Simulador local · Watchy</div></header>
 <main><section class="stage">
 <div class="bar"><span id="title">Reloj</span><span class="tag">200 × 200 · 1 bit</span></div>
 <div class="device"><div class="case"><i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
@@ -35,7 +35,7 @@ button,input,select{font:inherit;color:inherit;border:1px solid #d3ddd7;backgrou
 <label class="row check">Mostrar batería en la esfera principal<input id="battery" type="checkbox"></label>
 <button class="primary">Guardar y mostrar esfera</button><small id="saved" role="status">Elige una esfera y pulsa el botón para verla en el reloj.</small></form><section id="studio">
 <style>#studio{font:15px system-ui;color:#163a31;background:#f4f7f3;padding:16px;border-radius:15px;margin:16px auto;max-width:480px}#studio select,#studio button{font:inherit;padding:10px;border:1px solid #afc4bd;border-radius:8px;width:100%;margin:4px 0 12px}#studio select{background:white;color:#163a31}#studio button{background:#12604f;color:white}#studio .duo{display:flex;gap:6px}#studio h3{margin:8px 0}#studio small{display:block;margin:6px 0 14px}</style>
-<h2>Personalización</h2><p id="space94"></p>
+<h2>Personalización</h2><progress id="meter95" max="816" style="width:100%;accent-color:#126b58" aria-label="Uso simulado"></progress><p id="space94"></p>
 <label>Esfera activa<select id="sf"></select></label>
 <small>Elige una esfera para editar su diseño. Cada una conserva sus ajustes.</small>
 <label>Contraste<select id="si"><option>Original</option><option>Invertido</option></select></label>
@@ -611,19 +611,22 @@ function clockKey(k,v){
 let weightDraft=0;
 // El simulador usa los datos de los paquetes sin ejecutar el intérprete del ESP32.
 const factory94=[['mascota',1,14576],['astro',4,15376],['18-sep',5,1312],['tarot',16,62448]];
-const plugins94=factory94.map(([id,module,length])=>{
+let safe95=false,repairStage=0,repairChoice=0;
+const factoryApps95=()=>factory94.map(([id,module,length])=>{
  const p=new Uint8Array(length);p[5]=3;p[11]=1;
  return {id,module,p,disabled:true}
 });
+const plugins94=factoryApps95();
 const hashes94=["9963efca9330ba1ca9e5c0f59b219f0d18a6a2b9545a046eb218a45db66c61b7", "acf241ef7af4f9217b30664a2d4dabc56a91091eb64f19ef29175afa804bb002", "24f6f3e2b8d16f364c6bf5d8abd5bb26450b8f4108418eca5cd2b1e4d4b64066", "18782c81307bb0a75e24de21fca129fba96c9c52a6ba348b89fa8e1020eecc3a"];
-const enabled94=()=>plugins94.filter(a=>a.module&&!a.disabled).map(a=>a.module);
+const enabled94=()=>safe95?[]:plugins94.filter(a=>a.module&&!a.disabled).map(a=>a.module);
 const available94=id=>![3,5,9,20].includes(id)||enabled94().includes(shortcuts.indexOf(id));
-const face94=i=>i!==10&&i!==13&&available94(({4:5,8:5,9:9,6:3,12:20})[i]);
+const face94=i=>(!safe95||i<14)&&i!==10&&i!==13&&available94(({4:5,8:5,9:9,6:3,12:20})[i]);
 const used94=()=>packages94().reduce((sum,a)=>sum+Math.ceil(a.p.length/256)*256+256,1024);
 const free94=()=>Math.max(0,816*768-used94()-8192-48*(packages94().length+1));
 function capacity94(){
  const kb=Math.floor(free94()/1024);
- $('space94').textContent='Simulación · '+kb+' KiB disponibles para instalar.'+(kb<64?' Poco espacio. Elimina paquetes si necesitas más.':'')
+ $('meter95').value=Math.ceil(used94()/1024);
+ $('space94').textContent='Simulación · '+packages94().length+' instalados · '+(safe95?0:packages94().filter(p=>p.on).length)+' activos · '+kb+' KiB disponibles para instalar.'+(kb<64?' Poco espacio. Elimina paquetes si necesitas más.':'')
 }
 async function verify94(p){
  if(p[4]!==2)return check091(p);
@@ -685,7 +688,7 @@ function drawManager94(){
  });
  center('OK elegir   Atrás volver',183,12)
 }
-const visible05=()=>appOrder.filter(available94).filter(id=>id===15||!(pref.hidden&(1<<id))).concat(plugins94.flatMap((a,i)=>a.disabled||a.module?[]:[100+i]));
+const visible05=()=>appOrder.filter(available94).filter(id=>id===15||!(pref.hidden&(1<<id))).concat(plugins94.flatMap((a,i)=>safe95||a.disabled||a.module?[]:[100+i]));
 function status05(){
  return [alarms.some(a=>a[3])||snoozeAt.some(Boolean)?'ALM':'',timer.start!==null&&remaining()?'TMR':'',chrono.start!==null?'CRO':'',pref.low&&battery05()<=pref.low?'BAT!':''].filter(Boolean).join(' ')
 }
@@ -870,6 +873,7 @@ function act(k,long=false){
   }
  }
  else if(page==='Créditos'||long&&k==='back')setPage('Reloj');
+ else if(page==='Recuperación')repair95(k,v,long);
  else if(page==='Plugins')manage94(k,v,long);
  else if(page==='App externa'||page==='Opciones externas'){
   const app=plugins94[selected-100],counter=app.p[15]===129;
@@ -928,8 +932,9 @@ function act(k,long=false){
  else if(k==='back'){if(page==='Menú')setPage('Reloj');else leave()}
  else if(page==='Menú'){if(v){let ids=visible05();selected=ids[wrap(ids.indexOf(selected)+v,ids.length)]}else launch(selected,false)}
  else if(page==='Sistema'){
-  if(v)idx=wrap(idx+v,5);
-  else if(idx===4){
+  if(v)idx=wrap(idx+v,6);
+  else if(idx===4){repairStage=repairChoice=0;setPage('Recuperación')}
+  else if(idx===5){
    if(fsState09===2)fsState09=6;
    else if([0,1,6].includes(fsState09))fsState09=5;
   }
@@ -1292,10 +1297,10 @@ function pixelView(d,s,day,mer){
 const built091=Uint8Array.from(atob('QUxUUgEBBw8ACQEBAAAMAGN1bWJyZQAAAAAAAAAAAAAEDwkIAgAAAAUPkQgCAAAAAQ8JHLYBAAADDw0lBgAAAAgPq1MBAAAABw8AUchIAAABDwCZyC8AAAKPCqIBBQgHBo8KsgIAAAACj3WiAQQNBwmPdbICAAAACo8KrLQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeFIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIesAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAYAAAAAAAgAAAAAAAAAAAAAAAAAAAAAGAABwAAAAAH/wAAAAAAAAAAAAAAAAAAAAEAAACAAAAAD/+AAAAAAAAAAAAAAAAAAAAEgAAAAAAAAD//4AAAAAAAAAAAAAAAAAAACgAAOPAAAAB///AAAAAAAAAAAAAAAAAAABAAADjuAAAA///4AAAAAAAAAAAAAAAAAABAAAA44wAAAP//+AAAAAAAAAAAAAAAAAAAIAAAOONAAAH///wAAAAAAAAAAAAAAAAAA4AAADjjgAAD///+AAAAAAAAAAAAAAAAAAQAAAA447gAA////gAAAAAAAAAAAAAAAAAIAAAAOOOMAAP///4AAAAAAAAAAAAAAAAA0AAAADjjjQAD///+AAAAAAAAAAAAAAAAACAAAAA4447AA////gAAAAAAAAAAAAAAAAUAAAABOOOuEAf///8AAAAAAAAAAAAAAAACCQEAITjnrjgD///+AAAAAAAAAAAAAAAAOSkFACW85768AAAAAAAAAAAAAAAAAAAAAG2tDAG1vve+/gP///4AAAAAAAAAAAAAAAF9vh4B9/7//v8D///+AAAAAAAAAAAAAAAH//w8A///////wAAAAAAAAAAAAAAAAAAAB//4/AP//////+H///wAAAAAAEAAAAAAAB//4fgH///////8///4AAAAAACIAAAAAABf/8P4B////////gAAAAAAAAAAVAAAAAAB//+H8A////////9///AAAAAAAeqgAAAAA///D/AP///////////gAAAAAAJVQAAAAAv//h/gH/////////gAAAAAAAAV6u4gAAA///w/wD///////////wAAAACqqt1VUEAAP//4f8A//////////iAAAAgEFVX+7upAAP//8P+Af/////////+AAAAIiqqr//VVQAf//+H/gH//////////4AAACd1VV//u6uAH///H/wD///////////AAgAqqqr///3VVX///D/8A///////////+AIAd3f/////67v///h/+Af///////////4CCqq6///////X///w//gH///////////+IlV3f///////v///4f/wD////////////6Kq/////////9///8P/8A/////////////zd3////////////+n/+Af/////////////6r/////////////z//gH/////////////9//////////////7//wL///////////////////////////////5V///////////////////////////////+q////////////////////////////////Vf///////////////////////////////6r///////////////////////////////9V///////////////////////////////+v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////gAAAAAAAAAAAAAAAP////////////////4AACMAiAgKAQqQAAH/////////////wAAAAUIFFCAACAiCUgAAAAAf/////////wAAAqAxqAheGABiyFAAAAAAB//////////8AABAf/oCAlY/+AJgAB8AAAH////////wAAAAFFoCAEoASQAUgAAAAAAAf///////wAAAAAgAIwoMcECgIgAAAAAAAB///////wAAAAABQAASKwGAqKAAAD/AAAAH//////wAfAAAAKSiAKBAKlMAAAAAAAAAAf/////wAAAAAAAeDMRQAYCAAAAAAAAAAAB/////wf4AAAAAAEhMRH/kAAAAAAAAA/+AH////wAAAAAAAAAHYJAAAgAAAAAAAAAAAAf///wAAAAAAAAAAQIAzQVgAAAAAAAAAP/h///wAAAD//gAABgEAISjj+AAAAAAOAAAAH//wAAAAAAAAAAEARmAAgAAAAAAAAAAAAAf/wAAAAAAAAAAABv/wAAAAAAAAAAAAB/wB/wAAAAAADwAAABqf/KAAAADwAAAAAAAAAHwAAAAAAABwAAAD6CIAAAAAAAAAAAAAAAAQAAAAAAAAAAAAA4AT/wAAAAAAAAAAAAAABQQVNPU01FVEEr5+5I'),c=>c.charCodeAt(0));
 function check091(p){
  const n=p.length;
- if(n<44||n>8192||p.slice(0,5).join()!=='65,76,84,82,1'||![1,2].includes(p[5])||p[6]>7||p[7]!==15||p[8]||p[9]>9||(p[9]===9&&p[10]>4)||!(p[11]|p[12]|p[13])||!p[14]||p[14]>48||p[31])return false;
+ if(n<44||n>8192||p.slice(0,5).join()!=='65,76,84,82,1'||![1,2].includes(p[5])||p[6]>7||p[7]!==15||p[8]||p[9]>9||(p[9]===9&&p[10]>6)||!(p[11]|p[12]|p[13])||!p[14]||p[14]>48||p[31])return false;
  const app=p[5]===2,counter=p[15]===129;
  if(app?(!counter&&(p[15]<1||p[15]>4)):p[15]!==0)return false;
- let seen=0,hasCounter=false;
+ let seen=0,hasCounter=false,script=false;
  if(!/^[a-z][a-z0-9-]*\x00+$/.test(String.fromCharCode(...p.slice(16,32))))return false;
  let crc=-1,base=32+8*p[14],work=0,events=0;
  if(base>n-4)return false;
@@ -1304,10 +1309,14 @@ function check091(p){
  for(let j=32;j<base;j+=8){
   const [op,e,x,y,a,b,l,h]=p.slice(j,j+8),off=l+256*h;
   seen|=e&15;if(op===12){if(!counter)return false;hasCounter=true}
-  if(!op||op>12||(op===11&&(a!==174||b!==49))||!(e&15)||(e&112)||!a||(op===2&&(!b||b>33)))return false;
-  let chars=[0,0,b,5,9,4,7,0,2,5,0,0,4][op],size=op===7?Math.ceil(a/8)*b:op===2?b:0;
+  if(op===13){
+   if(script||p[9]!==9||p[10]!==6||String.fromCharCode(...p.slice(base+off,base+off+b))!=='return 1440-minute')return false;
+   script=true
+  }
+  if(!op||op>13||(op===11&&(a!==174||b!==49))||!(e&15)||(e&112)||!a||(op===2&&(!b||b>33)))return false;
+  let chars=[0,0,b,5,9,4,7,0,2,5,0,0,4,4][op],size=op===7?Math.ceil(a/8)*b:(op===2||op===13)?b:0;
   let w=chars?6*chars*a:a,height=chars?8*a:b;
-  if((chars&&(a>6||(op!==2&&b)))||([0,0,0,1,1,2,4,0,1,4,4,1,0][op]&~p[6])||!height||x+w>200||y+height>200||(!size&&off)||base+off+size>n-4)return false;
+  if((chars&&(a>6||(op!==2&&op!==13&&b)))||([0,0,0,1,1,2,4,0,1,4,4,1,0,1][op]&~p[6])||!height||x+w>200||y+height>200||(!size&&off)||base+off+size>n-4)return false;
   if(op===2&&p.slice(base+off,base+off+b).some(v=>v<32||v>126))return false;
   if(op===3||op===11)events|=e&15;
   work+=w*height;
@@ -1348,7 +1357,7 @@ function draw091(d,app){
    for(let j=0;j<b;j++)for(let k=0;k<a;k++)if(p[off+j*Math.ceil(a/8)+(k>>3)]&(128>>(k%8)))box(x+k,y+j,1,1,color);
    continue
   }
-  let val=op===12?String(app.count).padStart(4,'0'):op===2?String.fromCharCode(...p.slice(off,off+b)):op===3?clock(d):op===4?days[d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1):op===5?battery05()+'%':op===6?steps05():op===8?(pref.fmt?(d.getHours()<12?'AM':'PM'):''):pref.goal;
+  let val=op===13?String(1440-d.getHours()*60-d.getMinutes()).padStart(4,'0'):op===12?String(app.count).padStart(4,'0'):op===2?String.fromCharCode(...p.slice(off,off+b)):op===3?clock(d):op===4?days[d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1):op===5?battery05()+'%':op===6?steps05():op===8?(pref.fmt?(d.getHours()<12?'AM':'PM'):''):pref.goal;
   ctx.font='bold '+(a*9)+'px monospace';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=color;
   ctx.fillText(String(val),x,y+4*a,6*a*String(val).length+0.01)
  }
@@ -1433,9 +1442,56 @@ function capture081(){
  r.end=battery05();r.min=Math.min(r.end,r.min);if(r.end-r.min>=17)r.rise=true;
  r.time=Math.max(0,Math.floor((now-r.start)/60000))
 }
+function repair95(k,v,long){
+ if(long)return;
+ if(k==='back'||repairStage===3){
+  if(v)return;
+  if(!repairStage){setPage('Sistema');idx=4}
+  repairStage=0;return
+ }
+ if(v){if(repairStage)repairChoice^=1;else idx=wrap(idx+v,6);return}
+ if(k!=='ok')return;
+ if(!repairStage){repairStage=1;repairChoice=0;return}
+ if(!repairChoice){repairStage=0;return}
+ if(idx===5&&repairStage===1){repairStage=2;repairChoice=0;return}
+ repairStage=3;
+ if(idx===0){safe95=!safe95;capacity94();return}
+ if(idx===1){plugins94.forEach(a=>a.disabled=true);pref.face=2}
+ if(idx===4||idx===5){
+  pending=null;pref={...defaults,face:2};style=Array(31).fill(0);
+  style.splice(0,13,0,9,10,11,12,4,13,14,1,5,6,16,2);style[27]=22;
+  appOrder=style.slice(0,13).map(i=>shortcuts[i]);
+  try{localStorage.removeItem('style080')}catch{}
+ }
+ if(idx===5){
+  safe95=false;plugins94.splice(0);external093.splice(0);faces.splice(14);
+  const opts=$('face').options;if(opts)while(opts.length>14)opts[14].remove();
+  homePets=family();previewPets=null;storePets();
+  alarms=Array.from({length:8},()=>[7,0,0,0]);chime=0;timerMax=300;store04();
+  chrono={total:0,start:null};timer={total:0,start:null};laps=[];snoozeAt.fill(0);wifi06=false;weather06=run081=null;
+ }
+ if(idx===2||idx===5){
+  for(let a of factoryApps95())if(!plugins94.some(t=>t.id===a.id))plugins94.push(a);
+  if(!faces.slice(14).includes('cumbre')){external093.push(built091);faces.push('cumbre');$('face').add(new Option('cumbre'));if(pref.face<14)pref.face=faces.length-1}
+ }
+ syncForm();save()
+}
+function drawRepair95(){
+ const names=[safe95?'Salir del modo seguro':'Modo seguro','Desactivar todo','Recuperar cinco','Limpiar restos','Ajustes iniciales','Restablecer de fábrica'];
+ center('Recuperación',15,17);box(8,27,184,1);center(names[idx],53,17);
+ if(repairStage===3){center(idx===3?'Sin restos simulados':'Listo',103,17);center('OK volver',175);return}
+ if(!repairStage){
+  center(['Pausa temporal de plugins','Conserva los archivos','Instala solo los ausentes','Sin archivos huérfanos','Conserva WiFi y mascotas','Vuelven los 5 plugins de fábrica'][idx],87,13);
+  center(safe95?'Modo seguro activo':'Modo normal',115,12);center((idx+1)+' / 6',147);
+  center('↑ ↓ elegir   OK continuar',182,13);return
+ }
+ center(idx===5?'Borra los datos del simulador':'Confirmar cambio',83,13);
+ ['Cancelar',repairStage===2?'Borrar mis datos':'Continuar'].forEach((t,i)=>{if(i===repairChoice)box(5,100+34*i,190,31);center(t,116+34*i,16,i===repairChoice)});
+ center('OK elegir   Atrás cancelar',184,12)
+}
 function system081(){
- center(['Diagnóstico','RAM libre','Flash','Autonomía','Archivos'][idx],47,17);
- if(idx===0){center('AltirOS 0.9.4',86,21);center('Simulador local',126)}
+ center(['Diagnóstico','RAM libre','Flash','Autonomía','Recuperación','Archivos'][idx],47,17);
+ if(idx===0){center('AltirOS 0.9.6',86,21);center('Simulador local',126)}
  if(idx===1){center('Portal · HTTPS · Dibujo',88);center('Medición solo en el reloj',125,13)}
  if(idx===2){center('Huge APP · 3072 KiB',87);center('SPIFFS · 896 KiB',115);center('Distribución de referencia',146,11)}
  if(idx===3){
@@ -1444,17 +1500,20 @@ function system081(){
   else{center(Math.floor(r.time/60)+' h '+pad(r.time%60)+' min',77,18);center(r.level+'% → '+r.end+'%',103,17);center(r.rise?'Posible recarga':r.active?'En curso':'Finalizada',128,12)}
   center(r?.active?'OK terminar':r?'OK nueva prueba':'OK iniciar',154,15)
  }
- if(idx===4){
+ if(idx===4){center(safe95?'Modo seguro':'Modo normal',99,18);center('OK abrir',151)}
+ if(idx===5){
   center(['Sin inicializar','Disponible','Disponible','Protegido','Poco espacio','Verificado','Recuperado'][fsState09],79,18);
   center(['896 KiB asignados','0 / 800 KiB','Marca pendiente','Sin borrado automático','799 / 800 KiB','1 / 800 KiB','1 / 800 KiB'][fsState09],104,14);
   center('Datos simulados',124,12);
   center(!fsState09?'OK preparar':fsState09<3?'OK probar':'OK revisar',154,15)
  }
- center((idx+1)+'/5   ↑ ↓ páginas    Atrás',185,12)
+ center((idx+1)+'/6   ↑ ↓ páginas    Atrás',185,12)
 }
 function draw(d){
  box(0,0,200,200,paper);
- if(page==='Reloj')home(d);
+ if(page==='Reloj'&&safe95){center('MODO SEGURO',38);center(clock(d),95,40);center('Plugins en pausa',145)}
+ else if(page==='Recuperación')drawRepair95();
+ else if(page==='Reloj')home(d);
  else if(page==='Astronomía')drawSky07(d);
  else if(page==='Calendario')calendar05(d);
  else if(page==='Tarot')arcPage();
@@ -1470,7 +1529,7 @@ function draw(d){
  else if(page==='Créditos'){
   frame(6,6,188,188,2);
   for(let i=-1;i<=1;i++){let x=100+i*23;box(x-2,27,4,12);box(x-6,31,12,4)}
-  center('AltiroOS 0.9.4',67,23);
+  center('AltiroOS 0.9.6',67,23);
   box(24,88,152,2);
   center('Creado por Relojes Altiro',112,14);
   center('Chatgpt Astra 6.3',137,15);
@@ -1546,8 +1605,8 @@ function studio08(initial,saveStyle,enabled){
 }
 
 function syncForm(){
- if(!face94(pref.face))pref.face=2;
- if(!face94(integrated94))integrated94=2;
+ if(!safe95&&!face94(pref.face))pref.face=2;
+ if(!safe95&&!face94(integrated94))integrated94=2;
  for(const key of ['up','down','back'])if(!available94(pref[key]))pref[key]=0;
  for(const key of ['face','up','down','back']){
   const options=$(key).options;if(options)Array.from(options).forEach((o,i)=>o.hidden=o.disabled=!(key==='face'?face94(i):available94(i)))

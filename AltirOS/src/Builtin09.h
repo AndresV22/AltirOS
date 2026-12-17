@@ -55,9 +55,10 @@ void drawTests(){testView();}
 void keyInfo(Key k,int step){
  if(k==Back){goBack();return;}
  if(step){
-  ui.pos=cycle(ui.pos,step,5);
-  if(ui.pos==4)fs09::inspect(false);
- }else if(k==Accept&&ui.pos==4)fs09::requested=true;
+  ui.pos=cycle(ui.pos,step,6);
+  if(ui.pos==5)fs09::inspect(false);
+ }else if(k==Accept&&ui.pos==4)enterRescue95();
+ else if(k==Accept&&ui.pos==5)fs09::requested=true;
  else if(k==Accept&&ui.pos==3)batteryToggle081=true;
  else if(k==Accept)goBack();
 }
