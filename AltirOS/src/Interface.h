@@ -1,18 +1,22 @@
 #pragma once
 #include "Icons.h"
 void launcher(){
- int list[appCount05],n=0,cursor=0;
- for(int i:menu08)if(daily.visible(i)){
-  if(i==ui.pos)cursor=n;
-  list[n++]=i;
- }
+ int cursor=0,n=visit94([&](int j,int id){if(id==ui.pos)cursor=j;});
  int base=cursor/9*9;
- label("Aplicaciones",7,6);label(String(base/9+1)+"/"+String((n+8)/9),170,9,1);
+ label("Aplicaciones",7,6);label(String(base/9+1)+"/"+String((n+8)/9),152,9,1);
  surface().drawFastHLine(8,26,184,fg);
  for(int j=0;j<9&&base+j<n;j++){
-  int i=list[base+j];
+  int i=menuItem94(base+j);
   const bool on=ui.pos==i;int x=34+66*(j%3),y=30+56*(j/3);
   if(on)epd.fillRoundRect(x-30,y,61,54,7,fg);
+  if(i>=appCount05){
+   auto &v=manager092::catalog.slots[i-appCount05];
+   auto c=on?bg:fg;
+   epd.drawRoundRect(x-15,y+6,30,28,4,c);
+   label(v.counter()?"+-":"::",x-11,y+13,2,on);
+   String name(v.id);name=name.substring(0,10);
+   label(name,x-3*name.length(),y+40,1,on);continue;
+  }
   if(i==5){
    // 36 x 24 Chilean flag. Keep the white star legible when selected.
    const uint8_t star[]={8,8,127,62,28,54,34};
@@ -31,7 +35,7 @@ void launcher(){
  }
  if(base&&n<=15){
   surface().drawFastHLine(10,145,180,fg);
-  mid(modules09[ui.pos].name,154);mid("OK abrir     Atrás salir",181,1);
+  mid(menuName94(ui.pos),154);mid("OK abrir     Atrás salir",181,1);
  }
 }
 void facePreview(){
@@ -40,11 +44,11 @@ void facePreview(){
  const char *name=slot<0?faces[id]:manager092::catalog.slots[slot].id;
  bool current=id==currentFace093();
  int total=0,position=0;
- for(int i=0;i<faceCount+8;i++)if(listed093(i)){total++;if(i<=id)position++;}
+ for(int i=0;i<faceCount+manager092::catalog.length;i++)if(listed093(i)){total++;if(i<=id)position++;}
  GFXcanvas1 thumb(200,200);
  if(!thumb.getBuffer()){title("Esferas");mid(name,84);mid("OK elegir",158);return;}
  target03=&thumb;
- const bool dark=dataOS.dark^(slot>=0?bool(manager092::catalog.slots[slot].invert):((id==1)^bool(id<13&&(style08.look[id]&1))));
+ const bool dark=dataOS.dark^(slot>=0?bool(manager092::catalog.slots[slot].inverted()):((id==1)^bool(id<13&&(style08.look[id]&1))));
  fg=dark?1:0;bg=dark?0:1;
  thumb.fillScreen(bg);thumb.setTextWrap(false);
  if(slot<0){
@@ -61,7 +65,7 @@ void facePreview(){
  }
  epd.drawFastHLine(8,158,184,fg);
  mid(name,164);
- mid(String(position)+"/"+String(total)+(slot>=0?"  EXT":"")+(current?"   Actual":"   OK elegir"),186,1);
+ mid(String(position)+"/"+String(total)+(slot>=0||owner94(id)?"  EXT":"")+(current?"   Actual":"   OK elegir"),186,1);
 }
 String settingValue(int i){
  if(i==0)return cfg.h12?"12 h":"24 h";
@@ -80,7 +84,7 @@ String settingValue(int i){
 }
 void settingsView(){
  title("Ajustes");
- int start=constrain(int(ui.pos)-1,0,13);
+ int start=constrain(int(ui.pos)-1,0,14);
  for(int j=0;j<4;j++){
   int i=start+j,y=31+39*j;bool on=i==ui.pos;
   if(on)epd.fillRoundRect(6,y,188,37,4,fg);
@@ -93,7 +97,7 @@ void settingsView(){
 #include "AuditViews081.h"
 void diagnostics(){
  if(ui.pos){auditView081();return;}
- title("AltirOS 0.9.3");
+ title("AltirOS 0.9.4");
  const int id=accelId();
  label("RTC",9,39,1);label(chip.rtcType==PCF8563?"PCF8563":chip.rtcType==DS3231?"DS3231":"Sin RTC",9,51);
  label("Acelerómetro",9,77,1);label(id==0x13?String("BMA423"):id<0?String("Sin respuesta"):String("ID 0x")+String(id,HEX),9,89);

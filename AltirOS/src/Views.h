@@ -46,53 +46,7 @@ void label(String s,int x,int y,int size=2,bool inv=false){
 }
 void mid(String s,int y,int size=2,bool inv=false){label(s,100-glyphCount(s)*3*size,y,size,inv);}
 String two(int n){return (n<10?"0":"")+String(n);}
-void letterAt(uint8_t letter,int x,int y,int scale){
- if(!letter||letter>27)return;
- label(String(char('A'+letter-1-(letter>14))),x,y,scale);
- if(letter==15){
-  surface().fillRect(x+scale,y-scale-2,2*scale,scale/2+1,fg);
-  surface().fillRect(x+3*scale,y-scale,2*scale,scale/2+1,fg);
- }
-}
-void petName(const Pet& p,int y){
- int n=0;while(n<5&&p.name[n])n++;
- for(int i=0;i<n;i++)letterAt(p.name[i],100-6*n+i*12,y,2);
-}
 void title(String s){mid(s,6);surface().drawFastHLine(8,26,184,fg);}
-void nameView(){
- auto &d=ui.dial;
- title(d.adopt?"Adoptar":"Nombre");
- mid(breeds[dataOS.active],36);
- for(int i=0;i<5;i++){
-  int x=17+i*34;
-  if(d.len==i)surface().drawRoundRect(x-2,57,32,48,3,fg);
-  letterAt(i<d.len?d.letters[i]:i==d.len?d.choice:0,x+4,66,4);
-  surface().fillRect(x+2,97,24,2,fg);
- }
- mid(d.choice?"OK: letra":d.len?"FIN  OK: guardar":"Subir / bajar",117);
- mid(d.len==5?"5 de 5":d.len?"Flechas: elegir":"Arriba A",148,1);
- mid(d.len?"Atrás: borrar":"Atrás: cancelar",177);
-}
-void drawPetSprite(uint8_t breed,int y){
- auto &p=dataOS.pets[breed];unsigned stage=p.age()>=7?2:p.age()>=3?1:0;
- const uint8_t* bitmap=petsArt[breed*15+stage*5+p.mood()];
- for(int row=0;row<32;row++)for(int x=0;x<33;x++)if(bitmap[row*5+x/8]&(128>>(x%8)))surface().fillRect(67+2*x,y+2*row,2,2,fg);
-}
-void petsPage(){
- const bool which=ui.page==Breed;
- const int i=which?ui.pos:dataOS.active;
- const auto &p=dataOS.pets[i];
- title(breeds[i]);petName(p,33);drawPetSprite(i,49);
- mid(p.dead()?"Murió":p.age()>=7?"Adulto":p.age()>=3?"Joven":"Cría",116);
- if(which)mid("Día "+String(p.age()),138);
- else{
-  mid("Hambre "+String(p.hunger)+"/4   Suciedad "+String(p.dirt)+"/4",139,1);
-  mid(String(p.fed?"Comió":"Falta comida")+" / "+(p.clean?"Limpio":"Falta limpiar"),151,1);
- }
- surface().fillRect(6,166,188,29,fg);
- const char* item=which?"OK elegir":p.dead()?(ui.pos%2?"Cambiar raza":"Adoptar"):actions[ui.pos%4];
- mid(item,173,2,true);
-}
 int batteryPercent(){return pct05;}
 #include "ExtraFaces.h"
 #include "DailyViews.h"
@@ -105,26 +59,21 @@ void handAt(float units,int length,int width){
    surface().fillCircle(round(100+u*i),round(98+v*i),w,border?bg:fg);
  }
 }
-#include "Tarot.h"
+#include "Run94.h"
 #include "PluginView091.h"
 #include "Manager092.h"
 void faceContent(){
- const Pet &p=dataOS.pet();
+
  if(!clockOK){mid("Revisar RTC",65);mid("Ajustes > Fecha",116);return;}
  String time=two(shownHour())+":"+two(stamp.Minute);
  String dateText=String(days[stamp.Wday-1])+" "+two(stamp.Day)+" "+months[stamp.Month-1]+" "+String(tmYearToCalendar(stamp.Year));
+ if(int id=owner94(dataOS.face)){drawPacket94(id,dataOS.face);return;}
  switch(dataOS.face){
  case 0:
   mid(time,70,6);mid(dateText,140);
   surface().drawFastHLine(78,126,44,fg);
   for(int i=0;i<12;i++)surface().fillCircle(45+10*i,37,i==stamp.Hour%12?3:1,fg);
   status05(178);break;
- case 12:{
-  int id=card08();mid(time,2,3);
-
-  mid(String(numArc[id])+" "+nameArc[id],189,1);
-  tarot08(id,32);
-  label(two(stamp.Day)+"/"+two(stamp.Month),6,10,1);break;}
  case 11:activity05(true);break;
  case 1:
   surface().drawBitmap(10,9,commandLine,180,18,fg);
@@ -147,26 +96,6 @@ void faceContent(){
   label(bat,51-3*size*bat.length(),size==1?95:91,size);label(days[stamp.Wday-1],131,91);
   handAt((stamp.Hour%12+stamp.Minute/60.0f)/12,52,2);handAt(stamp.Minute/60.0f,81,1);
   surface().fillCircle(100,98,5,fg);surface().fillCircle(100,98,2,bg);break;}
- case 3:
-  for(int x:{28,48,151,171}){
-   int y=73+x%31;surface().drawFastHLine(x-3,y,7,fg);surface().fillRect(x,y-3,1,7,fg);
-  }
-  surface().drawFastHLine(26,121,148,fg);
-  surface().fillRect(0,177,200,23,fg);mid(time,8,5);drawPetSprite(dataOS.active,55);petName(p,132);
-  mid(p.dead()?"Murió":p.mood()==3?"Crítico":p.mood()?"Triste":"Feliz",155);
-  mid(dateText,181,2,true);break;
- case 4:{
-  int n=septemberDays();
-  mid(time,9,4);mid(dateText,51);
-  for(int i=0;i<12;i++){
-   int x=4+16*i;
-   surface().fillTriangle(x,71,x+12,71,x+6,78,fg);
-  }
-  label(String(n),73-15*String(n).length(),86,5);
-  surface().drawRect(137,87,45,30,fg);surface().fillRect(137,87,15,15,fg);
-  for(int y=102;y<116;y+=2)surface().drawFastHLine(138,y,43,fg);
-  for(int i=0;i<5;i++){float t=2*PI*i/5;surface().fillTriangle(144,94,144+6*sin(t),94-6*cos(t),144+3*sin(t+.9),94-3*cos(t+.9),bg);}
-  mid(!n?"Hoy es 18 SEP":n==1?"día para 18 SEP":"días para 18 SEP",144);surface().fillRect(0,169,200,31,fg);mid("Fiestas Patrias",177,2,true);break;}
  default:extraView(time,dateText);break;
  }
 }
@@ -174,7 +103,8 @@ void plain08(){
  faceContent();
  if(clockOK&&cfg.h12&&dataOS.face!=11){
   int x=174,y=3;
-  switch(dataOS.face){
+  if(int id=owner94(dataOS.face)){drawPacket94(id,dataOS.face);return;}
+ switch(dataOS.face){
    case 12:y=10;x=166;break;case 0:y=48;break;case 1:y=44;x=181;break;
    case 2:x=94;y=54;break;case 3:y=34;break;case 4:y=21;break;
    case 6:y=40;break;case 7:y=53;x=159;break;
@@ -184,13 +114,6 @@ void plain08(){
  }
 }
 void homeView(GFXcanvas1 *reuse=nullptr){
- if(dataOS.face==13){
-  if(!clockOK){mid("Revisar RTC",65);mid("Ajustes > Fecha",116);return;}
-  if(!plugin091::render(cumbre091,sizeof(cumbre091),ui.page==Faces?plugin091::Preview:plugin091::event)){
-   mid(two(shownHour())+":"+two(stamp.Minute),65,6);mid("Plugin inválido",144);
-  }
-  return;
- }
  int look=style08.look[dataOS.face],slot=look/4;
  bold08=look&2;
  if(!slot||!clockOK){plain08();bold08=false;return;}
@@ -216,13 +139,14 @@ void homeView(GFXcanvas1 *reuse=nullptr){
 #include "Interface.h"
 #include "TimeViews.h"
 #include "OnlineViews.h"
-#include "SkyView.h"
+
 void paint(){
  Scope081 drawing(ui.page==PortalPage?-1:2);
  bool dark=!(ui.page==PortalPage&&ui.pos)&&(dataOS.dark^(ui.page==Home&&!manager092::catalog.active&&((dataOS.face==1)^bool(dataOS.face<13&&(style08.look[dataOS.face]&1)))));
  fg=dark?GxEPD_WHITE:GxEPD_BLACK;bg=dark?GxEPD_BLACK:GxEPD_WHITE;
  surface().setTextWrap(false);surface().fillScreen(bg);
- if(const auto *mod=module09(ui.page))mod->draw();
+ if(int owner=pageOwner94(ui.page))drawPacket94(owner);
+ else if(const auto *mod=module09(ui.page))mod->draw();
  else switch(ui.page){
  case SyncWait:case SyncResult:case ClockSeconds:syncView062();break;
  case PortalPage:wifiView06();break;
@@ -230,15 +154,58 @@ void paint(){
 
  case Home:{
   int id=int(manager092::catalog.active)-1;
-  if(id<0||id>=8||!clockOK){homeView();break;}
+  if(id<0||id>=manager092::catalog.length||!clockOK){homeView();break;}
   auto b=manager092::read(id);
   if(!b){homeView();break;}
   auto &slot=manager092::catalog.slots[id];
-  if(slot.invert){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
+  if(slot.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
   plugin091::render(b,slot.size,plugin091::event);
   free(b);break;}
- case Naming:nameView();break;
- case Breed:petsPage();break;
+
+ case Plugins94:{
+  title("Plugins");
+  int i,n=installed94(ui.pos,i);
+  if(ui.field>=Deleted94||!n){
+   mid(ui.field==Deleted94?"Eliminado":ui.field==Partial94?"Retirado":ui.field==Error94?"Error":"Sin plugins",69);
+   mid(ui.field==Partial94?"Archivo sin borrar":ui.field==Error94?"Revisa Sistema > Archivos":!n?"Instala desde el panel WiFi":"",105,1);
+   mid("OK volver",177,1);break;
+  }
+  auto &s=manager092::catalog.slots[i];
+  bool on=active94(i),confirm=ui.field==Confirm94;
+  mid(s.id,43);
+  mid(s.app()?(on?"App activa":"App desactivada"):(on?"Esfera activa":"Esfera inactiva"),69,1);
+  if(ui.field==Browse94){
+   mid(String("v")+String(int(s.version[0]))+"."+String(int(s.version[1]))+"."+String(int(s.version[2]))+"   "+String(int(s.size))+" B",91,1);
+   mid(String(int(ui.pos)+1)+" / "+String(n),123);
+   mid("Arriba / Abajo   OK opciones",179,1);break;
+  }
+  mid(confirm?"Borrado permanente":on&&!s.app()?"Volver a la esfera integrada":"",86,1);
+  for(int j=0;j<2;j++){
+   bool selected=ui.values[0]==j;
+   if(selected)surface().fillRoundRect(5,102+34*j,190,31,5,fg);
+   mid(j?"Eliminar":confirm?"Cancelar":on?"Desactivar":"Activar",110+34*j,2,selected);
+  }
+  mid("OK elegir   Atrás volver",180,1);break;
+ }
+ case External94:case Options94:{
+  int i=ui.pos;if(i>=manager092::catalog.length)break;
+  auto &s=manager092::catalog.slots[i];
+  if(ui.page==Options94){
+   title(s.id);
+   for(int j=0;j<(s.counter()?3:1);j++){
+    bool selected=ui.values[0]==j;
+    if(selected)surface().fillRoundRect(4,41+40*j,192,34,5,fg);
+    mid(j==0?(s.inverted()?"Tono invertido":"Tono normal"):j==1?(s.step()==5?"Paso 5":"Paso 1"):"Poner a cero",50+40*j,2,selected);
+   }
+   mid("OK cambiar   Atras volver",182,1);break;
+  }
+  auto b=manager092::read(i);
+  if(!b){mid("Error al leer",80);mid("Atras para salir",124,1);break;}
+  ui.values[1]=b[15]&7;ui.field%=ui.values[1];
+  if(s.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
+  if(!clockOK&&(b[6]&1))mid("Revisar RTC",82);
+  else plugin091::render(b,s.size,plugin091::Event(1<<ui.field),manager092::counts94[i]);
+  free(b);break;}
  case Menu:launcher();break;
 
  case KeysPage:testView();break;
@@ -250,7 +217,7 @@ void paint(){
   mid("OK guardar",149);mid("Atrás cancelar",179,1);break;
  case VisibilityPage:visibility05();break;
 
- case Credits:mid("AltiroOS 0.9.3",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
+ case Credits:mid("AltiroOS 0.9.4",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
  default:homeView();break;
  }
  if(failed){surface().fillRect(0,180,200,20,bg);mid("Error al guardar",183);}

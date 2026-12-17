@@ -3,44 +3,57 @@
 #include "Storage09.h"
 static const char page092[]=R"web(<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AltirOS · Plugins</title>
 <style>body{background:#eef3ef;color:#12352e;font:16px system-ui;margin:24px auto;max-width:480px;padding:0 16px}section,article{padding:16px;margin:12px 0;background:white;border-radius:16px}button,input{font:inherit;max-width:100%;margin:6px 4px 0 0}button{padding:10px;border:0;border-radius:9px;color:#075748;background:#deeee8}button:first-of-type{background:#116451;color:white}a{color:#116451}small{display:block;margin:6px 0}#msg{font-weight:bold}</style>
-<a href="/">‹ Conexión</a><h1>Esferas externas</h1><p id="space"></p>
-<section><b>Instalar o actualizar</b><p>Elige un archivo .altiro de hasta 8 KiB. Para actualizar, usa el mismo identificador y una versión superior.</p><input type=file id=file accept=".altiro"><button id=send>Revisar paquete</button></section>
-<p role=status id=msg></p><div id=list></div><p>Espera la confirmación y cierra la red con Atrás. Al volver al reloj verás la esfera activa.</p>
+<a href="/">‹ Conexión</a><h1>Plugins</h1><p id="space"></p>
+<section><b>Instalar o actualizar</b><p>Elige un archivo .altiro de hasta 8 KiB o un módulo oficial de hasta 65.535 bytes. Para actualizar, usa el mismo identificador y una versión superior.</p><input type=file id=file accept=".altiro"><button id=send>Revisar paquete</button></section>
+<p role=status id=msg></p><div id=list></div><p>Espera la confirmación y cierra la red con Atrás. Las aplicaciones aparecen en el menú y las esferas en Esferas.</p>
 <script>
-const el=id=>document.getElementById(id);let busy=false;
+const el=id=>document.getElementById(id);let busy=false,room=null;
 async function run(body){
  if(busy)return;busy=true;el('msg').textContent='Espera un momento…';
  try{
  if(body){let res=await fetch('/plugins',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body});let t=await res.text();if(t!=='OK')throw Error(t)}
  let r=await fetch('/catalogo');let c=await r.json();
- el('space').textContent=c.ready?'En uso '+c.used+' / '+c.total+' KiB · Margen '+c.free+' KiB':'Antes de instalar, verifica Ajustes → Sistema → Archivos en el reloj.';
+ room=c.ready?c.available:0;el('space').textContent=c.ready?'En uso '+c.used+' / '+c.total+' KiB · Disponible para instalar '+Math.floor(room/1024)+' KiB'+(room<65536?' · Poco espacio. Elimina paquetes antes de instalar uno que supere el margen.':''):'Antes de instalar, verifica Ajustes → Sistema → Archivos en el reloj.';
  el('list').replaceChildren();
- for(let [i,id,v,n,on,inv] of c.items){
- let card=document.createElement('article');card.textContent=id+' · '+v+(on?' · Activa':'');
+ for(let [i,id,v,n,on,inv,app,step,module] of c.items){
+ let card=document.createElement('article');card.textContent=(app?'App · ':'Esfera · ')+id+' · '+v+(on?' · Activa':'');
  let info=document.createElement('small');info.textContent=n+' bytes · '+(inv?'Invertida':'Normal');card.append(info);
- for(let [op,name] of [[on?'D':'A',on?'Desactivar':'Activar'],['I','Invertir tono'],['X','Eliminar']]){
+ for(let [op,name] of [[on?'D':'A',on?'Desactivar':'Activar'],...(module?[]:[['I','Invertir tono']]),...(step?[['S','Paso '+step+' · cambiar']]:[]),['X','Eliminar']]){
  let b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(op!=='X'||confirm('¿Eliminar '+id+' del reloj?'))run(new TextEncoder().encode(op+i))};card.append(b)}
  el('list').append(card)}
- el('msg').textContent=body?'Cambios guardados.':c.items.length?'':'Aún no hay esferas externas.';
+ el('msg').textContent=body?'Cambios guardados.':c.items.length?'':'Aún no hay extensiones.';
  }catch(e){el('msg').textContent=e.message+' Revisa la conexión con el reloj.'}finally{busy=false}
 }
 el('send').onclick=async()=>{
- let f=el('file').files[0];if(!f||f.size<44||f.size>8192){el('msg').textContent='Selecciona un paquete de 44 a 8192 bytes.';return}
+ let f=el('file').files[0];if(!f||f.size<44||f.size>65535){el('msg').textContent='Selecciona un paquete de 44 a 65535 bytes.';return}
+ if(busy||room===null)return;
+ if(f.size>room){el('msg').textContent='Espacio insuficiente. Faltan '+Math.ceil((f.size-room)/1024)+' KiB. Elimina un paquete y vuelve a intentar.';return}
  let b=new Uint8Array(await f.arrayBuffer()),id=String.fromCharCode(...b.slice(16,32)).split('\0')[0];
- let perms=['reloj','batería','actividad'].filter((x,i)=>b[6]&(1<<i));
- if(confirm('¿Instalar '+id+' '+b.slice(11,14).join('.')+'?\n'+f.size+' bytes · AltirOS mínimo '+b.slice(8,11).join('.')+'\nDatos solicitados: '+perms.join(', ')))run(b)
+ if(b[4]===1&&f.size>8192){el('msg').textContent='El formato 1 admite hasta 8 KiB.';return}
+ let perms=['reloj','batería','actividad','ubicación'].filter((x,i)=>b[6]&(1<<i));
+ const faces=['Minimal','Terminal','Analógica','Mascota','18 SEP','','Principal','Clásica','Resumen','Pixel','Lunar','Actividad','Tarot','Cumbre'];
+ const exports=b[5]===3?'\nEsferas: '+[...b.slice(34,34+Math.min(b[33],2))].map(i=>faces[i]).join(', '):'';
+ if(confirm('¿Instalar '+(b[5]===3?'app con esferas ':b[5]===2?'app ':'esfera ')+id+' '+b.slice(11,14).join('.')+'?\n'+f.size+' bytes · AltirOS mínimo '+b.slice(8,11).join('.')+'\nDatos solicitados: '+perms.join(', ')+exports))run(b)
 };run()
 </script></html>)web";
 static esp_err_t catalog092(httpd_req_t*r){
  fs09::inspect(false);auto f=fs09::report;
- String s="{\"ready\":"+String(int(f.status==fs09::Verified))+",\"used\":"+String((f.used+1023)/1024)+",\"total\":"+String(f.total/1024)+",\"free\":"+String(f.budget/1024)+",\"items\":[";
+ String s="{\"ready\":"+String(int(f.status==fs09::Verified&&manager092::healthy()))+",\"used\":"+String((f.used+1023)/1024)+",\"total\":"+String(f.total/1024)+",\"free\":"+String(f.budget/1024)+",\"available\":"+String(manager092::available(f.budget))+",\"items\":[";
+ httpd_resp_set_type(r,"application/json");
+ httpd_resp_set_hdr(r,"Cache-Control","no-store");
  auto &c=manager092::catalog;bool first=true;
- for(int i=0;i<8;i++){
+ for(int i=0;i<c.length;i++){
+  if(s.length()>1024){
+   if(httpd_resp_send_chunk(r,s.c_str(),s.length())!=ESP_OK)return ESP_FAIL;
+   s="";
+  }
   auto &v=c.slots[i];if(!v.size)continue;
   if(!first)s+=",";first=false;
-  s+="["+String(i)+",\""+v.id+"\",\""+String(int(v.version[0]))+"."+String(int(v.version[1]))+"."+String(int(v.version[2]))+"\","+String(v.size)+","+String(int(c.active==i+1))+","+String(int(v.invert))+"]";
+  s+="["+String(i)+",\""+v.id+"\",\""+String(int(v.version[0]))+"."+String(int(v.version[1]))+"."+String(int(v.version[2]))+"\","+String(v.size)+","+String(int(v.app()?v.enabled():c.active==i+1))+","+String(int(v.inverted()))+","+String(int(v.app()))+","+String(v.counter()?v.step():0)+","+String(v.module())+"]";
  }
- s+="]}";return reply06(r,"200 OK","application/json",s.c_str());
+ s+="]}";
+ if(httpd_resp_send_chunk(r,s.c_str(),s.length())!=ESP_OK)return ESP_FAIL;
+ return httpd_resp_send_chunk(r,nullptr,0);
 }
 static esp_err_t upload092(httpd_req_t*r){
  char origin[64]={},type[48]={};
@@ -48,10 +61,10 @@ static esp_err_t upload092(httpd_req_t*r){
  httpd_req_get_hdr_value_str(r,"Content-Type",type,sizeof(type))!=ESP_OK||strcmp(type,"application/octet-stream"))
  return reply06(r,"403 Forbidden",plain06,"Usa http://192.168.4.1/plugins");
  size_t n=r->content_len;
- if(!n||n>8192)return reply06(r,"400 Bad Request",plain06,"Tamaño inválido.");
+ if(!n||n>65535)return reply06(r,"400 Bad Request",plain06,"Tamaño inválido.");
  auto b=(uint8_t*)malloc(n);if(!b)return reply06(r,"503 Unavailable",plain06,"Sin RAM.");
  size_t pos=0;uint32_t start=millis();
- while(pos<n&&millis()-start<8000){
+ while(pos<n&&millis()-start<30000){
   int got=httpd_req_recv(r,(char*)b+pos,n-pos);
   if(got<=0)break;pos+=got;
  }

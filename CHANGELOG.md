@@ -2,6 +2,18 @@
 
 Las entradas anteriores al primer commit se reconstruyeron a partir de los paquetes locales y las notas de desarrollo. Los planes futuros están en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.4 · Aplicaciones externas
+
+- Edición modular previa a la 0.9.5. Cumbre se instala activa por defecto. Mascota, Astro, 18 SEP y Tarot se instalan desactivados. Cada módulo incluye sus esferas y se administra desde el reloj o el teléfono.
+- Catálogo dinámico con migración del registro anterior, avisos de espacio en Personalización y Plugins, y comprobación de tamaño antes del envío. Se mantiene el formato 1 y se añade el formato 2 para módulos verificados.
+- Actualiza con Huge APP y el borrado completo desactivado. Las versiones anteriores no leen los cambios del nuevo catálogo. Se probaron el primer inicio, la persistencia, el borrado, los errores de escritura y 275 paquetes en almacenamiento simulado. Falta validación física.
+
+- Ajustes → Plugins permite activar, desactivar y eliminar paquetes externos desde los botones del reloj y el simulador. El borrado requiere confirmación.
+- Menú dinámico con aplicaciones declarativas de hasta cuatro páginas y un modo contador. Incluye paquetes independientes Contador y Panel.
+- El gestor permite activar varias aplicaciones, ocultarlas, invertir el tono y elegir el paso del contador. Mantener OK dentro de una aplicación abre sus ajustes.
+- Aplicaciones y esferas comparten el espacio de archivos disponible.
+- Simulador con carga de aplicaciones por sesión y guía ilustrada. Pruebas locales con almacenamiento simulado. Falta validación en el Watchy.
+
 ## 0.9.3 · Selector unificado
 
 - El portal recupera red, ciudad, coordenadas y UTC sin revelar la clave. Personalización vuelve a leer los ajustes al regresar a la página. Se conserva la caché del clima al cambiar solo la red.

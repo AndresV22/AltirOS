@@ -1,10 +1,10 @@
 #pragma once
 #include "Plugin091.h"
-#include "Cumbre091.h"
+
 #include "LCD093.h"
 namespace plugin091 {
 static Event event=Open;
-bool render(const uint8_t *p,size_t size,Event reason){
+bool render(const uint8_t *p,size_t size,Event reason,int count=0){
  if(!valid(p,size))return false;
  const auto assets=p+32+8*p[14];
  int steps=(p[6]&ActivityData)?daily.count(today05):-1;
@@ -17,6 +17,7 @@ bool render(const uint8_t *p,size_t size,Event reason){
   const auto data=assets+offset(q);
   String s;
   switch(q[0]){
+   case Counter:s=two(count/100)+two(count%100);break;
    case Rect:surface().fillRect(x,y,a,b,color);continue;
    case Text:{char t[34];memcpy(t,data,b);t[b]=0;s=String(t);break;}
    case LCDTime:lcd093(x,y,shownHour(),stamp.Minute,color);continue;

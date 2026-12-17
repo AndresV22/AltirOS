@@ -1,4 +1,4 @@
-// AltirOS 0.9.3, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
+// AltirOS 0.9.4, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
 #include <Arduino.h>
 #include <sys/time.h>
 #include "src/TimeTools.h"
@@ -10,7 +10,7 @@
 #include "src/WatchyRTC.h"
 #include "src/State.h"
 #include "src/Online.h"
-#include "src/Pets.h"
+#include "src/Manager092.h"
 
 SET_LOOP_TASK_STACK_SIZE(16384);
 using namespace altir;
@@ -47,7 +47,7 @@ RTC_DATA_ATTR bool direct,fromSettings;
 bool cfgDirty=false,testMotor=false;
 bool clockOK=false,dirty=false,failed=false;
 const char* breeds[]={"Gato","Conejo","Dragón"};
-const char* faces[]={"Minimal","Terminal","Analógica","Compañero","Cuenta regresiva",nullptr,"Principal","Clásica","Resumen","Pixel","Lunar","Actividad","Tarot","Cumbre"};
+const char* faces[]={"Minimal","Terminal","Analógica","Mascota","18 SEP",nullptr,"Principal","Clásica","Resumen","Pixel","Lunar","Actividad","Tarot","Cumbre"};
 constexpr int faceCount=sizeof(faces)/sizeof(faces[0]);
 
 const char* days[]={"DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"};
@@ -61,11 +61,12 @@ int daysIn(int y,int m){
  static const int lengths[]={31,28,31,30,31,30,31,31,30,31,30,31};
  return lengths[m-1]+(m==2&&y%4==0);
 }
+#include "src/Bundles94.h"
 void readClock(){
  if(chip.rtcType!=PCF8563&&chip.rtcType!=DS3231)return;
  chip.read(stamp);
  clockOK=stamp.Year>=30&&stamp.Year<=129&&stamp.Month>=1&&stamp.Month<=12&&stamp.Day>0&&stamp.Day<=daysIn(tmYearToCalendar(stamp.Year),stamp.Month)&&stamp.Hour<24&&stamp.Minute<60&&stamp.Second<60;
- if(clockOK){time_t t=makeTime(stamp);breakTime(t,stamp);if(dataOS.advance(t/86400))dirty=true;}
+ if(clockOK){time_t t=makeTime(stamp);breakTime(t,stamp);if(slot94(1)>=0){if(dataOS.advance(t/86400))dirty=true;}else if(dataOS.day!=t/86400){dataOS.day=t/86400;dirty=true;}}
 }
 void setClock(){
  int *v=ui.values;
@@ -133,8 +134,10 @@ void setup(){
  Wire.begin(SDA,SCL);chip.init();
  auto why=esp_sleep_get_wakeup_cause();
  const bool first=why!=ESP_SLEEP_WAKEUP_EXT1&&why!=ESP_SLEEP_WAKEUP_TIMER;
+ manager092::load(first);
  if(first){
-  manager092::load();style08.reset();audit081=Audit081{};adjust06=0;load06(net06);
+  manager092::provision();
+  style08.reset();audit081=Audit081{};adjust06=0;load06(net06);
   daily.init();sensor05=Sensor05{};
   schedule04.init();tools04=Tools04{};
   ui=View{};dataOS.init();cfg=Config03{false,0,2,{0,1,8}};direct=true;
@@ -150,8 +153,8 @@ void setup(){
    if(storage.getBytesLength("daily05")==sizeof(loaded05)&&storage.getBytes("daily05",&loaded05,sizeof(loaded05))==sizeof(loaded05)&&loaded05.valid())daily=loaded05;
    Data saved={};
    if(storage.getBytesLength("state")==sizeof(saved)&&storage.getBytes("state",&saved,sizeof(saved))==sizeof(saved)&&saved.version==dataOS.version&&saved.active<3&&saved.face<faceCount){
-    dataOS=saved;if(dataOS.face==5)dataOS.face=0;
-    if(!saved.face&&storage.getBool("cumbre091",false))dataOS.face=13;
+    dataOS=saved;if(dataOS.face==5||dataOS.face==13)dataOS.face=0;
+
    }
    Schedule04 saved04{};
    if(storage.getBytesLength("schedule04")==sizeof(saved04)&&storage.getBytes("schedule04",&saved04,sizeof(saved04))==sizeof(saved04)&&saved04.valid())schedule04=saved04;
@@ -159,7 +162,7 @@ void setup(){
    if(storage.getBytesLength("prefs03")==sizeof(loaded)&&storage.getBytes("prefs03",&loaded,sizeof(loaded))==sizeof(loaded)&&loaded.valid())cfg=loaded;
    storage.end();
   }else failed=true;
-  if(!dataOS.pet().named&&!dataOS.pet().dead())ui.edit(false);
+  if(manager092::healthy())normalize94();
  }
  readClock();pressTime=millis();
  for(auto pin:pins)pinMode(pin,INPUT);
@@ -213,6 +216,7 @@ void setup(){
    epd.display(true);epd.hibernate();
   }
   fs09::inspect(prepare||fs09::report.status==fs09::Ready);
+  manager092::provision();
   tools04.homeAt=elapsedClock04()+120000;
  }
  if(request06){
@@ -296,9 +300,11 @@ void setup(){
   waitForPortal072();
   stopPortal06(net06);end081(0);
   if(applied08){
+   if(dataOS.face!=draft08.face&&!manager092::disable())failed=true;
    style08=draft08;dataOS.face=style08.face;style08.face=0;memcpy(cfg.links,style08.links,3);
    styleChanged=true;dirty=cfgDirty=true;
   }
+  if(manager092::healthy())normalize94();
   memset(pass06,0,sizeof(pass06));
   if(tools04.ring)ui.go(NoticePage);else ui.go(NetworkPage,net06.configured?0:1);
   pressTime=millis();tools04.homeAt=elapsedClock04()+120000;
@@ -307,13 +313,7 @@ void setup(){
  if(dirty||cfgDirty||save04||save05||styleChanged||saveRun){
   if(storage.begin("altir02",false)){
    if(dirty){
-    // Keep the legacy state readable when returning to 0.9.0.
-    uint8_t face=dataOS.face;
-    if(face==13)dataOS.face=0;
     failed=storage.putBytes("state",&dataOS,sizeof(dataOS))!=sizeof(dataOS);
-    dataOS.face=face;
-    if(!failed&&storage.getBool("cumbre091",false)!=(face==13))
-     failed=!storage.putBool("cumbre091",face==13);
    }
    if(saveRun)failed|=storage.putBytes("run081",&run,sizeof(run))!=sizeof(run);
    if(styleChanged)failed|=storage.putBytes("look08",&style08,sizeof(style08))!=sizeof(style08);

@@ -1,33 +1,75 @@
-# AltirOS 0.9.3 · Manual de usuario
+# AltirOS 0.9.4 · Manual de usuario
 
 Pulsa el botón inferior izquierdo para abrir el menú. Los dos de la derecha mueven la selección. Confirma con el inferior izquierdo y retrocede con el superior izquierdo. Mantén OK para abrir Ajustes desde la esfera.
 
 Si acabas de actualizar, abre Clima y pulsa OK para renovar los datos. La instalación se explica en [LEEME](AltirOS/LEEME.md).
 
+## Aplicaciones externas
+
+Descarga [Contador](Plugins/Contador.altiro) y [Panel](Plugins/Panel.altiro) y sigue el mismo procedimiento de instalación que para las esferas. En el portal se identifican como «App». Al instalarlas se activan automáticamente. Puedes tener varias aplicaciones activas y una sola esfera activa. Las aplicaciones aparecen al final del menú, en el orden de sus espacios de almacenamiento. Ocultarlas con **Desactivar** conserva los datos del paquete. **Eliminar** libera su espacio.
+
+![Menú y aplicaciones de ejemplo](Aplicaciones.png)
+
+- **Contador** registra de 0000 a 9999. Arriba suma y Abajo resta. OK abre los ajustes. Con las flechas elige tono, paso o puesta a cero. OK cambia la opción seleccionada. «Poner a cero» borra el conteo inmediatamente.
+- **Panel** reúne hora y fecha, pasos y meta, y batería. Cambia de página con las flechas o con OK. Los datos se actualizan al pulsar botones. Mantén OK para invertir el tono.
+- **Atrás** sale de los ajustes y vuelve a la aplicación. Desde la aplicación regresa al menú. Dos minutos sin pulsaciones devuelven el reloj a la esfera.
+
+El tono y el paso se guardan en el reloj. El conteo sobrevive al sueño profundo, pero se pierde al reiniciar, reprogramar o reinstalar. La migración del catálogo es de una sola vía. Las versiones anteriores pueden mostrar información desactualizada. Guarda tus archivos antes de cambiar de versión.
+
+## Cinco plugins de fábrica
+
+Al encender el reloj por primera vez, verás **Cumbre**. Si ya usabas otra esfera externa se respeta esa elección. Las otras cuatro aplicaciones quedan instaladas y desactivadas. Puedes usarlas sin descargar nada al teléfono.
+
+| Archivo para reinstalar | Estado inicial | Qué incluye |
+|---|---|---|
+| [Cumbre](Plugins/Cumbre.altiro) | Activo | Esfera de montaña con pasos y meta |
+| [Mascota](Plugins/Mascota.altiro) | Desactivado | Cuidados y esferas Mascota y Pixel con la misma mascota |
+| [Astro](Plugins/Astro.altiro) | Desactivado | Astronomía y esfera Lunar |
+| [18 SEP](Plugins/18SEP.altiro) | Desactivado | Cuenta regresiva y esfera con bandera chilena |
+| [Tarot](Plugins/Tarot.altiro) | Desactivado | Galería de 22 cartas y esfera Tarot |
+
+**Prueba Mascota.** Mantén OK para abrir Ajustes. Desde Formato pulsa cuatro veces Arriba, confirma Plugins y busca mascota con las flechas. Pulsa OK y confirma Activar. En el menú encontrarás Mascota y en Esferas podrás elegir Mascota o Pixel.
+
+## Gestionar plugins desde el reloj
+
+Cada archivo se gestiona como una unidad. Desactivar una aplicación de fábrica oculta sus esferas y pausa el envejecimiento de la mascota si corresponde. Se conservan nombres, cuidados, edades y la selección de carta. Al reactivar el paquete, selecciona la esfera que prefieras. Si desactivas o eliminas un paquete mientras usas una de sus esferas, se selecciona Minimal. Una esfera independiente como Cumbre vuelve a la última esfera del sistema disponible.
+
+El catálogo crece según el espacio y los recursos del reloj. En la web, **Personalización** y **Plugins** avisan al bajar de 64 KiB disponibles. Puedes seguir instalando archivos más pequeños. Si el archivo elegido no cabe, Plugins indica cuánto falta antes de enviarlo. Para recuperar espacio elimina paquetes. Una actualización necesita espacio temporal para guardar la versión nueva antes de retirar la anterior.
+
+![Información de una esfera, opciones y confirmación de borrado](GestionPlugins.png)
+
+Abre **Ajustes → Plugins**. Desde Formato pulsa Arriba cuatro veces y luego OK. Con las flechas busca el nombre del paquete. Pulsa OK para ver sus opciones y usa las flechas para elegir.
+
+- **Activar** muestra la aplicación en el menú o selecciona la esfera para la pantalla de inicio. Puedes tener varias aplicaciones activas y una sola esfera en uso.
+- **Desactivar** conserva el archivo y sus ajustes. La aplicación desaparece del menú. Al desactivar una esfera independiente, el reloj vuelve a la anterior del sistema. Las esferas de aplicaciones desactivadas se ocultan.
+- **Eliminar** abre una confirmación con el nombre del paquete. La selección inicial es Cancelar. Para borrarlo, pulsa Abajo y luego OK. Si era la esfera activa, el reloj vuelve a una esfera disponible. Para recuperarlo tendrás que reinstalar el archivo desde el teléfono.
+
+Atrás permite salir sin confirmar. Aquí solo aparecen archivos externos. Si aparece «Archivo sin borrar», el paquete ya salió del catálogo pero el archivo puede seguir ocupando espacio.
+
 ## Selector de esferas
 
-En Menú → Esferas, las flechas recorren los 13 diseños integrados y hasta ocho paquetes instalados. El selector abre la esfera activa. Desde Minimal, Arriba lleva a la última. La marca EXT distingue una esfera instalada. OK la activa y Atrás cancela. Desactivar una esfera conserva su entrada. Eliminarla desde el teléfono retira la entrada. Si falla la lectura, elige Minimal y revisa el paquete en el panel.
+En Menú → Esferas, las flechas recorren siete diseños básicos, las esferas de aplicaciones activas y las esferas independientes instaladas. EXT identifica las que dependen de un archivo. OK confirma el diseño. Si falla la lectura, elige Minimal y revisa Archivos.
 
 ## Instalar y gestionar esferas desde el celular
 
-1. Guarda [Cumbre.altiro](Plugins/Cumbre.altiro) en el teléfono. Es una copia de prueba de la esfera integrada. Puedes eliminar la copia externa sin perder la original.
+1. Guarda [Clásica](Plugins/Clasica.altiro) en el teléfono. Si eliminaste [Cumbre](Plugins/Cumbre.altiro), puedes reinstalarla con el mismo procedimiento.
 2. En el reloj abre **Ajustes → Sistema** y pulsa Arriba. Si aparece «Sin inicializar» o «Disponible», pulsa OK y espera a que aparezca «Verificado». Si indica «Protegido», detente y consulta el apartado Archivos.
 3. Abre **Ajustes → WiFi → Configurar**. Arriba muestra el QR. Conecta el teléfono a la red temporal y conserva la conexión aunque el teléfono avise que no hay Internet.
-4. En Chrome o Safari, fuera de la ventana automática del WiFi, abre [Gestionar plugins de esfera](http://192.168.4.1/plugins). Selecciona el archivo y pulsa **Revisar paquete**. Comprueba el identificador, la versión y los permisos. Instala solo archivos de procedencia conocida. Se valida su integridad, pero no hay firma de autor.
+4. En Chrome o Safari, fuera de la ventana automática del WiFi, abre [Gestionar plugins](http://192.168.4.1/plugins). Selecciona el archivo y pulsa **Revisar paquete**. Comprueba el identificador, la versión y los permisos. Instala solo archivos de procedencia conocida. Se valida su integridad, pero no hay firma de autor.
 5. Confirma y espera «Cambios guardados» antes de cerrar la red. **Activar** elige una esfera externa. **Invertir tono** cambia el contraste de esa esfera. **Desactivar** conserva el archivo. **Eliminar** lo retira tras confirmar.
 6. Cierra la red con Atrás y regresa a la hora. Elegir una esfera integrada desde el menú del reloj desactiva la externa. Si cambias el diseño integrado desde el teléfono, desactiva también la externa para verlo.
 
-Puedes guardar ocho esferas de hasta 8 KiB cada una. Para actualizar, carga el mismo identificador con una versión superior. Si el archivo falla la validación se mantiene la versión anterior. Si la esfera activa deja de leerse, el reloj muestra la integrada. En caso de «Destino ocupado», evita borrar la memoria y conserva el mensaje para diagnóstico.
+El formato 1 admite hasta 8 KiB por archivo. El formato 2 admite módulos oficiales de hasta 65.535 bytes. Para actualizar usa una versión superior con el mismo identificador y tipo. La versión anterior se conserva si falla la validación.
 
 ## Cumbre · Primera esfera .altiro
 
-Abre **Menú → Esferas** y busca **Cumbre (posición 13)**. Confirma con OK. Al pie del paisaje verás los pasos del día, la meta y una barra de progreso. La hora respeta el formato de 12 o 24 horas y el tema del reloj. El diseño es fijo y tiene desactivados los controles de inversión individual, negrita y franja.
+Abre **Menú → Esferas** y busca **cumbre**. Confirma con OK. Al pie del paisaje verás los pasos del día, la meta y una barra de progreso. Puedes invertir el tono desde la web de Plugins.
 
 ![Cumbre en tema claro, oscuro y vista previa](Cumbre.png)
 
-La esfera ya viene en el firmware. Puedes usarla sin WiFi ni inicializar Archivos. Para probar otro archivo en el navegador abre el simulador y ve a **Pruebas → Plugins de esfera**. Los paquetes se añaden al selector durante esa sesión. Consulta el [formato y el ejemplo](Plugins/Formato.md).
+Cumbre se instala automáticamente en la memoria de archivos. Puedes retirarla y volver a instalarla desde el teléfono. [Ver el formato](Plugins/Formato.md).
 
-Para comprobar el reloj, deja pasar un minuto, entra a Actividad y compara los pasos. Vuelve al inicio y comprueba que Cumbre siga seleccionada tras reiniciar. Si vuelves a instalar la 0.9.0, selecciona antes una esfera integrada. Con Cumbre activa se guarda Minimal como alternativa para el firmware anterior.
+Comprueba que los pasos coincidan con Actividad y que el reloj recuerde la esfera que elijas después de reiniciar.
 
 ## Diagnóstico y prueba de autonomía
 
@@ -42,7 +84,7 @@ Mantén OK para abrir Ajustes. Desde la primera fila pulsa Arriba una vez y conf
 | 5 · Archivos | Estado de SPIFFS, capacidad útil y margen prudente |
 
 **Primera comprobación de archivos.** Entra en Ajustes → Sistema y pulsa Arriba una vez. Si aparece «Sin inicializar», OK prepara la partición vacía y prueba la escritura. Si aparece «Disponible», pulsa OK para hacer la prueba. Espera a que termine sin desconectar ni reiniciar el reloj. Esta función es opcional.
-
+**Primera comprobación.** El instalador prepara automáticamente una partición correcta que esté completamente vacía. En una memoria ya verificada añade los paquetes pendientes sin reemplazar los existentes. Si faltan paquetes, entra en Ajustes → Sistema, pulsa Arriba y revisa Archivos. Si indica Disponible o Sin inicializar, pulsa OK para preparar y volver a intentar. No borres la flash. Si eliminaste voluntariamente un paquete, el reinicio respeta tu elección.
 - **Verificado** indica que se leyó la marca de prueba. Al crearla se vuelve a montar SPIFFS antes de comprobarla. OK revisa la marca sin reescribirla.
 - **Recuperado** indica que se completó una marca pendiente válida. La siguiente revisión debería indicar «Verificado».
 - **Protegido**, **Otra partición** o **Error de E/S** indican que conviene detener la prueba. Conserva una foto del mensaje y mantén desactivado el borrado de flash. Las funciones integradas siguen disponibles.
@@ -65,7 +107,7 @@ En el simulador, usa Pruebas para cambiar el porcentaje y avanzar la hora. Los v
 
 ![Ejemplos de Tarot y personalización](Tarot.png)
 
-Desde la esfera, pulsa OK y luego dos veces Arriba para llegar a Tarot con el orden inicial. El icono es una carta. Abre con OK y recorre los 22 arcanos con las flechas. OK abre la lectura de la carta. Las interpretaciones son preguntas para reflexionar. Las flechas recorren tres acciones y OK confirma la elegida.
+Activa tarot en Ajustes → Plugins. Desde la esfera pulsa OK y busca Tarot. El icono es una carta. Abre con OK y recorre los 22 arcanos con las flechas. OK abre la lectura de la carta. Las interpretaciones son preguntas para reflexionar. Las flechas recorren tres acciones y OK confirma la elegida.
 
 - **Fijar carta** activa la esfera Tarot con esa ilustración hasta que cambies de modo.
 - **Carta diaria** activa la esfera con un ciclo de 22 días. Depende de la fecha del reloj. Reiniciar conserva la carta del día.
@@ -78,14 +120,16 @@ Desde Esferas puedes volver al Tarot conservando el modo anterior. [Ver los 22 d
 1. Mantén OK y abre WiFi → Configurar. Conéctate a la red temporal del reloj mediante la clave o el QR de Arriba. Desde el QR pulsa Atrás una vez para volver a la clave.
 2. En Chrome o Safari, fuera de la ventana automática del WiFi, abre [el panel de diseño](http://192.168.4.1/estilo) o pulsa Personalizar en la página principal. Usa el navegador completo si el asistente de conexión del teléfono no ejecuta JavaScript. No necesitas configurar la red doméstica para editar el diseño.
 3. Selecciona una esfera. Configura contraste, texto normal o negrita y una franja inferior opcional con batería, pasos, clima guardado o iluminación lunar. La negrita afecta a texto digital compatible, sin alterar dibujos ni agujas. Cambia entre esferas para editar otras. La última seleccionada queda activa.
-4. Elige una carta fija o diaria, asigna los tres atajos y mueve las aplicaciones con Subir y Bajar. Para recuperar los valores iniciales pulsa Restablecer diseño y atajos. Esta acción conserva mascotas, alarmas, WiFi y visibilidad del menú.
+4. Si activaste Tarot, elige una carta fija o diaria. Después, asigna los tres atajos y mueve las aplicaciones con Subir y Bajar. Para recuperar los valores iniciales pulsa Restablecer diseño y atajos. Esta acción conserva mascotas, alarmas, WiFi y visibilidad del menú.
 5. Pulsa Guardar personalización. Espera la confirmación y pulsa Atrás desde la clave en el reloj. Al cerrar la red se aplican los cambios. Regresa a la esfera para verlos.
 
 En AltirOS.html busca Personalización al final de Ajustes. Guarda los cambios con el botón de esa sección. La simulación es local e independiente del reloj.
 
-## Menú de la versión 0.9.3
+## Menú de la versión 0.9.4
 
 ![Ejemplos con datos simulados](Pantallas.png)
+
+La tabla muestra el orden con los cuatro módulos activados. Con la configuración de fábrica solo se muestran las nueve aplicaciones básicas.
 
 | Página | Izquierda | Centro | Derecha |
 |---|---|---|---|
@@ -104,13 +148,13 @@ En AltirOS.html busca Personalización al final de Ajustes. Guarda los cambios c
 | Superior izquierdo | Sistema | Atrás |
 | Superior derecho | Esferas | Anterior |
 | Inferior izquierdo | Aplicaciones | OK |
-| Inferior derecho | Mascota | Siguiente |
+| Inferior derecho | Esferas si el atajo anterior dependía de una aplicación desactivada | Siguiente |
 
 Mantén OK unos 0,65 s para abrir Ajustes y mantén Atrás para volver al inicio. El atajo de las dos flechas durante tres segundos conserva los créditos. Para una pulsación corta, suelta el botón y espera a que termine el refresco.
 
 - **Aplicaciones.** Las flechas recorren las dos páginas por filas. Desde Esferas, Arriba salta a Ajustes si están visibles todas las aplicaciones.
 - **Ajustes → WiFi, Pruebas y Sistema.** Desde el primer ajuste pulsa Arriba una vez para llegar a Sistema, dos para Pruebas y tres para WiFi. En Pruebas puedes comprobar los cuatro botones y la vibración. Sistema muestra el diagnóstico. Atrás regresa al ajuste que abriste.
-- **Esferas.** Las flechas muestran una vista previa con la hora actual. OK aplica el diseño y Atrás cancela. Hay trece opciones, incluidas Tarot y Cumbre.
+- **Esferas.** Las flechas muestran una vista previa. OK aplica el diseño y Atrás cancela. Con los cinco paquetes de fábrica activos hay trece diseños.
 - **Ajustes.** Las flechas seleccionan la fila y OK cambia el valor. Hay formatos de 12 y 24 horas, tema claro u oscuro, vibración apagada, corta, doble o larga, y tres accesos configurables. El refresco completo se efectúa tras 5, 15, 30 o 60 cambios de minuto en la esfera. La opción inicial es 30. Si ya había un intervalo guardado se respeta. Para pasar de 15 a 30, abre Ajustes → Refresco y pulsa OK una vez. No genera fotogramas adicionales.
 - **Ajustes → Fecha y hora.** Ajusta año, mes, día, hora de 0 a 23 y minutos. Solo el último OK escribe en el RTC. El cálculo lunar usa el último desfase guardado con el clima o, en su defecto, el configurado. Sin configurar usa UTC−3.
 - **Mascota.** Alimenta y limpia una vez por día. Solo la raza activa envejece. A los 3 días pasa a joven y a los 7 a adulta. Cuatro días seguidos sin comer o sin limpiar provocan la muerte. Las opciones Nombre y Adoptar permiten escribir hasta cinco letras, incluida Ñ. Elige con las flechas, confirma la letra con OK y pulsa de nuevo OK en FIN para guardar. Atrás borra o cancela si no hay letras.
@@ -230,6 +274,6 @@ La memoria flash conserva alarmas, duración elegida y señal horaria. Las cuent
 
 ## Alcance
 
-El simulador funciona en el navegador de forma independiente. El menú reproduce las trece aplicaciones. La pestaña Pruebas del navegador permite simular datos y avanzar el tiempo. Es independiente de Ajustes → Pruebas del reloj. El firmware no incluye todavía Bluetooth. El portal web temporal configura la red, la ubicación y la personalización. La hora, la batería y los datos del diagnóstico del simulador no proceden del Watchy.
+El simulador funciona en el navegador de forma independiente. El catálogo inicial incluye cinco paquetes y se restablece al recargar. El simulador reproduce las funciones con JavaScript y estima el espacio. La pestaña Pruebas del navegador permite simular datos y avanzar el tiempo. Es independiente de Ajustes → Pruebas del reloj. El firmware no incluye todavía Bluetooth. El portal web temporal configura la red, la ubicación y la personalización. La hora, la batería y los datos del diagnóstico del simulador no proceden del Watchy.
 
 Se usan GxEPD2, Adafruit GFX, Time, DS3232RTC y Rtc_Pcf8563. Arduino advierte que Rtc_Pcf8563 declara arquitectura AVR. La compilación para ESP32 finaliza correctamente. Los controladores de pantalla y RTC proceden del código local de Watchy.

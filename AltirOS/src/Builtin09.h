@@ -3,31 +3,18 @@
 // rendering transactions and storage of shared settings.
 void keyFaces(Key k,int step){
  if(k==Back){goBack();return;}
- if(step){do{ui.pos=cycle(ui.pos,step,faceCount+8);}while(!listed093(ui.pos));}
+ if(step){do{ui.pos=cycle(ui.pos,step,faceCount+manager092::catalog.length);}while(!listed093(ui.pos));}
  else if(ui.pos>=faceCount){
-  uint8_t request[]={'A',uint8_t('0'+ui.pos-faceCount)};
-  if(strcmp(manager092::command(request,2),"OK")){failed=true;return;}
+  if(strcmp(manager092::action('A',ui.pos-faceCount),"OK")){failed=true;return;}
   ui.go(Home);
  }
  else{if(!manager092::disable()){failed=true;return;}dataOS.face=ui.pos;dirty=true;ui.go(Home);}
 }
 
 void drawFaces(){facePreview();}
-void keyPetView(Key k,int step){
- if(k==Back){goBack();return;}
- Pet &p=dataOS.pet();
- ui.pos%=p.dead()?2:4;
- if(step)ui.pos=cycle(ui.pos,step,p.dead()?2:4);
- else if(ui.pos==(p.dead()?1:3))ui.go(Breed,dataOS.active);
- else if(p.dead()||ui.pos==2)ui.edit(p.dead());
- else if(ui.pos==0&&!p.fed){p.fed=true;p.hunger=0;dirty=true;}
- else if(ui.pos==1&&!p.clean){p.clean=true;p.dirt=0;dirty=true;}
-}
-
-void drawPetView(){petsPage();}
 void keySettings(Key k,int step){
  if(k==Back){goBack();return;}
- if(step)ui.pos=cycle(ui.pos,step,17);else changeSetting();
+ if(step)ui.pos=cycle(ui.pos,step,18);else changeSetting();
 }
 
 void drawSettings(){settingsView();}
@@ -51,24 +38,6 @@ void drawSetClock(){
  mid(two(v[2])+"/"+two(v[1])+"/"+String(v[0]),78,3);
  mid(two(v[3])+":"+two(v[4]),118,4);
  mid(ui.field==4?"OK guardar":"OK siguiente",175);}
-void enterMoonPage(){ui.field=0;}
-void keyMoonPage(Key k,int step){
- if(k==Back){goBack();return;}
- if(step)ui.pos=cycle(ui.pos,step,5);
- else if(k==Accept)ui.field=(ui.field+1)%8;
-}
-
-void drawMoonPage(){skyView07();}
-void keyEventPage(Key k,int step){
- if(k==Back){goBack();return;}
- if(k==Accept)goBack();
-}
-
-void drawEventPage(){
- uint8_t saved=dataOS.face;dataOS.face=4;
- homeView();dataOS.face=saved;
-}
-
 void keyPowerPage(Key k,int step){
  if(k==Back){goBack();return;}
  if(k==Accept)goBack();
@@ -150,13 +119,3 @@ void keyNetworkPage(Key k,int step){
 }
 
 void drawNetworkPage(){wifiView06();}
-void enterTarotPage(){ui.field=0;ui.pos=card08();}
-void keyTarotPage(Key k,int step){
- if(k==Back){if(ui.field)ui.field=0;else goBack();}
- else if(step){if(ui.field)ui.field=1+cycle(ui.field-1,step,3);else ui.pos=cycle(ui.pos,step,22);}
- else if(!ui.field)ui.field=1;
- else if(ui.field==3)ui.field=0;
- else{if(!manager092::disable()){failed=true;return;}style08.card=ui.field==1?ui.pos:22;dataOS.face=12;styleChanged=true;dirty=true;ui.go(Home);}
-}
-
-void drawTarotPage(){tarotPage();}

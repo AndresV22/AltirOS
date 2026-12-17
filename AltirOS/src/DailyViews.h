@@ -113,9 +113,10 @@ void power05(){
 }
 void visibility05(){
  title("Menú visible");
- int start=constrain(int(ui.pos)-2,0,menuSize08-5);
+ int rows[menuSize08],n=0,pos=0;for(int j=0;j<menuSize08;j++)if(available94(menu08[j])){if(j==ui.pos)pos=n;rows[n++]=j;}
+ int start=constrain(pos-2,0,n-5);
  for(int j=0;j<5;j++){
-  int i=menu08[start+j],y=33+28*j;bool on=start+j==ui.pos;
+  int i=menu08[rows[start+j]],y=33+28*j;bool on=start+j==pos;
   if(on)surface().fillRect(5,y,190,25,fg);
   label(modules09[i].name,10,y+6,2,on);
   label(i==2?"Fijo":daily.visible(i)?"Sí":"No",157,y+9,1,on);

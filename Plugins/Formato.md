@@ -4,7 +4,7 @@ Cumbre es un paquete binario declarativo de 1.941 bytes. El núcleo interpreta i
 
 ## Probar y modificar
 
-1. Desde la carpeta de la versión, ejecuta `python3 Plugins/cumbre.py`. El generador usa la biblioteca estándar y sustituye `Plugins/Cumbre.altiro` y `AltirOS/src/Cumbre091.h`. Haz una copia si quieres recuperar el diseño original.
+1. Desde la carpeta de la versión, ejecuta `python3 Plugins/cumbre.py`. El generador usa la biblioteca estándar y sustituye `Plugins/Cumbre.altiro` y `AltirOS/src/FactoryData94.h`. Haz una copia si quieres recuperar el diseño original.
 2. Abre `AltirOS.html` y selecciona Pruebas → Plugins de esfera. Carga el archivo generado para una vista previa temporal. «Probar Cumbre» restaura la versión incluida en el HTML. La tipografía del navegador es aproximada.
 3. Por ejemplo, en el generador cambia `draw(3,13,37,6)` por `draw(3,27,39,5)` para reducir la hora. Vuelve a generar y previsualizar el paquete antes de compilar. Arduino incorpora el encabezado al recompilar. Desde la 0.9.2 puedes instalar el archivo desde el teléfono siguiendo el [manual](../Manual.md). Incrementa la versión del paquete al actualizar un identificador existente.
 
@@ -46,3 +46,22 @@ Cada registro ocupa ocho bytes. Los seis primeros son operación, máscara de ev
 La operación 11 requiere el permiso de reloj y AltirOS 0.9.3 como mínimo. Cubre los mismos eventos que la operación 3. Ejecuta `python3 Plugins/digitales.py` para regenerar Principal y Clásica.
 
 Escala de 1 a 6 con celdas de 6 × 8 píxeles. Lienzo de 200 × 200, origen arriba a la izquierda. Se rechazan permisos desconocidos, recursos fuera del paquete, operaciones incompatibles, dimensiones inválidas y áreas acumuladas superiores a 120.000 píxeles. El diseño debe prever posibles superposiciones. El motor valida antes de dibujar. En caso de error muestra la hora de respaldo y permite salir a Esferas.
+
+## Aplicaciones desde 0.9.4
+
+El tipo del byte 5 es 2 para aplicaciones. Se conserva la cabecera ALTR de 32 bytes y el formato de ocho bytes por instrucción. El byte 7 permanece en 15. El byte 15 selecciona el modo.
+
+| Valor | Comportamiento |
+|---|---|
+| 1 a 4 | Número de páginas. La máscara de cada operación usa los bits 1, 2, 4 y 8 para las páginas primera a cuarta. Se debe cubrir cada página declarada sin incluir páginas adicionales. |
+| 129 | Contador de una página. Requiere la operación 12 para dibujar cuatro cifras. A indica escala y B vale cero. Arriba suma y Abajo resta según el paso guardado. |
+
+Se mantienen los permisos y límites de dibujo. Una aplicación puede omitir la hora. El identificador comparte espacio con las esferas y la actualización debe mantener el tipo y el modo contador. El catálogo crece según el espacio disponible. Para generar ambos ejemplos ejecuta `python3 Plugins/aplicaciones.py` desde la raíz.
+
+## Formato 2 · Aplicación con una o dos esferas
+
+El formato 1 se conserva para paquetes declarativos. La variante 2 usa el encabezado ALTR, versión 2 en el byte 4 y tipo 3 en el byte 5. El byte 6 incluye ubicación en el bit 3 para Astro. El byte 14 identifica una de las cuatro compilaciones admitidas. Los bytes 32 a 39 declaran el ID histórico de aplicación, cantidad de esferas, dos ID de esfera, uso de preferencias y estado de mascota, y dos ceros. El contenido interpretado empieza en 40. El archivo completo debe coincidir con la huella SHA-256 incluida en el firmware. El máximo es 65.535 bytes.
+
+Esta primera variante admite exclusivamente Mascota, Astro, 18 SEP y Tarot. Cada una entrega su interfaz y recursos a un intérprete RV32IM con acceso acotado a dibujo, fecha y cálculos. La configuración y la selección se integran mediante los ID reservados en el núcleo. No hay soporte abierto para código de terceros ni para aplicaciones arbitrarias en el mismo archivo.
+
+Para regenerar usa `python3 Plugins/modulos/build.py` con el compilador de Espressif esp-rv32 2512. Si está fuera de Arduino en macOS, define `RV_PREFIX` con la ruta al prefijo `riscv32-esp-elf-`. Se actualizan paquetes, huellas, copias comprimidas y simulador. Cambiar el binario requiere recompilar el firmware y revisar las versiones instaladas. Las cuatro aplicaciones ya vienen generadas.

@@ -1,4 +1,4 @@
-"""Construye Cumbre.altiro y su copia para Arduino. Python 3, sin dependencias."""
+"""Construye Cumbre.altiro y la copia comprimida del instalador. Python 3, sin dependencias."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32
@@ -55,6 +55,6 @@ header=pack('<4s12B16s',b'ALTR',1,1,7,15,0,9,1,1,0,0,len(ops),0,b'cumbre')
 body=header+b''.join(ops)+assets
 package=body+pack('<I',crc32(body))
 (root/'Cumbre.altiro').write_bytes(package)
-rows=[','.join(map(str,package[i:i+24])) for i in range(0,len(package),24)]
-(root.parent/'AltirOS/src/Cumbre091.h').write_text('#pragma once\nstatic const uint8_t cumbre091[]={\n'+',\n'.join(rows)+'\n};\n')
+import runpy
+runpy.run_path(str(root/'modulos/factory.py'))
 print(len(package),'bytes')

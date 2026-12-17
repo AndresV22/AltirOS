@@ -79,86 +79,89 @@ void inspect(bool test){
 #include "Plugin091.h"
 #include <Preferences.h>
 #include <stdlib.h>
+#include <psa/crypto.h>
+#include "Factory94.h"
+#if ALTIR_PREINSTALL
+#include <miniz.h>
+#endif
 namespace manager092 {
-RTC_DATA_ATTR Catalog catalog;
-void load(){
- catalog={};
- Preferences n;
- if(!n.begin("altir02",true))return;
- Catalog c{};
- if(n.getBytesLength("plugins92")==sizeof(c)&&n.getBytes("plugins92",&c,sizeof(c))==sizeof(c)&&c.active<=8){
-  bool ok=true;
-  for(auto &s:c.slots){
-   if(s.id[15]||s.size>8192||s.bank>1||s.invert>1)ok=false;
-   for(int j=0;j<16&&s.id[j];j++){
-    char x=s.id[j];if(!(x>='a'&&x<='z')&&!(x>='0'&&x<='9')&&x!='-')ok=false;
-   }
-  }
-  if(ok)catalog=c;
- }
- n.end();
-}
-static bool save(const Catalog &c){
- Preferences n;
- if(!n.begin("altir02",false))return false;
- bool ok=n.putBytes("plugins92",&c,sizeof(c))==sizeof(c);
- n.end();if(ok)catalog=c;return ok;
-}
-bool disable(){
- if(!catalog.active)return true;
- Catalog c=catalog;c.active=0;return save(c);
+Catalog catalog{};
+RTC_DATA_ATTR uint16_t counts94[physicalSlots];
+#include "Hashes94.h"
+static bool approved(const uint8_t *p,size_t n){
+ if(n<44||n>65535||memcmp(p,"ALTR\2\3",6)||!p[14]||p[14]>4)return false;
+ return psa_crypto_init()==PSA_SUCCESS&&psa_hash_compare(PSA_ALG_SHA_256,p,n,hashes94[p[14]-1],32)==PSA_SUCCESS;
 }
 static bool openFS(){
  auto part=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_SPIFFS,fs09::label);
  return part&&part->address==0x310000&&part->size==0xe0000&&!part->encrypted&&fs09::mount();
 }
 struct Close {~Close(){esp_vfs_spiffs_unregister(fs09::label);}};
+#include "Index94.h"
 static void path(char *p,int i,int bank){snprintf(p,32,"/altir/os92_%d%d.altiro",i,bank);}
 static bool matches(const char *name,const Slot &s,uint8_t *b){
  FILE *f=fopen(name,"rb");if(!f)return false;
  bool ok=fread(b,1,s.size,f)==s.size&&fgetc(f)==EOF&&!ferror(f);
  fclose(f);
- return ok&&plugin091::valid(b,s.size)&&!memcmp(b+16,s.id,16)&&!memcmp(b+11,s.version,3);
+ return ok&&(s.module()?approved(b,s.size):(plugin091::valid(b,s.size)&&s.app()==(b[5]==2)))&&s.counter()==(b[15]==129)&&!memcmp(b+16,s.id,16)&&!memcmp(b+11,s.version,3);
 }
 uint8_t *read(int i){
- if(i<0||i>=8||!catalog.slots[i].size||!openFS())return nullptr;
+ if(i<0||i>=catalog.length||!catalog.slots[i].size||!openFS())return nullptr;
  Close guard;
  auto &s=catalog.slots[i];char name[32];path(name,i,s.bank);
  auto b=(uint8_t*)malloc(s.size);
  if(b&&matches(name,s,b))return b;
  free(b);return nullptr;
 }
-const char *command(uint8_t *b,size_t n){
- const char *err="Error de almacenamiento. Revisa Sistema > Archivos.";
- Catalog c=catalog;
- if(n==2&&b[1]<'8'&&b[1]>='0'){
-  int i=b[1]-'0';auto &s=c.slots[i];
+static const char *err="Error de almacenamiento. Revisa Sistema > Archivos.";
+const char *action(char op,int i){
+ if(blocked||i<0||i>=catalog.length)return err;
+ Slot s=catalog.slots[i];int active=catalog.active;
   if(!s.size)return "Ranura vacía.";
-  if(*b=='A'){
-   auto p=read(i);if(!p)return err;free(p);c.active=i+1;
-  }else if(*b=='D')c.active=0;
-  else if(*b=='I')s.invert^=1;
-  else if(*b=='X'){
+  if(s.app()&&(op=='A'||op=='D')){
+   if(op=='A')s.flags&=~4;else s.flags|=4;
+  }else if(op=='S'&&s.counter())s.flags^=16;
+  else if(op=='A'){
+   auto p=read(i);if(!p)return err;free(p);active=i+1;
+  }else if(op=='D'&&active==i+1)active=0;
+  else if(op=='I'&&!s.module())s.flags^=1;
+  else if(op=='X'){
    if(!openFS())return err;
    Close guard;char name[32];path(name,i,s.bank);
-   if(c.active==i+1)c.active=0;
-   s={};if(!save(c))return err;
+   if(active==i+1)active=0;
+   s={};if(!commit(i,s,active))return err;
    return remove(name)==0?"OK":"Retirado del catálogo. No se pudo borrar el archivo.";
   }else return "Acción inválida.";
-  return save(c)?"OK":err;
+  if(op=='A'&&!s.app())return activate(active)?"OK":err;
+  if(op=='D'&&!s.app())return disable()?"OK":err;
+  if(!openFS())return err;
+  Close guard;return commit(i,s,active)?"OK":err;
+}
+static const char *install(uint8_t *b,size_t n,bool factory){
+ if(blocked)return err;
+ if(n>=2&&n<=6){
+  int i=0;for(size_t j=1;j<n;j++){
+   if(b[j]<'0'||b[j]>'9')return err;
+   i=i*10+b[j]-'0';
+  }
+  return action(b[0],i);
  }
- if(!plugin091::valid(b,n))return "Paquete inválido o incompatible.";
+ bool bundle=approved(b,n);
+ if(!bundle&&!plugin091::valid(b,n))return "Paquete inválido o incompatible.";
  int i=-1;
- for(int j=0;j<8;j++){
-  if(!strcmp(c.slots[j].id,(char*)b+16)){i=j;break;}
-  if(i<0&&!c.slots[j].size)i=j;
+ for(int j=0;j<catalog.length;j++){
+  if(!strcmp(catalog.slots[j].id,(char*)b+16)){i=j;break;}
+  if(i<0&&!catalog.slots[j].size)i=j;
  }
- if(i<0)return "Límite de ocho esferas.";
- auto &s=c.slots[i];bool update=s.size;
+ if(i<0)i=catalog.length;
+ if(!reserve(i+1))return "Sin recursos para ampliar el catálogo.";
+ Slot s=i==catalog.length?Slot{}:catalog.slots[i];bool update=s.size;
+ if(update&&(bool(s.module())!=bundle||s.app()!=(b[5]>=2)||s.counter()!=(b[15]==129)))return "Tipo de paquete incompatible.";
+ if(!update)s.flags=bundle?(factory?38:34):b[5]==2?(b[15]==129?10:2):0;
  if(update&&memcmp(s.version,b+11,3)>=0)return "La actualización requiere una versión superior.";
  fs09::inspect(false);
  if(fs09::report.status!=fs09::Verified)return "En el reloj abre Sistema > Archivos y verifica la memoria.";
- if(fs09::report.budget<n+8192)return "Espacio insuficiente.";
+ if(available(fs09::report.budget)<n)return "Espacio insuficiente.";
  if(!openFS())return err;
  Close guard;
  char old[32],name[32];path(old,i,s.bank);s.bank^=1;path(name,i,s.bank);
@@ -168,8 +171,44 @@ const char *command(uint8_t *b,size_t n){
  if(errno!=ENOENT)return err;
  f=fopen(name,"wb");if(!f)return err;
  bool ok=fwrite(b,1,n,f)==n;
- if(fclose(f)||!ok||!matches(name,s,b)||!save(c)){remove(name);return err;}
- if(update)remove(old);
+ int seed=bundle?1<<b[14]:!strcmp(s.id,"cumbre")&&!s.app()?32:0;
+ int active=factory&&seed==32&&!catalog.active?i+1:catalog.active;
+ if(fclose(f)||!ok||!matches(name,s,b)||!commit(i,s,active,seed)){remove(name);return err;}
+ if(update)remove(old);else counts94[i]=0;
  return "OK";
+}
+}
+namespace manager092 {
+const char *command(uint8_t *b,size_t n){return install(b,n,false);}
+#if ALTIR_PREINSTALL
+struct Seed94 {const uint8_t *data;size_t packed,bytes;};
+#include "FactoryData94.h"
+#endif
+void provision(){
+#if ALTIR_PREINSTALL
+ // Los bits 1 a 5 persisten incluso al desinstalar. Nunca reactivar en un reinicio.
+ if(blocked||(index94.version&62)==62)return;
+ fs09::inspect(false);
+ if(fs09::report.status==fs09::Blank)fs09::inspect(true);
+ if(fs09::report.status!=fs09::Verified)return;
+ for(int i=0;i<5;i++){
+  int bit=2<<i;
+  if(index94.version&bit)continue;
+  const auto &seed=seeds94[i];
+  uint8_t *buf=(uint8_t*)malloc(seed.bytes);
+  if(!buf)break;
+  if(tinfl_decompress_mem_to_mem(buf,seed.bytes,seed.data,seed.packed,TINFL_FLAG_PARSE_ZLIB_HEADER)==seed.bytes&&(i==4?plugin091::valid(buf,seed.bytes):approved(buf,seed.bytes))){
+   bool exists=false;
+   for(int j=0;j<catalog.length;j++)if(!strcmp(catalog.slots[j].id,(char*)buf+16)){
+    exists=true;
+    if(openFS()){Close guard;commit(j,catalog.slots[j],i==4&&!catalog.active&&!catalog.slots[j].app()?j+1:catalog.active,bit);}
+    break;
+   }
+   if(!exists)install(buf,seed.bytes,true);
+  }
+  free(buf);
+ }
+ fs09::inspect(false);
+#endif
 }
 }

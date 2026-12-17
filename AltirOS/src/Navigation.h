@@ -1,18 +1,34 @@
 #pragma once
 #include "Storage09.h"
 #include "Modules09.h"
-#include "Manager092.h"
+#include "Bundles94.h"
 // Built-in IDs stay stable. External IDs point to occupied catalog slots.
 int currentFace093(){
  int i=int(manager092::catalog.active)-1;
- return i>=0&&i<8&&manager092::catalog.slots[i].size?faceCount+i:dataOS.face;
+ return i>=0&&i<manager092::catalog.length&&manager092::catalog.slots[i].size?faceCount+i:dataOS.face;
 }
 bool listed093(int id){
- return id<faceCount?id!=5:id<faceCount+8&&manager092::catalog.slots[id-faceCount].size;
+ return id<faceCount?faceAvailable94(id):id<faceCount+manager092::catalog.length&&manager092::catalog.slots[id-faceCount].size&&!manager092::catalog.slots[id-faceCount].app();
+}
+// Recorre el índice sin reservar una lista proporcional al número de paquetes.
+template<typename Visitor> int visit94(Visitor visit){
+ int n=0;
+ for(int i:menu08)if(available94(i)&&daily.visible(i))visit(n++,i);
+ for(int i=0;i<manager092::catalog.length;i++){
+  const auto &s=manager092::catalog.slots[i];
+  if(s.enabled()&&!s.module())visit(n++,appCount05+i);
+ }
+ return n;
+}
+int menuItem94(int pos){
+ int result=2;visit94([&](int j,int i){if(pos==j)result=i;});return result;
+}
+const char* menuName94(int i){
+ return i<appCount05?modules09[i].name:manager092::catalog.slots[i-appCount05].id;
 }
 const char* vibeNames[]={"Apagada","Corta","Doble","Larga"};
 const uint8_t rates[]={5,15,30,60};
-const char* settingNames[]={"Formato","Tema","Vibración","Refresco","Arriba","Abajo","Atrás","Fecha y hora","Señal horaria","Meta de pasos","Paso en cm","Batería baja","Menú visible","Peso en kg","WiFi","Pruebas","Sistema"};
+const char* settingNames[]={"Formato","Tema","Vibración","Refresco","Arriba","Abajo","Atrás","Fecha y hora","Señal horaria","Meta de pasos","Paso en cm","Batería baja","Menú visible","Peso en kg","Plugins","WiFi","Pruebas","Sistema"};
 void buzz(uint8_t pattern){
  if(!pattern)return;
  pinMode(VIB_MOTOR_PIN,OUTPUT);
@@ -26,14 +42,20 @@ int card08(){
  return clockOK?int(((makeTime(stamp)/86400)*7UL+3)%22):0;
 }
 void openApp(uint8_t i,bool quick){
- if(i>=appCount05){ui.go(Home);return;}
+ if(i>=appCount05||!available94(i)){ui.go(Home);return;}
  tools04.editing=false;origin=i;direct=quick;fromSettings=false;
  ui.go(modules09[i].page,i==0?currentFace093():0);
+ if(optional94(i)){
+  ui.field=0;
+  if(i==16)ui.pos=card08();
+  if(i==1&&!dataOS.pet().named&&!dataOS.pet().dead())ui.edit(false);
+  return;
+ }
  if(modules09[i].enter)modules09[i].enter();
 }
 void goBack(){
  if(fromSettings&&ui.page!=Settings){
-  int row=ui.page==NetworkPage?14:ui.page==Tests?15:ui.page==Info?16:7;
+  int row=ui.page==NetworkPage?15:ui.page==Tests?16:ui.page==Info?17:7;
   fromSettings=false;origin=2;ui.go(Settings,row);return;
  }
  if(direct)ui.go(Home);else ui.go(Menu,origin);}
@@ -44,19 +66,64 @@ void changeSetting(){
  case 1:dataOS.dark=!dataOS.dark;dirty=true;return;
  case 2:cfg.vibe=(cfg.vibe+1)%4;buzz(cfg.vibe);break;
  case 3:cfg.rate=(cfg.rate+1)%4;break;
- case 4:case 5:case 6:cfg.links[ui.pos-4]=(cfg.links[ui.pos-4]+1)%appCount05;break;
+ case 4:case 5:case 6:do{cfg.links[ui.pos-4]=(cfg.links[ui.pos-4]+1)%appCount05;}while(!available94(cfg.links[ui.pos-4]));break;
  case 8:schedule04.chime=(schedule04.chime+1)%3;save04=true;return;
  case 9:daily.goal=daily.goal>=30000?1000:daily.goal+1000;save05=true;return;
  case 10:daily.stride=daily.stride>=120?40:daily.stride+5;save05=true;return;
  case 11:daily.low=(daily.low+5)%35;sensor05.notified=false;save05=true;return;
  case 13:ui.field=daily.weight;ui.go(WeightPage);return;
- case 12:ui.go(VisibilityPage);return;
- case 14:case 15:case 16:case 7:{int id=ui.pos==14?15:ui.pos==15?7:ui.pos==16?8:3;openApp(id,direct);origin=2;fromSettings=true;return;}
+ case 12:ui.go(VisibilityPage);while(!available94(menu08[ui.pos]))ui.pos++;return;
+ case 14:ui.field=0;ui.go(Plugins94);return;
+ case 15:case 16:case 17:case 7:{int id=ui.pos==15?15:ui.pos==16?7:ui.pos==17?8:3;openApp(id,direct);origin=2;fromSettings=true;return;}
  }
  cfgDirty=true;
 }
+// Incluye aplicaciones desactivadas y omite ranuras vacías.
+int installed94(int pos,int &slot){
+ int n=0;slot=0;
+ for(int i=0;i<manager092::catalog.length;i++)if(manager092::catalog.slots[i].size){
+  if(n==pos)slot=i;
+  n++;
+ }
+ return n;
+}
+bool active94(int i){
+ auto &s=manager092::catalog.slots[i];
+ return s.app()?s.enabled():manager092::catalog.active==i+1;
+}
+enum PluginStep94 { Browse94, Actions94, Confirm94, Deleted94, Error94, Partial94 };
+void manage94(Key k,int step){
+ int i,n=installed94(ui.pos,i);
+ if(ui.field>=Deleted94){
+  if(k==Back||k==Accept)ui.field=Browse94;
+  return;
+ }
+ if(k==Back||!n){
+  if(ui.field==Browse94){if(k==Back||k==Accept)ui.go(Settings,14);}
+  else {ui.field=Browse94;ui.values[0]=0;}
+  return;
+ }
+ if(ui.pos>=n)ui.pos=0;
+ if(ui.field==Browse94){
+  if(step)ui.pos=cycle(ui.pos,step,n);
+  if(k==Accept){ui.field=Actions94;ui.values[0]=0;}
+  return;
+ }
+ if(step)ui.values[0]^=1;
+ if(k!=Accept)return;
+
+ bool removing=ui.field==Confirm94;
+ if(removing&&!ui.values[0]){ui.field=Browse94;return;}
+ if(!removing&&ui.values[0]){ui.field=Confirm94;ui.values[0]=0;return;}
+ const char *result=manager092::action(removing?'X':active94(i)?'D':'A',i);normalize94();
+ if(!manager092::catalog.slots[i].size){
+  manager092::counts94[i]=0;
+  if(ui.pos&&ui.pos==n-1)ui.pos--;
+  ui.field=!strcmp(result,"OK")?Deleted94:Partial94;
+ }else ui.field=!strcmp(result,"OK")?Browse94:Error94;
+}
 void input(Key k){
- Pet &p=dataOS.pet();int step=k==Up?-1:k==Down?1:0;
+ int step=k==Up?-1:k==Down?1:0;
  if(tools04.ring&&ui.page!=PortalPage){
   if(ui.page!=NoticePage){ui.go(NoticePage);return;}
   if(k==Accept){for(int i=0;i<8;i++)if(tools04.ring&(1<<i))tools04.snooze[i]=now04+300000;}
@@ -73,6 +140,25 @@ void input(Key k){
  }
  if(k==Both){ui.go(Credits);return;}
  if(k==HoldBack){ui.go(Home);return;}
+ if(ui.page==Plugins94){manage94(k,step);return;}
+ if(ui.page==External94||ui.page==Options94){
+  int i=ui.pos;
+  if(i>=manager092::catalog.length||!manager092::catalog.slots[i].enabled()){ui.go(Home);return;}
+  auto &s=manager092::catalog.slots[i];
+  if(ui.page==Options94){
+   if(k==Back||k==HoldOK)ui.go(External94,i);
+   else if(step)ui.values[0]=cycle(ui.values[0],step,s.counter()?3:1);
+   else if(ui.values[0]==2)manager092::counts94[i]=0;
+   else{
+    if(strcmp(manager092::action(ui.values[0]?'S':'I',i),"OK"))failed=true;
+   }
+  }else if(k==Back)ui.go(Menu,appCount05+i);
+  else if(k==HoldOK||(!step&&s.counter())){ui.values[0]=0;ui.go(Options94,i);}
+  else if(s.counter()){
+   auto &v=manager092::counts94[i];v=constrain(v-step*s.step(),0,9999);
+  }else ui.field=cycle(ui.field,step?step:1,ui.values[1]?ui.values[1]:1);
+  return;
+ }
  if(k==HoldOK){openApp(2,true);return;}
  if(ui.page==SyncResult||ui.page==ClockSeconds){
   if(k==Back)ui.go(Page(ui.field),ui.values[0]);
@@ -87,13 +173,11 @@ void input(Key k){
   // A press in ClockSeconds samples the RTC again without a network request.
   return;
  }
+ if(int id=pageOwner94(ui.page)){
+  if(!packet94(id,0,k)){ui.go(Home);failed=true;}return;
+ }
  if(const auto *mod=module09(ui.page)){
   mod->key(k,step);return;
- }
- if(ui.page==Naming){
-  int result=ui.dial.press(k,p);
-  if(result){dirty|=result>0;ui.go(PetView);}
-  return;
  }
  if(ui.page==KeysPage){
   keyMask |= 1u<<(k-1);
@@ -101,7 +185,7 @@ void input(Key k){
   return;
  }
  if(ui.page==Home){
-  if(k==Accept)ui.go(Menu,daily.next(menu08[menuSize08-1],1));
+  if(k==Accept){ui.go(Menu,menuItem94(0));}
   else openApp(cfg.links[k==Up?0:k==Down?1:2],true);
   return;
  }
@@ -115,7 +199,7 @@ void input(Key k){
  }
  if(ui.page==VisibilityPage){
   if(k==Back)ui.go(Settings,12);
-  else if(step)ui.pos=cycle(ui.pos,step,menuSize08);
+  else if(step){do{ui.pos=cycle(ui.pos,step,menuSize08);}while(!available94(menu08[ui.pos]));}
   else if(menu08[ui.pos]!=2){daily.hidden^=1u<<(menu08[ui.pos]==16?15:menu08[ui.pos]);save05=true;}
   return;
  }
@@ -127,12 +211,14 @@ void input(Key k){
  }
  switch(ui.page){
  case Menu:
-  if(step)ui.pos=daily.next(ui.pos,step);
+  if(step){
+   int j=0,n=visit94([&](int k,int id){if(id==ui.pos)j=k;});
+   ui.pos=menuItem94(cycle(j,step,n));
+  }else if(ui.pos>=appCount05){
+   ui.field=0;ui.values[1]=1;ui.go(External94,ui.pos-appCount05);
+  }
   else openApp(ui.pos,false);
   break;
- case Breed:
-  if(step)ui.pos=cycle(ui.pos,step,3);
-  else{dataOS.active=ui.pos;dirty=true;ui.go(PetView);if(!dataOS.pet().named&&!dataOS.pet().dead())ui.edit(false);}break;
  default:ui.go(Home);
  }
 }

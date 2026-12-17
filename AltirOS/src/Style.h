@@ -11,7 +11,7 @@ struct Style08{
    if(order[i]>16||look[i]>=20)return false;
    mask|=1UL<<order[i];
   }
-  return mask==0x17e77 && face!=5 && face<14 && card<=22 && links[0]<17 && links[1]<17 && links[2]<17;
+  return mask==0x17e77 && face!=5 && face<13 && card<=22 && links[0]<17 && links[1]<17 && links[2]<17;
  }
 };
 static_assert(sizeof(Style08)==31,"style layout");

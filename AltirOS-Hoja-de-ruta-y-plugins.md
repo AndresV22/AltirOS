@@ -1,6 +1,6 @@
 # AltirOS · Hoja de ruta y sistema de plugins
 
-**17 de diciembre de 2026 · Base 0.9.3 en pruebas · Meta 1.0.0**
+**17 de diciembre de 2026 · Base 0.9.4 en pruebas · Meta 1.0.0**
 
 Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. El gestor de la 0.9.2 admite esferas declarativas. Las demás familias de plugins siguen en planificación. Las casillas permiten seguir el avance.
 
@@ -10,7 +10,7 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
 
 ## Hoja de ruta
 
-[Historial por versión](CHANGELOG.md). La 0.9.3 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
+[Historial por versión](CHANGELOG.md). La 0.9.4 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
 
 - [x] **0.8.1 · Estabilización.** Corregir errores, auditar la flash y medir la RAM libre durante el portal, las consultas HTTPS y el dibujo. Registrar autonomía de referencia.
 - [x] **0.9.0 · Arquitectura modular.** Separar el núcleo de los módulos y habilitar el sistema de archivos. Verificar espacio útil y recuperación antes de decidir si se cambian las particiones.
@@ -23,7 +23,7 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
   - [ ] **Clima.** Mostrar en la pantalla principal la máxima y la mínima previstas para hoy en °C junto a la temperatura actual. Conservar el pronóstico de los tres días siguientes.
   - [ ] **Cronómetro.** Mostrar el tiempo en formato `HH:MM:SS:XX`, con dos cifras para las centésimas de segundo (00 a 99), al consultar, pausar o marcar una vuelta. Refrescar la pantalla solo al pulsar un botón. Verificar en el reloj la precisión real de la medición, incluso tras el sueño profundo.
 - [ ] **0.9.3 · Esferas.** Registro dinámico y selector unificado con vista previa. Migración gradual a archivos independientes, con Minimal integrada como respaldo. Verificar consumo y legibilidad en el reloj.
-- [ ] **0.9.4 · Aplicaciones.** Integrar aplicaciones externas, menús dinámicos y ajustes de plugins.
+- [ ] **0.9.4 · Aplicaciones.** Aplicaciones externas, menús dinámicos y ajustes por plugin implementados. Incluye paquetes con aplicación y esferas, catálogo dinámico, alertas de espacio y preinstalación de Cumbre activa junto a Mascota, Astro, 18 SEP y Tarot desactivados. Validar Contador y Panel en el reloj y probar la activación, desactivación y eliminación desde Ajustes → Plugins.
 - [ ] **0.9.5 · Seguridad y recuperación.** Probar paquetes dañados, incompatibilidades, cortes de alimentación, falta de espacio y arranque con plugins desactivados.
 - [ ] **0.9.6 · Scripts.** Evaluar Lua y Berry. Decidir según RAM máxima, latencia, autonomía y capacidad de restringir lo que ejecuta cada plugin.
 - [ ] **0.9.7 · Componentes compartidos.** Incorporar widgets, recursos y paquetes que aporten varios componentes mediante un manifiesto.
@@ -51,7 +51,7 @@ La compilación 0.8.0 completa usa el esquema Huge APP sin OTA de Espressif 4.0.
 |---|---:|
 | Flash física | 4 MiB |
 | Partición de aplicación | 3.145.728 bytes |
-| Firmware actual | 1.450.218 bytes · 46 % |
+| Firmware de referencia 0.8.0 | 1.450.218 bytes · 46 % |
 | Margen en la partición de aplicación | 1.695.510 bytes · 1,62 MiB |
 | Partición de archivos SPIFFS | 917.504 bytes · 896 KiB |
 | Presupuesto orientativo para SPIFFS | 672 KiB antes de descontar otros archivos y reservas |

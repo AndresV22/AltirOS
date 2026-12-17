@@ -1,8 +1,40 @@
-# AltirOS 0.9.3
+# AltirOS 0.9.4
 
 AltirOS es un sistema en español para el reloj Watchy. Puedes cambiar la esfera, consultar el tiempo, contar pasos, programar alarmas y cuidar una mascota virtual con cuatro botones. La pantalla de tinta electrónica conserva la imagen mientras el reloj duerme.
 
 ![Nueve esferas de AltirOS, desde Minimal hasta Actividad](Esferas.png)
+
+## Cinco plugins de fábrica
+
+Al encender el reloj por primera vez, verás **Cumbre**. Si ya usabas otra esfera externa se respeta esa elección. Las otras cuatro aplicaciones quedan instaladas y desactivadas. Puedes usarlas sin descargar nada al teléfono.
+
+| Archivo para reinstalar | Estado inicial | Qué incluye |
+|---|---|---|
+| [Cumbre](Plugins/Cumbre.altiro) | Activo | Esfera de montaña con pasos y meta |
+| [Mascota](Plugins/Mascota.altiro) | Desactivado | Cuidados y esferas Mascota y Pixel con la misma mascota |
+| [Astro](Plugins/Astro.altiro) | Desactivado | Astronomía y esfera Lunar |
+| [18 SEP](Plugins/18SEP.altiro) | Desactivado | Cuenta regresiva y esfera con bandera chilena |
+| [Tarot](Plugins/Tarot.altiro) | Desactivado | Galería de 22 cartas y esfera Tarot |
+
+**Prueba Mascota.** Mantén OK para abrir Ajustes. Desde Formato pulsa cuatro veces Arriba, confirma Plugins y busca mascota con las flechas. Pulsa OK y confirma Activar. En el menú encontrarás Mascota y en Esferas podrás elegir Mascota o Pixel.
+
+![Esferas y aplicaciones opcionales dibujadas con datos de prueba](Modulos.png)
+
+**Espacio disponible.** Puedes instalar todos los paquetes que quieras, siempre y cuando haya memoria disponible. En la web del reloj, Personalización y Plugins muestran cuánto espacio queda para instalar. Si quedan menos de 64 KiB aparece un aviso. Desactivar conserva el archivo. Eliminar libera su espacio y puedes reinstalarlo con los enlaces de la tabla.
+
+## Instala aplicaciones desde el teléfono
+
+![Menú con dos aplicaciones, contador, ajustes y las tres páginas del panel](Aplicaciones.png)
+
+1. Guarda [Contador.altiro](Plugins/Contador.altiro) y [Panel.altiro](Plugins/Panel.altiro) en el teléfono. En GitHub usa el botón de descarga del archivo.
+2. Con AltirOS 0.9.4 instalado, comprueba que **Ajustes → Sistema → Arriba → Archivos** indique «Verificado». Si indica «Sin inicializar» o «Disponible», pulsa OK.
+3. Abre **Ajustes → WiFi → Configurar** y pulsa Arriba para conectarte por QR. Mantén la conexión aunque no tenga Internet.
+4. Abre Chrome o Safari fuera de la ventana automática del WiFi. En [Gestionar plugins](http://192.168.4.1/plugins), elige un archivo, pulsa **Revisar paquete** y confirma. Espera «Cambios guardados» antes de instalar el siguiente.
+5. Sal de la red con Atrás en el reloj. Abre el menú y pulsa Arriba desde el primer icono para ir al final. Allí aparecen las aplicaciones instaladas. Mantén OK dentro de una aplicación para configurarla.
+
+Para gestionar los archivos sin teléfono, entra en **Ajustes → Plugins**. Busca el paquete con las flechas y pulsa **OK**. Puedes activarlo, desactivarlo o eliminarlo. [Ver los pasos en el manual](Manual.md#gestionar-plugins-desde-el-reloj).
+
+También puedes probarlas en el simulador desde **Pruebas → Plugins de esfera y aplicaciones**. Recargar la página restaura la selección de fábrica de los plugins.
 
 ## Esferas de siete segmentos
 
@@ -14,7 +46,7 @@ Guarda [Principal](Plugins/Principal.altiro) o [Clásica](Plugins/Clasica.altiro
 
 1. En GitHub, pulsa **Code → Download ZIP** y descomprime el archivo en tu computador.
 2. Abre **AltirOS.html** con Chrome o Safari. Funciona sin instalar programas.
-3. Si aparece el nombre de la mascota, elige una letra con las flechas y confirma con Enter. Elige FIN para terminar.
+3. Verás Cumbre. Para probar las aplicaciones opcionales, actívalas desde Ajustes → Plugins.
 4. Pulsa **Enter** para abrir el menú, **↑** o **↓** para moverte y **Esc** para volver. También puedes hacer clic en los botones del reloj.
 
 En **Pruebas** puedes adelantar la hora, cambiar la batería y probar una esfera. Los datos del simulador son de ejemplo. Los cambios se quedan en tu navegador.
@@ -23,7 +55,7 @@ En **Pruebas** puedes adelantar la hora, cambiar la batería y probar una esfera
 
 Esta versión está preparada para **Watchy v2.0 con ESP32-PICO-D4**, 4 MB de memoria, pantalla de 200 × 200 y acelerómetro BMA423. Comprueba el modelo antes de continuar. La instalación reemplaza el programa que tiene el reloj. Conserva una copia si quieres recuperarlo.
 
-Necesitas un cable USB que transmita datos y [Arduino IDE](https://www.arduino.cc/en/software), el programa que envía AltirOS al reloj. Si ya tienes la 0.9.1 o la 0.9.2, puedes pasar al paso 3.
+Necesitas un cable USB que transmita datos y [Arduino IDE](https://www.arduino.cc/en/software), el programa que envía AltirOS al reloj. Si ya tienes la 0.9.1, 0.9.2 o 0.9.3, puedes pasar al paso 3.
 
 ### 1. Prepara Arduino IDE
 
@@ -73,7 +105,7 @@ La hora cambia cada minuto. El cronómetro muestra centésimas al consultar, mar
 
 **Hora y clima.** Abre **Ajustes → WiFi → Configurar**. Pulsa Arriba para ver el QR y escanéalo con el teléfono. Acepta permanecer en la red sin Internet. Abre [el panel del reloj](http://192.168.4.1/), guarda tu red y ciudad, cierra el panel con Atrás en el reloj y elige Sincronizar. Si la red ya está guardada, verás su nombre y la ubicación. Deja la contraseña vacía para conservarla. Tras actualizar desde la 0.9.1, vuelve a sincronizar para ver la máxima y la mínima.
 
-**Esferas externas.** Guarda [Cumbre.altiro](Plugins/Cumbre.altiro) en el teléfono antes de conectarte al reloj. Comprueba **Ajustes → Sistema → Arriba → Archivos**. Cuando aparezca «Verificado», abre la red del reloj y elige **Gestionar plugins de esfera** en el panel. Selecciona el archivo, revisa los datos, confirma y pulsa **Activar**. Prueba **Invertir tono** para distinguirlo de la versión integrada. Sal con Atrás y vuelve a la hora.
+**Esferas externas.** Para probar una instalación desde el teléfono, usa [Clásica](Plugins/Clasica.altiro). Cumbre ya viene instalada. Consulta el [manual](Manual.md#gestionar-plugins-desde-el-reloj).
 
 ## Más información
 
