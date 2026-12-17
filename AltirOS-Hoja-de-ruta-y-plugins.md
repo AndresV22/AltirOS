@@ -1,6 +1,6 @@
 # AltirOS · Hoja de ruta y sistema de plugins
 
-**17 de diciembre de 2026 · Base 0.9.2 en pruebas · Meta 1.0.0**
+**17 de diciembre de 2026 · Base 0.9.3 en pruebas · Meta 1.0.0**
 
 Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. El gestor de la 0.9.2 admite esferas declarativas. Las demás familias de plugins siguen en planificación. Las casillas permiten seguir el avance.
 
@@ -10,7 +10,7 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
 
 ## Hoja de ruta
 
-[Historial por versión](CHANGELOG.md). La 0.9.2 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
+[Historial por versión](CHANGELOG.md). La 0.9.3 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
 
 - [x] **0.8.1 · Estabilización.** Corregir errores, auditar la flash y medir la RAM libre durante el portal, las consultas HTTPS y el dibujo. Registrar autonomía de referencia.
 - [x] **0.9.0 · Arquitectura modular.** Separar el núcleo de los módulos y habilitar el sistema de archivos. Verificar espacio útil y recuperación antes de decidir si se cambian las particiones.
@@ -22,11 +22,11 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
 - [ ] **0.9.2 · Gestor web, clima y cronómetro.** Instalar, configurar, actualizar, activar, desactivar y desinstalar paquetes desde el celular.
   - [ ] **Clima.** Mostrar en la pantalla principal la máxima y la mínima previstas para hoy en °C junto a la temperatura actual. Conservar el pronóstico de los tres días siguientes.
   - [ ] **Cronómetro.** Mostrar el tiempo en formato `HH:MM:SS:XX`, con dos cifras para las centésimas de segundo (00 a 99), al consultar, pausar o marcar una vuelta. Refrescar la pantalla solo al pulsar un botón. Verificar en el reloj la precisión real de la medición, incluso tras el sueño profundo.
-- [ ] **0.9.3 · Esferas.** Migrar las esferas existentes y comprobar su legibilidad, personalización y consumo. Mantener una esfera integrada de recuperación.
-- [ ] **0.9.4 · Aplicaciones.** Migrar las aplicaciones compatibles y separar los recursos que puedan actualizarse de forma independiente.
+- [ ] **0.9.3 · Esferas.** Registro dinámico y selector unificado con vista previa. Migración gradual a archivos independientes, con Minimal integrada como respaldo. Verificar consumo y legibilidad en el reloj.
+- [ ] **0.9.4 · Aplicaciones.** Integrar aplicaciones externas, menús dinámicos y ajustes de plugins.
 - [ ] **0.9.5 · Seguridad y recuperación.** Probar paquetes dañados, incompatibilidades, cortes de alimentación, falta de espacio y arranque con plugins desactivados.
 - [ ] **0.9.6 · Scripts.** Evaluar Lua y Berry. Decidir según RAM máxima, latencia, autonomía y capacidad de restringir lo que ejecuta cada plugin.
-- **0.9.7 · Reservada.** Alcance por definir.
+- [ ] **0.9.7 · Componentes compartidos.** Incorporar widgets, recursos y paquetes que aporten varios componentes mediante un manifiesto.
 - [ ] **0.9.8 · SDK, documentación y editor visual de esferas.** Publicar la especificación del formato, la API, ejemplos, herramientas de validación y una guía para desarrolladores.
   - [ ] Añadir comentarios breves y precisos para facilitar la lectura del código a desarrolladores y asistentes de IA.
     - Al inicio de cada archivo, resumir en una o dos líneas su objetivo y su responsabilidad dentro de AltirOS.

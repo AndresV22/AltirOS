@@ -1,15 +1,19 @@
-# AltirOS 0.9.2 · Manual de usuario
+# AltirOS 0.9.3 · Manual de usuario
 
 Pulsa el botón inferior izquierdo para abrir el menú. Los dos de la derecha mueven la selección. Confirma con el inferior izquierdo y retrocede con el superior izquierdo. Mantén OK para abrir Ajustes desde la esfera.
 
 Si acabas de actualizar, abre Clima y pulsa OK para renovar los datos. La instalación se explica en [LEEME](AltirOS/LEEME.md).
+
+## Selector de esferas
+
+En Menú → Esferas, las flechas recorren los 13 diseños integrados y hasta ocho paquetes instalados. El selector abre la esfera activa. Desde Minimal, Arriba lleva a la última. La marca EXT distingue una esfera instalada. OK la activa y Atrás cancela. Desactivar una esfera conserva su entrada. Eliminarla desde el teléfono retira la entrada. Si falla la lectura, elige Minimal y revisa el paquete en el panel.
 
 ## Instalar y gestionar esferas desde el celular
 
 1. Guarda [Cumbre.altiro](Plugins/Cumbre.altiro) en el teléfono. Es una copia de prueba de la esfera integrada. Puedes eliminar la copia externa sin perder la original.
 2. En el reloj abre **Ajustes → Sistema** y pulsa Arriba. Si aparece «Sin inicializar» o «Disponible», pulsa OK y espera a que aparezca «Verificado». Si indica «Protegido», detente y consulta el apartado Archivos.
 3. Abre **Ajustes → WiFi → Configurar**. Arriba muestra el QR. Conecta el teléfono a la red temporal y conserva la conexión aunque el teléfono avise que no hay Internet.
-4. En el navegador abre [Gestionar plugins de esfera](http://192.168.4.1/plugins). Selecciona el archivo y pulsa **Revisar paquete**. Comprueba el identificador, la versión y los permisos. Instala solo archivos de procedencia conocida. Se valida su integridad, pero no hay firma de autor.
+4. En Chrome o Safari, fuera de la ventana automática del WiFi, abre [Gestionar plugins de esfera](http://192.168.4.1/plugins). Selecciona el archivo y pulsa **Revisar paquete**. Comprueba el identificador, la versión y los permisos. Instala solo archivos de procedencia conocida. Se valida su integridad, pero no hay firma de autor.
 5. Confirma y espera «Cambios guardados» antes de cerrar la red. **Activar** elige una esfera externa. **Invertir tono** cambia el contraste de esa esfera. **Desactivar** conserva el archivo. **Eliminar** lo retira tras confirmar.
 6. Cierra la red con Atrás y regresa a la hora. Elegir una esfera integrada desde el menú del reloj desactiva la externa. Si cambias el diseño integrado desde el teléfono, desactiva también la externa para verlo.
 
@@ -17,11 +21,11 @@ Puedes guardar ocho esferas de hasta 8 KiB cada una. Para actualizar, carga el m
 
 ## Cumbre · Primera esfera .altiro
 
-Abre **Menú → Esferas** y busca **Cumbre (13/13)**. Si estás en Minimal, pulsa Arriba una vez. Confirma con OK. Al pie del paisaje verás los pasos del día, la meta y una barra de progreso. La hora respeta el formato de 12 o 24 horas y el tema del reloj. El diseño es fijo y tiene desactivados los controles de inversión individual, negrita y franja.
+Abre **Menú → Esferas** y busca **Cumbre (posición 13)**. Confirma con OK. Al pie del paisaje verás los pasos del día, la meta y una barra de progreso. La hora respeta el formato de 12 o 24 horas y el tema del reloj. El diseño es fijo y tiene desactivados los controles de inversión individual, negrita y franja.
 
 ![Cumbre en tema claro, oscuro y vista previa](Cumbre.png)
 
-La esfera ya viene en el firmware. Puedes usarla sin WiFi ni inicializar Archivos. Para probar otro archivo en el navegador abre el simulador y ve a **Pruebas → Plugins de esfera**. Solo se sustituye la vista de Cumbre durante esa sesión. Consulta el [formato y el ejemplo](Plugins/Formato.md).
+La esfera ya viene en el firmware. Puedes usarla sin WiFi ni inicializar Archivos. Para probar otro archivo en el navegador abre el simulador y ve a **Pruebas → Plugins de esfera**. Los paquetes se añaden al selector durante esa sesión. Consulta el [formato y el ejemplo](Plugins/Formato.md).
 
 Para comprobar el reloj, deja pasar un minuto, entra a Actividad y compara los pasos. Vuelve al inicio y comprueba que Cumbre siga seleccionada tras reiniciar. Si vuelves a instalar la 0.9.0, selecciona antes una esfera integrada. Con Cumbre activa se guarda Minimal como alternativa para el firmware anterior.
 
@@ -72,14 +76,14 @@ Desde Esferas puedes volver al Tarot conservando el modo anterior. [Ver los 22 d
 ## Personalizar desde el celular
 
 1. Mantén OK y abre WiFi → Configurar. Conéctate a la red temporal del reloj mediante la clave o el QR de Arriba. Desde el QR pulsa Atrás una vez para volver a la clave.
-2. En el navegador abre [el panel de diseño](http://192.168.4.1/estilo) o pulsa Personalizar en la página principal. Usa el navegador completo si el asistente de conexión del teléfono no ejecuta JavaScript. No necesitas configurar la red doméstica para editar el diseño.
+2. En Chrome o Safari, fuera de la ventana automática del WiFi, abre [el panel de diseño](http://192.168.4.1/estilo) o pulsa Personalizar en la página principal. Usa el navegador completo si el asistente de conexión del teléfono no ejecuta JavaScript. No necesitas configurar la red doméstica para editar el diseño.
 3. Selecciona una esfera. Configura contraste, texto normal o negrita y una franja inferior opcional con batería, pasos, clima guardado o iluminación lunar. La negrita afecta a texto digital compatible, sin alterar dibujos ni agujas. Cambia entre esferas para editar otras. La última seleccionada queda activa.
 4. Elige una carta fija o diaria, asigna los tres atajos y mueve las aplicaciones con Subir y Bajar. Para recuperar los valores iniciales pulsa Restablecer diseño y atajos. Esta acción conserva mascotas, alarmas, WiFi y visibilidad del menú.
 5. Pulsa Guardar personalización. Espera la confirmación y pulsa Atrás desde la clave en el reloj. Al cerrar la red se aplican los cambios. Regresa a la esfera para verlos.
 
 En AltirOS.html busca Personalización al final de Ajustes. Guarda los cambios con el botón de esa sección. La simulación es local e independiente del reloj.
 
-## Menú de la versión 0.9.2
+## Menú de la versión 0.9.3
 
 ![Ejemplos con datos simulados](Pantallas.png)
 
@@ -136,7 +140,7 @@ En AltirOS.html abre Pruebas → Ciudad para Clima y Astro. Escribe una de las 2
 
 1. Abre Menú → Ajustes → WiFi → Configurar. Cada vez que abras el portal, el reloj generará una clave de 12 caracteres con letras mayúsculas y números, sin sufijo fijo. Usa la clave que aparece en pantalla. Si el celular conserva una clave anterior, olvida la red AltirOS y vuelve a conectarte. Si ya configuraste la red y quieres conservar la ciudad, pasa al punto 5.
 2. Pulsa **Arriba** (botón superior derecho) para ver el QR. Escanéalo con la cámara del celular o con el lector QR de los ajustes WiFi y acepta conectarte a AltirOS. Pulsa **Atrás** una vez para ver la dirección y la clave sin cerrar la sesión. También puedes introducir la clave manualmente. Elige permanecer conectado aunque la red no tenga internet. El teléfono puede abrir automáticamente el portal de acceso. Si no lo hace, abre **http://192.168.4.1/** en el navegador mientras estás en esa red. Si aparece HTTPS escribe la dirección completa con HTTP.
-3. Escribe el nombre completo de la ciudad de Chile (hasta 16 bytes UTF-8). Elige una sugerencia o escribe el nombre directamente. Si ya guardaste la red, deja vacíos los dos campos de WiFi. En la primera configuración o para cambiar de red, completa ambos con el nombre de la red de 2,4 GHz y su contraseña personal de 8 a 63 bytes. En «Coordenadas y zona horaria» puedes indicar latitud y longitud para precisar el lugar, usar otra ubicación fuera de Chile o resolver una coincidencia ambigua. Si completas ambas, tienen prioridad sobre la búsqueda. El desfase de respaldo se conserva o empieza en UTC−3.
+3. Escribe el nombre completo de la ciudad de Chile (hasta 16 bytes UTF-8). Elige una sugerencia o escribe el nombre directamente. El panel carga la ciudad, las coordenadas disponibles, el desfase UTC y el nombre de la red. Si mantienes la misma red, deja la contraseña vacía para conservarla. Para cambiar solo la contraseña escribe la nueva. Al cambiar de ciudad se limpian las coordenadas anteriores salvo que las hayas editado manualmente. En Personalización, guarda y cierra la red con Atrás en el reloj para aplicar los cambios. Al volver al panel se leen los valores del reloj. En la primera configuración o para cambiar de red, completa ambos con el nombre de la red de 2,4 GHz y su contraseña personal de 8 a 63 bytes. En «Coordenadas y zona horaria» puedes indicar latitud y longitud para precisar el lugar, usar otra ubicación fuera de Chile o resolver una coincidencia ambigua. Si completas ambas, tienen prioridad sobre la búsqueda. El desfase de respaldo se conserva o empieza en UTC−3.
 4. Pulsa Guardar en el reloj. Espera la confirmación en el celular. Guardar no comprueba la contraseña doméstica. El portal sigue abierto para permitir correcciones. **Desde la pantalla con la clave, pulsa Atrás para apagar la red y volver al menú WiFi.** El portal consume batería mientras está abierto, incluso si el teléfono se desconecta.
 5. Elige Sincronizar y pulsa OK. «Sincronizando» aparece antes de encender el WiFi. El reloj consulta la hora UTC por NTP y el clima por HTTPS. Puede tardar más de diez segundos y los botones no se procesan durante la operación. Una vez comprobada la lectura del reloj interno, aparece «Sincronizado» con hora y fecha. Si hay un error, OK reintenta y Atrás vuelve al menú anterior. Vuelve a sincronizar al cambiar el horario de verano.
 6. En Clima consulta temperatura, máxima y mínima del día, sensación térmica y humedad. Si los datos son de ayer o faltan los extremos, pulsa OK para actualizar. Abajo muestra el viento. Desde la primera pantalla, Arriba abre el pronóstico. El pie muestra la fecha y hora de descarga. OK actualiza clima y hora. Si falla la red se conserva la lectura anterior para la misma configuración. Reemplazar el perfil elimina la caché del clima.

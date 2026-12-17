@@ -2,8 +2,8 @@
 static const char studioHtml[] PROGMEM=R"studio(<!doctype html><html lang="es"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AltirOS · Diseño</title><a href="/">← Volver a conexión</a><section id="studio">
 <style>#studio{font:15px system-ui;color:#163a31;background:#f4f7f3;padding:16px;border-radius:15px;margin:16px auto;max-width:480px}#studio select,#studio button{font:inherit;padding:10px;border:1px solid #afc4bd;border-radius:8px;width:100%;margin:4px 0 12px}#studio select{background:white;color:#163a31}#studio button{background:#12604f;color:white}#studio .duo{display:flex;gap:6px}#studio h3{margin:8px 0}#studio small{display:block;margin:6px 0 14px}</style>
 <h2>Personalización</h2>
-<label>Esfera activa<select id="sf"></select></label>
-<small>Elige una esfera para editar su diseño. Cada una conserva sus ajustes.</small>
+<label>Esfera integrada<select id="sf"></select></label>
+<small>Elige una esfera para editar su diseño. Cada una conserva sus ajustes. Las esferas externas se gestionan en Plugins.</small>
 <label>Contraste<select id="si"><option>Original</option><option>Invertido</option></select></label>
 <label>Tipografía digital<select id="sb"><option>Normal</option><option>Negrita</option></select></label>
 <label>Franja inferior<select id="sw"><option>Sin franja</option><option>Batería</option><option>Pasos</option><option>Clima guardado</option><option>Iluminación lunar</option></select></label>
@@ -36,7 +36,9 @@ static const char studioHtml[] PROGMEM=R"studio(<!doctype html><html lang="es"><
  el('store08').onclick=()=>{a[27]=val('st');links.forEach((id,j)=>a[28+j]=val(id));saveStyle(a.slice())}
 }
 
-fetch('/datos').then(r=>r.text()).then(s=>studio08([...s].map(c=>c.charCodeAt(0)-65),async a=>{
+window.addEventListener('pageshow',()=>fetch('/datos',{cache:'no-store'}).then(async r=>{
+ const s=await r.text();if(!r.ok||!(/^[A-W]{31}$/).test(s))throw Error();return s
+}).then(s=>studio08([...s].map(c=>c.charCodeAt(0)-65),async a=>{
  let out=document.getElementById('msg08');out.textContent='Enviando…';
  try{let r=await fetch('/guardar',{method:'POST',body:'design='+String.fromCharCode(...a.map(x=>65+x))});out.textContent=await r.text()}catch{out.textContent='Revisa la conexión y vuelve a intentar.'}
-})).catch(()=>document.getElementById('msg08').textContent='Vuelve a abrir el panel.')</script></html>)studio";
+})).catch(()=>document.getElementById('msg08').textContent='Vuelve a abrir el panel.'))</script></html>)studio";

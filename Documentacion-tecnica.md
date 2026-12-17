@@ -1,4 +1,4 @@
-# AltirOS 0.9.2 · Documentación técnica
+# AltirOS 0.9.3 · Documentación técnica
 
 ## Plataforma y compilación
 
@@ -10,19 +10,29 @@ Con las dependencias GxEPD2, Adafruit GFX, Time, DS3232RTC y Rtc_Pcf8563 instala
 arduino-cli compile --fqbn esp32:esp32:watchy:Revision=v20,PartitionScheme=huge_app,UploadSpeed=115200 AltirOS
 ```
 
-La compilación final ocupa 1.493.678 de 3.145.728 bytes de aplicación y 58.056 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
+La compilación final ocupa 1.509.358 de 3.145.728 bytes de aplicación y 58.056 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
 
-## Auditoría 0.9.2
+## Auditoría 0.9.3
 
-| Medida | 0.9.1 | 0.9.2 |
+| Medida | 0.9.2 | 0.9.3 |
 |---|---:|---:|
-| Programa según Arduino CLI | 1.489.742 B | 1.493.678 B |
+| Programa según Arduino CLI | 1.493.678 B | 1.509.358 B |
 | RAM global estática | 58.056 B | 58.056 B |
-| Margen de aplicación según compilador | 1.655.986 B | 1.652.050 B |
+| Margen de aplicación según compilador | 1.652.050 B | 1.636.370 B |
 
-El archivo de aplicación .bin ocupa 1.494.816 B con su empaquetado. El reloj usa ESP.getSketchSize() y redondea los KiB. Se mantiene la tabla de particiones. Huge APP asigna 3.072 KiB de aplicación, 896 KiB SPIFFS, 20 KiB NVS, 8 KiB de datos OTA y 64 KiB de volcado. El resto corresponde a los 36 KiB iniciales reservados.
+El archivo de aplicación .bin ocupa 1.510.496 B con su empaquetado. El reloj usa ESP.getSketchSize() y redondea los KiB. Se mantiene la tabla de particiones. Huge APP asigna 3.072 KiB de aplicación, 896 KiB SPIFFS, 20 KiB NVS, 8 KiB de datos OTA y 64 KiB de volcado. El resto corresponde a los 36 KiB iniciales reservados.
 
-El incremento neto es de 3.936 bytes. Quedan pendientes los picos de RAM, tiempos de acceso a SPIFFS, autonomía y precisión de las marcas tras el sueño profundo en hardware.
+El incremento neto es de 15.680 bytes. Quedan pendientes los picos de RAM, tiempos de acceso a SPIFFS, autonomía y precisión de las marcas tras el sueño profundo en hardware.
+
+## Selector de la 0.9.3
+
+Los índices 14 a 21 representan las ocho entradas externas. La navegación omite los huecos y el ID retirado 5. Solo se lee el paquete previsualizado. El evento Preview utiliza el mismo lienzo de 200 × 200 que las integradas. Al confirmar se valida la lectura y se guarda el índice activo en el catálogo de la 0.9.2. Minimal permanece disponible sin SPIFFS.
+
+LCD093.h dibuja HH:MM mediante segmentos biselados con una máscara por cifra. Las variantes externas Principal y Clásica usan la operación 11. No requieren fuentes adicionales ni refrescos por segundo.
+
+## Preferencias web
+
+GET /perfil devuelve ciudad, SSID, UTC y coordenadas resueltas sin exponer la contraseña. Una contraseña vacía conserva la clave con el mismo SSID. GET /datos devuelve los 31 campos de diseño. El portal recarga ambos formularios en pageshow. La personalización se aplica al salir con Atrás. Se probaron los scripts con un formulario y respuestas simulados.
 
 ## Gestor de esferas
 

@@ -1,8 +1,14 @@
-# AltirOS 0.9.2
+# AltirOS 0.9.3
 
 AltirOS es un sistema en español para el reloj Watchy. Puedes cambiar la esfera, consultar el tiempo, contar pasos, programar alarmas y cuidar una mascota virtual con cuatro botones. La pantalla de tinta electrónica conserva la imagen mientras el reloj duerme.
 
 ![Nueve esferas de AltirOS, desde Minimal hasta Actividad](Esferas.png)
+
+## Esferas de siete segmentos
+
+![Principal y Clásica con números de siete segmentos](Digitales.png)
+
+Guarda [Principal](Plugins/Principal.altiro) o [Clásica](Plugins/Clasica.altiro) en tu teléfono. Tras instalarlas desde el panel del reloj, abre **Menú → Esferas**. Las esferas externas aparecen al final con la marca **EXT**. Usa las flechas para verlas y OK para elegir una. Las originales siguen disponibles.
 
 ## Pruébalo sin reloj
 
@@ -17,7 +23,7 @@ En **Pruebas** puedes adelantar la hora, cambiar la batería y probar una esfera
 
 Esta versión está preparada para **Watchy v2.0 con ESP32-PICO-D4**, 4 MB de memoria, pantalla de 200 × 200 y acelerómetro BMA423. Comprueba el modelo antes de continuar. La instalación reemplaza el programa que tiene el reloj. Conserva una copia si quieres recuperarlo.
 
-Necesitas un cable USB que transmita datos y [Arduino IDE](https://www.arduino.cc/en/software), el programa que envía AltirOS al reloj. Si ya tienes la 0.9.1, puedes pasar al paso 3.
+Necesitas un cable USB que transmita datos y [Arduino IDE](https://www.arduino.cc/en/software), el programa que envía AltirOS al reloj. Si ya tienes la 0.9.1 o la 0.9.2, puedes pasar al paso 3.
 
 ### 1. Prepara Arduino IDE
 
@@ -65,7 +71,7 @@ La hora cambia cada minuto. El cronómetro muestra centésimas al consultar, mar
 
 ![Cronómetro con centésimas, temperaturas del día y esfera Cumbre](Novedades.png)
 
-**Hora y clima.** Abre **Ajustes → WiFi → Configurar**. Pulsa Arriba para ver el QR y escanéalo con el teléfono. Acepta permanecer en la red sin Internet. Abre [el panel del reloj](http://192.168.4.1/), guarda tu red y ciudad, cierra el panel con Atrás en el reloj y elige Sincronizar. Tras actualizar desde la 0.9.1, vuelve a sincronizar para ver la máxima y la mínima.
+**Hora y clima.** Abre **Ajustes → WiFi → Configurar**. Pulsa Arriba para ver el QR y escanéalo con el teléfono. Acepta permanecer en la red sin Internet. Abre [el panel del reloj](http://192.168.4.1/), guarda tu red y ciudad, cierra el panel con Atrás en el reloj y elige Sincronizar. Si la red ya está guardada, verás su nombre y la ubicación. Deja la contraseña vacía para conservarla. Tras actualizar desde la 0.9.1, vuelve a sincronizar para ver la máxima y la mínima.
 
 **Esferas externas.** Guarda [Cumbre.altiro](Plugins/Cumbre.altiro) en el teléfono antes de conectarte al reloj. Comprueba **Ajustes → Sistema → Arriba → Archivos**. Cuando aparezca «Verificado», abre la red del reloj y elige **Gestionar plugins de esfera** en el panel. Selecciona el archivo, revisa los datos, confirma y pulsa **Activar**. Prueba **Invertir tono** para distinguirlo de la versión integrada. Sal con Atrás y vuelve a la hora.
 

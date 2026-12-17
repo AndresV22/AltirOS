@@ -41,5 +41,8 @@ Cada registro ocupa ocho bytes. Los seis primeros son operación, máscara de ev
 | 8 | AM o PM en modo de 12 horas | escala, 0 |
 | 9 | Meta de pasos | escala, 0 |
 | 10 | Barra de pasos respecto a la meta | ancho, alto |
+| 11 | Hora LCD de siete segmentos HH:MM | 174, 49 |
+
+La operación 11 requiere el permiso de reloj y AltirOS 0.9.3 como mínimo. Cubre los mismos eventos que la operación 3. Ejecuta `python3 Plugins/digitales.py` para regenerar Principal y Clásica.
 
 Escala de 1 a 6 con celdas de 6 × 8 píxeles. Lienzo de 200 × 200, origen arriba a la izquierda. Se rechazan permisos desconocidos, recursos fuera del paquete, operaciones incompatibles, dimensiones inválidas y áreas acumuladas superiores a 120.000 píxeles. El diseño debe prever posibles superposiciones. El motor valida antes de dibujar. En caso de error muestra la hora de respaldo y permite salir a Esferas.

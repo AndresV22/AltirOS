@@ -51,7 +51,7 @@ form{padding:18px;background:white;border-radius:16px}label{font-weight:600;disp
 input,button{margin-top:5px;padding:11px;font:inherit;border:1px solid #bdcfc7;border-radius:8px;width:100%}
 button{background:#116451;color:white;font-weight:bold}small,p{line-height:1.45}small{color:#4e645c}
 </style><h2>AltirOS · Conexión</h2>
-<p><a href="/plugins">Gestionar plugins de esfera →</a></p><p><a href="/estilo">Personalizar esferas, Tarot, atajos y menú →</a></p><form method="post" action="http://192.168.4.1/guardar" autocomplete="off">
+<p><a href="/plugins">Gestionar plugins de esfera →</a></p><p><a href="/estilo">Personalizar esferas, Tarot, atajos y menú →</a></p><form method="post" action="http://192.168.4.1/guardar" autocomplete="off"><p id="state" role="status">Leyendo el reloj…</p><fieldset disabled style="border:0;padding:0;margin:0;min-width:0">
 <label>Ciudad de Chile<input name="city" list="cities" maxlength="16" placeholder="Escribe tu ciudad" required></label>
 <datalist id="cities"><option value="Antofagasta"></option><option value="Arica"></option><option value="Castro"></option><option value="Chillán"></option><option value="Concepción"></option><option value="Copiapó"></option><option value="Coquimbo"></option><option value="Coyhaique"></option><option value="Curarrehue"></option><option value="Iquique"></option><option value="La Serena"></option><option value="Lican Ray"></option><option value="Loncoche"></option><option value="Osorno"></option><option value="Panguipulli"></option><option value="Puerto Montt"></option><option value="Pucón"></option><option value="Punta Arenas"></option><option value="Rancagua"></option><option value="Santiago"></option><option value="Talca"></option><option value="Temuco"></option><option value="Valdivia"></option><option value="Valparaíso"></option><option value="Villarrica"></option><option value="Viña del Mar"></option></datalist>
 <small>Escribe el nombre completo o elige una sugerencia. Las demás ciudades de Chile se buscan al sincronizar. Máximo 16 bytes.</small>
@@ -60,11 +60,47 @@ button{background:#116451;color:white;font-weight:bold}small,p{line-height:1.45}
 <label>Latitud<input name="lat" type="number" min="-90" max="90" step="any"></label>
 <label>Longitud<input name="lon" type="number" min="-180" max="180" step="any"></label>
 <label>UTC de respaldo<input name="utc" type="number" min="-12" max="14" placeholder="Conservar o usar −3"></label></details>
-<hr><p>Si ya guardaste tu red, deja ambos campos vacíos para conservarla.</p>
+<hr><p>Si mantienes la misma red, deja la contraseña vacía para conservarla. Para cambiar de red escribe su contraseña.</p>
 <label>Red de 2,4 GHz<input name="ssid" maxlength="32"></label>
 <label>Contraseña WiFi<input name="pw" type="password" minlength="8" maxlength="63" autocomplete="new-password"></label>
 <small>El reloj envía las coordenadas a Open-Meteo y el nombre si necesita buscarlo. La contraseña queda en el reloj.</small>
-<button>Guardar en el reloj</button></form></html>)html";
+<button>Guardar en el reloj</button></fieldset></form>
+<script>
+const form=document.querySelector('form'),fields=form.elements,status06=document.getElementById('state');
+window.addEventListener('pageshow',async()=>{
+ const group=form.querySelector('fieldset');
+ group.disabled=true;
+ try{
+  const response=await fetch('/perfil',{cache:'no-store'});
+  if(!response.ok)throw Error();
+  const p=await response.json();
+  for(const key of ['city','lat','lon','utc','ssid'])fields[key].value=p[key]??'';
+  fields.pw.value='';fields.pw.placeholder=p.ssid?'Guardada en el reloj':'Escribe la contraseña';
+  const coord=n=>n==null?'':String(Number(n.toFixed(6)));
+  fields.lat.value=coord(p.lat);fields.lon.value=coord(p.lon);
+  form.onsubmit=()=>{
+   for(const k of ['lat','lon'])if(p[k]!=null&&fields[k].value===coord(p[k]))fields[k].value=p[k];
+  };
+  form.querySelector('details').open=p.lat!=null;
+  status06.textContent=p.ssid?'Configuración guardada en el reloj':'Configura tu primera conexión';
+  const update=()=>{
+   const changed=fields.ssid.value!==p.ssid;
+   fields.pw.required=changed||!p.ssid;
+   fields.pw.placeholder=fields.pw.required?'Escribe la contraseña':'Guardada en el reloj';
+  };
+  fields.ssid.oninput=update;fields.ssid.required=true;update();
+  let manual=false;
+  fields.lat.oninput=fields.lon.oninput=()=>{manual=true};
+  fields.city.oninput=()=>{
+   if(manual)return;
+   const same=fields.city.value.trim()===p.city;
+   fields.lat.value=same?coord(p.lat):'';
+   fields.lon.value=same?coord(p.lon):'';
+  };
+  group.disabled=false;
+ }catch{status06.textContent='No se pudo leer el reloj. Recarga la página.'}
+});
+</script></html>)html";
 static httpd_handle_t portal06=nullptr;
 static DNSServer *dns06=nullptr;
 static bool saved06=false;
@@ -160,7 +196,7 @@ static bool profile06(const char *body,Profile06 &p){
  for(unsigned i=0;i<city.length();i++)if(uint8_t(city[i])<32)return false;
  Profile06 old{};
  bool known=readProfile(old);
- if(!name.length()&&!key.length()&&known)p=old;
+ if(known&&!key.length()&&(!name.length()||name==old.ssid))p=old;
  else{
   if(!name.length()||name.length()>32||key.length()<8||key.length()>63)return false;
   name.toCharArray(p.ssid,sizeof(p.ssid));key.toCharArray(p.password,sizeof(p.password));
@@ -190,6 +226,19 @@ static esp_err_t get06(httpd_req_t *r){
  char host[80]={};
  httpd_req_get_hdr_value_str(r,"Host",host,sizeof(host));
  bool local=!strcmp(host,"192.168.4.1")||!strcmp(host,"192.168.4.1:80");
+ if(local&&!strcmp(r->uri,"/perfil")){
+  Profile06 p{};
+  if(!readProfile(p))return reply06(r,"200 OK","application/json","{}");
+  // Serialize only public fields. Passwords never leave the device.
+  cJSON *obj=cJSON_CreateObject();
+  bool ok=obj&&cJSON_AddStringToObject(obj,"city",p.place.city)&&
+   cJSON_AddStringToObject(obj,"ssid",p.ssid)&&cJSON_AddNumberToObject(obj,"utc",p.place.utcHours);
+  if(ok&&p.place.valid())ok=cJSON_AddNumberToObject(obj,"lat",p.place.lat)&&cJSON_AddNumberToObject(obj,"lon",p.place.lon);
+  char json[512];
+  ok=ok&&cJSON_PrintPreallocated(obj,json,sizeof(json),false);
+  cJSON_Delete(obj);
+  return ok?reply06(r,"200 OK","application/json",json):reply06(r,"500 Internal Server Error",plain06,"Error de lectura.");
+ }
  if(local&&!strcmp(r->uri,"/plugins"))return reply06(r,"200 OK","text/html; charset=utf-8",page092);
  if(local&&!strcmp(r->uri,"/catalogo"))return catalog092(r);
  if(local&&!strcmp(r->uri,"/estilo"))return reply06(r,"200 OK","text/html; charset=utf-8",studioHtml);
@@ -228,11 +277,14 @@ static esp_err_t post06(httpd_req_t *r){
  }
  Profile06 p{};
  if(!profile06(body,p))return reply06(r,"400 Bad Request",plain06,"Revisa la ciudad (hasta 16 bytes), ambos campos de red y el par de coordenadas. Vuelve e intenta otra vez.");
+ Profile06 prev{};
+ bool known=readProfile(prev);
+ bool moved=!known||strcmp(prev.place.city,p.place.city)||prev.place.lat!=p.place.lat||prev.place.lon!=p.place.lon||prev.place.utcHours!=p.place.utcHours;
  Preferences prefs;
  bool ok=false;
  if(prefs.begin("altir02",false)){
   ok=prefs.putBytes("profile06",&p,sizeof(p))==sizeof(p);
-  if(ok&&prefs.isKey("weather92"))prefs.remove("weather92");
+  if(ok&&moved&&prefs.isKey("weather92"))prefs.remove("weather92");
   prefs.end();
  }
  if(!ok)return reply06(r,"500 Internal Server Error",plain06,"No se pudo guardar. Vuelve e intenta otra vez.");

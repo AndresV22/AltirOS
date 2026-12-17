@@ -2,6 +2,15 @@
 
 Las entradas anteriores al primer commit se reconstruyeron a partir de los paquetes locales y las notas de desarrollo. Los planes futuros están en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.3 · Selector unificado
+
+- El portal recupera red, ciudad, coordenadas y UTC sin revelar la clave. Personalización vuelve a leer los ajustes al regresar a la página. Se conserva la caché del clima al cambiar solo la red.
+
+- Las esferas externas se incorporan al selector con nombre, vista previa, contador dinámico y activación mediante OK. Se conserva la selección al volver al menú.
+- Nueva operación de hora de siete segmentos en el reloj y el simulador. Variantes externas de Principal y Clásica, conservando los originales y la esfera de respaldo.
+- El simulador admite hasta ocho archivos externos por sesión. Se verificaron localmente actualización, selección y eliminación con huecos en el catálogo. Pendiente la comprobación física.
+- Mantén Huge APP y el borrado completo desactivado para conservar los paquetes de la 0.9.2.
+
 ## 0.9.2 · Gestor de esferas externas
 
 - Panel local para instalar hasta ocho paquetes `.altiro`, actualizarlos, invertir el tono, activar uno, desactivarlo y eliminarlo. Comprobación de versión, permisos, integridad y espacio. Escritura y lectura en una ubicación alternativa antes de cambiar el catálogo.
