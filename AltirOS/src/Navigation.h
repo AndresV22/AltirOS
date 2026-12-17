@@ -1,6 +1,15 @@
 #pragma once
 #include "Storage09.h"
 #include "Modules09.h"
+#include "Manager092.h"
+// Built-in IDs stay stable. External IDs point to occupied catalog slots.
+int currentFace093(){
+ int i=int(manager092::catalog.active)-1;
+ return i>=0&&i<8&&manager092::catalog.slots[i].size?faceCount+i:dataOS.face;
+}
+bool listed093(int id){
+ return id<faceCount?id!=5:id<faceCount+8&&manager092::catalog.slots[id-faceCount].size;
+}
 const char* vibeNames[]={"Apagada","Corta","Doble","Larga"};
 const uint8_t rates[]={5,15,30,60};
 const char* settingNames[]={"Formato","Tema","Vibración","Refresco","Arriba","Abajo","Atrás","Fecha y hora","Señal horaria","Meta de pasos","Paso en cm","Batería baja","Menú visible","Peso en kg","WiFi","Pruebas","Sistema"};
@@ -19,7 +28,7 @@ int card08(){
 void openApp(uint8_t i,bool quick){
  if(i>=appCount05){ui.go(Home);return;}
  tools04.editing=false;origin=i;direct=quick;fromSettings=false;
- ui.go(modules09[i].page,i==0?dataOS.face:0);
+ ui.go(modules09[i].page,i==0?currentFace093():0);
  if(modules09[i].enter)modules09[i].enter();
 }
 void goBack(){

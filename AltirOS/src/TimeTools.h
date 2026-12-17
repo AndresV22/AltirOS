@@ -45,7 +45,7 @@ struct Tools04 {
  void lap(uint64_t t){
   if(count<8)count++;
   for(int i=count-1;i>0;i--)laps[i]=laps[i-1];
-  laps[0]=chrono.elapsed(t)/1000;lapIndex=0;
+  laps[0]=chrono.elapsed(t)/10;lapIndex=0;
  }
  // Only the display deadline may trigger an off-home repaint.
  uint64_t nextWake(uint64_t t,uint64_t deadline,uint32_t duration)const{

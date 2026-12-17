@@ -1,4 +1,4 @@
-// AltirOS 0.9.1, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
+// AltirOS 0.9.3, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
 #include <Arduino.h>
 #include <sys/time.h>
 #include "src/TimeTools.h"
@@ -11,9 +11,7 @@
 #include "src/State.h"
 #include "src/Online.h"
 #include "src/Pets.h"
-#include "src/pokemon.h"
-#include <Fonts/FreeMonoBold9pt7b.h>
-static_assert(sizeof(pokemon)==5000,"Expected 200 x 200 bitmap");
+
 SET_LOOP_TASK_STACK_SIZE(16384);
 using namespace altir;
 #if !defined(ARDUINO_WATCHY_V20)
@@ -49,7 +47,7 @@ RTC_DATA_ATTR bool direct,fromSettings;
 bool cfgDirty=false,testMotor=false;
 bool clockOK=false,dirty=false,failed=false;
 const char* breeds[]={"Gato","Conejo","Dragón"};
-const char* faces[]={"Minimal","Terminal","Analógica","Compañero","Cuenta regresiva","Pokémon","Principal","Clásica","Resumen","Pixel","Lunar","Actividad","Tarot","Cumbre"};
+const char* faces[]={"Minimal","Terminal","Analógica","Compañero","Cuenta regresiva",nullptr,"Principal","Clásica","Resumen","Pixel","Lunar","Actividad","Tarot","Cumbre"};
 constexpr int faceCount=sizeof(faces)/sizeof(faces[0]);
 
 const char* days[]={"DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"};
@@ -136,7 +134,7 @@ void setup(){
  auto why=esp_sleep_get_wakeup_cause();
  const bool first=why!=ESP_SLEEP_WAKEUP_EXT1&&why!=ESP_SLEEP_WAKEUP_TIMER;
  if(first){
-  style08.reset();audit081=Audit081{};adjust06=0;load06(net06);
+  manager092::load();style08.reset();audit081=Audit081{};adjust06=0;load06(net06);
   daily.init();sensor05=Sensor05{};
   schedule04.init();tools04=Tools04{};
   ui=View{};dataOS.init();cfg=Config03{false,0,2,{0,1,8}};direct=true;
@@ -152,7 +150,7 @@ void setup(){
    if(storage.getBytesLength("daily05")==sizeof(loaded05)&&storage.getBytes("daily05",&loaded05,sizeof(loaded05))==sizeof(loaded05)&&loaded05.valid())daily=loaded05;
    Data saved={};
    if(storage.getBytesLength("state")==sizeof(saved)&&storage.getBytes("state",&saved,sizeof(saved))==sizeof(saved)&&saved.version==dataOS.version&&saved.active<3&&saved.face<faceCount){
-    dataOS=saved;
+    dataOS=saved;if(dataOS.face==5)dataOS.face=0;
     if(!saved.face&&storage.getBool("cumbre091",false))dataOS.face=13;
    }
    Schedule04 saved04{};
@@ -204,7 +202,8 @@ void setup(){
    if(digitalRead(BACK_BTN_PIN))k=HoldBack;
   }
   bool feedback=k==Accept&&ui.page!=Settings&&ui.page!=Tests&&ui.page!=KeysPage;
-  now04=elapsedClock04();input(k);if(feedback)buzz(cfg.vibe);
+  if(ui.page!=ChronoPage)now04=elapsedClock04();
+  input(k);if(feedback)buzz(cfg.vibe);
  }
  if(fs09::requested){
   bool prepare=fs09::report.status==fs09::Blank;

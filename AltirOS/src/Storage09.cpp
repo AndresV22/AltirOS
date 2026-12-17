@@ -74,3 +74,102 @@ void inspect(bool test){
  }
 }
 }
+
+#include "Manager092.h"
+#include "Plugin091.h"
+#include <Preferences.h>
+#include <stdlib.h>
+namespace manager092 {
+RTC_DATA_ATTR Catalog catalog;
+void load(){
+ catalog={};
+ Preferences n;
+ if(!n.begin("altir02",true))return;
+ Catalog c{};
+ if(n.getBytesLength("plugins92")==sizeof(c)&&n.getBytes("plugins92",&c,sizeof(c))==sizeof(c)&&c.active<=8){
+  bool ok=true;
+  for(auto &s:c.slots){
+   if(s.id[15]||s.size>8192||s.bank>1||s.invert>1)ok=false;
+   for(int j=0;j<16&&s.id[j];j++){
+    char x=s.id[j];if(!(x>='a'&&x<='z')&&!(x>='0'&&x<='9')&&x!='-')ok=false;
+   }
+  }
+  if(ok)catalog=c;
+ }
+ n.end();
+}
+static bool save(const Catalog &c){
+ Preferences n;
+ if(!n.begin("altir02",false))return false;
+ bool ok=n.putBytes("plugins92",&c,sizeof(c))==sizeof(c);
+ n.end();if(ok)catalog=c;return ok;
+}
+bool disable(){
+ if(!catalog.active)return true;
+ Catalog c=catalog;c.active=0;return save(c);
+}
+static bool openFS(){
+ auto part=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_SPIFFS,fs09::label);
+ return part&&part->address==0x310000&&part->size==0xe0000&&!part->encrypted&&fs09::mount();
+}
+struct Close {~Close(){esp_vfs_spiffs_unregister(fs09::label);}};
+static void path(char *p,int i,int bank){snprintf(p,32,"/altir/os92_%d%d.altiro",i,bank);}
+static bool matches(const char *name,const Slot &s,uint8_t *b){
+ FILE *f=fopen(name,"rb");if(!f)return false;
+ bool ok=fread(b,1,s.size,f)==s.size&&fgetc(f)==EOF&&!ferror(f);
+ fclose(f);
+ return ok&&plugin091::valid(b,s.size)&&!memcmp(b+16,s.id,16)&&!memcmp(b+11,s.version,3);
+}
+uint8_t *read(int i){
+ if(i<0||i>=8||!catalog.slots[i].size||!openFS())return nullptr;
+ Close guard;
+ auto &s=catalog.slots[i];char name[32];path(name,i,s.bank);
+ auto b=(uint8_t*)malloc(s.size);
+ if(b&&matches(name,s,b))return b;
+ free(b);return nullptr;
+}
+const char *command(uint8_t *b,size_t n){
+ const char *err="Error de almacenamiento. Revisa Sistema > Archivos.";
+ Catalog c=catalog;
+ if(n==2&&b[1]<'8'&&b[1]>='0'){
+  int i=b[1]-'0';auto &s=c.slots[i];
+  if(!s.size)return "Ranura vacía.";
+  if(*b=='A'){
+   auto p=read(i);if(!p)return err;free(p);c.active=i+1;
+  }else if(*b=='D')c.active=0;
+  else if(*b=='I')s.invert^=1;
+  else if(*b=='X'){
+   if(!openFS())return err;
+   Close guard;char name[32];path(name,i,s.bank);
+   if(c.active==i+1)c.active=0;
+   s={};if(!save(c))return err;
+   return remove(name)==0?"OK":"Retirado del catálogo. No se pudo borrar el archivo.";
+  }else return "Acción inválida.";
+  return save(c)?"OK":err;
+ }
+ if(!plugin091::valid(b,n))return "Paquete inválido o incompatible.";
+ int i=-1;
+ for(int j=0;j<8;j++){
+  if(!strcmp(c.slots[j].id,(char*)b+16)){i=j;break;}
+  if(i<0&&!c.slots[j].size)i=j;
+ }
+ if(i<0)return "Límite de ocho esferas.";
+ auto &s=c.slots[i];bool update=s.size;
+ if(update&&memcmp(s.version,b+11,3)>=0)return "La actualización requiere una versión superior.";
+ fs09::inspect(false);
+ if(fs09::report.status!=fs09::Verified)return "En el reloj abre Sistema > Archivos y verifica la memoria.";
+ if(fs09::report.budget<n+8192)return "Espacio insuficiente.";
+ if(!openFS())return err;
+ Close guard;
+ char old[32],name[32];path(old,i,s.bank);s.bank^=1;path(name,i,s.bank);
+ memcpy(s.id,b+16,16);memcpy(s.version,b+11,3);s.size=n;
+ FILE *f=fopen(name,"rb");
+ if(f){fclose(f);return "Destino ocupado. Se conservó el archivo.";}
+ if(errno!=ENOENT)return err;
+ f=fopen(name,"wb");if(!f)return err;
+ bool ok=fwrite(b,1,n,f)==n;
+ if(fclose(f)||!ok||!matches(name,s,b)||!save(c)){remove(name);return err;}
+ if(update)remove(old);
+ return "OK";
+}
+}

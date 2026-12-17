@@ -35,20 +35,33 @@ void launcher(){
  }
 }
 void facePreview(){
- uint8_t saved=dataOS.face;
+ int id=ui.pos,slot=id-faceCount;
+ if(!listed093(id)){ui.go(Faces,0);id=0;slot=-1;}
+ const char *name=slot<0?faces[id]:manager092::catalog.slots[slot].id;
+ bool current=id==currentFace093();
+ int total=0,position=0;
+ for(int i=0;i<faceCount+8;i++)if(listed093(i)){total++;if(i<=id)position++;}
  GFXcanvas1 thumb(200,200);
- if(!thumb.getBuffer()){title("Esferas");mid(faces[ui.pos],84);mid("OK elegir",158);return;}
- target03=&thumb;dataOS.face=ui.pos;
- const bool dark=dataOS.dark^(ui.pos==1)^bool(ui.pos<13&&(style08.look[ui.pos]&1));
+ if(!thumb.getBuffer()){title("Esferas");mid(name,84);mid("OK elegir",158);return;}
+ target03=&thumb;
+ const bool dark=dataOS.dark^(slot>=0?bool(manager092::catalog.slots[slot].invert):((id==1)^bool(id<13&&(style08.look[id]&1))));
  fg=dark?1:0;bg=dark?0:1;
- thumb.fillScreen(bg);thumb.setTextWrap(false);homeView(&thumb);
- dataOS.face=saved;target03=&epd;fg=dataOS.dark?1:0;bg=dataOS.dark?0:1;
+ thumb.fillScreen(bg);thumb.setTextWrap(false);
+ if(slot<0){
+  uint8_t saved=dataOS.face;dataOS.face=id;homeView(&thumb);dataOS.face=saved;
+ }else{
+  auto b=clockOK?manager092::read(slot):nullptr;
+  if(b)plugin091::render(b,manager092::catalog.slots[slot].size,plugin091::Preview);
+  else mid(clockOK?"Error al leer":"Revisar RTC",90);
+  free(b);
+ }
+ target03=&epd;fg=dataOS.dark?1:0;bg=dataOS.dark?0:1;
  for(int y=0;y<152;y++)for(int x=0;x<152;x++){
   epd.drawPixel(24+x,3+y,thumb.getPixel(x*200/152,y*200/152)?GxEPD_WHITE:GxEPD_BLACK);
  }
  epd.drawFastHLine(8,158,184,fg);
- mid(faces[ui.pos],164);
- mid(String(ui.pos+1)+"/"+String(faceCount)+(ui.pos==saved?"   Actual":"   OK elegir"),186,1);
+ mid(name,164);
+ mid(String(position)+"/"+String(total)+(slot>=0?"  EXT":"")+(current?"   Actual":"   OK elegir"),186,1);
 }
 String settingValue(int i){
  if(i==0)return cfg.h12?"12 h":"24 h";
@@ -80,7 +93,7 @@ void settingsView(){
 #include "AuditViews081.h"
 void diagnostics(){
  if(ui.pos){auditView081();return;}
- title("AltirOS 0.9.1");
+ title("AltirOS 0.9.3");
  const int id=accelId();
  label("RTC",9,39,1);label(chip.rtcType==PCF8563?"PCF8563":chip.rtcType==DS3231?"DS3231":"Sin RTC",9,51);
  label("Acelerómetro",9,77,1);label(id==0x13?String("BMA423"):id<0?String("Sin respuesta"):String("ID 0x")+String(id,HEX),9,89);

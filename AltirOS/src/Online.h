@@ -18,7 +18,7 @@ struct Forecast06 {
  int32_t offset;
  uint32_t updated;
  Day08 days[3];
- bool hasDays;
+ bool hasDays,range;int8_t low,high;
 };
 enum Result06:uint8_t {NoProfile,Ready06,Joined06,TimeOnly06,TimeFailed06,JoinFailed06,PortalFailed06,StorageFailed06,Busy06,ClockFailed06,CityUnknown071,CityOffline071,CitySave071};
 struct Online06 {

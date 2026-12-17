@@ -39,22 +39,23 @@ void activity05(bool face){
  if(face){
   label(String(days[stamp.Wday-1])+" "+two(stamp.Day)+" "+months[stamp.Month-1],7,8);
   String b=String(pct05)+"%";label(b,194-b.length()*12,8);
-  g.drawFastHLine(7,29,186,fg);
+  g.drawFastHLine(7,29,186,fg);g.fillRoundRect(5,78,190,37,5,fg);
   mid(two(shownHour())+":"+two(stamp.Minute),38,5);
   if(cfg.h12)label(suffix12(),178,48,1);
  }else title("Actividad");
  int n=daily.count(today05);
  if(!stepsOK||n<0){
+  if(face)g.fillRect(5,78,190,37,bg);
   mid(clockOK?"Sin lectura":"Revisar RTC",94);
   mid(clockOK?"BMA423":"Fecha y hora",125,1);
  }else{
   int y=face?82:39;
   int percent=int(uint64_t(n)*100/daily.goal);
   String steps=String(n),goal=String(int(daily.goal));
-  label(steps,9,y,n>99999?2:3);
-  label("PASOS",10,y+25,1);
-  label("META",165,y,1);
-  label(goal,191-12*goal.length(),y+12);
+  label(steps,9,y,n>99999?2:3,face);
+  label("PASOS",10,y+24,1,face);
+  label("META",165,y,1,face);
+  label(goal,191-12*goal.length(),y+12,2,face);
   chargeBar(y+37,percent>100?100:percent);
   String kcal=daily.weight?String(int(daily.kcal(n))):String("--");
   label(kcal,9,y+58);label("kcal",12+12*kcal.length(),y+64,1);

@@ -30,12 +30,12 @@ void chronoView04(){
  auto &t=tools04;bool run=t.chrono.running;
  title("Cronómetro");
  mid(run?"En marcha":t.chrono.total?"En pausa":"Listo",38,1);
- auto s=t.chrono.elapsed(now04)/1000;
- mid(duration04(s),62,s<360000?4:s<36000000?3:2);
+ auto s=t.chrono.elapsed(now04)/10;
+ mid(duration04(s/100)+":"+two(s%100),62,s<36000000?3:2);
  surface().drawFastHLine(9,106,182,fg);
  if(t.count){
   mid(String("Marca ")+String(int(t.lapIndex+1))+"/"+String(int(t.count))+"   1 = reciente",116,1);
-  mid(duration04(t.laps[t.lapIndex]),131);
+  auto lap=t.laps[t.lapIndex];mid(duration04(lap/100)+":"+two(lap%100),131);
  }else mid("Sin marcas",124);
  mid(run?"OK pausar":t.chrono.total?"OK reanudar":"OK iniciar",156);
  mid(run?"Arriba consultar   Abajo marcar":"Arriba marcas   Abajo reiniciar",184,1);

@@ -6,7 +6,7 @@ Cumbre es un paquete binario declarativo de 1.941 bytes. El núcleo interpreta i
 
 1. Desde la carpeta de la versión, ejecuta `python3 Plugins/cumbre.py`. El generador usa la biblioteca estándar y sustituye `Plugins/Cumbre.altiro` y `AltirOS/src/Cumbre091.h`. Haz una copia si quieres recuperar el diseño original.
 2. Abre `AltirOS.html` y selecciona Pruebas → Plugins de esfera. Carga el archivo generado para una vista previa temporal. «Probar Cumbre» restaura la versión incluida en el HTML. La tipografía del navegador es aproximada.
-3. Por ejemplo, en el generador cambia `draw(3,13,37,6)` por `draw(3,27,39,5)` para reducir la hora. Vuelve a generar y previsualizar el paquete antes de compilar. Arduino incorpora el encabezado al recompilar. El gestor web del reloj está previsto para la 0.9.2.
+3. Por ejemplo, en el generador cambia `draw(3,13,37,6)` por `draw(3,27,39,5)` para reducir la hora. Vuelve a generar y previsualizar el paquete antes de compilar. Arduino incorpora el encabezado al recompilar. Desde la 0.9.2 puedes instalar el archivo desde el teléfono siguiendo el [manual](../Manual.md). Incrementa la versión del paquete al actualizar un identificador existente.
 
 ## Manifiesto binario
 

@@ -1,8 +1,8 @@
 # AltirOS · Hoja de ruta y sistema de plugins
 
-**17 de diciembre de 2026 · Base 0.8.0 completa · Meta 1.0.0**
+**17 de diciembre de 2026 · Base 0.9.2 en pruebas · Meta 1.0.0**
 
-Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. Las funciones modulares descritas aquí están propuestas y pendientes de desarrollo. Las casillas permiten seguir el avance.
+Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. El gestor de la 0.9.2 admite esferas declarativas. Las demás familias de plugins siguen en planificación. Las casillas permiten seguir el avance.
 
 ## Objetivo
 
@@ -10,13 +10,15 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
 
 ## Hoja de ruta
 
-- [ ] **0.8.1 · Estabilización.** Corregir errores, auditar la flash y medir la RAM libre durante el portal, las consultas HTTPS y el dibujo. Registrar autonomía de referencia.
-- [ ] **0.9.0 · Arquitectura modular.** Separar el núcleo de los módulos y habilitar el sistema de archivos. Verificar espacio útil y recuperación antes de decidir si se cambian las particiones.
-- [ ] **0.9.1 · Plugins declarativos.** Definir el paquete `.altiro`, el manifiesto, las instrucciones gráficas, los eventos y la primera esfera de prueba.
-- [ ] **Antes de la 0.9.2 o como parte de ella · Diseño de esferas.** Refinar la composición, la tipografía, los márgenes y el contraste para que cada esfera tenga identidad propia y la hora se lea de un vistazo en tinta electrónica de 200 × 200 a 1 bit.
-  - [ ] Rediseñar Analógica, Compañero, Cuenta regresiva, Principal, Clásica, Resumen, Lunar y Actividad.
-  - [ ] Dar un retoque sutil a Minimal. Conservar su sencillez y afinar proporciones, alineación y espacios.
-  - Mantener sin cambios Pixel, Cumbre, Terminal, Pokémon y Tarot.
+[Historial por versión](CHANGELOG.md). La 0.9.2 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
+
+- [x] **0.8.1 · Estabilización.** Corregir errores, auditar la flash y medir la RAM libre durante el portal, las consultas HTTPS y el dibujo. Registrar autonomía de referencia.
+- [x] **0.9.0 · Arquitectura modular.** Separar el núcleo de los módulos y habilitar el sistema de archivos. Verificar espacio útil y recuperación antes de decidir si se cambian las particiones.
+- [x] **0.9.1 · Plugins declarativos.** Definir el paquete `.altiro`, el manifiesto, las instrucciones gráficas, los eventos y la primera esfera de prueba.
+- [x] **Antes de la 0.9.2 o como parte de ella · Diseño de esferas.** Refinar la composición, la tipografía, los márgenes y el contraste para que cada esfera tenga identidad propia y la hora se lea de un vistazo en tinta electrónica de 200 × 200 a 1 bit.
+  - [x] Rediseñar Analógica, Compañero, Cuenta regresiva, Principal, Clásica, Resumen, Lunar y Actividad.
+  - [x] Dar un retoque sutil a Minimal. Conservar su sencillez y afinar proporciones, alineación y espacios.
+  - Mantener sin cambios Pixel, Cumbre, Terminal y Tarot.
 - [ ] **0.9.2 · Gestor web, clima y cronómetro.** Instalar, configurar, actualizar, activar, desactivar y desinstalar paquetes desde el celular.
   - [ ] **Clima.** Mostrar en la pantalla principal la máxima y la mínima previstas para hoy en °C junto a la temperatura actual. Conservar el pronóstico de los tres días siguientes.
   - [ ] **Cronómetro.** Mostrar el tiempo en formato `HH:MM:SS:XX`, con dos cifras para las centésimas de segundo (00 a 99), al consultar, pausar o marcar una vuelta. Refrescar la pantalla solo al pulsar un botón. Verificar en el reloj la precisión real de la medición, incluso tras el sueño profundo.
@@ -73,7 +75,7 @@ La modularidad permite elegir qué instalar. El motor de plugins y los paquetes 
 
 | Familia | Ejemplos |
 |---|---|
-| Esferas | Terminal, analógica, Pokémon, Tarot |
+| Esferas | Terminal, analógica, Cumbre, Tarot |
 | Aplicaciones | Calendario, mascota virtual, astronomía |
 | Widgets | Batería, pasos, temperatura, fase lunar |
 | Paquetes gráficos | Iconos, fuentes, ilustraciones, razas de mascotas |
@@ -99,7 +101,7 @@ Son aproximaciones en KB, no límites ni mediciones de paquetes terminados. Depe
 |---|---:|
 | Terminal | 2–5 |
 | Analógica | 3–8 |
-| Pokémon | 5–15 |
+| Cumbre | 1,94 |
 | Tarot | 65–85 |
 | Mascota virtual | 15–35 |
 | Astronomía | 15–30 |
@@ -115,10 +117,10 @@ Como referencia real, los 22 mapas de bits actuales de Tarot ocupan 63.536 bytes
 
 1. Descargar el archivo `.altiro` en el teléfono antes de conectarse a la red temporal del reloj.
 2. Abrir **Ajustes → WiFi → Configurar**, pulsar Arriba y escanear el QR. También se podrá usar la clave temporal.
-3. Abrir **http://192.168.4.1/** y entrar en la futura sección **Plugins**.
-4. Pulsar **Instalar plugin** y seleccionar el archivo. Revisar versión, tamaño, permisos, compatibilidad y espacio restante.
+3. Abrir **http://192.168.4.1/** y entrar en **Gestionar plugins de esfera**.
+4. Seleccionar el archivo y pulsar **Revisar paquete**. Revisar versión, tamaño, permisos, compatibilidad y espacio restante.
 5. Validar el paquete antes de activarlo. Si una actualización falla, conservar la última versión funcional.
-6. Elegir su posición o configurarlo y cerrar la red para volver al modo de bajo consumo.
+6. Activar o invertir el tono y cerrar la red para volver al modo de bajo consumo.
 
 El gestor mostrará almacenamiento ocupado y disponible, nombre, versión, tamaño y estado de cada plugin. Permitirá actualizar, configurar, activar, desactivar, desinstalar, reordenar, exportar la configuración y restaurar valores iniciales. Desactivar conserva el archivo. Desinstalar libera espacio y debe aclarar qué sucede con los datos guardados.
 

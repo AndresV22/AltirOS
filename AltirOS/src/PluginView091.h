@@ -1,6 +1,7 @@
 #pragma once
 #include "Plugin091.h"
 #include "Cumbre091.h"
+#include "LCD093.h"
 namespace plugin091 {
 static Event event=Open;
 bool render(const uint8_t *p,size_t size,Event reason){
@@ -18,6 +19,7 @@ bool render(const uint8_t *p,size_t size,Event reason){
   switch(q[0]){
    case Rect:surface().fillRect(x,y,a,b,color);continue;
    case Text:{char t[34];memcpy(t,data,b);t[b]=0;s=String(t);break;}
+   case LCDTime:lcd093(x,y,shownHour(),stamp.Minute,color);continue;
    case Time:s=two(shownHour())+":"+two(stamp.Minute);break;
    case Date:s=String(days[stamp.Wday-1])+" "+two(stamp.Day)+"/"+two(stamp.Month);break;
    case Battery:s=String(batteryPercent())+"%";break;

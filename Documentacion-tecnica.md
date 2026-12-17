@@ -1,4 +1,4 @@
-# AltirOS 0.9.1 · Documentación técnica
+# AltirOS 0.9.2 · Documentación técnica
 
 ## Plataforma y compilación
 
@@ -10,45 +10,49 @@ Con las dependencias GxEPD2, Adafruit GFX, Time, DS3232RTC y Rtc_Pcf8563 instala
 arduino-cli compile --fqbn esp32:esp32:watchy:Revision=v20,PartitionScheme=huge_app,UploadSpeed=115200 AltirOS
 ```
 
-La compilación final ocupa 1.489.742 de 3.145.728 bytes de aplicación y 58.056 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
+La compilación final ocupa 1.493.678 de 3.145.728 bytes de aplicación y 58.056 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
 
-## Auditoría 0.9.1
+## Auditoría 0.9.2
 
-| Medida | 0.9.0 | 0.9.1 |
+| Medida | 0.9.1 | 0.9.2 |
 |---|---:|---:|
-| Programa según Arduino CLI | 1.484.562 B | 1.489.742 B |
+| Programa según Arduino CLI | 1.489.742 B | 1.493.678 B |
 | RAM global estática | 58.056 B | 58.056 B |
-| Margen de aplicación según compilador | 1.661.166 B | 1.655.986 B |
+| Margen de aplicación según compilador | 1.655.986 B | 1.652.050 B |
 
-El archivo de aplicación .bin ocupa 1.490.688 B con su empaquetado. El reloj usa ESP.getSketchSize() y redondea los KiB. Se mantiene la tabla de particiones. Huge APP asigna 3.072 KiB de aplicación, 896 KiB SPIFFS, 20 KiB NVS, 8 KiB de datos OTA y 64 KiB de volcado. El resto corresponde a los 36 KiB iniciales reservados.
+El archivo de aplicación .bin ocupa 1.494.816 B con su empaquetado. El reloj usa ESP.getSketchSize() y redondea los KiB. Se mantiene la tabla de particiones. Huge APP asigna 3.072 KiB de aplicación, 896 KiB SPIFFS, 20 KiB NVS, 8 KiB de datos OTA y 64 KiB de volcado. El resto corresponde a los 36 KiB iniciales reservados.
 
-El incremento total frente a la 0.9.0 es de 5.180 bytes, incluidos los 1.941 bytes de Cumbre. La RAM global indicada por el compilador permanece igual. Falta medir el consumo dinámico y la autonomía en el reloj.
+El incremento neto es de 3.936 bytes. Quedan pendientes los picos de RAM, tiempos de acceso a SPIFFS, autonomía y precisión de las marcas tras el sueño profundo en hardware.
 
-## Motor de esferas declarativas
+## Gestor de esferas
 
-Plugin091.h valida el manifiesto, los permisos, las instrucciones y los recursos antes de dibujar. PluginView091.h interpreta el paquete directamente desde la flash del programa. Cumbre091.h contiene los mismos bytes que [Cumbre.altiro](Plugins/Cumbre.altiro). Se evitan montajes de SPIFFS, conexiones y despertares adicionales. El plugin conserva la política de refresco del núcleo. Consulta el [formato](Plugins/Formato.md).
+Portal092.h sirve GET /plugins y GET /catalogo. POST /plugins recibe archivos binarios de hasta 8192 bytes o una orden de dos bytes (A activar, D desactivar, I invertir, X retirar y un índice ASCII de 0 a 7). El origen admitido es http://192.168.4.1. El portal funciona en la red temporal del reloj.
 
-La esfera 13 se guarda con el indicador cumbre091 en NVS y la esfera de respaldo 0 en state. Se mantiene el tamaño de las preferencias y de las mascotas. El firmware acepta 14 esferas y conserva 13 estilos personalizables.
+Manager092.h y Storage09.cpp mantienen ocho entradas en plugins92 de NVS. Cada una contiene identificador, versión, tamaño, tono y banco. Una actualización requiere una versión superior. Se escribe el banco alternativo, se relee y valida antes de cambiar el catálogo. La versión anterior se retira después. Una interrupción puede dejar un archivo huérfano que bloquee la siguiente escritura. No se sobrescriben destinos ocupados. La recuperación ante cortes reales queda para la fase 0.9.5.
 
-Se probaron los 1.941 recortes posibles y la alteración de un bit en cada byte. También se recalculó el CRC de casos inválidos para comprobar permisos, versiones, coordenadas y recursos. La comparación de 520 imágenes de inicio con la versión anterior resultó idéntica. En el selector cambia el contador de 13 a 14.
+Plugin091.h comprueba la estructura y el CRC. PluginView091.h dibuja los datos. La esfera integrada Cumbre se lee desde el programa. La externa se lee en cada dibujo de inicio, con una reserva temporal del tamaño del archivo y sin nuevos despertares. Si falla, se muestra la esfera integrada. El identificador interno 5 queda reservado. La migración lo convierte en Minimal y conserva la numeración de las otras 13 esferas.
+
+El cronómetro calcula centésimas con división entera del tiempo transcurrido en milisegundos. Para reducir el efecto de la duración de la pulsación se usa la muestra previa a la espera de liberación del botón. No hay refrescos cada 10 ms.
+
+Las pruebas locales del gestor utilizaron archivos temporales y sustitutos de SPIFFS y NVS. Se ejercitaron instalación, cambio de tono, activación, recarga, actualización, rechazo de archivos alterados, espacio insuficiente, fallo de guardado, desactivación y borrado. La comunicación desde el teléfono y el consumo real requieren pruebas físicas.
 
 Audit081.h usa el monitor local del heap de ESP-IDF para memoria interna de 8 bits. Conserva en memoria RTC el menor valor por operación desde el arranque. El portal incluye inicio, manejo de peticiones, QR y cierre. HTTPS comprende la petición y su limpieza, sin el análisis JSON posterior. El dibujo incluye paint fuera del portal. Los mínimos no se suman. El registro audit081 ocupa 40 B de memoria RTC.
 
-La vista previa con franja reutiliza el lienzo de 200 × 200 a un bit. El recorrido ascendente evita sobrescribir filas aún pendientes de lectura. Se elimina una reserva temporal de 5.000 B. Se compararon 520 salidas de vista previa del banco de pruebas local con la 0.9.0, píxel a píxel, sin diferencias. Son 13 esferas, 20 combinaciones de personalización y 2 temas.
+La vista previa con franja reutiliza el lienzo de 200 × 200 a un bit. El recorrido ascendente evita sobrescribir filas aún pendientes de lectura. Se elimina una reserva temporal de 5.000 B. En la 0.9.1 se compararon 520 salidas de vista previa del banco de pruebas local con la 0.9.0, píxel a píxel, sin diferencias. Son 13 esferas, 20 combinaciones de personalización y 2 temas.
 
 En el portal se limita la lectura del RTC a una por segundo. Una alarma pendiente permite seguir usando el QR y se presenta al cerrar la red. El temporizador se revisa cada 250 ms durante el portal. La prueba de descarga toma las muestras que ya se realizan al despertar y guarda el resultado final en run081. No introduce despertares periódicos ni escrituras adicionales por muestra.
 
 La referencia física de autonomía y los mínimos de RAM están pendientes de medición. Sigue el protocolo del [manual](Manual.md). La captura usa valores de prueba. No se ha instalado la versión en el dispositivo.
 
-## Arquitectura y almacenamiento 0.9.1
+## Arquitectura y almacenamiento 0.9.2
 
 Modules09.h mantiene 17 identificadores estables para los módulos integrados, incluidos los que se abren desde Ajustes. Builtin09.h conecta apertura, entrada y dibujo. El núcleo conserva suspensión, avisos, atajos y escritura de preferencias. Las subpantallas compartidas mantienen su navegación interna. El registro es estático y los recursos permanecen en el firmware.
 
-Storage09.cpp monta SPIFFS únicamente al consultar Archivos y lo desmonta al terminar. Solo admite la partición spiffs sin cifrar en 0x310000 de 0xE0000 bytes. Si falla el montaje, comprueba la región completa en bloques de 1024 bytes antes de permitir la preparación manual. Un solo byte distinto de 0xFF o un error de lectura impiden formatear. No se programa trabajo periódico adicional.
+Storage09.cpp monta SPIFFS al consultar Archivos, gestionar paquetes o dibujar una esfera externa y lo desmonta al terminar. Solo admite la partición spiffs sin cifrar en 0x310000 de 0xE0000 bytes. Si falla el montaje, comprueba la región completa en bloques de 1024 bytes antes de permitir la preparación manual. Un solo byte distinto de 0xFF o un error de lectura impiden formatear. No se programa trabajo periódico adicional.
 
 Con OK se escribe altir09.tmp, se cierra y relee, se renombra a altir09.id y se verifica tras volver a montar. Una marca temporal completa puede recuperarse con OK. Un registro parcial o incompatible queda protegido. Esta prueba comprueba una marca pequeña y no garantiza la recuperación ante cualquier corte. El margen estimado es max(0, total × 3/4 − usado). Los 896 KiB asignados incluyen el coste interno de SPIFFS.
 
-El banco local simuló el controlador de particiones y usó archivos temporales para probar lectura, espacio insuficiente, fallo de montaje, disposición incorrecta, marca pendiente y conflicto. El reloj informó de 1 KiB ocupado de 816 KiB tras inicializar en la 0.9.0. Se mantiene Huge APP. La medición no incluye una prueba de apagado durante una escritura.
+El banco local simuló el controlador de particiones y usó archivos temporales para probar lectura, espacio insuficiente, fallo de montaje, disposición incorrecta, marca pendiente y conflicto. El reloj informó de 1 KiB ocupado de 816 KiB tras inicializar en la 0.9.1. Se mantiene Huge APP. La medición no incluye una prueba de apagado durante una escritura.
 
 ## Módulos y flujo de ejecución
 
@@ -69,7 +73,7 @@ La esfera se actualiza por minuto o pulsación. Las demás pantallas vuelven al 
 
 El espacio de preferencias altir02 mantiene state, prefs03, daily05, schedule04 y profile06. Para actualizar conserva el esquema de particiones y desactiva el borrado de flash. La tabla menu08 conserva los identificadores anteriores y cambia su orden visual a 0, 9, 10, 11, 12, 4, 13, 14, 1, 5, 6, 16, 2. Los índices 3, 7, 8 y 15 siguen siendo accesibles desde Ajustes y por atajo. La máscara de visibilidad conserva sus posiciones.
 
-Forecast06 incorpora tres registros Day08 y una marca de disponibilidad. La comprobación de tamaño descarta la caché weather06 antigua. Sincroniza de nuevo después de actualizar o volver a 0.7.2. La actualización reinicia contadores en curso. Las preferencias de red siguen almacenadas en el dispositivo. Evita compartir volcados de flash.
+Forecast06 incorpora tres registros Day08 y una marca de disponibilidad. La caché weather92 incorpora la máxima y mínima del índice diario 0. Los índices 1 a 3 conservan el pronóstico. Sincroniza de nuevo después de actualizar o volver a una versión anterior. La actualización reinicia contadores en curso. Las preferencias de red siguen almacenadas en el dispositivo. Evita compartir volcados de flash.
 
 ## Tarot y personalización
 

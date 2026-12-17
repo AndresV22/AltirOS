@@ -4,7 +4,7 @@
 #include <string.h>
 namespace plugin091 {
 enum Event:uint8_t {Open=1,Minute=2,Button=4,Preview=8};
-enum Op:uint8_t {Rect=1,Text,Time,Date,Battery,Steps,Bitmap,Period,Goal,Progress};
+enum Op:uint8_t {Rect=1,Text,Time,Date,Battery,Steps,Bitmap,Period,Goal,Progress,LCDTime};
 enum Permission:uint8_t {ClockData=1,PowerData=2,ActivityData=4};
 inline uint32_t crc(const uint8_t *p,size_t len){
  uint32_t v=0xffffffffu;
@@ -17,7 +17,7 @@ inline uint32_t crc(const uint8_t *p,size_t len){
 inline unsigned offset(const uint8_t *q){return q[6]+256u*q[7];}
 inline bool valid(const uint8_t *p,size_t n){
  if(!p||n<44||n>8192||memcmp(p,"ALTR\1\1",6)||p[6]>7||p[7]!=15||
-    p[8]||p[9]>9||(p[9]==9&&p[10]>1)||!(p[11]|p[12]|p[13])||
+    p[8]||p[9]>9||(p[9]==9&&p[10]>3)||!(p[11]|p[12]|p[13])||
     !p[14]||p[14]>48||p[15]||!p[16]||p[31])return false;
  for(int i=16;i<32;i++){
   uint8_t c=p[i];
@@ -36,6 +36,7 @@ inline bool valid(const uint8_t *p,size_t n){
   switch(op){
    case Rect:break;
    case Text:if(!b||b>33)return false;chars=len=b;break;
+   case LCDTime:if(a!=174||b!=49)return false;perm=ClockData;events|=q[1]&15;break;
    case Time:chars=5;perm=ClockData;events|=q[1]&15;break;
    case Date:chars=9;perm=ClockData;break;
    case Battery:chars=4;perm=PowerData;break;

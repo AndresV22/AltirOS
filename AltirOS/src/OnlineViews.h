@@ -104,8 +104,10 @@ void weatherView06(){
  mid(String(int(f.temp))+" C",35,4);
  mid(sky06(f.code),74);
  if(!ui.pos){
-  label("Sensación",9,100,1);label(String(int(f.feels))+" C",9,114);
-  label("Humedad",119,100,1);label(String(int(f.humidity))+"%",119,114);
+  bool today=clockOK&&makeTime(stamp)/86400==f.updated/86400;
+  mid(!today?"Actualizar para ver hoy":f.range?String("Máx ")+String(int(f.high))+" C    Mín "+String(int(f.low))+" C":String("Sin extremos de hoy"),96,1);
+  label("Sensación",9,110,1);label(String(int(f.feels))+" C",9,121);
+  label("Humedad",119,110,1);label(String(int(f.humidity))+"%",119,121);
  }else{
   mid(String("Viento ")+String(int(f.wind))+" km/h",102);
   mid("Abajo: pronóstico 3 días",126,1);

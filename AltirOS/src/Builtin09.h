@@ -3,8 +3,13 @@
 // rendering transactions and storage of shared settings.
 void keyFaces(Key k,int step){
  if(k==Back){goBack();return;}
- if(step)ui.pos=cycle(ui.pos,step,faceCount);
- else{dataOS.face=ui.pos;dirty=true;ui.go(Home);}
+ if(step){do{ui.pos=cycle(ui.pos,step,faceCount+8);}while(!listed093(ui.pos));}
+ else if(ui.pos>=faceCount){
+  uint8_t request[]={'A',uint8_t('0'+ui.pos-faceCount)};
+  if(strcmp(manager092::command(request,2),"OK")){failed=true;return;}
+  ui.go(Home);
+ }
+ else{if(!manager092::disable()){failed=true;return;}dataOS.face=ui.pos;dirty=true;ui.go(Home);}
 }
 
 void drawFaces(){facePreview();}
@@ -151,7 +156,7 @@ void keyTarotPage(Key k,int step){
  else if(step){if(ui.field)ui.field=1+cycle(ui.field-1,step,3);else ui.pos=cycle(ui.pos,step,22);}
  else if(!ui.field)ui.field=1;
  else if(ui.field==3)ui.field=0;
- else{style08.card=ui.field==1?ui.pos:22;dataOS.face=12;styleChanged=true;dirty=true;ui.go(Home);}
+ else{if(!manager092::disable()){failed=true;return;}style08.card=ui.field==1?ui.pos:22;dataOS.face=12;styleChanged=true;dirty=true;ui.go(Home);}
 }
 
 void drawTarotPage(){tarotPage();}

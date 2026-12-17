@@ -52,10 +52,15 @@ void moonDisc07(double t,int cy){
 }
 void lunarView(String time,String day){
  double t=(double(makeTime(stamp))-zone07())/86400-10957.5;
+ for(int i=0;i<34;i++){
+  int x=7+i*71%187,y=5+i*37%83;
+  if(abs(x-100)>49){surface().drawPixel(x,y,fg);if(i%4==0){
+   surface().fillRect(x,y-2,1,5,fg);surface().drawFastHLine(x-2,y,5,fg);}}
+ }
  moonDisc07(t,47);
  String phase=phaseName07(t);double v=light07(t);
  mid(phase+" "+String(int(round(50*(1-v))))+"%",98);
- mid(time,124,4);mid(day,175);
+ mid(time,124,4);surface().fillRect(0,169,200,31,fg);mid(day,177,2,true);
 }
 #include "Pixel.h"
 void extraView(String time,String dateText){
@@ -63,18 +68,21 @@ void extraView(String time,String dateText){
  switch(dataOS.face){
  case 6:{
   int bat=batteryPercent();
-  mid(dateText,11);surface().drawFastHLine(10,36,180,fg);
+  surface().fillRoundRect(7,5,186,29,5,fg);mid(dateText,12,2,true);
   digital(51,36,64,7);surface().drawFastHLine(10,131,180,fg);
-  label("Batería",10,145);String b=String(bat)+"%";label(b,190-12*b.length(),145);chargeBar(173,bat);break;}
+  label("Batería",10,145);String b=String(bat)+"%";label(b,190-12*b.length(),145);for(int i=0;i<20;i++){surface().drawRect(10+9*i,171,7,15,fg);if(i*5<bat)surface().fillRect(10+9*i,171,7,15,fg);}break;}
  case 7:
   surface().drawRoundRect(4,6,192,188,12,fg);surface().drawRoundRect(8,10,184,180,9,fg);
   surface().fillRect(15,19,170,30,fg);mid(day,27,2,true);digital(66,32,59,7);
+  for(int i=0;i<7;i++)surface().fillRect(21+23*i,173,19,i==(stamp.Wday-1)?6:1,fg);
   mid(String(tmYearToCalendar(stamp.Year))+"  /  "+String(batteryPercent())+"%",150);break;
  case 8:{
   int bat=batteryPercent();
-  mid(day,9);mid(time,39,5);surface().drawFastHLine(10,88,180,fg);
+  surface().fillRect(0,0,200,29,fg);mid(day,7,2,true);mid(time,36,5);
+  int count=daily.count(today05);mid(count<0?String("PASOS  --"):String("PASOS  ")+String(count),79,1);
+  surface().drawFastHLine(10,93,180,fg);
   mid("Batería "+String(bat)+"%",101);chargeBar(124,bat);
-  int n=septemberDays();mid(n?"18 SEP EN":"HOY",150,1);mid(n?String(n)+(n==1?" día":" días"):"18 SEP",168);break;}
+  surface().drawRoundRect(8,142,184,51,6,fg);int n=septemberDays();mid(n?"18 SEP EN":"HOY",150,1);mid(n?String(n)+(n==1?" día":" días"):"18 SEP",168);break;}
  case 9:pixelView(day);break;
  case 10:lunarView(time,day);break;
  }

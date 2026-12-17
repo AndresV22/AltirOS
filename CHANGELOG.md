@@ -1,0 +1,87 @@
+# Historial de AltirOS
+
+Las entradas anteriores al primer commit se reconstruyeron a partir de los paquetes locales y las notas de desarrollo. Los planes futuros están en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
+
+## 0.9.2 · Gestor de esferas externas
+
+- Panel local para instalar hasta ocho paquetes `.altiro`, actualizarlos, invertir el tono, activar uno, desactivarlo y eliminarlo. Comprobación de versión, permisos, integridad y espacio. Escritura y lectura en una ubicación alternativa antes de cambiar el catálogo.
+- Clima incorpora la máxima y la mínima del día. Tras actualizar, sincroniza por WiFi para renovar la caché. Se mantiene el pronóstico de tres días.
+- Cronómetro y marcas con centésimas en formato `HH:MM:SS:XX`. La pantalla se actualiza al pulsar botones.
+- Ajustes visuales en Analógica, Compañero, Cuenta regresiva, Principal, Clásica, Resumen, Lunar y Actividad. Retoque de Minimal. Se mantienen Pixel, Terminal, Tarot y Cumbre.
+- Retirada la esfera de Pikachu y su imagen del firmware y el simulador. Si estaba seleccionada se abre Minimal. Se mantienen los demás identificadores.
+- Guía ilustrada de instalación, licencia MIT para el código propio y pauta de mantenimiento del historial.
+- Compilación y pruebas locales completadas. Pendientes la prueba desde un teléfono real, la precisión del cronómetro y la autonomía en el reloj.
+
+## 0.9.1 · Primer plugin
+
+Formato binario declarativo `.altiro`, manifiesto, permisos, eventos, diez operaciones de dibujo y verificación CRC-32. Se incorpora Cumbre con un paisaje monocromático, su generador en Python y la vista previa de archivos en el navegador.
+
+## 0.9.0 · Arquitectura modular
+
+Registro de 17 módulos internos. Sistema → Archivos permite consultar el espacio de SPIFFS y comprobar la escritura, lectura y recuperación de una marca temporal. Se conserva la distribución Huge APP.
+
+## 0.8.1 · Diagnóstico y autonomía
+
+Medición de memoria durante el dibujo, WiFi y HTTPS. Prueba manual de descarga, detección de posibles recargas y reutilización del lienzo de vista previa.
+
+## 0.8.0 · Tarot y personalización
+
+- Galería de 22 arcanos, carta fija o diaria y esfera de Tarot. La edición completa refinó las ilustraciones.
+- Personalización de esferas, franjas de información, orden del menú y atajos desde el teléfono.
+- Reorganización de Ajustes, revisión de iconos y bandera chilena en 18 SEP. Pronóstico de tres días, repetición del temporizador y documentación de uso.
+
+## 0.7.2 · Acceso por QR
+
+Código QR para entrar a la red temporal desde el teléfono sin transcribir la contraseña.
+
+## 0.7.1 · Ciudad configurable
+
+Selección de ciudad desde el portal, búsqueda de coordenadas y uso de la ubicación en Clima y Astro.
+
+## 0.7.0 · Astronomía
+
+Fases lunares, salida y puesta del Sol y de la Luna y crepúsculos con cálculos locales.
+
+## 0.6.2 · Sincronización
+
+Pantallas de progreso y resultado, consulta de la hora con segundos y contraseña temporal aleatoria.
+
+## 0.6.1 · Conexión desde el teléfono
+
+Ajustes de acceso y respuesta del portal. La pantalla de WiFi permanece disponible durante la configuración.
+
+## 0.6.0 · WiFi y clima
+
+Red temporal del reloj, formulario web de configuración, sincronización de hora por Internet y condiciones meteorológicas de Open-Meteo.
+
+## 0.5.0 · Actividad
+
+Lectura del BMA423, pasos, historial, meta diaria y estimaciones de distancia y calorías. Esfera de actividad y seguimiento de batería.
+
+## 0.4.1 · Aviso del temporizador
+
+Tres pares de vibraciones breves separados por medio segundo. Una pulsación cancela el resto del aviso.
+
+## 0.4.0 · Herramientas de tiempo
+
+Calendario mensual, alarmas y repeticiones, cronómetro con marcas, temporizador editable y señal horaria configurable.
+
+## 0.3.1 · Legibilidad
+
+Mejoras de Pixel con paisaje diurno y nocturno, soporte de la ñ y las tildes, corrección de la posición de los botones en Pruebas y refresco completo predeterminado de 30 minutos.
+
+## 0.3.0 · Ajustes y diagnóstico
+
+Accesos directos, opciones de pantalla, vibración, batería, pruebas físicas y datos del sistema.
+
+## 0.2.1 · Esferas
+
+Recuperación de diseños del simulador, ajuste de la tipografía de Terminal y manecillas analógicas por encima de las subesferas.
+
+## 0.2 · Primer firmware
+
+Adaptación al Watchy v2.0, navegación con cuatro botones, esferas, mascotas y edición del nombre en el reloj.
+
+## 0.1 · Prototipo
+
+Simulador local de tinta electrónica, personalización, avance del tiempo, fases lunares, temporizador y tres razas de mascotas con cuidados y evolución. Actualización de la hora por minuto y retorno a la esfera tras dos minutos de inactividad.

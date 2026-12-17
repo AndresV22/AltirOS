@@ -36,7 +36,7 @@ void load06(Online06 &net){
  Preferences n;
  if(n.begin("altir02",true)){
   Forecast06 f{};
-  if(net.place.valid()&&n.getBytesLength("weather06")==sizeof(f)&&n.getBytes("weather06",&f,sizeof(f))==sizeof(f)&&f.humidity<=100&&f.code<=99)net.weather=f;
+  if(net.place.valid()&&n.getBytesLength("weather92")==sizeof(f)&&n.getBytes("weather92",&f,sizeof(f))==sizeof(f)&&f.humidity<=100&&f.code<=99)net.weather=f;
   n.end();
  }
 }
@@ -51,7 +51,7 @@ form{padding:18px;background:white;border-radius:16px}label{font-weight:600;disp
 input,button{margin-top:5px;padding:11px;font:inherit;border:1px solid #bdcfc7;border-radius:8px;width:100%}
 button{background:#116451;color:white;font-weight:bold}small,p{line-height:1.45}small{color:#4e645c}
 </style><h2>AltirOS · Conexión</h2>
-<p><a href="/estilo">Personalizar esferas, Tarot, atajos y menú →</a></p><form method="post" action="http://192.168.4.1/guardar" autocomplete="off">
+<p><a href="/plugins">Gestionar plugins de esfera →</a></p><p><a href="/estilo">Personalizar esferas, Tarot, atajos y menú →</a></p><form method="post" action="http://192.168.4.1/guardar" autocomplete="off">
 <label>Ciudad de Chile<input name="city" list="cities" maxlength="16" placeholder="Escribe tu ciudad" required></label>
 <datalist id="cities"><option value="Antofagasta"></option><option value="Arica"></option><option value="Castro"></option><option value="Chillán"></option><option value="Concepción"></option><option value="Copiapó"></option><option value="Coquimbo"></option><option value="Coyhaique"></option><option value="Curarrehue"></option><option value="Iquique"></option><option value="La Serena"></option><option value="Lican Ray"></option><option value="Loncoche"></option><option value="Osorno"></option><option value="Panguipulli"></option><option value="Puerto Montt"></option><option value="Pucón"></option><option value="Punta Arenas"></option><option value="Rancagua"></option><option value="Santiago"></option><option value="Talca"></option><option value="Temuco"></option><option value="Valdivia"></option><option value="Valparaíso"></option><option value="Villarrica"></option><option value="Viña del Mar"></option></datalist>
 <small>Escribe el nombre completo o elige una sugerencia. Las demás ciudades de Chile se buscan al sincronizar. Máximo 16 bytes.</small>
@@ -184,11 +184,14 @@ static esp_err_t reply06(httpd_req_t *r,const char *status,const char *type,cons
  return result;
 }
 static const char plain06[]="text/plain; charset=utf-8";
+#include "Portal092.h"
 static esp_err_t get06(httpd_req_t *r){
  if(!strcmp(r->uri,"/favicon.ico"))return reply06(r,"204 No Content",plain06,"");
  char host[80]={};
  httpd_req_get_hdr_value_str(r,"Host",host,sizeof(host));
  bool local=!strcmp(host,"192.168.4.1")||!strcmp(host,"192.168.4.1:80");
+ if(local&&!strcmp(r->uri,"/plugins"))return reply06(r,"200 OK","text/html; charset=utf-8",page092);
+ if(local&&!strcmp(r->uri,"/catalogo"))return catalog092(r);
  if(local&&!strcmp(r->uri,"/estilo"))return reply06(r,"200 OK","text/html; charset=utf-8",studioHtml);
  if(local&&!strcmp(r->uri,"/datos")){
   char token[32]={};
@@ -229,7 +232,7 @@ static esp_err_t post06(httpd_req_t *r){
  bool ok=false;
  if(prefs.begin("altir02",false)){
   ok=prefs.putBytes("profile06",&p,sizeof(p))==sizeof(p);
-  if(ok&&prefs.isKey("weather06"))prefs.remove("weather06");
+  if(ok&&prefs.isKey("weather92"))prefs.remove("weather92");
   prefs.end();
  }
  if(!ok)return reply06(r,"500 Internal Server Error",plain06,"No se pudo guardar. Vuelve e intenta otra vez.");
@@ -264,10 +267,11 @@ bool startPortal06(char *pass){
  cfg.uri_match_fn=httpd_uri_match_wildcard;
  cfg.max_req_hdr_len=4096;cfg.stack_size=8192;cfg.max_open_sockets=5;cfg.lru_purge_enable=true;
  cfg.recv_wait_timeout=2;cfg.send_wait_timeout=2;
- httpd_uri_t get={},post={};
+ httpd_uri_t get={},post={},upload={};upload.uri="/plugins";upload.method=HTTP_POST;upload.handler=upload092;
  get.uri="/*";get.method=HTTP_GET;get.handler=get06;
  post.uri="/guardar";post.method=HTTP_POST;post.handler=post06;
  if(httpd_start(&portal06,&cfg)!=ESP_OK||
+    httpd_register_uri_handler(portal06,&upload)!=ESP_OK||
     httpd_register_uri_handler(portal06,&post)!=ESP_OK||
     httpd_register_uri_handler(portal06,&get)!=ESP_OK){
   if(portal06){httpd_stop(portal06);portal06=nullptr;}
@@ -307,6 +311,9 @@ static bool parse06(const char *data,Forecast06 &f){
    if(!cJSON_IsArray(arr)||!cJSON_IsNumber(a)||!isfinite(a->valuedouble)||a->valuedouble<low||a->valuedouble>high)return false;
    value=lround(a->valuedouble);return true;
   };
+  int low,high;
+  f.range=item("temperature_2m_min",0,-100,70,low)&&item("temperature_2m_max",0,-100,70,high)&&low<=high;
+  if(f.range){f.low=low;f.high=high;}
   f.hasDays=true;
   for(int i=1;i<=3;i++){
    int lo,hi,rain,w;
@@ -403,7 +410,7 @@ uint32_t sync06(Online06 &net){
   net.weather.offset=offset;
   Preferences cached;
   if(cached.begin("altir02",false)){
-   cached.putBytes("weather06",&net.weather,sizeof(net.weather));
+   cached.putBytes("weather92",&net.weather,sizeof(net.weather));
    cached.end();
   }
  }
@@ -411,7 +418,7 @@ uint32_t sync06(Online06 &net){
   f.updated=local;net.weather=f;
   Preferences n;
   if(n.begin("altir02",false)){
-   if(n.putBytes("weather06",&f,sizeof(f))!=sizeof(f))net.result=StorageFailed06;
+   if(n.putBytes("weather92",&f,sizeof(f))!=sizeof(f))net.result=StorageFailed06;
    n.end();
   }else net.result=StorageFailed06;
  }

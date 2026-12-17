@@ -1,16 +1,27 @@
-# AltirOS 0.9.1 · Manual de usuario
+# AltirOS 0.9.2 · Manual de usuario
 
 Pulsa el botón inferior izquierdo para abrir el menú. Los dos de la derecha mueven la selección. Confirma con el inferior izquierdo y retrocede con el superior izquierdo. Mantén OK para abrir Ajustes desde la esfera.
 
 Si acabas de actualizar, abre Clima y pulsa OK para renovar los datos. La instalación se explica en [LEEME](AltirOS/LEEME.md).
 
+## Instalar y gestionar esferas desde el celular
+
+1. Guarda [Cumbre.altiro](Plugins/Cumbre.altiro) en el teléfono. Es una copia de prueba de la esfera integrada. Puedes eliminar la copia externa sin perder la original.
+2. En el reloj abre **Ajustes → Sistema** y pulsa Arriba. Si aparece «Sin inicializar» o «Disponible», pulsa OK y espera a que aparezca «Verificado». Si indica «Protegido», detente y consulta el apartado Archivos.
+3. Abre **Ajustes → WiFi → Configurar**. Arriba muestra el QR. Conecta el teléfono a la red temporal y conserva la conexión aunque el teléfono avise que no hay Internet.
+4. En el navegador abre [Gestionar plugins de esfera](http://192.168.4.1/plugins). Selecciona el archivo y pulsa **Revisar paquete**. Comprueba el identificador, la versión y los permisos. Instala solo archivos de procedencia conocida. Se valida su integridad, pero no hay firma de autor.
+5. Confirma y espera «Cambios guardados» antes de cerrar la red. **Activar** elige una esfera externa. **Invertir tono** cambia el contraste de esa esfera. **Desactivar** conserva el archivo. **Eliminar** lo retira tras confirmar.
+6. Cierra la red con Atrás y regresa a la hora. Elegir una esfera integrada desde el menú del reloj desactiva la externa. Si cambias el diseño integrado desde el teléfono, desactiva también la externa para verlo.
+
+Puedes guardar ocho esferas de hasta 8 KiB cada una. Para actualizar, carga el mismo identificador con una versión superior. Si el archivo falla la validación se mantiene la versión anterior. Si la esfera activa deja de leerse, el reloj muestra la integrada. En caso de «Destino ocupado», evita borrar la memoria y conserva el mensaje para diagnóstico.
+
 ## Cumbre · Primera esfera .altiro
 
-Abre **Menú → Esferas** y busca **Cumbre (14/14)**. Si estás en Minimal, pulsa Arriba una vez. Confirma con OK. Al pie del paisaje verás los pasos del día, la meta y una barra de progreso. La hora respeta el formato de 12 o 24 horas y el tema del reloj. El diseño es fijo y tiene desactivados los controles de inversión individual, negrita y franja.
+Abre **Menú → Esferas** y busca **Cumbre (13/13)**. Si estás en Minimal, pulsa Arriba una vez. Confirma con OK. Al pie del paisaje verás los pasos del día, la meta y una barra de progreso. La hora respeta el formato de 12 o 24 horas y el tema del reloj. El diseño es fijo y tiene desactivados los controles de inversión individual, negrita y franja.
 
 ![Cumbre en tema claro, oscuro y vista previa](Cumbre.png)
 
-La esfera ya viene en el firmware. Puedes usarla sin WiFi ni inicializar Archivos. Para probar otro archivo en el navegador abre el simulador y ve a **Pruebas → Plugins de esfera**. Solo se sustituye la vista de Cumbre durante esa sesión. Consulta el [formato y el ejemplo](Plugins/Formato.md). La instalación desde el teléfono queda para la 0.9.2.
+La esfera ya viene en el firmware. Puedes usarla sin WiFi ni inicializar Archivos. Para probar otro archivo en el navegador abre el simulador y ve a **Pruebas → Plugins de esfera**. Solo se sustituye la vista de Cumbre durante esa sesión. Consulta el [formato y el ejemplo](Plugins/Formato.md).
 
 Para comprobar el reloj, deja pasar un minuto, entra a Actividad y compara los pasos. Vuelve al inicio y comprueba que Cumbre siga seleccionada tras reiniciar. Si vuelves a instalar la 0.9.0, selecciona antes una esfera integrada. Con Cumbre activa se guarda Minimal como alternativa para el firmware anterior.
 
@@ -33,7 +44,7 @@ Mantén OK para abrir Ajustes. Desde la primera fila pulsa Arriba una vez y conf
 - **Protegido**, **Otra partición** o **Error de E/S** indican que conviene detener la prueba. Conserva una foto del mensaje y mantén desactivado el borrado de flash. Las funciones integradas siguen disponibles.
 - **Poco espacio** indica que el margen estimado es inferior a 8 KiB para una prueba nueva.
 
-El margen prudente se calcula restando lo ocupado al 75 % de la capacidad útil que comunica SPIFFS, con un mínimo de cero. Los valores de la imagen son ficticios. En el simulador puedes cambiar el estado en Pruebas → Archivos simulados. La instalación de paquetes `.altiro` queda para una versión posterior.
+El margen prudente se calcula restando lo ocupado al 75 % de la capacidad útil que comunica SPIFFS, con un mínimo de cero. Los valores de la imagen son ficticios. En el simulador puedes cambiar el estado en Pruebas → Archivos simulados.
 
 
 ![Ejemplo generado con datos simulados](Sistema-ejemplo.png)
@@ -68,7 +79,7 @@ Desde Esferas puedes volver al Tarot conservando el modo anterior. [Ver los 22 d
 
 En AltirOS.html busca Personalización al final de Ajustes. Guarda los cambios con el botón de esa sección. La simulación es local e independiente del reloj.
 
-## Menú de la versión 0.9.1
+## Menú de la versión 0.9.2
 
 ![Ejemplos con datos simulados](Pantallas.png)
 
@@ -95,7 +106,7 @@ Mantén OK unos 0,65 s para abrir Ajustes y mantén Atrás para volver al inicio
 
 - **Aplicaciones.** Las flechas recorren las dos páginas por filas. Desde Esferas, Arriba salta a Ajustes si están visibles todas las aplicaciones.
 - **Ajustes → WiFi, Pruebas y Sistema.** Desde el primer ajuste pulsa Arriba una vez para llegar a Sistema, dos para Pruebas y tres para WiFi. En Pruebas puedes comprobar los cuatro botones y la vibración. Sistema muestra el diagnóstico. Atrás regresa al ajuste que abriste.
-- **Esferas.** Las flechas muestran una vista previa con la hora actual. OK aplica el diseño y Atrás cancela. Hay catorce opciones, incluidas Tarot, Pokémon y Cumbre.
+- **Esferas.** Las flechas muestran una vista previa con la hora actual. OK aplica el diseño y Atrás cancela. Hay trece opciones, incluidas Tarot y Cumbre.
 - **Ajustes.** Las flechas seleccionan la fila y OK cambia el valor. Hay formatos de 12 y 24 horas, tema claro u oscuro, vibración apagada, corta, doble o larga, y tres accesos configurables. El refresco completo se efectúa tras 5, 15, 30 o 60 cambios de minuto en la esfera. La opción inicial es 30. Si ya había un intervalo guardado se respeta. Para pasar de 15 a 30, abre Ajustes → Refresco y pulsa OK una vez. No genera fotogramas adicionales.
 - **Ajustes → Fecha y hora.** Ajusta año, mes, día, hora de 0 a 23 y minutos. Solo el último OK escribe en el RTC. El cálculo lunar usa el último desfase guardado con el clima o, en su defecto, el configurado. Sin configurar usa UTC−3.
 - **Mascota.** Alimenta y limpia una vez por día. Solo la raza activa envejece. A los 3 días pasa a joven y a los 7 a adulta. Cuatro días seguidos sin comer o sin limpiar provocan la muerte. Las opciones Nombre y Adoptar permiten escribir hasta cinco letras, incluida Ñ. Elige con las flechas, confirma la letra con OK y pulsa de nuevo OK en FIN para guardar. Atrás borra o cancela si no hay letras.
@@ -128,7 +139,7 @@ En AltirOS.html abre Pruebas → Ciudad para Clima y Astro. Escribe una de las 2
 3. Escribe el nombre completo de la ciudad de Chile (hasta 16 bytes UTF-8). Elige una sugerencia o escribe el nombre directamente. Si ya guardaste la red, deja vacíos los dos campos de WiFi. En la primera configuración o para cambiar de red, completa ambos con el nombre de la red de 2,4 GHz y su contraseña personal de 8 a 63 bytes. En «Coordenadas y zona horaria» puedes indicar latitud y longitud para precisar el lugar, usar otra ubicación fuera de Chile o resolver una coincidencia ambigua. Si completas ambas, tienen prioridad sobre la búsqueda. El desfase de respaldo se conserva o empieza en UTC−3.
 4. Pulsa Guardar en el reloj. Espera la confirmación en el celular. Guardar no comprueba la contraseña doméstica. El portal sigue abierto para permitir correcciones. **Desde la pantalla con la clave, pulsa Atrás para apagar la red y volver al menú WiFi.** El portal consume batería mientras está abierto, incluso si el teléfono se desconecta.
 5. Elige Sincronizar y pulsa OK. «Sincronizando» aparece antes de encender el WiFi. El reloj consulta la hora UTC por NTP y el clima por HTTPS. Puede tardar más de diez segundos y los botones no se procesan durante la operación. Una vez comprobada la lectura del reloj interno, aparece «Sincronizado» con hora y fecha. Si hay un error, OK reintenta y Atrás vuelve al menú anterior. Vuelve a sincronizar al cambiar el horario de verano.
-6. En Clima consulta temperatura, sensación térmica y humedad. Abajo muestra el viento. Desde la primera pantalla, Arriba abre el pronóstico. El pie muestra la fecha y hora de descarga. OK actualiza clima y hora. Si falla la red se conserva la lectura anterior para la misma configuración. Reemplazar el perfil elimina la caché del clima.
+6. En Clima consulta temperatura, máxima y mínima del día, sensación térmica y humedad. Si los datos son de ayer o faltan los extremos, pulsa OK para actualizar. Abajo muestra el viento. Desde la primera pantalla, Arriba abre el pronóstico. El pie muestra la fecha y hora de descarga. OK actualiza clima y hora. Si falla la red se conserva la lectura anterior para la misma configuración. Reemplazar el perfil elimina la caché del clima.
 
 ### Pronóstico sin conexión
 
@@ -188,6 +199,9 @@ Al sonar sentirás tres pulsos largos. Pulsa cualquier botón para ver los núme
 
 ### Cronómetro
 
+La lectura y las marcas muestran horas, minutos, segundos y centésimas. Por ejemplo, `00:01:15:45` significa un minuto, 15 segundos y 45 centésimas. La pantalla permanece quieta entre consultas. Las dos cifras indican la resolución visual. La precisión tras el sueño profundo aún requiere medición.
+
+
 OK inicia, pausa o reanuda. En marcha, Abajo guarda el tiempo acumulado como marca. Se conservan las ocho últimas, con la más reciente en la posición 1. En pausa, Arriba recorre las marcas y Abajo borra el tiempo y las marcas. La lectura se muestra en segundos completos.
 
 ### Temporizador
@@ -214,4 +228,4 @@ La memoria flash conserva alarmas, duración elegida y señal horaria. Las cuent
 
 El simulador funciona en el navegador de forma independiente. El menú reproduce las trece aplicaciones. La pestaña Pruebas del navegador permite simular datos y avanzar el tiempo. Es independiente de Ajustes → Pruebas del reloj. El firmware no incluye todavía Bluetooth. El portal web temporal configura la red, la ubicación y la personalización. La hora, la batería y los datos del diagnóstico del simulador no proceden del Watchy.
 
-Se usan GxEPD2, Adafruit GFX, Time, DS3232RTC y Rtc_Pcf8563. Arduino advierte que Rtc_Pcf8563 declara arquitectura AVR. La compilación para ESP32 finaliza correctamente. Los controladores de pantalla y RTC proceden del código local de Watchy. La imagen Pokémon procede del ejemplo local WatchFaces/Pokemon.
+Se usan GxEPD2, Adafruit GFX, Time, DS3232RTC y Rtc_Pcf8563. Arduino advierte que Rtc_Pcf8563 declara arquitectura AVR. La compilación para ESP32 finaliza correctamente. Los controladores de pantalla y RTC proceden del código local de Watchy.

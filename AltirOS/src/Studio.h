@@ -21,13 +21,13 @@ static const char studioHtml[] PROGMEM=R"studio(<!doctype html><html lang="es"><
  const names=['Esferas','Mascota','Ajustes','Fecha','Astro','18 SEP','Batería','Pruebas','Sistema','Alarmas','Crono','Timer','Calendario','Actividad','Clima','WiFi','Tarot'];
  const defaults=[0,9,10,11,12,4,13,14,1,5,6,16,2,...Array(13).fill(0),0,22,0,1,8];
  const options=(id,labels)=>{el(id).innerHTML='';labels.forEach(a=>el(id).add(new Option(a)))};
- options('sf',['Minimal','Terminal','Analógica','Compañero','Cuenta regresiva','Pokémon','Principal','Clásica','Resumen','Pixel','Lunar','Actividad','Tarot','Cumbre']);
+ options('sf',['Minimal','Terminal','Analógica','Compañero','Cuenta regresiva','','Principal','Clásica','Resumen','Pixel','Lunar','Actividad','Tarot','Cumbre']);
  options('st',[..."El Loco", "El Mago", "La Papisa", "La Emperatriz", "El Emperador", "El Papa", "El Enamorado", "El Carro", "La Justicia", "El Ermitaño", "La Rueda", "La Fuerza", "El Colgado", "Arcano XIII", "La Templanza", "El Diablo", "La Torre", "La Estrella", "La Luna", "El Sol", "El Juicio", "El Mundo",'Carta diaria']);
  let a=initial||defaults.slice();
  const links=['su','sd','sa'];links.forEach(id=>options(id,names));
  function order(i){options('so',a.slice(0,13).map((id,j)=>(j+1)+'. '+names[id]));el('so').selectedIndex=i}
  function face(){a[26]=val('sf');for(const id of ['si','sb','sw'])el(id).disabled=a[26]===13;let k=a[26]===13?0:a[13+a[26]];el('si').selectedIndex=k%2;el('sb').selectedIndex=(k>>1)%2;el('sw').selectedIndex=k>>2}
- function fill(){el('sf').selectedIndex=a[26];face();el('st').selectedIndex=a[27];links.forEach((id,j)=>el(id).selectedIndex=a[j+28]);order(0)}
+ function fill(){if(a[26]===5)a[26]=0;if(el('sf').options)el('sf').options[5].disabled=el('sf').options[5].hidden=true;el('sf').selectedIndex=a[26];face();el('st').selectedIndex=a[27];links.forEach((id,j)=>el(id).selectedIndex=a[j+28]);order(0)}
  fill();el('sf').onchange=face;
  for(const id of ['si','sb','sw'])el(id).onchange=()=>a[13+a[26]]=val('si')+2*val('sb')+4*val('sw');
  function move(d){let i=val('so'),j=i+d;if(i<0||j<0||j>12)return;[a[i],a[j]]=[a[j],a[i]];order(j)}

@@ -107,13 +107,18 @@ void handAt(float units,int length,int width){
 }
 #include "Tarot.h"
 #include "PluginView091.h"
+#include "Manager092.h"
 void faceContent(){
  const Pet &p=dataOS.pet();
  if(!clockOK){mid("Revisar RTC",65);mid("Ajustes > Fecha",116);return;}
  String time=two(shownHour())+":"+two(stamp.Minute);
  String dateText=String(days[stamp.Wday-1])+" "+two(stamp.Day)+" "+months[stamp.Month-1]+" "+String(tmYearToCalendar(stamp.Year));
  switch(dataOS.face){
- case 0:mid(time,65,6);mid(dateText,135);status05(178);break;
+ case 0:
+  mid(time,70,6);mid(dateText,140);
+  surface().drawFastHLine(78,126,44,fg);
+  for(int i=0;i<12;i++)surface().fillCircle(45+10*i,37,i==stamp.Hour%12?3:1,fg);
+  status05(178);break;
  case 12:{
   int id=card08();mid(time,2,3);
 
@@ -129,27 +134,39 @@ void faceContent(){
   surface().drawBitmap(10,171,promptLine,81,18,fg);surface().fillRect(100,173,9,14,fg);break;
  case 2:{
   surface().drawCircle(100,98,96,fg);
+  surface().drawCircle(100,98,93,fg);
+  for(int i=0;i<12;i++){
+   float t=i*PI/6;
+   for(int r=79;r<89;r++)surface().fillCircle(100+r*sin(t),98-r*cos(t),1,fg);
+  }
+  for(int x:{51,149})for(int i=0;i<24;i++)surface().drawPixel(x+22*sin(i*PI/12),98+22*cos(i*PI/12),fg);
   for(int i=0;i<60;i++){float a=i*PI/30;surface().fillCircle(100+89*sin(a),98-89*cos(a),i%5?1:3,fg);}
   mid("12",23);mid(two(stamp.Day)+" "+months[stamp.Month-1],151);
   surface().drawCircle(51,98,26,fg);surface().drawCircle(149,98,26,fg);
   String bat=String(batteryPercent())+"%";int size=bat.length()==4?1:2;
   label(bat,51-3*size*bat.length(),size==1?95:91,size);label(days[stamp.Wday-1],131,91);
   handAt((stamp.Hour%12+stamp.Minute/60.0f)/12,52,2);handAt(stamp.Minute/60.0f,81,1);
-  surface().fillCircle(100,98,5,fg);break;}
- case 3:mid(time,8,5);drawPetSprite(dataOS.active,55);petName(p,132);
+  surface().fillCircle(100,98,5,fg);surface().fillCircle(100,98,2,bg);break;}
+ case 3:
+  for(int x:{28,48,151,171}){
+   int y=73+x%31;surface().drawFastHLine(x-3,y,7,fg);surface().fillRect(x,y-3,1,7,fg);
+  }
+  surface().drawFastHLine(26,121,148,fg);
+  surface().fillRect(0,177,200,23,fg);mid(time,8,5);drawPetSprite(dataOS.active,55);petName(p,132);
   mid(p.dead()?"Murió":p.mood()==3?"Crítico":p.mood()?"Triste":"Feliz",155);
-  mid(dateText,181);break;
- case 5:
-  surface().drawBitmap(0,0,pokemon,200,200,fg);
-  surface().setFont(&FreeMonoBold9pt7b);label(time,10,170,1);surface().setFont();break;
+  mid(dateText,181,2,true);break;
  case 4:{
   int n=septemberDays();
   mid(time,9,4);mid(dateText,51);
+  for(int i=0;i<12;i++){
+   int x=4+16*i;
+   surface().fillTriangle(x,71,x+12,71,x+6,78,fg);
+  }
   label(String(n),73-15*String(n).length(),86,5);
   surface().drawRect(137,87,45,30,fg);surface().fillRect(137,87,15,15,fg);
   for(int y=102;y<116;y+=2)surface().drawFastHLine(138,y,43,fg);
   for(int i=0;i<5;i++){float t=2*PI*i/5;surface().fillTriangle(144,94,144+6*sin(t),94-6*cos(t),144+3*sin(t+.9),94-3*cos(t+.9),bg);}
-  mid(!n?"Hoy es 18 SEP":n==1?"día para 18 SEP":"días para 18 SEP",144);mid("Fiestas Patrias",174);break;}
+  mid(!n?"Hoy es 18 SEP":n==1?"día para 18 SEP":"días para 18 SEP",144);surface().fillRect(0,169,200,31,fg);mid("Fiestas Patrias",177,2,true);break;}
  default:extraView(time,dateText);break;
  }
 }
@@ -160,7 +177,7 @@ void plain08(){
   switch(dataOS.face){
    case 12:y=10;x=166;break;case 0:y=48;break;case 1:y=44;x=181;break;
    case 2:x=94;y=54;break;case 3:y=34;break;case 4:y=21;break;
-   case 5:x=72;y=160;break;case 6:y=40;break;case 7:y=53;x=159;break;
+   case 6:y=40;break;case 7:y=53;x=159;break;
    case 8:y=73;break;case 9:y=90;x=178;break;case 10:y=128;break;
   }
   label(suffix12(),x,y,1);
@@ -202,7 +219,7 @@ void homeView(GFXcanvas1 *reuse=nullptr){
 #include "SkyView.h"
 void paint(){
  Scope081 drawing(ui.page==PortalPage?-1:2);
- bool dark=!(ui.page==PortalPage&&ui.pos)&&(dataOS.dark^(ui.page==Home&&((dataOS.face==1)^bool(dataOS.face<13&&(style08.look[dataOS.face]&1)))));
+ bool dark=!(ui.page==PortalPage&&ui.pos)&&(dataOS.dark^(ui.page==Home&&!manager092::catalog.active&&((dataOS.face==1)^bool(dataOS.face<13&&(style08.look[dataOS.face]&1)))));
  fg=dark?GxEPD_WHITE:GxEPD_BLACK;bg=dark?GxEPD_BLACK:GxEPD_WHITE;
  surface().setTextWrap(false);surface().fillScreen(bg);
  if(const auto *mod=module09(ui.page))mod->draw();
@@ -211,7 +228,15 @@ void paint(){
  case PortalPage:wifiView06();break;
  case NoticePage:notice04();break;
 
- case Home:homeView();break;
+ case Home:{
+  int id=int(manager092::catalog.active)-1;
+  if(id<0||id>=8||!clockOK){homeView();break;}
+  auto b=manager092::read(id);
+  if(!b){homeView();break;}
+  auto &slot=manager092::catalog.slots[id];
+  if(slot.invert){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
+  plugin091::render(b,slot.size,plugin091::event);
+  free(b);break;}
  case Naming:nameView();break;
  case Breed:petsPage();break;
  case Menu:launcher();break;
@@ -225,7 +250,7 @@ void paint(){
   mid("OK guardar",149);mid("Atrás cancelar",179,1);break;
  case VisibilityPage:visibility05();break;
 
- case Credits:mid("AltiroOS 0.9.1",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
+ case Credits:mid("AltiroOS 0.9.3",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
  default:homeView();break;
  }
  if(failed){surface().fillRect(0,180,200,20,bg);mid("Error al guardar",183);}
