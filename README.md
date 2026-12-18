@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.2
+# AltirOS 0.9.8-alpha.3
 
 AltirOS es un sistema en español para el reloj Watchy. Puedes cambiar la esfera, consultar el tiempo, contar pasos, programar alarmas y cuidar una mascota virtual con cuatro botones. La pantalla de tinta electrónica conserva la imagen mientras el reloj duerme.
 
@@ -100,6 +100,10 @@ Al encender el reloj por primera vez, verás **Cumbre**. Si ya usabas otra esfer
 5. Busca las aplicaciones en el menú y las esferas en **Esferas**. Desde **Ajustes → Plugins** puedes activar, desactivar o eliminar cada paquete. Desactivarlo conserva sus archivos. Eliminarlo libera espacio.
 
 [Gestión y solución de problemas](Manual.md#gestionar-plugins-desde-el-reloj)
+
+### Crea tu propio plugin
+
+Para probar un ejemplo, instala [Brisa](SDK/brisa.altiro) desde el teléfono y elige **brisa** en Esferas. En el menú encontrarás **ritmo**, con tu meta de pasos y el porcentaje del día transcurrido. Si quieres cambiar el diseño, la [guía del SDK](SDK/README.md) explica cómo editar una plantilla y convertirla en un archivo instalable.
 
 ### Descargas opcionales
 

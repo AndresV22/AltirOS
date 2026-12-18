@@ -37,6 +37,8 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
   - [x] **Alpha 1 · API de programas residentes.** Dibujo, texto normal y negrita, páginas y botones de Pulso, vibración limitada y recuperación tras errores de ejecución. Los cuatro indicadores de Estado se validaron en el Watchy. Pulso también se validó en el Watchy.
   - [x] **Alpha 2 · Señal horaria.** Ajustes → Señal horaria guarda el modo y el intervalo, incluidos tramos nocturnos. Apagada por defecto, con horario inicial de 08 a 21.
   - [x] **Alpha 2 · Catálogo y V3 experimental.** Activación múltiple, selección independiente, iconos, permisos y contador por paquete. Dúo disponible para pruebas físicas.
+  - [x] **Alpha 3 · SDK.** Generador de proyectos JSON, compilación V3, validación e inspección de paquetes, guía y ejemplo Brisa con Ritmo.
+
   - [ ] **Beta 1 · Indicadores en el editor visual.** Añadir cuatro widgets opcionales para mostrar esos estados en las esferas de AltirOS Studio y permitir simularlos en la vista previa.
   - [ ] Convertir imágenes a 1 bit y mostrar el tamaño estimado del paquete.
   - [ ] Importar, editar, validar y exportar archivos `.altiro`.

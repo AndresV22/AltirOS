@@ -1,0 +1,262 @@
+"""Crea e inspecciona paquetes AltirOS con el validador del firmware."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+import zlib
+
+SDK = Path(__file__).resolve().parent
+PERMISSIONS = {1: 'reloj', 2: 'batería', 4: 'actividad', 8: 'clima'}
+# Código de instrucción, permiso y longitud máxima en caracteres.
+WIDGETS = {
+    'texto': (2, 0, 0), 'hora': (3, 1, 5), 'fecha': (4, 1, 9),
+    'bateria': (5, 2, 4), 'pasos': (6, 4, 7), 'periodo': (8, 1, 2),
+    'meta': (9, 4, 5), 'contador': (12, 0, 4), 'minutos': (13, 1, 4),
+    'dia': (14, 1, 4), 'temperatura': (15, 8, 6), 'luna': (16, 1, 4),
+}
+SCRIPTS = {'minutos': b'return 1440-minute', 'dia': b'return minute*100/1440'}
+SHAPES = {'rectangulo': (1, 0), 'progreso': (10, 4), 'imagen': (7, 0)}
+FIXED = {'lcd': (11, 1, 174, 49), 'estado': (17, 15, 144, 38)}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def fields(obj, allowed):
+    require(isinstance(obj, dict), 'Se esperaba un objeto JSON')
+    extra = obj.keys() - set(allowed.split())
+    require(not extra, 'Campos desconocidos ' + ', '.join(sorted(extra)))
+
+
+def number(value, low=0, high=255):
+    require(type(value) is int and low <= value <= high,
+            f'Se esperaba un entero entre {low} y {high}, recibido {value!r}')
+    return value
+
+
+def identifier(value):
+    require(isinstance(value, str) and re.fullmatch('[a-z][a-z0-9-]{0,14}', value),
+            f'Identificador inválido {value!r}')
+    return value.encode('ascii')
+
+
+def header(fmt, kind, permissions, version, a, b, name):
+    return struct.pack('<4s12B16s', b'ALTR', fmt, kind, permissions, 15,
+                       0, 9, 8, *version, a, b, identifier(name))
+
+
+def checksum(data):
+    return data + struct.pack('<I', zlib.crc32(data))
+
+
+def bitmap(rows, width, height):
+    """Convierte filas de puntos y numerales a bytes alineados por fila."""
+    require(isinstance(rows, list) and len(rows) == height, f'Se requieren {height} filas')
+    out = bytearray()
+    for row in rows:
+        require(isinstance(row, str) and len(row) == width and set(row) <= {'.', '#'},
+                f'Cada fila debe tener {width} caracteres . o #')
+        bits = row.replace('.', '0').replace('#', '1')
+        for i in range(0, width, 8):
+            out.append(int(bits[i:i+8].ljust(8, '0'), 2))
+    return bytes(out)
+
+
+def layer(obj, mask, assets):
+    """Codifica una capa y calcula el área máxima que dibujará en pantalla."""
+    kind = obj['tipo']
+    x, y = number(obj['x']), number(obj['y'])
+    inverse = obj.get('inverso', False)
+    require(type(inverse) is bool, 'inverso debe ser true o false')
+    allowed = 'tipo x y inverso'
+    payload = b''
+    if kind in WIDGETS:
+        allowed += ' escala'
+        op, perm, chars = WIDGETS[kind]
+        a = number(obj.get('escala', 2), 1, 6)
+        if kind == 'texto':
+            allowed += ' valor'
+            require(isinstance(obj['valor'], str) and re.fullmatch('[ -~]{1,33}', obj['valor']),
+                    'El texto admite entre 1 y 33 caracteres ASCII imprimibles')
+            payload = obj['valor'].encode()
+            chars = len(payload)
+        else:
+            payload = SCRIPTS.get(kind, b'')
+        b = len(payload)
+        width, height = 6*a*chars, 8*a
+    elif kind in SHAPES:
+        allowed += ' ancho alto'
+        op, perm = SHAPES[kind]
+        width = a = number(obj['ancho'], 1, 200)
+        height = b = number(obj['alto'], 1, 200)
+        if kind == 'imagen':
+            allowed += ' filas'
+            payload = bitmap(obj['filas'], width, height)
+    else:
+        require(kind in FIXED, f'Capa desconocida {kind!r}')
+        op, perm, width, height = FIXED[kind]
+        a, b = (2, 0) if kind == 'estado' else (width, height)
+    fields(obj, allowed)
+    require(x+width <= 200 and y+height <= 200, f'{kind} ocupa {width} × {height} y sale de la pantalla')
+    offset = len(assets) if payload else 0
+    assets.extend(payload)
+    require(len(assets) <= 8192, 'Recursos por encima de 8 KiB')
+    record = struct.pack('<6BH', op, mask | (128 if inverse else 0), x, y, a, b, offset)
+    return record, perm, width*height
+
+
+def component(obj, version):
+    """Genera un componente V1 con permisos derivados de sus capas."""
+    kind = obj['tipo']
+    require(kind in ('app', 'esfera'), 'Usa app o esfera')
+    app = kind == 'app'
+    fields(obj, 'id tipo icono paginas' if app else 'id tipo capas')
+    pages = obj['paginas'] if app else [obj['capas']]
+    require(isinstance(pages, list) and 1 <= len(pages) <= 4, 'Se requieren de 1 a 4 páginas')
+    records, assets = bytearray(), bytearray()
+    permissions = work = scripts = 0
+    ops = set()
+    for page, layers in enumerate(pages):
+        require(isinstance(layers, list) and layers, 'Hay una página vacía')
+        for index, obj_layer in enumerate(layers):
+            try:
+                record, perm, area = layer(obj_layer, 1 << page if app else 15, assets)
+            except (KeyError, TypeError, ValueError) as error:
+                raise ValueError(f"Página {page+1}, capa {index+1} — {error}") from error
+            operation = record[0]
+            ops.add(operation)
+            scripts += operation in (13, 14, 17)
+            work += area
+            permissions |= perm
+            records.extend(record)
+    require(scripts <= 1, 'Usa solo un programa Berry por componente')
+    require(not app or 17 not in ops, 'Estado requiere una esfera')
+    require(app or ops.intersection({3, 11}), 'La esfera requiere hora o lcd')
+    require(12 not in ops or (app and len(pages) == 1), 'Contador requiere una app de una página')
+    require(len(records) <= 48*8 and work <= 120000, 'Máximo de 48 capas y 120000 píxeles dibujados')
+    mode = 129 if 12 in ops else len(pages) if app else 0
+    data = header(1, 2 if app else 1, permissions, version, len(records)//8, mode, obj['id'])
+    result = checksum(data + records + assets)
+    require(len(result) <= 8192, 'El componente supera 8 KiB')
+    return result
+
+
+def build(manifest):
+    """Ordena las entradas V3 y comparte los iconos idénticos."""
+    fields(manifest, 'id version componentes contador')
+    version = manifest['version']
+    require(isinstance(version, list) and len(version) == 3 and any(version), 'Versión inválida')
+    version = [number(v) for v in version]
+    parts = manifest['componentes']
+    require(isinstance(parts, list) and 1 <= len(parts) <= 6, 'Se requieren de 1 a 6 componentes')
+    parts = sorted(parts, key=lambda part: part['tipo'] != 'app')
+    apps = sum(part['tipo'] == 'app' for part in parts)
+    require(max(apps, len(parts)-apps) <= 3, 'Máximo de tres apps y tres esferas')
+    names = [identifier(part['id']) for part in parts]
+    require(len(set(names)) == len(names), 'Identificador de componente repetido')
+    table, resources = bytearray(), bytearray()
+    base = 33 + 6*len(parts)
+    icons = {}
+    permissions = 0
+    for part in parts:
+        data = component(part, version)
+        permissions |= data[6]
+        pos = base + len(resources)
+        resources.extend(data)
+        icon = 0
+        if 'icono' in part:
+            pixels = bitmap(part['icono'], 32, 32)
+            if pixels not in icons:
+                icons[pixels] = base + len(resources)
+                resources.extend(pixels)
+            icon = icons[pixels]
+        table.extend(struct.pack('<HHH', pos, len(data), icon))
+    data = header(3, 4, permissions, version, apps, len(parts)-apps, manifest['id'])
+    return checksum(data + bytes([number(manifest.get('contador', 0), 0, 63)]) + table + resources)
+
+
+def validate(data, temp):
+    """Comprueba la integridad y aplica las reglas del reloj antes de publicar."""
+    require(44 <= len(data) <= 65535 and data[:4] == b'ALTR', 'Cabecera o tamaño inválidos')
+    if data[4] == 2:
+        source = (SDK.parent/'AltirOS/src/Hashes94.h').read_text(encoding='utf8')
+        rows = re.findall(r'[{]([0-9, ]+)[}]', source)
+        require(data[5] == 3 and 1 <= data[14] <= len(rows), 'Módulo V2 desconocido')
+        expected = bytes(map(int, rows[data[14]-1].split(',')))
+        require(hashlib.sha256(data).digest() == expected, 'Huella V2 desconocida')
+        return
+    require(checksum(data[:-4]) == data, 'CRC incorrecto')
+    binary = temp/'validar'
+    subprocess.run(['c++', '-std=c++17', SDK/'validar.cpp', '-o', binary], check=True)
+    result = subprocess.run([binary], input=data)
+    require(result.returncode == 0, 'El firmware rechaza el paquete. Revisa permisos, componentes y límites')
+
+
+def describe(data):
+    name = data[16:32].rstrip(b'\0').decode()
+    version = '.'.join(map(str, data[11:14]))
+    print(f'{name} {version} · V{data[4]} · {len(data)} bytes')
+    if data[4] == 2:
+        print('Módulo oficial reconocido')
+        return
+    print('Permisos —', ', '.join(label for bit, label in PERMISSIONS.items() if data[6] & bit) or 'ninguno')
+    if data[4] == 3:
+        for j in range(data[14]+data[15]):
+            offset, size, icon = struct.unpack_from('<HHH', data, 33+6*j)
+            name = data[offset+16:offset+32].rstrip(b'\0').decode()
+            print('App' if j < data[14] else 'Esfera', name, size, 'bytes', '· icono' if icon else '')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(required=True, dest='command')
+    for cmd in ('crear', 'compilar', 'validar', 'inspeccionar'):
+        action = commands.add_parser(cmd)
+        action.add_argument('archivo', type=Path)
+        if cmd == 'compilar':
+            action.add_argument('-o', '--salida', type=Path)
+    args = parser.parse_args()
+    path = args.archivo
+    if args.command == 'crear':
+        identifier(path.stem)
+        require(path.suffix == '.json', 'Usa un archivo .json')
+        template = (SDK/'brisa.json').read_text(encoding='utf8')
+        with path.open('x', encoding='utf8') as output:
+            app_id = path.stem[:11] + '-app'
+            output.write(template.replace('brisa', path.stem).replace('"ritmo"', json.dumps(app_id)))
+        print(path)
+        return
+    compiling = args.command == 'compilar'
+    if compiling:
+        target = args.salida or path.with_suffix('.altiro')
+        require(target.suffix == '.altiro' and target.resolve() != path.resolve(), 'Usa una salida .altiro distinta del original')
+        data = build(json.loads(path.read_text(encoding='utf8')))
+    else:
+        with path.open('rb') as stream:
+            data = stream.read(65536)
+    with tempfile.TemporaryDirectory() as directory:
+        validate(data, Path(directory))
+    if compiling:
+        with tempfile.TemporaryDirectory(dir=target.parent) as folder:
+            draft = Path(folder)/'paquete'
+            draft.write_bytes(data)
+            os.replace(draft, target)
+        print(target)
+    if args.command != 'validar':
+        describe(data)
+    print('Paquete válido')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        sys.exit(f'Error — {error}')

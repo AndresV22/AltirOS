@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.2 · Manual de usuario
+# AltirOS 0.9.8-alpha.3 · Manual de usuario
 
 Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar en Ajustes. Usa los botones de la derecha para desplazarte y el superior izquierdo para volver.
 
@@ -218,6 +218,12 @@ Activa tarot en Ajustes → Plugins. Desde la esfera pulsa OK y busca Tarot. El 
 - **Ver dibujo** regresa a la ilustración. Atrás también vuelve al dibujo y otra pulsación sale de Tarot.
 
 Desde Esferas puedes volver al Tarot conservando el modo anterior. [Ver los 22 dibujos](Arcanos.png). La iconografía toma como referencia el [Tarot de Marsella de Camoin y Jodorowsky](https://fr.camoin.com/tarot/Tarot-Marseille-Camoin-Jodorowsky.html). El XIII usa una hoz y espigas y el XV un macho cabrío alado.
+
+## Brisa y Ritmo
+
+Instala [brisa.altiro](SDK/brisa.altiro) desde el gestor del teléfono. Elige **Menú → Esferas → brisa** para consultar la hora, la fecha, la batería y el avance de tu meta de pasos. Abre **ritmo** en el menú y pulsa Abajo para pasar de la meta diaria al porcentaje del día transcurrido. Pulsa Atrás para salir. En **Ajustes → Plugins**, la entrada **brisa** controla ambas funciones.
+
+La [guía del SDK](SDK/README.md) incluye la plantilla editable.
 
 ## Dúo
 

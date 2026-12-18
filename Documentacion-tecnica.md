@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.2 · Documentación técnica
+# AltirOS 0.9.8-alpha.3 · Documentación técnica
 
 ## Plataforma y compilación
 
@@ -11,6 +11,12 @@ arduino-cli compile --fqbn esp32:esp32:watchy:Revision=v20,PartitionScheme=huge_
 ```
 
 La compilación de la 0.9.7 ocupa 1.584.018 de 3.145.728 bytes de aplicación y 58.128 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
+
+## SDK de la 0.9.8-alpha.3
+
+[altiro.py](SDK/altiro.py) genera V3 y deriva permisos, máscaras de páginas, iconos compartidos y CRC de cada componente. [validar.cpp](SDK/validar.cpp) compila las reglas del firmware para V1 y V3 en un directorio temporal. Para V2 se compara SHA-256 con la entrada correspondiente de Hashes94.h. La salida se sustituye tras la validación en el mismo sistema de archivos. La instalación también depende del espacio y de la versión presente en el reloj.
+
+El programa ocupa 1.594.486 bytes con Huge APP y utiliza 58.504 bytes de RAM global. La [guía del SDK](SDK/README.md) describe las capas y límites.
 
 ## Catálogo y horario de la 0.9.8-alpha.2
 

@@ -2,6 +2,12 @@
 
 Cada sección describe las funciones y los límites de esa versión. Para instalar la versión actual, consulta la [guía de instalación](README.md#instalación-en-el-reloj). Las funciones previstas figuran en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.8-alpha.3 · SDK para crear plugins
+
+- El SDK crea proyectos JSON, genera archivos V3 y permite validar e inspeccionar paquetes V1, V2 oficiales y V3. Incluye el ejemplo editable Brisa con la aplicación Ritmo.
+- Los paquetes V3 generados funcionan desde la alfa 2. Para actualizar el firmware conserva Huge APP y el borrado completo desactivado. Para usar el SDK en el ordenador se requieren Python 3 y un compilador C++17.
+- Se comprobó la compilación para Watchy v2.0, la validación de 15 paquetes, el rechazo de datos dañados y la navegación de Brisa y Ritmo en el simulador. Pendiente la prueba física de Brisa.
+
 ## 0.9.8-alpha.2 · Esferas independientes, paquetes V3 y señal horaria
 
 - Activar una esfera la añade al selector sin modificar la pantalla de inicio. Varias esferas pueden permanecer activas. Las independientes instaladas anteriormente quedan disponibles y se conserva la elección actual.
