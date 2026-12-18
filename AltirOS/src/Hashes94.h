@@ -1,5 +1,5 @@
 #pragma once
-// Primeras cuatro huellas V2; siguientes cuatro V3 oficiales.
+// Four legacy V2 hashes followed by four official V3 hashes.
 static constexpr unsigned char hashes94[][32]={
 {153,99,239,202,147,48,186,28,169,229,192,245,155,33,159,13,24,166,162,185,84,90,4,110,178,24,164,93,182,108,97,183},
 {172,242,65,239,122,244,249,33,123,48,102,74,45,77,171,197,106,145,9,30,182,79,25,239,41,23,90,250,128,75,176,2},

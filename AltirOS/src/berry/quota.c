@@ -1,4 +1,4 @@
-// Contabilidad de Berry para una única VM. Incluye nuestra cabecera por bloque.
+// Track memory for one Berry VM, including the header of each block.
 #include "quota.h"
 #include <stdlib.h>
 typedef union { size_t n; max_align_t alignment; } Header;

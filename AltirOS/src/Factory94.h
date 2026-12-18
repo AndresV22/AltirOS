@@ -1,5 +1,5 @@
 #pragma once
-// Cambiar a 0 para actualizaciones ligeras sin copias de instalación.
+// Set to 0 to omit bundled packages from smaller updates.
 #ifndef ALTIR_PREINSTALL
 #define ALTIR_PREINSTALL 1
 #endif

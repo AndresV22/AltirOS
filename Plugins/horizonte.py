@@ -1,4 +1,4 @@
-"""Empaqueta una esfera y una app con páginas de actividad y cielo."""
+"""Bundle a face and an app with activity and sky pages."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32

@@ -1,4 +1,4 @@
-"""Genera dos aplicaciones declarativas para AltirOS 0.9.4 con Python 3."""
+"""Generate two declarative apps for AltirOS 0.9.4 with Python 3."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32

@@ -1,4 +1,4 @@
-"""Genera V3 oficial desde una copia V2 verificable y envuelve Cumbre sin alterar sus instrucciones."""
+"""Convert verified V2 modules to V3 and wrap Cumbre without changing its instructions."""
 from pathlib import Path
 import hashlib
 import struct
@@ -7,7 +7,7 @@ import re
 root = Path(__file__).resolve().parents[2]
 plugins = root / 'Plugins'
 names = ('Mascota', 'Astro', '18SEP', 'Tarot')
-# La migración nunca incorpora huellas nuevas desde archivos de entrada.
+# Never derive trusted hashes from migration inputs.
 source = (root/'AltirOS/src/Hashes94.h').read_text()
 trusted = [bytes(map(int, row.split(','))) for row in re.findall(r'[{]([0-9, ]+)[}]', source)]
 if len(trusted) != 8:

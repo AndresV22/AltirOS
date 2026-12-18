@@ -1,6 +1,6 @@
 #include "api.h"
 #include "packed.h"
-// Descomprime únicamente la carta visible.
+// Decompress only the visible card.
 void tarot08(int id,int y){
  uint8_t image[2888];int i=0,j=offsets[id];
  while(i<2888){

@@ -1,4 +1,4 @@
-// Banco aislado para Watchy v2. No accede al RTC, SPIFFS, pantalla ni WiFi.
+// Isolated Watchy v2 harness. No RTC, SPIFFS, display, or WiFi access.
 #include <Arduino.h>
 #include <esp_heap_caps.h>
 #include <esp_timer.h>

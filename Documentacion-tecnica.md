@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-beta.2 · Documentación técnica
+# AltirOS 0.9.8-beta.3 · Documentación técnica
 
 ## Plataforma y compilación
 
@@ -11,6 +11,14 @@ arduino-cli compile --fqbn esp32:esp32:watchy:Revision=v20,PartitionScheme=huge_
 ```
 
 La compilación de la 0.9.7 ocupa 1.584.018 de 3.145.728 bytes de aplicación y 58.128 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
+
+## 0.9.8-beta.3 · Instalación y pruebas
+
+Watchy v2.0 con Huge APP utiliza 1.604.146 de 3.145.728 bytes de programa y 58.504 de 327.680 bytes de RAM estática. La tabla CRC-32 de 16 entradas conserva el polinomio y el resultado. No se midieron tiempos ni consumo en el reloj.
+
+El navegador compara los tres números de versión y comprueba el CRC de V1 y V3 declarativo. El firmware valida de nuevo el archivo y aplica SHA-256 a los módulos oficiales. Las escrituras exigen Host local y Origin igual a `http://192.168.4.1`. La red temporal sigue usando una clave aleatoria.
+
+Desde la raíz del proyecto, ejecuta `python3 tests/beta98.py` con Python 3, Node.js y compiladores C y C++17. En Linux también hacen falta las bibliotecas de desarrollo de OpenSSL y zlib. Se prueban el lector de componentes, la validación del panel, los paquetes, los horarios, Berry y la recuperación del catálogo. El entorno local simula el almacenamiento. La conexión WiFi del teléfono, la pantalla y la suspensión requieren hardware.
 
 ## Migración de la 0.9.8-beta.2
 

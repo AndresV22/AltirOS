@@ -1,4 +1,4 @@
-"""Genera una esfera v1 con una expresión Berry aprobada por AltirOS 0.9.6."""
+"""Generate a V1 face using a Berry expression approved for AltirOS 0.9.6."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32

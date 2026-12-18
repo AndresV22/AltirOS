@@ -1,4 +1,4 @@
-"""Construye Cumbre.altiro y la copia comprimida del instalador. Python 3, sin dependencias."""
+"""Build Cumbre.altiro and the compressed installer copy using standard Python 3."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32
@@ -10,7 +10,7 @@ def draw(op,x,y,a,b=0,data=b'',events=15,inverse=False):
     ops.append(pack('<6BH',op,events+128*inverse,x,y,a,b,len(assets) if data else 0))
     assets.extend(data)
 def landscape():
-    # Volcán, neveros, bosque y reflejo en el lago. Píxeles MSB primero.
+    # Volcano, snowfields, forest, and lake reflection. MSB first.
     rng = Random(91)
     pixels = bytearray(25*72)
     def dot(x,y):
@@ -49,12 +49,12 @@ draw(2,10,162,1,5,b'PASOS',inverse=True)
 draw(6,10,178,2,inverse=True)
 draw(2,117,162,1,4,b'META',inverse=True)
 draw(9,117,178,2,inverse=True)
-# Barra bajo los rótulos, sin superponer texto.
+# Place the bar below the labels to avoid overlapping text.
 draw(10,10,172,180,3,inverse=True)
 header=pack('<4s12B16s',b'ALTR',1,1,7,15,0,9,1,1,0,0,len(ops),0,b'cumbre')
 body=header+b''.join(ops)+assets
 package=body+pack('<I',crc32(body))
-# V3 declarativo, un componente V1 editable y su CRC.
+# Declarative V3 with one editable V1 component and its CRC.
 outer=pack('<4s12B16s',b'ALTR',3,4,7,15,0,9,8,2,0,0,0,1,b'cumbre')
 body=outer+bytes(1)+pack('<HHH',39,len(package),0)+package
 package=body+pack('<I',crc32(body))

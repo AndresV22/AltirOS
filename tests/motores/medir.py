@@ -1,4 +1,4 @@
-"""Prueba temporal exclusiva para el Watchy de Andrés y particiones Huge APP."""
+"""Temporary test for the designated Watchy and Huge APP partition layout."""
 import os,sys,time,statistics,subprocess
 from pathlib import Path
 import serial

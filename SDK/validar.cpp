@@ -1,4 +1,4 @@
-// Ejecuta en el ordenador las reglas de aceptación del firmware para V1 y V3.
+// Run the firmware's V1 and V3 acceptance rules on the host.
 #include "../AltirOS/src/Package98.h"
 #include <cstdio>
 

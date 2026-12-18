@@ -16,7 +16,7 @@ void launcher(){
    String name(v.id);
    auto p=v.multi()?manager092::read(nPart/3):nullptr;
    auto item=p?package98::part(p,v.size,true,nPart%3):package98::Part{};
-   if(p)name=(const char*)item.data+16;
+   if(item.data)name=(const char*)item.data+16;
    if(item.icon)epd.drawBitmap(x-16,y+4,item.icon,32,32,c);
    else{
     epd.drawRoundRect(x-15,y+6,30,28,4,c);
@@ -67,7 +67,7 @@ void facePreview(){
   auto b=clockOK?manager092::read(slot):nullptr;
   if(b){
    auto item=package98::part(b,manager092::catalog.slots[slot].size,false,(id-faceCount)%3);
-   if(b[4]==3)name=(const char*)item.data+16;
+   if(item.data&&b[4]==3)name=(const char*)item.data+16;
    plugin091::renderVerified(item.data,item.size,plugin091::Preview);
   }
   else mid(clockOK?"Error al leer":"Revisar RTC",90);
@@ -111,7 +111,7 @@ void settingsView(){
 #include "AuditViews081.h"
 void diagnostics(){
  if(ui.pos){auditView081();return;}
- mid("AltirOS 0.9.8-beta.2",8,1);
+ mid("AltirOS 0.9.8-beta.3",8,1);
  surface().drawFastHLine(8,26,184,fg);
  const int id=accelId();
  label("RTC",9,39,1);label(chip.rtcType==PCF8563?"PCF8563":chip.rtcType==DS3231?"DS3231":"Sin RTC",9,51);

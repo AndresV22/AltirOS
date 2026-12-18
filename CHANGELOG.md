@@ -2,6 +2,14 @@
 
 Cada sección describe las funciones y los límites de esa versión. Para instalar la versión actual, consulta la [guía de instalación](README.md#instalación-en-el-reloj). Las funciones previstas figuran en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.8-beta.3 · Instalación y compatibilidad
+
+- El panel de plugins comprueba el formato, la versión instalada y la integridad de paquetes declarativos antes de enviarlos. El reloj mantiene la validación final y verifica los módulos oficiales por SHA-256.
+- Las escrituras de configuración y plugins requieren el origen del panel local. El lector distingue componentes declarativos de módulos oficiales y comprueba sus límites antes de mostrarlos.
+- El cálculo CRC-32 procesa cuatro bits por paso. El formato de archivos y las particiones se mantienen. Los comentarios del proyecto y la documentación interna de las funciones están en inglés. La interfaz sigue en español.
+- Para actualizar, carga el sketch con Huge APP y el borrado completo desactivado. Recarga el panel móvil. Los paquetes instalados en beta 2 siguen siendo compatibles.
+- Pruebas locales de 17 archivos y sus copias alteradas, portal, recuperación, señal horaria, simulador y Berry. Pendientes la validación física con el teléfono y la medición de autonomía.
+
 ## 0.9.8-beta.2 · Migración de los paquetes oficiales
 
 - Cumbre utiliza V3 declarativo con una esfera interna editable. Mascota, Astro, 18 SEP y Tarot utilizan un subtipo V3 de módulos oficiales verificados por SHA-256. Conservan sus programas RV32 y sus recursos.

@@ -1,4 +1,4 @@
-// Pruebas locales del intérprete. Cada caso usa una VM nueva.
+// Local interpreter tests. Each case starts with a fresh VM.
 #include <stdio.h>
 #include <string.h>
 #include "berry.h"

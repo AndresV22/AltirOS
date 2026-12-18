@@ -1,4 +1,4 @@
-// Las operaciones de coma flotante se delegan al anfitrión.
+// Delegate floating-point operations to the host.
 #define M(fn,id) asm(".text; .global " #fn "; " #fn ": li a7," #id "; ecall; ret")
 M(__adddf3,14); M(__subdf3,2); M(__muldf3,3); M(__divdf3,4);
 M(__floatsidf,5); M(__floatunsidf,6); M(__fixdfsi,7); M(__fixunsdfsi,8);

@@ -1,4 +1,4 @@
-// Ensayos idénticos en el host y el dispositivo. No interpreta datos del puerto.
+// Run identical host and device tests. Ignore serial input.
 #include "berry.h"
 #include "quota.h"
 #include <string.h>

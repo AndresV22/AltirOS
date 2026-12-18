@@ -1,4 +1,4 @@
-"""Crea e inspecciona paquetes AltirOS con el validador del firmware."""
+"""Build and inspect AltirOS packages using the firmware validator."""
 import argparse
 import hashlib
 import json
@@ -13,7 +13,7 @@ import zlib
 
 SDK = Path(__file__).resolve().parent
 PERMISSIONS = {1: 'reloj', 2: 'batería', 4: 'actividad', 8: 'clima'}
-# Código de instrucción, permiso y longitud máxima en caracteres.
+# Opcode, permission, and maximum character count.
 WIDGETS = {
     'texto': (2, 0, 0), 'hora': (3, 1, 5), 'fecha': (4, 1, 9),
     'bateria': (5, 2, 4), 'pasos': (6, 4, 7), 'periodo': (8, 1, 2),
@@ -59,7 +59,7 @@ def checksum(data):
 
 
 def bitmap(rows, width, height):
-    """Convierte filas de puntos y numerales a bytes alineados por fila."""
+    """Pack rows of dots and hash marks into byte-aligned scanlines."""
     require(isinstance(rows, list) and len(rows) == height, f'Se requieren {height} filas')
     out = bytearray()
     for row in rows:
@@ -71,7 +71,7 @@ def bitmap(rows, width, height):
     return bytes(out)
 
 
-# El orden coincide con los índices del manifiesto binario.
+# Match the index order in the binary manifest.
 DATES = ('DD/MM/AAAA', 'MM/DD/AAAA', 'DD/MM', 'MM/DD', 'AAAA-MM-DD',
          'DDD', 'DD', 'MMM', 'AAAA', 'DD MMM', 'DD/MM/AA', 'MM/DD/AA', 'MM')
 CLOCKS = ('24h', '12h', '12h AM/PM', 'lcd24', 'lcd12', 'AM/PM')
@@ -86,7 +86,7 @@ def choice(options, value):
 
 
 def layer(obj, mask, assets):
-    """Codifica una capa y calcula el área máxima que dibujará en pantalla."""
+    """Encode a layer and compute its maximum display area."""
     kind = obj['tipo']
     x, y = number(obj['x']), number(obj['y'])
     inverse = obj.get('inverso', False)
@@ -179,7 +179,7 @@ def layer(obj, mask, assets):
 
 
 def component(obj, version):
-    """Genera un componente V1 con permisos derivados de sus capas."""
+    """Build a V1 component with permissions derived from its layers."""
     kind = obj['tipo']
     require(kind in ('app', 'esfera'), 'Usa app o esfera')
     app = kind == 'app'
@@ -218,7 +218,7 @@ def component(obj, version):
 
 
 def build(manifest):
-    """Ordena las entradas V3 y comparte los iconos idénticos."""
+    """Order V3 entries and share identical icons."""
     fields(manifest, 'id version componentes contador')
     version = manifest['version']
     require(isinstance(version, list) and len(version) == 3 and any(version), 'Versión inválida')
@@ -252,7 +252,7 @@ def build(manifest):
 
 
 def validate(data, temp):
-    """Comprueba la integridad y aplica las reglas del reloj antes de publicar."""
+    """Verify integrity and apply watch rules before publishing."""
     require(44 <= len(data) <= 65535 and data[:4] == b'ALTR', 'Cabecera o tamaño inválidos')
     if data[4] in (2, 3) and data[5] == 3:
         source = (SDK.parent/'AltirOS/src/Hashes94.h').read_text(encoding='utf8')

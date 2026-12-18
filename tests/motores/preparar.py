@@ -1,4 +1,4 @@
-"""Prepara un sketch temporal con fuentes locales de Lua y Berry."""
+"""Prepare a temporary sketch from local Lua and Berry sources."""
 from pathlib import Path
 import re,shutil,subprocess,sys
 base=Path(sys.argv[1]).resolve()

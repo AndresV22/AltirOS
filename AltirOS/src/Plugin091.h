@@ -1,4 +1,5 @@
 #pragma once
+// V1 instructions and validation shared by the firmware and SDK.
 #include "Berry96.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -9,15 +10,23 @@ enum Op:uint8_t {Rect=1,Text,Time,Date,Battery,Steps,Bitmap,Period,Goal,Progress
  CircleShape,MoonDisk,Symbol,CalendarText,ClockText,PowerBar,DayBar,WeekBar,MonthBar,YearBar,MoonBar,HourBar,AnalogClock};
 enum Permission:uint8_t {ClockData=1,PowerData=2,ActivityData=4,WeatherData=8};
 inline uint32_t crc(const uint8_t *p,size_t len){
+ // IEEE CRC-32 in four-bit steps with a 64-byte flash table.
+ static constexpr uint32_t table[]={
+  0x00000000,0x1db71064,0x3b6e20c8,0x26d930ac,
+  0x76dc4190,0x6b6b51f4,0x4db26158,0x5005713c,
+  0xedb88320,0xf00f9344,0xd6d6a3e8,0xcb61b38c,
+  0x9b64c2b0,0x86d3d2d4,0xa00ae278,0xbdbdf21c
+ };
  uint32_t v=0xffffffffu;
  while(len--){
   v^=*p++;
-  for(int i=0;i<8;i++)v=(v>>1)^((v&1)?0xedb88320u:0);
+  v=(v>>4)^table[v&15];
+  v=(v>>4)^table[v&15];
  }
  return ~v;
 }
 inline unsigned offset(const uint8_t *q){return q[6]+256u*q[7];}
-// El manifiesto comparte una tabla de recursos entre la app y la esfera.
+// The app and watch face share a resource table.
 inline bool valid(const uint8_t *p,size_t n){
  if(!p||n<44||n>8192||memcmp(p,"ALTR\1",5)||(p[5]!=1&&p[5]!=2&&p[5]!=4)||p[6]>15||p[7]!=15||
     p[8]||p[9]>9||(p[9]==9&&p[10]>8)||!(p[11]|p[12]|p[13])||

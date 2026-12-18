@@ -1,4 +1,4 @@
-"""Genera la esfera de prueba de la API Berry para la primera alfa."""
+"""Generate the first alpha's Berry API test face."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32

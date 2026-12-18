@@ -1,3 +1,5 @@
+// Temporary access point, WiFi profile, and time and weather sync.
+#include "PortalPolicy98.h"
 #include <Arduino.h>
 #include "config.h"
 #include <WiFi.h>
@@ -220,12 +222,19 @@ static esp_err_t reply06(httpd_req_t *r,const char *status,const char *type,cons
  return result;
 }
 static const char plain06[]="text/plain; charset=utf-8";
+// Reject writes with missing or truncated headers.
+static bool localWrite98(httpd_req_t *r){
+ char host[32],origin[48];
+ return httpd_req_get_hdr_value_str(r,"Host",host,sizeof host)==ESP_OK&&
+        httpd_req_get_hdr_value_str(r,"Origin",origin,sizeof origin)==ESP_OK&&
+        portal98::writable(host,origin);
+}
 #include "Portal092.h"
 static esp_err_t get06(httpd_req_t *r){
  if(!strcmp(r->uri,"/favicon.ico"))return reply06(r,"204 No Content",plain06,"");
  char host[80]={};
  httpd_req_get_hdr_value_str(r,"Host",host,sizeof(host));
- bool local=!strcmp(host,"192.168.4.1")||!strcmp(host,"192.168.4.1:80");
+ bool local=portal98::local(host);
  if(local&&!strcmp(r->uri,"/perfil")){
   Profile06 p{};
   if(!readProfile(p))return reply06(r,"200 OK","application/json","{}");
@@ -254,10 +263,7 @@ static esp_err_t get06(httpd_req_t *r){
  return reply06(r,"200 OK","text/html; charset=utf-8",form06);
 }
 static esp_err_t post06(httpd_req_t *r){
- char origin[80]={};
- if(httpd_req_get_hdr_value_len(r,"Origin")&&
-   (httpd_req_get_hdr_value_str(r,"Origin",origin,sizeof(origin))!=ESP_OK||
-   (strcmp(origin,"http://192.168.4.1")&&strcmp(origin,"http://altir.os"))))
+ if(!localWrite98(r))
   return reply06(r,"403 Forbidden",plain06,"Abre http://192.168.4.1/ para configurar.");
  char body[1024];
  if(!r->content_len||r->content_len>=sizeof(body))return reply06(r,"400 Bad Request",plain06,"Formulario no válido.");
@@ -267,6 +273,7 @@ static esp_err_t post06(httpd_req_t *r){
   if(n<=0||millis()-start>4000)return ESP_FAIL;
   used+=n;
  }
+ if(memchr(body,0,used))return reply06(r,"400 Bad Request",plain06,"Formulario no válido.");
  body[used]=0;
  if(used==38&&!strncmp(body,"design=",7)){
   Style08 next{};

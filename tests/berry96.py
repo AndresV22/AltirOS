@@ -1,4 +1,4 @@
-"""Compila el motor incluido y compara todos los minutos del día con la referencia."""
+"""Build the bundled engine and compare every minute against the reference."""
 import subprocess as sp
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -59,7 +59,7 @@ int main(int argc,char **argv){
     sp.run(['cc','-O2','-I',berry,'-c',*berry.glob('*.c')],cwd=tmp,check=True)
     sp.run(['c++','-std=c++17','-I',src,test,*Path(tmp).glob('*.o'),'-o','test'],cwd=tmp,check=True)
     sp.run(['./test',root/'Plugins/Medianoche.altiro',root/'Plugins/Estado.altiro',root/'Plugins/Pulso.altiro'],cwd=tmp,timeout=10,check=True)
-    # Fuerza un fallo después de preparar un dibujo y comprueba la próxima VM.
+    # Force a failure after staging a frame and check the next VM.
     runtime=(berry/'runtime96.c').read_text().replace(
         'snapshot->app?appSource98:source',
         'snapshot->app?"display_pixel(1,1) display_circle(0,0,90)":source')

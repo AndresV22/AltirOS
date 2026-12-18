@@ -14,7 +14,7 @@ struct Schedule04 {
  Alarm04 alarms[8];
  uint32_t duration;
  uint8_t chime,startHour,endHour,marker98;
- // Ocupa los tres bytes reservados del registro anterior.
+ // Reuse the three reserved bytes in the previous record.
  void normalize98(){
   if(marker98!=0xa7||startHour>23||endHour>23){startHour=8;endHour=21;marker98=0xa7;}
  }

@@ -1,4 +1,4 @@
-"""Compila y prueba el gestor real sobre archivos temporales. No usa el reloj."""
+"""Test the real manager on temporary files without using the watch."""
 import platform
 import re
 import subprocess

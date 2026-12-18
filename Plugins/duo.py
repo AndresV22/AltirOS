@@ -1,4 +1,4 @@
-"""Construye Duo V3 con dos aplicaciones y dos esferas. Python 3, sin dependencias."""
+"""Build Duo V3 with two apps and two faces using standard Python 3."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32

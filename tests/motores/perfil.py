@@ -1,4 +1,4 @@
-"""Configura el mismo Berry de prueba en Mac y ESP32."""
+"""Configure the same Berry test build on macOS and ESP32."""
 from pathlib import Path
 import re,shutil,subprocess,sys
 here=Path(__file__).resolve().parent

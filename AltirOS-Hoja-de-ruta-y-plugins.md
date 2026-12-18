@@ -1,8 +1,8 @@
 # AltirOS · Hoja de ruta y sistema de plugins
 
-**17 de diciembre de 2026 · Base 0.9.7 en pruebas · Meta 1.0.0**
+**Base 0.9.8-beta.3 en pruebas · Meta 1.0.0**
 
-Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. El gestor de la 0.9.2 admite esferas declarativas. Las demás familias de plugins siguen en planificación. Las casillas permiten seguir el avance.
+Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. El gestor admite esferas, aplicaciones, paquetes con varios componentes y módulos oficiales. Las casillas permiten seguir el avance.
 
 ## Objetivo
 
@@ -10,7 +10,7 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
 
 ## Hoja de ruta
 
-[Historial por versión](CHANGELOG.md). La 0.9.7 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
+[Historial por versión](CHANGELOG.md). La 0.9.8-beta.3 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
 
 - [x] **0.8.1 · Estabilización.** Corregir errores, auditar la flash y medir la RAM libre durante el portal, las consultas HTTPS y el dibujo. Registrar autonomía de referencia.
 - [x] **0.9.0 · Arquitectura modular.** Separar el núcleo de los módulos y habilitar el sistema de archivos. Verificar espacio útil y recuperación antes de decidir si se cambian las particiones.
@@ -44,10 +44,16 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
   - [x] Importar y editar esferas V1 o extraídas de V3, validar y exportar esferas independientes V1.
   - [x] **Beta 1.1 · Studio.** Guías, formatos de fecha y hora, fase lunar, círculos, iconos, barras y capas de estado combinables. Dial analógico configurable y ejemplos Selene y Órbita disponibles para probar en el reloj.
   - [x] **Beta 2 · Migración.** Cumbre en V3 declarativo. Mascota, Astro, 18 SEP y Tarot en V3 oficial con verificación SHA-256. Migración transaccional sin alterar estados, preferencias ni recursos. Pruebas locales de falta de espacio, fallo de escritura y conservación de Cumbre personalizada. Prueba física pendiente.
-  - [ ] **Beta 3 · Auditoría y documentación.** Revisar seguridad, rendimiento, comentarios de archivos y funciones, pruebas de regresión y compatibilidad.
+  - [x] **Beta 3 · Instalación y compatibilidad.** Validación previa en el teléfono, controles de escritura y de componentes, CRC optimizado, comentarios y pruebas de regresión locales. Pendiente de prueba física.
 - [ ] **0.9.9 · Candidato estable.** Medir estabilidad, autonomía, suspensión, compatibilidad y recuperación en el reloj físico.
   - [ ] Retirar los plugins experimentales creados para validar el motor, la API y el formato de paquetes. Revisar cuáles deben conservarse como ejemplos del SDK y actualizar la documentación y las descargas.
 - [ ] **1.0.0 · Primera versión estable.** Cerrar la API compatible, distribuir el núcleo, los plugins validados, el manual y las instrucciones de actualización y recuperación.
+
+### 1.1.0 · Inglés (propuesta)
+
+- [ ] Añadir **Ajustes → Idioma → Español / English**. Mantener el español por defecto y guardar la selección entre reinicios.
+- [ ] Traducir los menús, mensajes, fechas y días de la semana del reloj, el panel WiFi, el simulador y Studio. Comprobar la legibilidad en 200 × 200 y medir el uso de memoria.
+- [ ] Adaptar los paquetes oficiales y definir cómo los plugins pueden consultar el idioma. Los paquetes anteriores conservan sus textos originales.
 
 ### Después de la 1.0.0 · Sin versión asignada
 

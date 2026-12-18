@@ -1,10 +1,10 @@
-# AltirOS 0.9.8-beta.2
+# AltirOS 0.9.8-beta.3
 
 AltirOS es un sistema en español para el reloj Watchy. Puedes cambiar la esfera, consultar el tiempo, contar pasos, programar alarmas y cuidar una mascota virtual con cuatro botones. La pantalla de tinta electrónica conserva la imagen mientras el reloj duerme.
 
 ![Nueve esferas de AltirOS, desde Minimal hasta Actividad](Esferas.png)
 
-Esta versión **alfa** está dirigida a Watchy v2.0. Para conocer la interfaz puedes empezar con el simulador. Para usar AltirOS en el reloj necesitas instalar el programa desde un computador una sola vez por versión. Después podrás añadir esferas y aplicaciones desde el teléfono.
+Esta versión **beta** está dirigida a Watchy v2.0. Para conocer la interfaz puedes empezar con el simulador. Para usar AltirOS en el reloj necesitas instalar el programa desde un computador una sola vez por versión. Después podrás añadir esferas y aplicaciones desde el teléfono.
 
 [Instalación](#instalación-en-el-reloj) · [Manual de usuario](Manual.md) · [Historial de cambios](CHANGELOG.md)
 
@@ -109,7 +109,7 @@ Pulsa **Nueva analógica** para empezar con agujas o añade la capa **Reloj anal
 
 ![Órbita con tres posiciones de las manecillas y fases de la Luna](Orbita.png)
 
-Prueba [Selene](Plugins/Selene.altiro) en **Abrir Studio → Importar .altiro**. Cambia la fecha de prueba y observa cómo varían la fase lunar, el porcentaje de iluminación y la barra. Para instalar los nuevos elementos en el reloj, usa el firmware 0.9.8-beta.1.1.
+Prueba [Selene](Plugins/Selene.altiro) en **Abrir Studio → Importar .altiro**. Cambia la fecha de prueba y observa cómo varían la fase lunar, el porcentaje de iluminación y la barra. Para instalar los nuevos elementos en el reloj, usa la versión 0.9.8-beta.1.1 o una posterior.
 
 ![Selene con la Luna creciente, llena y menguante](Selene.png)
 
@@ -119,7 +119,9 @@ Para probar un ejemplo, instala [Brisa](SDK/brisa.altiro) desde el teléfono y e
 
 ### Actualización desde una versión anterior
 
-Al arrancar, la beta 2 actualiza los paquetes de fábrica que siguen instalados si hay espacio para una copia temporal. Comprueba la versión 2.0.0 en **Ajustes → Plugins**. Mascota, Astro, 18 SEP y Tarot conservan sus funciones. Cumbre puede abrirse como una esfera editable en Studio. Las extensiones que hayas eliminado siguen fuera del catálogo.
+Si ya usas la beta 2, instala la beta 3 sin borrar la memoria. Puedes conservar tus archivos .altiro. En el teléfono, vuelve a abrir **Plugins** para ver el panel actualizado. Al pulsar **Revisar paquete** te avisará si ya tienes esa versión.
+
+Desde la beta 2, al arrancar el reloj actualiza los paquetes de fábrica que siguen instalados si hay espacio para una copia temporal. Comprueba la versión 2.0.0 en **Ajustes → Plugins**. Mascota, Astro, 18 SEP y Tarot conservan sus funciones. Cumbre puede abrirse como una esfera editable en Studio. Las extensiones que hayas eliminado siguen fuera del catálogo.
 
 Conserva Huge APP y el borrado completo desactivado al cargar el firmware. Los nuevos archivos de los cinco paquetes requieren beta 2. Para más información consulta el [manual](Manual.md).
 

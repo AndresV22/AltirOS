@@ -1,4 +1,4 @@
-// Una VM por dibujo. Solo recibe el minuto civil, sin acceso al hardware.
+// One VM per frame. Only the local minute is provided, with no hardware access.
 #include "../Berry96.h"
 #include "berry.h"
 #include "quota.h"

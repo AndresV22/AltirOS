@@ -21,7 +21,7 @@ struct Slot {char id[16]; uint8_t version[3],bank,flags,options; uint16_t size;
  bool inverted()const{return flags&1;}
  int step()const{return flags&16?5:1;}
 };
-// SPIFFS necesita como mínimo una página de índice y otra de datos por archivo.
+// SPIFFS needs at least one index page and one data page per file.
 constexpr int physicalSlots=0xe0000/(2*256);
 struct Catalog {Slot *slots;int length,active,capacity;};
 static_assert(sizeof(Slot)==24,"legacy slot layout");

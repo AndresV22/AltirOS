@@ -1,4 +1,4 @@
-"""Genera los cuatro paquetes cerrados y verifica las huellas antes de publicarlos."""
+"""Build the four official packages and verify their hashes before publishing."""
 import os, subprocess, tempfile
 from pathlib import Path
 os.chdir(Path(__file__).resolve().parent)
@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory() as tmp:
  for k,(name,id,perm) in enumerate([('Mascota','mascota',3),('Astro','astro',9),('18SEP','18-sep',1),('Tarot','tarot',1)],1):
   subprocess.run([tool+'g++','-march=rv32im','-mabi=ilp32','-Os','-ffreestanding','-fno-exceptions','-fno-rtti','-nostdlib','-fno-builtin','-fno-stack-protector','-ffunction-sections','-fdata-sections','-Wl,--gc-sections,--no-relax','-Tlink.ld',name+'.cpp','-o',tmp+'/mod'],check=True)
   subprocess.run([tool+'objcopy','-O','binary',tmp+'/mod',tmp+'/bin'],check=True)
-  # Índice de exportaciones. ID de aplicación, esferas, preferencias y datos persistentes.
+  # Export table for app ID, faces, preferences, and persistent data.
   exports=bytes([(1,4,5,16)[k-1],(2,1,1,1)[k-1],(3,10,4,12)[k-1],9 if k==1 else 0,k in (1,4),k==1,0,0])
   b=b'ALTR'+bytes([2,3,perm,15,0,9,4,1,0,0,k,0])+id.encode().ljust(16,b'\0')+exports+Path(tmp+'/bin').read_bytes()
   print(name,len(b))

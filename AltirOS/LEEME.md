@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-beta.2 para Watchy v2.0
+# AltirOS 0.9.8-beta.3 para Watchy v2.0
 
 Esta carpeta contiene el programa del reloj. Para instalarlo por primera vez, sigue la [guía de instalación de Arduino IDE y sus bibliotecas](../README.md#instalación-en-el-reloj). La carga sustituye el programa que hay en el reloj.
 
@@ -29,6 +29,8 @@ El [SDK opcional](../SDK/README.md) permite crear plugins en el ordenador. Para 
 
 Para crear una esfera con una foto, abre AltirOS.html y pulsa **Abrir Studio**. Los cuatro indicadores independientes requieren el firmware beta 1 o posterior. [Manual de Studio](../Manual.md#altiros-studio).
 
-Para usar Órbita, Selene y las nuevas capas de Studio, comprueba que Ajustes → Sistema indique 0.9.8-beta.2. Abre [el manual de Studio](../Manual.md#altiros-studio) para configurar las capas.
+Para usar Órbita, Selene y las nuevas capas de Studio, comprueba que Ajustes → Sistema indique 0.9.8-beta.3. Abre [el manual de Studio](../Manual.md#altiros-studio) para configurar las capas.
 
-La beta 2 migra los paquetes oficiales instalados a v2.0.0 si hay espacio temporal. Comprueba las versiones en Ajustes → Plugins. Conserva Huge APP y mantén el borrado completo desactivado. Si ya eliminaste un paquete, la migración no lo reinstala.
+La beta 3 conserva los paquetes y ajustes de la beta 2. Abre el panel en el navegador completo del teléfono desde http://192.168.4.1/ para guardar cambios.
+
+Desde la beta 2, el reloj migra los paquetes oficiales instalados a v2.0.0 si hay espacio temporal. Comprueba las versiones en Ajustes → Plugins. Conserva Huge APP y mantén el borrado completo desactivado. Si ya eliminaste un paquete, la migración no lo reinstala.

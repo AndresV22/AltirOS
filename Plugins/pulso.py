@@ -1,4 +1,4 @@
-"""Aplicación de prueba para el programa Berry residente de la alpha.1."""
+"""Test app for the built-in alpha.1 Berry program."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32

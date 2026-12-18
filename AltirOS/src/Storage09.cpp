@@ -1,3 +1,4 @@
+// Manage SPIFFS, the catalog, and dual-bank installation.
 #include "Storage09.h"
 #include "Package98.h"
 #include <esp_partition.h>
@@ -91,6 +92,7 @@ namespace manager092 {
 Catalog catalog{};
 RTC_DATA_ATTR uint16_t counts94[physicalSlots];
 #include "Hashes94.h"
+// Check the entire file against the hash for its module and format.
 static bool approved(const uint8_t *p,size_t n){
  if(n<44||n>65535||memcmp(p,"ALTR",4)||(p[4]!=2&&p[4]!=3)||p[5]!=3||!p[14]||p[14]>4)return false;
  return psa_crypto_init()==PSA_SUCCESS&&psa_hash_compare(PSA_ALG_SHA_256,p,n,hashes94[p[14]-1+(p[4]==3?4:0)],32)==PSA_SUCCESS;
@@ -110,6 +112,7 @@ static bool matches(const char *name,const Slot &s,uint8_t *b){
  if(s.multi())return ok&&package98::valid(b,s.size)&&s.apps()==b[14]&&s.faces()==b[15]&&!memcmp(b+16,s.id,16)&&!memcmp(b+11,s.version,3);
  return ok&&(s.module()?approved(b,s.size):(plugin091::valid(b,s.size)&&s.app()==(b[5]==2||b[5]==4)&&s.combined()==(b[5]==4)))&&s.counter()==(b[15]==129)&&!memcmp(b+16,s.id,16)&&!memcmp(b+11,s.version,3);
 }
+// Return a validated copy of slot i. The caller must free it.
 uint8_t *read(int i){
  if(i<0||i>=catalog.length||!catalog.slots[i].size||!openFS())return nullptr;
  Close guard;
@@ -154,6 +157,7 @@ const char *action(char op,int i,int value){
   if(!openFS())return err;
   Close guard;return commit(i,s,active)?"OK":err;
 }
+// Reuse the mutable input buffer to verify the write.
 static const char *install(uint8_t *b,size_t n,bool factory){
  if(blocked)return err;
  if(n>=2&&n<=6){
@@ -184,12 +188,12 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  if(i<0)i=catalog.length;
  if(!reserve(i+1))return "Sin recursos para ampliar el catálogo.";
  Slot s=i==catalog.length?Slot{}:catalog.slots[i];bool update=s.size;
- // Cumbre oficial pasa de V1 a V3 conservando ranura, selección e inversión.
+ // Preserve the Cumbre slot, selection, and inversion when moving from V1 to V3.
  bool migrate=update&&!s.multi()&&!s.app()&&multi&&!strcmp(s.id,"cumbre")&&b[14]==0&&b[15]==1;
  if(migrate){
   auto prev=read(i);if(!prev)return err;
   const auto part=package98::part(b,n,false,0);
-  bool identical=part.size==s.size&&!memcmp(part.data,prev,s.size);
+  bool identical=part.data&&part.size==s.size&&!memcmp(part.data,prev,s.size);
   free(prev);if(!identical)return "La esfera anterior necesita una migración manual.";
  }
  if(update&&s.multi()!=multi&&!migrate)return "Formato incompatible.";
@@ -225,7 +229,7 @@ static const char *install(uint8_t *b,size_t n,bool factory){
 }
 }
 namespace manager092 {
-// Las pestañas abiertas pueden referirse a posiciones ya reutilizadas.
+// Open tabs may refer to slots that have since been reused.
 const char *webCommand95(uint8_t *b,size_t n){
  if(n>=44)return install(b,n,false);
  const char *stale="El catálogo cambió. Recarga Plugins.";
@@ -264,12 +268,13 @@ bool factoryReady95(){
  }
  return true;
 }
+// Set missing only for an explicit restore of deleted packages.
 void provision(bool missing){
 #if ALTIR_PREINSTALL
- // Los bits 1 a 5 persisten incluso al desinstalar. Nunca reactivar en un reinicio.
+ // Bits 1–5 survive removal. Never reactivate packages on reboot.
  if(blocked)return;
- // La migración solo visita paquetes presentes y versiones antiguas.
- // Una sola pasada. Los módulos V2 oficiales tienen versión 1.0.0.
+ // Migrate only installed legacy packages.
+ // Scan once. Official V2 modules use version 1.0.0.
  unsigned pending=0;
  for(int j=0;j<catalog.length;j++){
   const auto &s=catalog.slots[j];
@@ -298,8 +303,8 @@ void provision(bool missing){
     exists=true;
     const auto &s=catalog.slots[j];
     if(pending&bit){
-     // La instalación publica el bit solo al confirmar la nueva copia.
-     // Ante un fallo se conserva el paquete anterior para el siguiente arranque.
+     // Publish the bit only when the new copy is committed.
+     // Keep the old package for the next boot if installation fails.
      install(buf,seed.bytes,true);
      break;
     }
@@ -315,7 +320,7 @@ void provision(bool missing){
 }
 }
 namespace manager092 {
-// Solo se invoca tras las dos confirmaciones. Mantiene el índice vacío y la marca del volumen.
+// Requires both confirmations. Keep the empty index and volume marker.
 bool reset95(){
  if(!retire95(true))return false;
  Preferences n;if(!n.begin("altir02",false))return false;

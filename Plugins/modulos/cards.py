@@ -1,4 +1,4 @@
-"""Codifica cada carta con referencias de 12 bits y bloques literales."""
+"""Encode each card with 12-bit references and literal blocks."""
 import re
 from pathlib import Path
 def pack(b):

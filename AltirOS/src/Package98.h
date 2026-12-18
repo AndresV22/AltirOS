@@ -1,14 +1,21 @@
 #pragma once
-// V3 agrupa componentes V1. Solo se accede a las vistas tras validar el archivo.
+// V3 groups V1 components. Validate the file before accessing component views.
 #include "Plugin091.h"
 namespace package98 {
 inline unsigned read16(const uint8_t *p){return p[0]+256u*p[1];}
 struct Part {const uint8_t *data,*icon;size_t size;};
 inline Part part(const uint8_t *p,size_t n,bool app,int index){
- if(p[4]!=3)return {p,nullptr,n};
+ if(!p||n<32||index<0)return {};
+ if(p[4]==1)return index==0?Part{p,nullptr,n}:Part{};
+ // Official RV32 modules have no component table.
+ if(p[4]!=3||p[5]!=4||index>=p[app?14:15])return {};
+ if(33u+6u*(p[14]+p[15])>n)return {};
  auto q=p+33+6*(index+(app?0:p[14]));
- return {p+read16(q),read16(q+4)?p+read16(q+4):nullptr,read16(q+2)};
+ unsigned pos=read16(q),len=read16(q+2),icon=read16(q+4);
+ if(len<44||pos+len>n-4||(icon&&icon+128>n-4))return {};
+ return {p+pos,icon?p+icon:nullptr,len};
 }
+// Validate the container, shared resources, and component permissions.
 inline bool valid(const uint8_t *p,size_t n){
  if(n<43||n>65535||memcmp(p,"ALTR\3\4",6)||p[7]!=15||p[8]||p[9]!=9||p[10]!=8||
     !(p[11]|p[12]|p[13])||p[14]>3||p[15]>3||!(p[14]+p[15])||p[31]||p[32]>63)return false;

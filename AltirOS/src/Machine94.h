@@ -1,6 +1,6 @@
 #pragma once
 #include "Packet94.h"
-// RV32IM interpretado. Código de solo lectura, pila y datos aislados.
+// RV32IM interpreter with read-only code and isolated stack and data.
 namespace vm94 {
 using U=uint32_t;
 using I=int32_t;

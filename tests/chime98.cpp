@@ -1,4 +1,4 @@
-// Prueba todas las ventanas horarias y la carga de un horario anterior.
+// Test every hourly window and loading a legacy schedule.
 #include <cassert>
 #include <cstdint>
 #include "TimeTools.h"

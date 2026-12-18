@@ -1,4 +1,4 @@
-// AltirOS 0.9.8-beta.2, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
+// AltirOS 0.9.8-beta.3, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
 #include <Arduino.h>
 #include <sys/time.h>
 #include "src/TimeTools.h"
@@ -90,6 +90,7 @@ uint64_t elapsedClock04(){
 uint32_t civil04(){return clockOK?makeTime(stamp)/60:0;}
 // Portal HTTP and DNS run on their own tasks. Keep time services alive
 // without refreshing e-paper or returning to Home while the user is typing.
+// Keep the access point open while handling alerts.
 void waitForPortal072(){
  uint32_t poll=millis(),lastRead081=poll-1000,held=0;
  bool armed=false;Key candidate=Back;
@@ -130,7 +131,7 @@ void waitForPortal072(){
   delay(8);
  }
 }
-// El marcador solo permanece armado si un despertar termina de forma anormal.
+// The marker stays armed only if a wake cycle ends abnormally.
 RTC_NOINIT_ATTR uint32_t guard95;
 static bool bootSafe95(){
  const auto reason=esp_reset_reason();
@@ -142,6 +143,7 @@ static bool bootSafe95(){
  if(manual){delay(100);manual=digitalRead(BACK_BTN_PIN)&&digitalRead(MENU_BTN_PIN);}
  return manual||strikes>=3;
 }
+// Handle one wake event, decide whether to redraw, then sleep.
 void setup(){
  Wire.begin(SDA,SCL);chip.init();
  auto why=esp_sleep_get_wakeup_cause();

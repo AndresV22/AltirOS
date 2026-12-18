@@ -15,7 +15,7 @@ bool listed093(int id){
  if(manager092::safe95||n/3>=manager092::catalog.length)return false;
  auto &s=manager092::catalog.slots[n/3];return s.selectable()&&n%3<s.faces();
 }
-// Recorre el índice sin reservar una lista proporcional al número de paquetes.
+// Walk the index without allocating a list proportional to the package count.
 template<typename Visitor> int visit94(Visitor visit){
  int n=0;
  for(int i:menu08)if(available94(i)&&daily.visible(i))visit(n++,i);
@@ -34,7 +34,9 @@ const char* menuName94(int i){
  auto &s=manager092::catalog.slots[n/3];
  if(!s.multi())return s.id;
  static char name[16];auto p=manager092::read(n/3);if(!p)return s.id;
- memcpy(name,package98::part(p,s.size,true,n%3).data+16,16);free(p);return name;
+ auto item=package98::part(p,s.size,true,n%3);
+ if(!item.data){free(p);return s.id;}
+ memcpy(name,item.data+16,16);free(p);return name;
 }
 const char* vibeNames[]={"Apagada","Corta","Doble","Larga"};
 const uint8_t rates[]={5,15,30,60};
@@ -90,7 +92,7 @@ void changeSetting(){
  }
  cfgDirty=true;
 }
-// Incluye aplicaciones desactivadas y omite ranuras vacías.
+// Include disabled apps and skip empty slots.
 int installed94(int pos,int &slot){
  int n=0;slot=0;
  for(int i=0;i<manager092::catalog.length;i++)if(manager092::catalog.slots[i].size){

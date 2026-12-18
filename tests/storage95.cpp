@@ -1,4 +1,4 @@
-// Sustitutos locales de NVS y SPIFFS para el banco de pruebas.
+// Local NVS and SPIFFS test doubles.
 #include <stdint.h>
 #include <cassert>
 #include <cstring>
@@ -70,7 +70,7 @@ int main(int argc,char **argv){
  assert(argc==5);
  load();foreign=true;provision();assert(!formats&&!catalog.length);
  foreign=false;provision();assert(factoryReady95()&&catalog.length==5&&catalog.active==5);
- // Sin publicación no se debe sembrar, migrar ni limpiar sobre los archivos vivos.
+ // Without a published index, leave live files untouched.
  auto meta=prefs["catalog94"];prefs.erase("catalog94");
  load();provision();assert(!healthy()&&!prefs.count("catalog94")&&orphans95(true)<0);
  auto bad=index94;memcpy(&bad,meta.data(),sizeof bad);bad.length=bad.active=0;bad.crc=0;
@@ -85,7 +85,7 @@ int main(int argc,char **argv){
  };
  assert(strcmp(web("X0"),"OK")&&strcmp(web("X0:otro@1.0.0"),"OK"));
  assert(!strcmp(web("A"+token(0)),"OK"));
- // Simular un destino no escribible sin dañar el banco publicado.
+ // Simulate a read-only destination while preserving the published bank.
  auto target=indexPath(index94.bank^1);
  assert(!remove(target)&&!mkdir(target,0700));
  load();assert(healthy()&&mirrorFailed95);
@@ -109,7 +109,7 @@ int main(int argc,char **argv){
  assert(!strcmp(webCommand95(p,n),"OK"));
  assert(strcmp(web("X"+oldToken),"OK")&&catalog.slots[5].size);
  assert(!strcmp(web("X"+token(5)),"OK"));
- // Un paquete mixto comparte una ranura y conserva la esfera al reiniciar.
+ // A mixed package uses one slot and preserves its face across restarts.
  std::ifstream mix(argv[2],std::ios::binary);
  bytes.assign(std::istreambuf_iterator<char>(mix),{});
  p=(uint8_t*)bytes.data();n=bytes.size();
@@ -125,7 +125,7 @@ int main(int argc,char **argv){
  assert(strcmp(action('F',5),"OK"));
  assert(!strcmp(action('A',5),"OK")&&!catalog.active);
  assert(!strcmp(action('F',5),"OK")&&!strcmp(action('X',5),"OK")&&!catalog.active);
- // Dos esferas independientes permanecen disponibles al alternar el inicio.
+ // Both standalone faces remain available when switching the home face.
  std::ifstream estado(argv[4],std::ios::binary);
  bytes.assign(std::istreambuf_iterator<char>(estado),{});p=(uint8_t*)bytes.data();n=bytes.size();
  assert(!strcmp(webCommand95(p,n),"OK"));
@@ -162,7 +162,7 @@ int main(int argc,char **argv){
  prefs["profile06"]={1};prefs["ajeno"]={2};
  assert(reset95()&&!prefs.count("profile06")&&prefs.count("ajeno"));
  load();provision();assert(factoryReady95()&&catalog.active==5);
- // Simula un catálogo previo con módulos V2 y una Cumbre V1.
+ // Simulate an older catalog with V2 modules and a V1 Cumbre face.
  assert(retire95(true));load();
  for(int j=0;j<5;j++){
   const auto &seed=seeds94[j];
@@ -174,11 +174,11 @@ int main(int argc,char **argv){
  }
  assert(catalog.active==5&&!catalog.slots[4].multi());
  assert(!strcmp(action('A',0),"OK")&&!strcmp(action('I',4),"OK"));
- assert(!strcmp(action('X',1),"OK")); // Un módulo eliminado no vuelve durante la migración.
- // El espacio para una copia completa es temporal. Reintentar sin borrar.
+ assert(!strcmp(action('X',1),"OK")); // Migration must not restore a deleted module.
+ // Retry without erasing when temporary storage runs out.
  used=599*1024;provision();used=0;load();
  assert(healthy()&&catalog.active==5&&!catalog.slots[4].multi());
- // Si NVS rechaza la publicación, los archivos anteriores siguen siendo legibles.
+ // Old files stay readable if NVS rejects publication.
  reject=true;provision();reject=false;load();
  assert(healthy()&&catalog.active==5&&!catalog.slots[4].multi());
  for(int j:{0,2,3,4}){
@@ -190,7 +190,7 @@ int main(int argc,char **argv){
  assert(!catalog.slots[1].size&&catalog.slots[2].module()==5&&!catalog.slots[2].enabled());
  for(int j:{0,2,3,4}){auto migrated=read(j);assert(migrated&&migrated[4]==3);free(migrated);}
  provision();assert(!catalog.slots[1].size&&catalog.active==5);
- // Una edición V1 válida con el mismo nombre debe quedar intacta.
+ // Preserve a valid custom V1 face with the same name.
  auto original=read(4);assert(original);
  auto component=package98::part(original,catalog.slots[4].size,false,0);
  std::vector<uint8_t> custom(component.data,component.data+component.size);free(original);

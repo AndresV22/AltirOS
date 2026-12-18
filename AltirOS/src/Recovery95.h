@@ -1,5 +1,5 @@
 #pragma once
-// Solo reconoce nombres canónicos reservados para los dos bancos de AltirOS.
+// Match only canonical names reserved for the two AltirOS banks.
 static int fileSlot95(const char *name,int &bank){
  if(strncmp(name,"os92_",5))return -1;
  const char *p=name+5;int v=0;
@@ -11,7 +11,7 @@ static int fileSlot95(const char *name,int &bank){
  char canonical[32];bank=v%10;path(canonical,v/10,bank);
  return !strcmp(name,strrchr(canonical,'/')?strrchr(canonical,'/')+1:canonical)?v/10:-1;
 }
-// Cerrar el directorio antes de borrar. Un recorrido incompleto nunca autoriza la limpieza.
+// Close the directory before deletion. Abort cleanup after an incomplete scan.
 static int scan95(uint8_t *bits){
  DIR *dir=opendir("/altir");if(!dir)return -1;
  int n=0;
@@ -26,7 +26,7 @@ static int scan95(uint8_t *bits){
  }
  return closedir(dir)?-1:n;
 }
-// Si falta la clave de publicación, no sustituir un catálogo existente por uno vacío o antiguo.
+// If the publication key is missing, preserve the existing catalog.
 static bool cleanStart95(bool legacy){
  if(!openFS()){
   fs09::inspect(false);
@@ -53,7 +53,7 @@ int orphans95(bool erase){
  }
  return n;
 }
-// Publica el cambio colectivo en una sola transacción.
+// Publish all changes in one transaction.
 bool retire95(bool all){
  if(blocked||!openFS())return false;
  bool ok=false;

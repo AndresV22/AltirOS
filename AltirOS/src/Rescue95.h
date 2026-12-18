@@ -1,5 +1,5 @@
 #pragma once
-// Una pulsación corta confirma. La opción inicial siempre es Cancelar.
+// A short press confirms. Cancel is selected by default.
 enum Repair95 { Safe95, Disable95, Restore95, Clean95, Defaults95, Reset95, Total95 };
 const char *repairNames95[]={"Modo seguro","Desactivar todo","Recuperar cinco","Limpiar restos","Ajustes iniciales","Restablecer de fábrica"};
 bool restart95=false;

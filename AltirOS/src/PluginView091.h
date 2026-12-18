@@ -1,4 +1,5 @@
 #pragma once
+// Render verified layers on the display or preview.
 #include "Plugin091.h"
 
 #include "LCD093.h"
@@ -43,7 +44,7 @@ static void apply98(const BerryFrame98 &frame,bool inverse){
  }
 }
 #include "StudioWidgets.h"
-// manager092::read ya comprobó el CRC y los límites de cada instrucción.
+// manager092::read already checked the CRC and instruction bounds.
 bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool app=false){
  if(!p||size<44||p[4]!=1)return false;
  const auto assets=p+32+8*p[14]+(p[5]==4?8:0);
@@ -63,7 +64,7 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
   String s;
   switch(q[0]){
    case AlarmIcon:case ChronoIcon:case TimerIcon:case ChimeIcon:{
-    // Los indicadores inactivos dejan visible la capa inferior.
+    // Inactive indicators leave the underlying layer visible.
     static const uint8_t icons[4][8]={
      {24,60,66,66,66,126,0,24}, {60,24,126,153,153,129,66,60},
      {126,66,36,24,24,36,90,126}, {0,36,90,90,90,90,36,0}
@@ -151,6 +152,7 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
  return true;
 }
 
+// Isolate a slot after three consecutive rendering failures.
 static bool checked98(int slot,const uint8_t *p,size_t size,Event reason,int count=0,bool app=false){
  if(renderVerified(p,size,reason,count,app)){
   if(failedSlot98==slot+1)consecutive98=0;

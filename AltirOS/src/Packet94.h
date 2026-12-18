@@ -1,6 +1,6 @@
 #pragma once
 #include "State.h"
-// ABI fija. Solo se intercambia una copia de los datos permitidos.
+// Fixed ABI. Exchange only copies of permitted data.
 struct Packet94 {
  altir::View view;
  altir::Data data;

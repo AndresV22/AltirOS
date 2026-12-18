@@ -1,5 +1,5 @@
 #pragma once
-// Dos bancos SPIFFS. NVS publica el banco nuevo solo tras verificar la escritura.
+// NVS publishes the new SPIFFS bank only after write verification.
 struct Legacy92 { Slot slots[8];uint8_t active; };
 struct Index94 {uint32_t crc;uint16_t length,active;uint8_t bank,version;};
 RTC_DATA_ATTR static Index94 index94;
@@ -8,7 +8,7 @@ static const char *indexPath(int bank){return bank?"/altir/os94b.idx":"/altir/os
 static bool blocked=false;
 RTC_DATA_ATTR bool safe95=false,recovered95=false,mirrorFailed95=false;
 static bool cleanStart95(bool legacy);
-// NVS determina la versión publicada. Nunca usar un banco con otro CRC.
+// NVS identifies the published version. Reject banks with a different CRC.
 static bool readBank95(int bank,Slot *slots,size_t n,uint32_t crc){
  FILE *f=fopen(indexPath(bank),"rb");if(!f)return false;
  bool ok=fread(slots,1,n,f)==n&&fgetc(f)==EOF&&!ferror(f);fclose(f);
@@ -60,7 +60,7 @@ static bool restore(bool first){
  if(first){
   index94={};memset(cache94,0,sizeof cache94);
   Preferences n;
-  // Distinguir un arranque limpio de un fallo de acceso a NVS.
+  // Distinguish a clean start from an NVS access failure.
   if(!n.begin("altir02",false))return false;
   size_t bytes=n.getBytesLength("catalog94");
   if(!bytes){
@@ -94,7 +94,7 @@ static bool restore(bool first){
   if(!readBank95(bank,catalog.slots,n,index94.crc)){
    if(!readBank95(bank^1,catalog.slots,n,index94.crc))return false;
    recovered95=true;
-   // El banco sano será el origen de la próxima transacción.
+   // Use the healthy bank as the source for the next transaction.
    index94.bank^=1;
    bank=index94.bank;
   }
@@ -115,7 +115,7 @@ static bool publish(Index94 next){
  n.end();if(ok){index94=next;catalog.active=next.active;catalog.length=next.length;}
  return ok;
 }
-// El llamador mantiene montado SPIFFS. Revertir la única fila tocada si falla.
+// The caller keeps SPIFFS mounted. Roll back the changed row on failure.
 static bool commit(int i,const Slot &s,int active,int seeded=0){
  Slot old=catalog.slots[i];catalog.slots[i]=s;
  int count=i>=catalog.length?i+1:catalog.length;

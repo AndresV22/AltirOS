@@ -1,4 +1,4 @@
-"""Ensayo aislado en Mac. Recibe el directorio de fuentes de Berry."""
+"""Run an isolated macOS test using the supplied Berry source directory."""
 from pathlib import Path
 import re,shutil,subprocess,sys,tempfile
 base=Path(sys.argv[1]).resolve()

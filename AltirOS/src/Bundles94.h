@@ -1,6 +1,6 @@
 #pragma once
 #include "Manager092.h"
-// Índices históricos. Cada paquete ocupa una sola ranura.
+// Legacy IDs. Each package occupies one slot.
 inline int owner94(int face){
  return face==3||face==9?1:face==4?5:face==10?4:face==12?16:0;
 }

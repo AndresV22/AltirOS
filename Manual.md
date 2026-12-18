@@ -1,8 +1,14 @@
-# AltirOS 0.9.8-beta.2 · Manual de usuario
+# AltirOS 0.9.8-beta.3 · Manual de usuario
 
 Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar en Ajustes. Usa los botones de la derecha para desplazarte y el superior izquierdo para volver.
 
 [Instalar AltirOS](README.md#instalación-en-el-reloj) · [Configurar WiFi y clima](#primera-conexión-desde-el-celular) · [Gestionar plugins](#gestionar-plugins-desde-el-reloj) · [Recuperación](#recuperación)
+
+## Cambios de la beta 3
+
+En el navegador del teléfono, abre [Plugins](http://192.168.4.1/plugins) y pulsa **Revisar paquete**. Si ya tienes la misma versión o una posterior, el panel muestra cuál está instalada. Para conservar dos diseños de Studio, exporta el segundo con otro identificador. Para reemplazar uno, conserva su identificador y aumenta su versión.
+
+Si el panel detecta un archivo dañado, vuelve a descargarlo o expórtalo de nuevo. El reloj comprueba los módulos oficiales al recibirlos. Espera el mensaje de confirmación antes de desconectarte. Si el navegador impide guardar, abre [el panel local](http://192.168.4.1/) directamente en Chrome o Safari y recarga la página.
 
 ## Navegación
 
@@ -221,7 +227,7 @@ Desde Esferas puedes volver al Tarot conservando el modo anterior. [Ver los 22 d
 
 ## Actualización de los paquetes oficiales
 
-Al arrancar con beta 2, el reloj actualiza las versiones anteriores de los paquetes oficiales instalados cuando hay espacio suficiente y el sistema de archivos está verificado. Elige Ajustes → Plugins para consultar sus versiones. Los paquetes oficiales migrados muestran v2.0.0.
+Desde la beta 2, al arrancar, el reloj actualiza las versiones anteriores de los paquetes oficiales instalados cuando hay espacio suficiente y el sistema de archivos está verificado. Elige Ajustes → Plugins para consultar sus versiones. Los paquetes oficiales migrados muestran v2.0.0.
 
 Las preferencias de mascota, astronomía, tarot, configuración y esfera seleccionada se mantienen en los mismos registros. Se conservan los archivos de terceros. Un plugin eliminado permanece eliminado. Si una instalación requiere más espacio, libera archivos opcionales y vuelve a arrancar. Puedes instalar manualmente los paquetes v2.0.0 desde el teléfono. Si personalizaste una Cumbre antigua y mantuviste su identificador, el reloj conserva esa copia. Para usar ambos diseños, guarda primero tu versión con otro identificador en Studio y comprueba que funciona antes de quitar la anterior.
 

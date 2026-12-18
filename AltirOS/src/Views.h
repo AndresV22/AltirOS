@@ -214,6 +214,7 @@ void paint(){
   auto raw=manager092::read(i);
   if(!raw||ui.pos%3>=s.apps()){free(raw);mid("Error al leer",80);mid("Atras para salir",124,1);break;}
   auto item=package98::part(raw,s.size,true,ui.pos%3);auto b=item.data;
+  if(!b||!(b[15]&7)){free(raw);mid("Componente no válido",80,1);break;}
   ui.values[3]=b[15]==129;
   ui.values[2]=b[32]==plugin091::BerryApp;ui.values[1]=b[15]&7;ui.field%=ui.values[1];
   if(s.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
@@ -243,7 +244,7 @@ void paint(){
   mid("OK guardar",149);mid("Atrás cancelar",179,1);break;
  case VisibilityPage:visibility05();break;
 
- case Credits:mid("AltiroOS 0.9.8-beta.2",56,1);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
+ case Credits:mid("AltiroOS 0.9.8-beta.3",56,1);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
  default:homeView();break;
  }
  if(failed){surface().fillRect(0,180,200,20,bg);mid("Error al guardar",183);}

@@ -1,6 +1,6 @@
 #pragma once
 #include "Machine94.h"
-// Comparte la lectura verificada entre pulsación y dibujo del mismo despertar.
+// Share the verified read between input and rendering during the same wake cycle.
 bool packet94(int module,int face,Key key){
  int i=slot94(module);
  if(i<0)return false;

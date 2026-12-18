@@ -1,4 +1,4 @@
-"""Genera dos variantes externas para AltirOS 0.9.3 sin dependencias."""
+"""Generate two external variants for AltirOS 0.9.3 without dependencies."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32
