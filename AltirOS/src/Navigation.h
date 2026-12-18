@@ -1,6 +1,7 @@
 #pragma once
 #include "Storage09.h"
 #include "Package98.h"
+#include "Shared103.h"
 #include "Modules09.h"
 #include "Bundles94.h"
 // Built-in IDs stay stable. External IDs point to occupied catalog slots.
@@ -120,7 +121,7 @@ bool active94(int i){
  auto &s=manager092::catalog.slots[i];
  return s.enabled();
 }
-enum PluginStep94 { Browse94, Actions94, Confirm94, Deleted94, Error94, Partial94 };
+enum PluginStep94 { Browse94, Actions94, Confirm94, Goal103, Daily103, Deleted94, Error94, Partial94 };
 void manage94(Key k,int step){
  int i,n=installed94(ui.pos,i);
  if(ui.field>=Deleted94){
@@ -135,11 +136,31 @@ void manage94(Key k,int step){
  if(ui.pos>=n)ui.pos=0;
  if(ui.field==Browse94){
   if(step)ui.pos=cycle(ui.pos,step,n);
-  if(k==Accept){ui.field=Actions94;ui.values[0]=0;}
+  if(k==Accept){ui.field=Actions94;ui.values[0]=0;
+   auto raw=manager092::read(i);
+   Shared103 settings{};
+   if(raw)loadShared103(i,raw,settings);
+   free(raw);
+   ui.values[1]=settings.goal;ui.values[2]=settings.daily;}
   return;
  }
- if(step)ui.values[0]^=1;
+ if(ui.field==Goal103||ui.field==Daily103){
+  if(step){
+   if(ui.field==Goal103)ui.values[1]=cycle(ui.values[1]-1,-step,63)+1;
+   else ui.values[2]^=1;
+  }
+  if(k==Accept){
+   if(ui.field==Goal103)ui.field=Daily103;
+   else{
+    Shared103 settings{dataOS.day,uint8_t(ui.values[1]),uint8_t(ui.values[2])};
+    ui.field=storeShared103(i,settings)?Browse94:Error94;
+   }
+  }
+  return;
+ }
+ if(step)ui.values[0]=cycle(ui.values[0],step,ui.field==Actions94&&ui.values[1]?3:2);
  if(k!=Accept)return;
+ if(ui.values[0]==2){ui.field=Goal103;return;}
 
  bool removing=ui.field==Confirm94;
  if(removing&&!ui.values[0]){ui.field=Browse94;return;}

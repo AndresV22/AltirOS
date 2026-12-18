@@ -65,9 +65,12 @@ static dirent *nextEntry95(DIR *d){
 #include "Storage09.cpp"
 #undef readdir
 
+struct {uint32_t day=100;} dataOS;
+bool clockOK=true;
+#include "Shared103.h"
 int main(int argc,char **argv){
  using namespace manager092;
- assert(argc==6);
+ assert(argc==7);
  load();foreign=true;provision();assert(!formats&&!catalog.length);
  foreign=false;provision();assert(factoryReady95()&&catalog.length==5&&catalog.active==5);
  // Without a published index, leave live files untouched.
@@ -213,6 +216,20 @@ int main(int argc,char **argv){
  assert(idx<catalog.length&&!strcmp(action('P',idx,42),"OK"));
  load();assert((catalog.slots[idx].options>>2)==42);
  auto saved=read(idx);assert(saved&&!memcmp(saved,script.data(),script.size()));free(saved);
+ std::ifstream upgrade(argv[6],std::ios::binary);
+ std::vector<uint8_t> bundle((std::istreambuf_iterator<char>(upgrade)),{});
+ assert(!strcmp(command(bundle.data(),bundle.size()),"OK"));
+ load();assert(catalog.slots[idx].faces()==1&&(catalog.slots[idx].options>>2)==42);
+ Shared103 settings{};
+ assert(!loadShared103(idx,bundle.data(),settings)&&settings.goal==8&&settings.daily);
+ settings.goal=12;assert(storeShared103(idx,settings));
+ dataOS.day++;
+ assert(loadShared103(idx,bundle.data(),settings)&&settings.goal==12);
+ assert((catalog.slots[idx].options>>2)==0);
+ assert(!strcmp(action('P',idx,7),"OK"));
+ settings.daily=0;assert(storeShared103(idx,settings));dataOS.day++;
+ assert(!loadShared103(idx,bundle.data(),settings)&&(catalog.slots[idx].options>>2)==7);
+ assert(!strcmp(action('X',idx),"OK")&&!prefs.count("vasos-berry"));
  for(int bank:{0,1})std::ofstream(indexPath(bank))<<"corrupto";
  load();assert(!healthy()&&!retire95(true)&&orphans95(true)<0);
  puts("OK · recuperación y almacenamiento");

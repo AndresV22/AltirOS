@@ -1,6 +1,10 @@
-# AltirOS 0.9.10-alpha.2 · Technical documentation
+# AltirOS 0.9.10-alpha.3 · Technical documentation
 
 **English** | [Español](Documentacion-tecnica.es.md)
+
+## Shared state
+
+V3 keeps the 6 counter bits in the slot. Bytes 2 and 3 of record 37 specify the initial goal and reset flag. Namespace `altir103` stores the goal, flag and local day per package ID. Operations 38–43 display the count, goal, ratio, progress, conditional bitmap and dynamic text. Updates can append faces after the existing component IDs. Firmware alpha.3 is required for these records.
 
 ## Simulator sources
 
@@ -14,7 +18,7 @@ A V3 package can carry a single scripted app alongside watch faces. Its V1 compo
 
 ## Localization in 0.9.9
 
-The 0.9.10-alpha.2 firmware occupies 1,646,502 bytes of program and 58,440 of global RAM in Watchy v2.0 with Huge APP. The NVS choice uses the independent key `altir02/lang99`. The value 0 corresponds to English and 1 to Spanish. If the key is missing or its value is unknown, English is used. The sleep cycles retain the identifier in RTC memory. The boot again associates the names of days and months without saving pointers in NVS.
+The 0.9.10-alpha.3 firmware occupies 1,650,046 bytes of program and 58,448 of global RAM in Watchy v2.0 with Huge APP. The NVS choice uses the independent key `altir02/lang99`. The value 0 corresponds to English and 1 to Spanish. If the key is missing or its value is unknown, English is used. The sleep cycles retain the identifier in RTC memory. The boot again associates the names of days and months without saving pointers in NVS.
 
 The simulator and Studio use `altir.language` in browser storage. The watch portal selects its pages when responding to each request. Catalogs translate the labels without changing application identifiers or the order of their options. Automatic dates follow the language convention and explicit date layers respect its format.
 

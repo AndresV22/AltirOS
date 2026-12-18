@@ -3,9 +3,36 @@ function setupApps10(){
  const name=$('appName'),version=$('appVersion'),lang=appLanguage;
  const draw=art.getContext('2d');
  let initial=0,saved=0,current=0,selectedRow=-1,scene=[],drag=null,faces=[],icon=[],original='',component='',adding=false;
+ function settings(){
+  const goal=Number($('appGoal').value);
+  if(!Number.isInteger(goal)||goal<0||goal>63||!Number.isInteger(initial)||initial<0||initial>63)
+   throw Error(lang('Use whole numbers from 0 to 63','Usa enteros de 0 a 63'));
+  return {goal,daily:goal>0&&$('appDaily').checked,count:saved}
+ }
+ function faceList(){
+  const list=$('attachedFaces');list.replaceChildren();
+  faces.forEach((face,i)=>{
+   const button=document.createElement('button');
+   button.textContent=String.fromCharCode(...face.slice(16,32)).split('\0')[0];
+   button.onclick=()=>design(i);list.append(button)
+  });
+  $('appDesign').disabled=faces.length>=3
+ }
+ function design(index){
+  try{
+   editLinkedFace103(faces[index],settings(),bytes=>{
+    if(faces.some((face,i)=>i!==index&&face.slice(16,32).join()===bytes.slice(16,32).join()))
+     throw Error(lang('Duplicate face ID','ID de esfera repetido'));
+    faces[index]=bytes;faceList();preview()
+   })
+  }catch(error){fail(error)}
+ }
+ $('appDesign').onclick=()=>design(faces.length);
+ $('appStart').onchange=()=>{initial=saved=current=Number($('appStart').value);preview()};
+ $('appGoal').onchange=$('appDaily').onchange=()=>preview();
  function preview(key=0){
   try{
-   const frame=program10(code.value,key,current,new Date(now));
+   const frame=program10(code.value,key,current,new Date(now),15,settings());
    if(!frame.shapes.length)throw Error(lang('Empty screen','Pantalla vacía'));
    current=frame.state;if(key===3)saved=current;
    scene=frame.shapes;
@@ -21,13 +48,15 @@ function setupApps10(){
   }catch(error){scene=[];fail(error);return false}
  }
  function fail(error){status.style.color='#aa3121';status.textContent=error.message}
- function load(source,id='',v='1.0.0',start=0,parts=[],appId=id,image=[]){
+ function load(source,id='',v='1.0.0',start=0,parts=[],appId=id,image=[],goal=8,daily=false){
   code.value=source;name.value=original=id;component=appId;version.value=v;faces=parts;icon=image;
+  $('appStart').value=start;$('appGoal').value=goal;$('appDaily').checked=daily;
+  faceList();
   initial=saved=current=start;selectedRow=-1;preview()
  }
  function fresh(){load("var a = state_get()\nif event_key() == 1\n  a = a + 1\nend\nif event_key() == 2\n  a = a - 1\nend\nif a > 63\n  a = 0\nend\nif a < 0\n  a = 63\nend\nstate_set(a)\ndisplay_text(16,22,3,'ALTIRO')\ndisplay_text(16,82,6,str(a))")}
  $('appNew').onclick=fresh;
- $('appExample').onclick=()=>load(sample10,'vasos-berry','1.0.0',0,[],'vasos');
+ $('appExample').onclick=()=>openPackage(Uint8Array.from(atob(sample10),c=>c.charCodeAt(0)),false);
  $('appOpen').onclick=()=>{dialog.showModal();if(!code.value)fresh();else preview()};
  $('appClose').onclick=()=>dialog.close();
  $('appBack').onclick=()=>{current=saved;preview()};
@@ -71,13 +100,18 @@ function setupApps10(){
  art.onlostpointercapture=()=>drag=null;
  $('appImport').onclick=()=>{adding=false;input.click()};
  $('appFace').onclick=()=>{adding=true;input.click()};
- $('appClear').onclick=()=>{faces=[];preview()};
+ $('appClear').onclick=()=>{faces=[];faceList();preview()};
  input.onchange=async()=>{
   try{
    const file=input.files[0];input.value='';if(!file)return;
    const invalid=Error(lang('Check file type or component limit','Revisa el tipo de archivo o límite de componentes'));
    if(file.size>65535)throw invalid;
    const p=new Uint8Array(await file.arrayBuffer());
+   openPackage(p,adding)
+  }catch(error){fail(error)}
+ };
+ function openPackage(p,adding){
+   const invalid=Error(lang('Check file type or component limit','Revisa el tipo de archivo o límite de componentes'));
    const parts=p[4]===1&&p[5]===1&&check091(p)?[{p}]:unpack98(p);
    if(!parts)throw invalid;
    const attached=parts.filter(t=>t.p[5]===1).map(t=>t.p);
@@ -85,18 +119,17 @@ function setupApps10(){
     if(!attached.length||faces.length+attached.length>3)throw invalid;
     const ids=[...faces,...attached].map(face=>face.slice(16,32).join());
     if(new Set(ids).size!==ids.length)throw invalid;
-    faces.push(...attached);preview();return
+    faces.push(...attached);faceList();preview();return
    }
    if(parts[0].p[32]!==37)throw invalid;
    const pos=p[37]+256*p[38];
-   load(appSource10(parts[0].p),String.fromCharCode(...p.slice(16,32)).split('\0')[0],p.slice(11,14).join('.'),p[32],attached,parts[0].id,pos?p.slice(pos,pos+128):[])
-  }catch(error){fail(error)}
+   load(appSource10(parts[0].p),String.fromCharCode(...p.slice(16,32)).split('\0')[0],p.slice(11,14).join('.'),p[32],attached,parts[0].id,pos?p.slice(pos,pos+128):[],parts[0].p[34],!!parts[0].p[35])
  };
  $('appExport').onclick=()=>{
   try{
    if(!preview())return;
    const id=name.value.trim();
-   const bytes=buildApp10(code.value,id,version.value,initial,faces,id===original?component:id,icon);
+   const bytes=buildApp10(code.value,id,version.value,initial,faces,id===original?component:id,icon,settings());
    const link=document.createElement('a');
    link.href=URL.createObjectURL(new Blob([bytes]));link.download=id+'.altiro';link.click();
    setTimeout(()=>URL.revokeObjectURL(link.href),1000)

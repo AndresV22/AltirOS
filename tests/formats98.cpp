@@ -36,7 +36,7 @@ int main(int argc,char **argv){
    int count=p[a?14:15];
    for(int k=0;k<count;k++){
     auto part=package98::part(p,n,a,k);
-    assert(plugin091::valid(part.data,part.size));
+    assert(plugin091::valid(part.data,part.size,a&&count==1));
    }
    assert(!package98::part(p,n,a,count).data);
   }

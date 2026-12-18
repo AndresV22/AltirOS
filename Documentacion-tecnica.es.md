@@ -1,6 +1,10 @@
-# AltirOS 0.9.10-alpha.2 · Documentación técnica
+# AltirOS 0.9.10-alpha.3 · Documentación técnica
 
 [English](Documentacion-tecnica.md) | **Español**
+
+## Estado compartido
+
+V3 conserva los 6 bits del contador en la ranura. Los bytes 2 y 3 del registro 37 especifican la meta inicial y el reinicio. El espacio `altir103` guarda meta, opción de reinicio y día local por ID de paquete. Las operaciones 38–43 muestran contador, meta, fracción, progreso, imagen condicional y texto dinámico. Las actualizaciones permiten añadir esferas al final de los componentes existentes respetando sus ID. Estos registros requieren el firmware alpha.3.
 
 ## Fuentes del simulador
 
@@ -14,7 +18,7 @@ Un paquete V3 puede incluir una única aplicación con script junto con esferas.
 
 ## Localización en 0.9.9
 
-El firmware 0.9.10-alpha.2 ocupa 1.646.502 bytes de programa y 58.440 de RAM global en Watchy v2.0 con Huge APP. La elección en NVS usa la clave independiente `altir02/lang99`. El valor 0 corresponde al inglés y el 1 al español. Si falta la clave o su valor es desconocido, se usa inglés. Los ciclos de suspensión conservan el identificador en memoria RTC. El arranque vuelve a asociar los nombres de días y meses sin guardar punteros en NVS.
+El firmware 0.9.10-alpha.3 ocupa 1.650.046 bytes de programa y 58.448 de RAM global en Watchy v2.0 con Huge APP. La elección en NVS usa la clave independiente `altir02/lang99`. El valor 0 corresponde al inglés y el 1 al español. Si falta la clave o su valor es desconocido, se usa inglés. Los ciclos de suspensión conservan el identificador en memoria RTC. El arranque vuelve a asociar los nombres de días y meses sin guardar punteros en NVS.
 
 El simulador y Studio usan `altir.language` en el almacenamiento del navegador. El portal del reloj selecciona sus páginas al atender cada solicitud. Los catálogos traducen los rótulos sin cambiar identificadores de aplicaciones ni el orden de sus opciones. Las fechas automáticas siguen la convención del idioma y las capas de fecha explícitas respetan su formato.
 

@@ -48,6 +48,13 @@ static int row98(bvm *vm){
  be_return_nil(vm);
 }
 #include "graphics98.h"
+NUMBER98(stateGoal103,target)
+NUMBER98(stateDaily103,daily)
+static int stateProgress103(bvm *vm){
+ int percent=input98->target?pending98.state*100/input98->target:0;
+ be_pushint(vm,percent>100?100:percent);
+ be_return(vm);
+}
 static int stateGet10(bvm *vm){be_pushint(vm,pending98.state);be_return(vm);}
 static int stateSet10(bvm *vm){
  if(!integers98(vm,1)||be_toint(vm,1)>63)return invalid98(vm);
@@ -77,6 +84,9 @@ int berryScript10(const BerrySnapshot98 *snapshot,BerryFrame98 *frame,const char
  for(size_t i=0;i<sizeof api/sizeof *api;i++)be_regfunc(vm,api[i].name,api[i].call);
  if(script){
   pending98.state=snapshot->state;
+  be_regfunc(vm,"state_goal",stateGoal103);
+  be_regfunc(vm,"state_progress",stateProgress103);
+  be_regfunc(vm,"state_daily",stateDaily103);
   be_regfunc(vm,"state_get",stateGet10);
   be_regfunc(vm,"state_set",stateSet10);
  }

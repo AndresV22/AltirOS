@@ -1,5 +1,6 @@
 """Build the offline HTML from simulator sources and shared project assets."""
 import argparse
+import base64
 import json
 from pathlib import Path
 import re
@@ -18,7 +19,7 @@ def render():
     labels = {}
     for name in ('watch', 'web'):
         labels.update(json.loads((ROOT / 'i18n' / f'{name}.en.json').read_text(encoding='utf8')))
-    assets = {'catalog': literal(labels), 'sample': literal((ROOT / 'SDK/vasos.be').read_text())}
+    assets = {'catalog': literal(labels), 'sample': literal(base64.b64encode((ROOT / 'SDK/vasos.altiro').read_bytes()).decode())}
 
     def include(match):
         name = match[1]

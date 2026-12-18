@@ -2,7 +2,7 @@
 <style>
 {{styles/face-studio.css}}
 </style>
-<div class="tools"><button id="exitEditor">‹ Simulador</button><strong>AltirOS <span>Studio</span></strong><button type="button" translate="no" id="studioLang99">Español</button>
+<div class="tools"><button id="saveLinked" class="primary" hidden>Guardar en aplicación</button><button id="exitEditor">‹ Simulador</button><strong>AltirOS <span>Studio</span></strong><button type="button" translate="no" id="studioLang99">Español</button>
 <button id="fresh">Nueva digital</button><button id="freshAnalog">Nueva analógica</button><button id="importFace">Importar .altiro</button><input id="binaryFile" type="file" accept=".altiro" hidden>
 <button id="undoEdit">Deshacer</button><button id="tryFace">Probar en reloj virtual</button><button id="downloadFace" class="primary">Exportar .altiro ↓</button></div>
 <div class="workspace">
@@ -39,6 +39,7 @@
 <label id="zoomRow">Escala<select id="zoomLayer"></select></label>
 <div class="pair" id="dimensions"><label>Ancho<input id="widthLayer" type="number" min="1" max="200"></label><label>Alto<input id="heightLayer" type="number" min="1" max="200"></label></div>
 <div id="cropRow" hidden>
+<label id="conditionalRow" hidden><input type="checkbox" id="whenGoal">Mostrar al alcanzar la meta</label>
 <label>Forma de imagen<select id="cropShape"><option value="rect">Rectángulo</option><option value="circle">Círculo</option></select></label>
 <div id="cropControls" hidden>
 <label>Zoom del recorte<input id="cropZoom" type="range" min="100" max="400" step="5" value="100"></label>

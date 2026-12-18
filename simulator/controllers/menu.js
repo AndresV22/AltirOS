@@ -1,7 +1,7 @@
 function launch(id,quick){
  fromHome=quick;viaSettings=false;
  if(!available94(id))id=0;
- if(id>=100){const a=plugins94[id-100];if(a.p.owner98)a.count=a.p.owner98.count;selected=id;setPage('App externa');return}
+ if(id>=100){const a=plugins94[id-100];rollDay103(a.p.owner98,new Date(now));if(a.p.owner98)a.count=a.p.owner98.count;selected=id;setPage('App externa');return}
  setPage(apps[id]);if(id===12&&!wifi06)idx=1;
  if(page==='Mascota'&&!animal().namedOnce&&!legacyName){beginName(false);animal().namedOnce=true;storePets()}
  if(page==='Tarot'){arcMode=0;idx=currentArc(new Date(now))}

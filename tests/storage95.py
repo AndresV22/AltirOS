@@ -16,4 +16,4 @@ with tempfile.TemporaryDirectory() as tmp:
     libs = [] if platform.system() == 'Darwin' else ['-lcrypto']
     subprocess.run(['c++', '-std=c++17', '-I.', '-I', src, root/'tests/storage95.cpp',
                     '-lz', *libs, '-o', 'storage95'], cwd=tmp, check=True)
-    subprocess.run(['./storage95', root/'tests/fixtures/Contador.altiro', root/'tests/fixtures/Horizonte.altiro', root/'tests/fixtures/Duo.altiro', root/'tests/fixtures/Estado.altiro',root/'SDK/vasos.altiro'], cwd=tmp, check=True)
+    subprocess.run(['./storage95', root/'tests/fixtures/Contador.altiro', root/'tests/fixtures/Horizonte.altiro', root/'tests/fixtures/Duo.altiro', root/'tests/fixtures/Estado.altiro',root/'tests/fixtures/Vasos-alpha1.altiro',root/'SDK/vasos.altiro'], cwd=tmp, check=True)

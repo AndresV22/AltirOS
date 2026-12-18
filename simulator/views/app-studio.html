@@ -3,6 +3,13 @@
 {{styles/app-studio.css}}
 </style>
 <div class="tools10"><h2>Aplicaciones Berry</h2><button id="appNew">Nueva</button><button id="appExample">Vasos</button><button id="appImport">Importar .altiro</button><button id="appClose">Cerrar</button></div>
+<div class="tools10">
+<label>Valor inicial<input id="appStart" type="number" min="0" max="63" value="0"></label>
+<label>Meta diaria<input id="appGoal" type="number" min="0" max="63" value="8"></label>
+<label><span>Reinicio diario</span><input type="checkbox" id="appDaily"></label>
+<button id="appDesign">Crear esfera</button>
+<div class="tools10" id="attachedFaces" translate="no"></div>
+</div>
 <div class="workspace10">
 <div>
 <div class="tools10"><label>ID<input id="appName" size="15" maxlength="15" required></label><label>Versión<input id="appVersion" size="8" value="1.0.0"></label></div>

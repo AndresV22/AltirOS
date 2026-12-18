@@ -21,7 +21,8 @@ function select091(p){
    external093[i-14]=face;syncForm();setPage('Reloj');refresh('Cumbre migrada');return
   }
   if(!parts||existing>=0||faces.includes(id)||parts.some(a=>faces.includes(a.id)||plugins94.some(t=>t.id===a.id)))throw Error();
-  const group={id,p,count:p[32]};groups98.push(group);
+  const script=parts[0].p;
+  const group={id,p,count:p[32],goal:script[32]===37?script[34]:0,daily:!!script[35],day:dayNumber(now)};groups98.push(group);
   for(const item of parts){
    item.p.owner98=group;
    if(item.p[5]===2)plugins94.push({...item,index:0,step:1,count:group.count});

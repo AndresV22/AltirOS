@@ -15,13 +15,14 @@ SDK = Path(__file__).resolve().parent
 PERMISSIONS = {1: 'reloj', 2: 'batería', 4: 'actividad', 8: 'clima'}
 # Opcode, permission, and maximum character count.
 WIDGETS = {
+    'valor_app': (38, 0, 2), 'meta_app': (39, 0, 2), 'avance_app': (40, 0, 5),
     'texto': (2, 0, 0), 'hora': (3, 1, 5), 'fecha': (4, 1, 9),
     'bateria': (5, 2, 4), 'pasos': (6, 4, 5), 'periodo': (8, 1, 2),
     'meta': (9, 4, 5), 'contador': (12, 0, 4), 'minutos': (13, 1, 4),
     'dia': (14, 1, 4), 'temperatura': (15, 8, 6), 'luna': (16, 1, 4),
 }
 SCRIPTS = {'minutos': b'return 1440-minute', 'dia': b'return minute*100/1440'}
-SHAPES = {'rectangulo': (1, 0), 'progreso': (10, 4), 'imagen': (7, 0)}
+SHAPES = {'barra_app': (41, 0), 'imagen_meta': (42, 0), 'rectangulo': (1, 0), 'progreso': (10, 4), 'imagen': (7, 0)}
 INDICATORS = {'alarma': 19, 'cronometro': 20, 'temporizador': 21, 'senal': 22}
 FIXED = {'lcd': (11, 1, 174, 49), 'estado': (17, 15, 144, 38)}
 
@@ -98,7 +99,18 @@ def layer(obj, mask, assets):
     require(type(inverse) is bool, 'inverso debe ser true o false')
     allowed = 'tipo x y inverso'
     payload = b''
-    if kind == 'analogico':
+    if kind == 'texto_app':
+        allowed += ' valor escala'
+        text = obj['valor']
+        require(isinstance(text, str) and re.fullmatch('[ -~]+', text), 'Texto ASCII requerido')
+        payload = re.sub(r'[{](valor|vasos|count)[}]', chr(1), text)
+        payload = re.sub(r'[{](meta|meta_diaria|goal)[}]', chr(2), payload).encode('ascii')
+        cells = len(payload) + payload.count(1) + payload.count(2)
+        require(cells <= 33 and b'{' not in payload and b'}' not in payload, 'Revisa texto y variables')
+        op, perm, b = 43, 0, len(payload)
+        a = number(obj.get('escala', 2), 1, 12)
+        width, height = cells*6*a, 8*a
+    elif kind == 'analogico':
         allowed += ' diametro marcas manecillas borde'
         op, perm = 35, 1
         width = height = a = number(obj.get('diametro', 160), 32, 200)
@@ -173,7 +185,7 @@ def layer(obj, mask, assets):
         op, perm = SHAPES[kind]
         width = a = number(obj['ancho'], 1, 200)
         height = b = number(obj['alto'], 1, 200)
-        if kind == 'imagen':
+        if kind in ('imagen', 'imagen_meta'):
             allowed += ' filas'
             payload = bitmap(obj['filas'], width, height)
     else:
@@ -195,7 +207,7 @@ def component(obj, version):
     require(kind in ('app', 'esfera'), 'Usa app o esfera')
     app = kind == 'app'
     if app and 'berry' in obj:
-        fields(obj, 'id tipo icono berry permisos')
+        fields(obj, 'id tipo icono berry permisos meta reinicio_diario')
         grants = obj.get('permisos', [])
         bits = {'reloj': 1, 'bateria': 2, 'actividad': 4, 'clima': 8}
         require(isinstance(grants, list) and all(isinstance(g, str) and g in bits for g in grants),
@@ -203,7 +215,10 @@ def component(obj, version):
         source = obj['berry']
         require(isinstance(source, bytes) and 0 < len(source) <= 768, 'Script Berry de 1 a 768 bytes')
         data = header(1, 2, sum(bits[g] for g in set(grants)), version, 1, 1, obj['id'])
-        return checksum(data[:10]+bytes([10])+data[11:]+bytes([37,1,0,0,1,0,0,0])+source+bytes(1))
+        goal = number(obj.get('meta', 0), 0, 63)
+        reset = obj.get('reinicio_diario', False)
+        require(type(reset) is bool and (goal or not reset), 'Se necesita una meta entre 1 y 63')
+        return checksum(data[:10]+bytes([10])+data[11:]+bytes([37,1,goal,int(reset),1,0,0,0])+source+bytes(1))
     fields(obj, 'id tipo icono paginas' if app else 'id tipo capas')
     pages = obj['paginas'] if app else [obj['capas']]
     require(isinstance(pages, list) and 1 <= len(pages) <= 4, 'Se requieren de 1 a 4 páginas')
@@ -233,7 +248,9 @@ def component(obj, version):
     require(len(records) <= 96*8 and work <= 240000, 'Máximo de 96 capas y 240000 píxeles dibujados')
     mode = 129 if 12 in ops else len(pages) if app else 0
     data = header(1, 2 if app else 1, permissions, version, len(records)//8, mode, obj['id'])
-    if 36 in ops:
+    if any(op >= 38 for op in ops):
+        data = data[:10]+bytes([10])+data[11:]
+    elif 36 in ops:
         data = data[:10]+bytes([9])+data[11:]
     result = checksum(data + records + assets)
     require(len(result) <= 8192, 'El componente supera 8 KiB')

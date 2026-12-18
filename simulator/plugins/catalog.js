@@ -22,6 +22,7 @@ async function verify94(p){
  const hash=await crypto.subtle.digest('SHA-256',p);
  return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')===hashes94[p[14]-1+(p[4]===3?4:0)]
 }
+let draft103;
 let mode94='browse',choice94=0,integrated94=pref.face<14?pref.face:2;
 function packages94(){
  return external093.map((p,i)=>({p,i,id:faces[14+i],on:!p.disabled})).filter(a=>a.p[5]!==4&&!a.p.owner98)
@@ -41,7 +42,21 @@ function manage94(k,v,long){
   else{choice94=0;mode94='actions'}
   return
  }
- if(v){choice94^=1;return}
+ if(mode94==='goal'||mode94==='daily'){
+  if(v){
+   if(mode94==='goal')draft103.goal=wrap(draft103.goal-1-v,63)+1;
+   else draft103.daily=!draft103.daily
+  }else if(k==='ok'){
+   if(mode94==='goal')mode94='daily';
+   else{Object.assign(a.group,draft103,{day:dayNumber(now)});mode94='browse'}
+  }
+  return
+ }
+ if(v){choice94=wrap(choice94+v,mode94==='actions'&&a.group?.goal?3:2);return}
+ if(choice94===2){
+  rollDay103(a.group,new Date(now));
+  draft103={goal:a.group.goal,daily:a.group.daily};mode94='goal';return
+ }
  if(k!=='ok')return;
  if(mode94==='actions'&&choice94){mode94='confirm';choice94=0;return}
  const remove=mode94==='confirm',i=a.i,f=14+i;
@@ -87,11 +102,18 @@ function drawManager94(){
   center('v'+a.p.slice(11,14).join('.')+'   '+a.p.length+' B',98,12);
   center((idx+1)+' / '+list.length,133,18);center('↑ ↓ elegir   OK opciones',180,13);return
  }
+ if(mode94==='goal'||mode94==='daily'){
+  const goal=mode94==='goal';
+  center(goal?'Meta diaria':'Reinicio diario',99,16);
+  center(goal?String(draft103.goal):draft103.daily?'Activado':'Desactivado',133,21);
+  center(goal?'OK siguiente':'OK guardar',180,12);return
+ }
  const confirm=mode94==='confirm';
- center(confirm?'Borrado permanente':a.on&&!a.app&&pref.face===a.i+14?'Volver a la esfera integrada':'',91,12);
- [confirm?'Cancelar':a.on?'Desactivar':'Activar','Eliminar'].forEach((s,j)=>{
-  if(j===choice94)box(5,102+34*j,190,31);
-  center(s,118+34*j,16,j===choice94)
+ const extra=!confirm&&a.group?.goal;
+ if(!extra)center(confirm?'Borrado permanente':a.on&&!a.app&&pref.face===a.i+14?'Volver a la esfera integrada':'',91,12);
+ [confirm?'Cancelar':a.on?'Desactivar':'Activar','Eliminar',...(extra?['Ajustes']:[])].forEach((s,j)=>{
+  if(j===choice94)box(5,(extra?83:102)+31*j,190,29);
+  center(s,(extra?98:118)+31*j,16,j===choice94)
  });
  center('OK elegir   Atrás volver',183,12)
 }

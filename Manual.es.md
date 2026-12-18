@@ -1,4 +1,4 @@
-# AltirOS 0.9.10-alpha.2 · Manual de usuario
+# AltirOS 0.9.10-alpha.3 · Manual de usuario
 
 [English](Manual.md) | **Español**
 
@@ -12,7 +12,13 @@ Introduce un ID corto en minúsculas. Usa un nombre distinto para cada component
 
 ## Probar Vasos en el reloj
 
-Transfiere [Vasos](SDK/vasos.altiro) al teléfono. Instálalo desde Plugins en el panel WiFi. Activa el paquete vasos-berry si es necesario. Abre vasos desde el menú del reloj. La barra fina muestra la carga de la batería. Arriba y Abajo modifican el contador entre 0 y 63. Pulsa OK para guardar y Atrás para salir. Vuelve a abrir la aplicación para comprobar el valor. Sal sin pulsar OK para descartar cambios. El contador se mantiene al pasar la medianoche.
+Transfiere [Vasos](SDK/vasos.altiro) al teléfono. Instálalo desde Plugins en el panel WiFi. Activa el paquete vasos-berry si es necesario. Abre vasos desde el menú del reloj. La barra indica el avance hacia la meta diaria. Arriba y Abajo modifican el contador entre 0 y 63. Pulsa OK para guardar y Atrás para salir. Vuelve a abrir la aplicación para comprobar el valor. Sal sin pulsar OK para descartar cambios. La meta predeterminada es 8. El reinicio diario viene activado.
+
+1. Carga primero el firmware 0.9.10-alpha.3. Instala Vasos 1.1.0 sobre 1.0.0 para conservar el contador guardado.
+2. Abre Ajustes → Plugins → vasos-berry. Pulsa OK y elige Ajustes. Selecciona la meta de 1 a 63 con las flechas. Pulsa OK, activa o desactiva el reinicio diario y pulsa OK para guardar.
+3. En Esferas selecciona hidratacion. Guarda un vaso en vasos y vuelve al inicio. La fracción y la barra usan el contador guardado. Al alcanzar la meta aparece una marca de verificación. El reinicio se aplica la primera vez que el reloj consulta el paquete en una fecha local posterior.
+
+En Crear aplicación → Vasos, cambia el contador y pulsa OK. Pulsa hidratacion para ver la esfera o Crear esfera para añadir un diseño. Elige Valor de la aplicación, Meta de la aplicación, Valor / meta, Barra de la aplicación o Texto dinámico. Prueba `{count} / {goal}`. Para una imagen elige Mostrar al alcanzar la meta. Pulsa Guardar en aplicación, aumenta la versión si actualizas y exporta el paquete. Una meta inicial de 0 desactiva los ajustes de meta. Las preferencias guardadas prevalecen sobre los valores iniciales de una actualización.
 
 Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar en Ajustes. Usa los botones de la derecha para desplazarte y el superior izquierdo para volver.
 
@@ -20,7 +26,7 @@ Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar
 
 ## Cambiar el idioma
 
-La primera vez que inicias la versión 0.9.10-alpha.2, el idioma es inglés si no hay una elección guardada. Los pasos de este manual usan los nombres en español.
+La primera vez que inicias la versión 0.9.10-alpha.3, el idioma es inglés si no hay una elección guardada. Los pasos de este manual usan los nombres en español.
 
 1. Desde la esfera, mantén pulsado **OK** (abajo a la izquierda) para abrir **Settings**.
 2. Desde la primera fila pulsa **↑** una vez. La última fila es **Language**.

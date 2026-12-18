@@ -1,4 +1,4 @@
-# Crear plugins para AltirOS · 0.9.10-alpha.2
+# Crear plugins para AltirOS · 0.9.10-alpha.3
 
 [Berry app API](API10.md) · [API de aplicaciones Berry](API10.es.md)
 

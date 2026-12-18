@@ -4,6 +4,12 @@
 
 Cada sección describe las funciones y los límites de esa versión. Para instalar la versión actual, consulta la [guía de instalación](README.es.md#instalación-en-el-reloj). Las funciones previstas figuran en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.es.md).
 
+## 0.9.10-alpha.3 · Vasos 1.1.0
+
+- Aplicaciones y esferas comparten contador, meta diaria y preferencia de reinicio. Studio permite crear esferas vinculadas, texto dinámico, imágenes condicionales y barras de progreso.
+- Actualiza el firmware con Huge APP y el borrado completo desactivado. Instala Vasos sobre la versión anterior para conservar el contador y añadir hidratacion.
+- Las pruebas locales cubren la máquina virtual, el SDK, el simulador, la actualización del paquete y el cambio de día. Falta validar en el reloj físico.
+
 ## 0.9.10-alpha.2 · AltirOS Studio
 
 - Crea aplicaciones Berry, arrastra elementos, edita código y simula los botones. Importa o exporta una aplicación con hasta 3 esferas. El simulador interpreta el subconjunto compatible en JavaScript.

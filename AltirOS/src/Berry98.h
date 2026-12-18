@@ -5,7 +5,7 @@ extern "C" {
 #endif
 typedef struct {
  int hour,minute,day,month,battery,steps,goal,temperature,moon,event;
- uint8_t alarm,chrono,timer,chime,weather,app,page,key,language,state;
+ uint8_t alarm,chrono,timer,chime,weather,app,page,key,language,state,target,daily;
 } BerrySnapshot98;
 typedef struct {uint8_t kind,x,y,a,b,value;char text[34];} BerryDraw98;
 typedef struct {

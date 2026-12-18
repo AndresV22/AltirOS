@@ -6,6 +6,7 @@
 #include "Berry98.h"
 namespace plugin091 {
 static Event event=Open;
+static Shared103 shared103;
 static uint8_t appKey98;
 RTC_DATA_ATTR static uint64_t pulseAt98;
 RTC_DATA_ATTR static int failedSlot98;
@@ -100,7 +101,7 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
     inputs.language=language99;
     if(q[0]==ScriptApp){
      if(!app||size<46||!script10::valid(data,size-44,p[6]))return false;
-     inputs.state=count;
+     inputs.state=count;inputs.target=shared103.goal;inputs.daily=shared103.daily;
      if(!berryScript10(&inputs,&frame,(const char*)data))return false;
      if(appKey98==Accept&&strcmp(manager092::action('P',ui.pos/3,frame.state),"OK"))return false;
      ui.values[4]=frame.state;
@@ -130,6 +131,27 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
     int filled=barWidth(q[0],a,minuteOfDay);
     if(filled)surface().fillRect(x,y,filled,b,color);
     continue;}
+   case AppText:{
+    String value;
+    int cells=b;
+    for(int j=0;j<b;j++){
+     if(data[j]==1||data[j]==2){
+      value+=String(data[j]==1?count:int(shared103.goal));
+      cells++;
+     }else value+=char(data[j]);
+    }
+    rawLabel99(value.c_str(),alignedX99(x,a,cells,value.length()),y,a,inverse);
+    continue;}
+   case AppCount:s=String(count);break;
+   case AppGoal:s=String(int(shared103.goal));break;
+   case AppRatio:s=String(count)+"/"+String(int(shared103.goal));break;
+   case AppBar:{
+    int width=shared103.goal?min(a,a*count/shared103.goal):0;
+    if(width)surface().fillRect(x,y,width,b,color);
+    continue;}
+   case GoalImage:
+    if(shared103.goal&&count>=shared103.goal)surface().drawBitmap(x,y,data,a,b,color);
+    continue;
    case Counter:s=two(count/100)+two(count%100);break;
    case Rect:surface().fillRect(x,y,a,b,color);continue;
    case LocalizedText:{

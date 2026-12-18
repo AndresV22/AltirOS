@@ -29,10 +29,11 @@ function draw091(d,app){
  const p=app?app.p:external093[pref.face-14]||built091,mix=p[5]===4,end=32+8*p[14],base=end+(mix?8:0),event=app?1<<app.index:page==='Esferas'?8:event091;
  const inverted=app?.inv??(mix&&plugins94.find(a=>a.p===p)?.inv);
  if(inverted)box(0,0,200,200);
+ if(rollDay103(p.owner98,d)&&app)app.count=0;
  if(app&&p[32]===37){
   const key=app.key10||0;app.key10=0;
   try{
-   const frame=program10(appSource10(p),key,app.count,d,p[6]);
+   const frame=program10(appSource10(p),key,app.count,d,p[6],p.owner98);
    if(!frame.shapes.length)throw Error();
    paintApp10(ctx,frame.shapes,inverted?paper:ink);
    app.count=frame.state;if(key===3)p.owner98.count=app.count
@@ -45,6 +46,13 @@ function draw091(d,app){
   if(mix&&(app?target===16:!target))continue;
   if((app||target!==32)&&!(event&e))continue;
   const inv=!!(e&128)!==!!inverted,color=inv?paper:ink;
+  if(op===43){
+   ctx.fillStyle=color;
+   drawTemplate103(ctx,String.fromCharCode(...p.slice(off,off+b)),x,y,a,p.owner98);continue
+  }
+  if(op>=38){
+   sharedLayer103(ctx,op,x,y,a,b,p.owner98,color,p.subarray(off));continue
+  }
   if(op===36){
    const value=String.fromCharCode(...p.slice(off,off+b)).split('\0')[lang99==='es'?1:0];
    ctx.font='bold '+(a*9)+'px monospace';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=color;

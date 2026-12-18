@@ -11,6 +11,11 @@ function setupStudio(){
  const history=[],toggles=[];
  let layers=[],selected=0,drag=null,output;
  names[35]='Reloj analógico';
+ let linked=null;
+ names[38]='Valor de la aplicación';names[39]='Meta de la aplicación';
+ names[40]='Valor / meta';names[41]='Barra de la aplicación';
+ names[43]='Texto dinámico';chars[43]=1;
+ chars[38]=chars[39]=2;chars[40]=5;
  const isClock=l=>l.op===35||l.op===3||l.op===11||l.op===27&&l.b!==5;
  const isLCD=l=>l.op===11||l.op===27&&[3,4].includes(l.b);
  const isDate=l=>l.op===4||l.op===26;
@@ -54,6 +59,8 @@ function setupStudio(){
  }
  function size(l){
   if(l.op===17)return [144,38];
+  if(l.op===43)return [Math.max(1,templateCells103(template103(l.text)))*6*l.a,8*l.a];
+  if(l.op>=38)return sharedSize103(l.op,l.a,l.b);
   if(l.op>=23)return widgetSize(l.op,l.a,l.b);
   if(l.op>=19)return [8*l.a,8*l.a];
   const cells=l.op===2?Math.max(1,l.text.length,l.es?.length||0):chars[l.op];
@@ -124,16 +131,17 @@ function setupStudio(){
    if(l.x+w>200||l.y+h>200)throw Error(title+' sale del lienzo. Reduce la escala o el contenido.');
    if(l.op===2&&!/^[ -~]{1,33}$/.test(l.text))throw Error('El texto debe tener entre 1 y 33 caracteres ASCII imprimibles.');
    if(l.op===2&&l.es&&!/^[ -~]{1,33}$/.test(l.es))throw Error('El texto debe tener entre 1 y 33 caracteres ASCII imprimibles.');
-   const data=l.op===7?packPixels(l):ascii(l.op===2?l.text+(l.es?'\0'+l.es:''):l.op===13?'return 1440-minute':l.op===14?'return minute*100/1440':'');
+   if(l.op===43&&(!/^[ -~]+$/.test(l.text)||/[{}]/.test(template103(l.text))))throw Error(title+' · {count} / {goal}');
+   const data=l.op===43?ascii(template103(l.text)):l.op===7?packPixels(l):ascii(l.op===2?l.text+(l.es?'\0'+l.es:''):l.op===13?'return 1440-minute':l.op===14?'return minute*100/1440':'');
    const offset=data.length?assets.length:0;
-   records.push(l.op===2&&l.es?36:l.op,l.mask|(l.inv?128:0),l.x,l.y,l.a,[2,13,14].includes(l.op)?data.length:l.b,offset&255,offset>>8);
-   assets.push(...data);perms|=l.op>=23?widgetPermission(l.op,l.b):permissions[l.op]
+   records.push(l.op===7&&l.conditional?42:l.op===2&&l.es?36:l.op,l.mask|(l.inv?128:0),l.x,l.y,l.a,[2,13,14,43].includes(l.op)?data.length:l.b,offset&255,offset>>8);
+   assets.push(...data);perms|=l.op>=38?0:l.op>=23?widgetPermission(l.op,l.b):permissions[l.op]
   }
   const p=new Uint8Array(36+records.length+assets.length);
   el('sizeReport').textContent=p.length+' / 8192 B';
   if(p.length>8192)throw Error('Superas 8 KiB. Reduce el tamaño de las imágenes.');
   if(area>240000)throw Error('Demasiada superficie de dibujo. Reduce las capas superpuestas.');
-  p.set([65,76,84,82,1,1,perms,15,0,9,layers.some(l=>l.op===2&&l.es)?9:8,...version.map(Number),layers.length,0,...ascii(id)]);
+  p.set([65,76,84,82,1,1,perms,15,0,9,layers.some(l=>l.op>=38||l.conditional)?10:layers.some(l=>l.op===2&&l.es)?9:8,...version.map(Number),layers.length,0,...ascii(id)]);
   p.set(records,32);p.set(assets,32+records.length);
   let crc=-1;
   for(const byte of p.subarray(0,-4)){
@@ -157,11 +165,13 @@ function setupStudio(){
   const result=[],base=32+p[14]*8;
   for(let i=32;i<base;i+=8){
    const [op,event,x,y,a,b,lo,hi]=p.slice(i,i+8),start=base+lo+256*hi;
-   const l=make(op===36?2:op,x,y,a,b);
+   const l=make(op===42?7:op===36?2:op,x,y,a,b);
+   if(op===43)l.text=String.fromCharCode(...p.slice(start,start+b)).replaceAll('\x01','{count}').replaceAll('\x02','{goal}');
+   if(op===42)l.conditional=true;
    if(op===36)[l.text,l.es]=String.fromCharCode(...p.slice(start,start+b)).split("\0");
    l.mask=event&15;l.inv=!!(event&128);
    if(op===2)l.text=String.fromCharCode(...p.slice(start,start+b));
-   if(op===7){
+   if(op===7||op===42){
     l.bytes=p.slice(start,start+Math.ceil(a/8)*b);
    }
    result.push(l)
@@ -195,7 +205,10 @@ function drawLCD(x,y,value='10:58'){
  function render(l){
   const {op,x,y,a,b}=l;
   g.fillStyle=l.inv?'white':'black';
-  if(op>=23){
+  if(op===43)drawTemplate103(g,template103(l.text),x,y,a,linked||{count:5,goal:8});
+  else if(op>=38||l.conditional){
+   sharedLayer103(g,l.conditional?42:op,x,y,a,b,linked||{count:5,goal:8},g.fillStyle,l.conditional?packPixels(l):null)
+  }else if(op>=23){
    const d=previewTime();
    widget98(op,x,y,a,b,d,previewBattery,(u,v,w,h,alt)=>{
     g.fillStyle=l.inv!==!!alt?'white':'black';g.fillRect(u,v,w,h)
@@ -256,13 +269,15 @@ function drawLCD(x,y,value='10:58'){
   el('raise').disabled=!l||selected===layers.length-1;el('lower').disabled=selected<=0;
   el('undoEdit').disabled=!history.length;
   if(l){
-   coords();el('copyRow').hidden=l.op!==2;el('copyText').value=l.text;el('copyESRow').hidden=l.op!==2;el('copyES').value=l.es||'';
+   coords();el('copyRow').hidden=l.op!==2&&l.op!==43;el('copyText').maxLength=l.op===43?180:33;el('copyText').value=l.text;el('copyESRow').hidden=l.op!==2;el('copyES').value=l.es||'';
    formatControls(l);
+   el('conditionalRow').hidden=!linked||l.op!==7;
+   el('whenGoal').checked=!!l.conditional;
    el('cropRow').hidden=l.op!==7;
    el('cropShape').value=l.cropShape||'rect';
    el('cropControls').hidden=l.cropShape!=='circle';
    el('cropZoom').value=l.cropZoom??100;el('cropX').value=l.cropX??50;el('cropY').value=l.cropY??50;
-   el('dimensions').hidden=l.op!==1&&!barOps.includes(l.op)&&l.op!==7;
+   el('dimensions').hidden=l.op!==1&&l.op!==41&&!barOps.includes(l.op)&&l.op!==7;
    el('heightLayer').disabled=l.op===7&&l.cropShape==='circle';
    el('widthLayer').value=l.a;el('heightLayer').value=l.b;
    el('toneRow').hidden=!l.gray||!!l.originalBitmap;el('tone').value=l.tone??128;el('dither').checked=!!l.dither;
@@ -291,7 +306,8 @@ function drawLCD(x,y,value='10:58'){
  el('insert').onclick=()=>{
 
   const op=Number(el('kind').value),l=make(op,16,80,2,0,op===2?'ALTIRO':'');
-  if([1,10].includes(op)){l.a=120;l.b=12}
+  if(op===43)l.text='{count} / {goal}';
+  if([1,10,41].includes(op)){l.a=120;l.b=12}
   if(op===23){l.a=56;l.b=0}
   if(op===35){l.a=160;l.b=22}
   if(op===24)l.a=4;
@@ -441,7 +457,7 @@ function drawLCD(x,y,value='10:58'){
    const scale=(w*drag.w+h*drag.h)/(drag.w*drag.w+drag.h*drag.h);
    const bounded=clamp(scale,1/Math.max(drag.w,drag.h),Math.min(maxW/drag.w,maxH/drag.h));
    l.a=Math.max(1,Math.round(drag.w*bounded));l.b=Math.max(1,Math.round(drag.h*bounded))
-  }else if(l.op===1||barOps.includes(l.op)){
+  }else if(l.op===1||l.op===41||barOps.includes(l.op)){
    l.a=Math.round(w);l.b=Math.round(h)
   }else if(l.op===23||l.op===35){
    l.a=clamp(Math.round((w+h)/2),l.op===35?32:1,Math.min(maxW,maxH))
@@ -546,6 +562,31 @@ function drawLCD(x,y,value='10:58'){
   }catch(error){report(error.message,true)}
  };
  el('studioLang99').onclick=()=>{toggleLocale99();refreshEditor()};
+ el('whenGoal').onchange=e=>change(l=>{l.conditional=e.target.checked});
+ editLinkedFace103=(bytes,settings,save)=>{
+  const prior=snapshot(),undo=history.splice(0);
+  linked=settings;
+  const picker=el('kind');
+  for(const op of [38,39,40,41,43])picker.add(new Option(names[op],op));
+  el('saveLinked').hidden=false;
+  el('tryFace').hidden=true;
+  el('saveLinked').onclick=()=>{
+   try{save(encode());dialog.close()}catch(error){report(error.message,true)}
+  };
+  dialog.onclose=()=>{
+   dialog.onclose=null;linked=null;
+   picker.value='2';
+   for(let i=0;i<5;i++)picker.remove(picker.options.length-1);
+   el('saveLinked').hidden=true;el('tryFace').hidden=false;
+   history.splice(0,history.length,...undo);restore(prior)
+  };
+  if(bytes)restore(decode(bytes));
+  else{
+   layers=[make(3,10,32,6),make(40,40,108,4),make(41,10,161,180,10)];
+   selected=1;el('fileName').value='';el('fileVersion').value='1.0.0';refreshEditor()
+  }
+  dialog.showModal()
+ };
  el('exitEditor').onclick=()=>dialog.close();
  el('openStudio').onclick=()=>{dialog.showModal();refreshEditor()};
 

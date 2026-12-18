@@ -13,8 +13,8 @@ function boot(){
  const label={nodeType:3,data:'Abrir Studio',parentElement:{closest:()=>false}};
  const document={documentElement:{nodeType:1,matches:()=>false,hasAttribute:()=>false,childNodes:[label]},
   getElementById:id=>nodes[id]??=stub(),createElement:stub,querySelectorAll:()=>[],addEventListener(){}};
- const instrumented=source.replace(' initial()\n}', ' initial();globalThis.__studio={encode,decode,restore,sample};\n}')
-  .replace(/\}\)\(\);\s*$/, `globalThis.__sim={program10,buildApp10,plugins94,launch,date,shortDate99,tr99,act,setPage,check091,unpack98,select091,draw091,alignedX99,start,end,revealEgg,
+ const instrumented=source.replace(' initial()\n}', ' initial();globalThis.__studio={encode,decode,restore,sample,snapshot};\n}')
+  .replace(/\}\)\(\);\s*$/, `globalThis.__sim={rollDay103,program10,buildApp10,plugins94,launch,date,shortDate99,tr99,act,setPage,check091,unpack98,select091,draw091,alignedX99,start,end,revealEgg,
    state(){return [page,idx,confirmPower99,acceptPower99,pressed.size]},
    expire(){timer={start:now-1000,total:0};timerMax=1;signals04(now-1000,now);return [timer.start,remaining(),timerNotified]},
    repeat(){timerKey("ok");return [timer.start!==null,remaining()]},
@@ -153,7 +153,16 @@ ui.appOK.onclick();
 ui.appDown.onclick();
 ui.appBack.onclick();
 assert.match(ui.appStatus.textContent,/1.*1/);
-const appBytes=demo.sim.buildApp10(ui.appCode.value,'vasos-berry','1.0.0',0,[],'vasos');
+const fixture=Uint8Array.from(fs.readFileSync('SDK/vasos.altiro'));
+const face103=demo.sim.unpack98(fixture)[1].p;
+demo.editor.restore(demo.editor.decode(face103));
+assert.deepEqual(demo.editor.encode(),face103);
+const appBytes=demo.sim.buildApp10(ui.appCode.value,'vasos-berry','1.1.0',0,[face103],'vasos',[],{goal:8,daily:true});
+const state103={count:3,day:0,goal:8,daily:true};
+assert(demo.sim.rollDay103(state103,new Date()));
+assert.equal(state103.count,0);
+assert.equal(demo.sim.program10(ui.appCode.value,1,4,new Date(),0,{goal:10}).shapes[2].n,50);
+assert(demo.sim.unpack98(Uint8Array.from(fs.readFileSync('tests/fixtures/Vasos-alpha1.altiro'))));
 assert.deepEqual(Buffer.from(appBytes),fs.readFileSync('SDK/vasos.altiro'));
 const classic=Uint8Array.from(fs.readFileSync('Plugins/Clasica.altiro'));
 const mix10=demo.sim.buildApp10(ui.appCode.value,'testmix','1.0.0',0,[classic]);
@@ -166,3 +175,16 @@ demo.sim.act('up');demo.sim.act('ok');
 assert.equal(demo.sim.plugins94[index10].p.owner98.count,1);
 assert.throws(()=>demo.sim.program10('import os',0,0,new Date()));
 console.log('OK Berry app editor, export, buttons and combined package');
+// The watch face editor can add a bound layer to a project without an intermediate file.
+ui.appDesign.onclick();
+ui.fileName.value='daily';
+ui.kind.value='43';
+ui.insert.onclick();
+const linked=demo.editor.snapshot();
+assert.equal(linked.layers.at(-1).op,43);
+linked.layers.at(-1).text='{vasos} / {meta_diaria} vasos';
+linked.layers.at(-1).x=0;
+demo.editor.restore(linked);
+const linkedBytes=demo.editor.encode();
+assert.equal(demo.editor.decode(linkedBytes).layers.at(-1).text,'{count} / {goal} vasos');
+assert.equal(demo.sim.unpack98(demo.sim.buildApp10(ui.appCode.value,'water','1.0.0',0,[linkedBytes],'drink',[],{goal:12,daily:true})).length,2);

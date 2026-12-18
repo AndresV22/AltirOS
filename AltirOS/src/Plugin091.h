@@ -8,10 +8,12 @@
 namespace plugin091 {
 enum Event:uint8_t {Open=1,Minute=2,Button=4,Preview=8};
 enum Op:uint8_t {Rect=1,Text,Time,Date,Battery,Steps,Bitmap,Period,Goal,Progress,LCDTime,Counter,BerryMinutes,DayPercent,Temperature,MoonLight,BerryStatus,BerryApp,AlarmIcon,ChronoIcon,TimerIcon,ChimeIcon,
- CircleShape,MoonDisk,Symbol,CalendarText,ClockText,PowerBar,DayBar,WeekBar,MonthBar,YearBar,MoonBar,HourBar,AnalogClock,LocalizedText,ScriptApp};
+ CircleShape,MoonDisk,Symbol,CalendarText,ClockText,PowerBar,DayBar,WeekBar,MonthBar,YearBar,MoonBar,HourBar,AnalogClock,LocalizedText,ScriptApp,AppCount,AppGoal,AppRatio,AppBar,GoalImage,AppText};
 // Share the maximum glyph count between validation and right alignment.
 inline int variableCells99(int op){
  switch(op){
+  case AppCount:case AppGoal:return 2;
+  case AppRatio:return 5;
   case Battery:case DayPercent:case MoonLight:return 4;
   case Steps:return 5;
   case Goal:return 5;
@@ -60,9 +62,9 @@ inline bool valid(const uint8_t *p,size_t n,bool singleApp=false){
  if(base>n-4)return false;
  uint32_t sum=crc(p,n-4);
  for(int i=0;i<4;i++)if(p[n-4+i]!=uint8_t(sum>>(8*i)))return false;
- if(p[9]==9&&p[10]==10){
+ if(p[9]==9&&p[10]==10&&app){
   static const uint8_t record[]={ScriptApp,1,0,0,1,0,0,0};
-  return singleApp&&p[5]==2&&p[14]==1&&p[15]==1&&!memcmp(p+32,record,8)&&
+  return singleApp&&p[5]==2&&p[14]==1&&p[15]==1&&!memcmp(p+32,record,2)&&p[34]<=63&&p[35]<=1&&(!p[35]||p[34])&&!memcmp(p+36,record+4,4)&&
    script10::valid(p+base,n-4-base,p[6]);
  }
  const auto manifest=p+base;
@@ -76,14 +78,29 @@ inline bool valid(const uint8_t *p,size_t n,bool singleApp=false){
   int op=q[0],a=q[4],b=q[5],w=a,h=b,chars=0,perm=0;
   unsigned pos=offset(q),len=0;
   int target=q[1]&112;
-  if(!(q[1]&15)||!a||op<1||op>LocalizedText||(target&&(!combined||(target!=16&&target!=32))))return false;
+  if(!(q[1]&15)||!a||op<1||op==ScriptApp||op>AppText||(target&&(!combined||(target!=16&&target!=32))))return false;
   if(target!=16)seen|=q[1]&15;
   if(combined&&op>2&&op!=Bitmap&&op<=MoonLight)widgets|=1u<<(op-1);
   if(op>=CircleShape&&op!=LocalizedText&&(app||p[9]!=9||p[10]<8))return false;
+  if(op>=AppCount&&(p[10]!=10||app))return false;
   switch(op){
+   case AppCount:case AppGoal:case AppRatio:chars=variableCells99(op);break;
+   case AppText:{
+    if(!b||b>33||pos+b>n-4-base)return false;
+    len=b;
+    for(int j=0;j<b;j++){
+     uint8_t token=p[base+pos+j];
+     if(token==1||token==2)chars+=2;
+     else if(token>=32&&token<=126)chars++;
+     else return false;
+    }
+    if(chars>33)return false;
+    break;}
+   case AppBar:break;
+   case GoalImage:len=((a+7)/8)*b;break;
    case LocalizedText:{
     // English and Spanish ASCII strings share one record and a NUL separator.
-    if(combined||p[9]!=9||p[10]!=9||b<3||b>67||pos+b>n-4-base)return false;
+    if(combined||p[9]!=9||p[10]<9||b<3||b>67||pos+b>n-4-base)return false;
     const auto bytes=p+base+pos;
     unsigned split=0;
     for(unsigned k=0;k<unsigned(b);k++){
@@ -144,7 +161,7 @@ inline bool valid(const uint8_t *p,size_t n,bool singleApp=false){
    default:return false;
   }
   if(chars){
-   if(a>12||(op!=Text&&op!=LocalizedText&&op!=BerryMinutes&&op!=DayPercent&&b))return false;
+   if(a>12||(op!=Text&&op!=AppText&&op!=LocalizedText&&op!=BerryMinutes&&op!=DayPercent&&b))return false;
    w=6*a*chars;h=8*a;
   }
   if((perm&~p[6])||!h||q[2]+w>200||q[3]+h>200||(!len&&pos)||pos+len>n-4-base)return false;

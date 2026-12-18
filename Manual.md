@@ -1,4 +1,4 @@
-# AltirOS 0.9.10-alpha.2 · User Manual
+# AltirOS 0.9.10-alpha.3 · User Manual
 
 **English** | [Español](Manual.es.md)
 
@@ -12,7 +12,13 @@ Enter a short lowercase ID. Use a unique name for each component. **Add watch fa
 
 ## Test Vasos on the watch
 
-Transfer [Vasos](SDK/vasos.altiro) to your phone. Install it in the WiFi panel under Plugins. Enable the package vasos-berry if necessary. Open vasos from the watch menu. The thin bar shows battery charge. Up and Down change the count between 0 and 63. Press OK to save, then Back to exit. Reopen the app to check the value. Exit without pressing OK to discard changes. The count does not reset at midnight.
+Transfer [Vasos](SDK/vasos.altiro) to your phone. Install it in the WiFi panel under Plugins. Enable the package vasos-berry if necessary. Open vasos from the watch menu. The bar shows your progress toward the daily goal. Up and Down change the count between 0 and 63. Press OK to save, then Back to exit. Reopen the app to check the value. Exit without pressing OK to discard changes. The default goal is 8. Daily reset is on by default.
+
+1. Upload firmware 0.9.10-alpha.3 first. Install Vasos 1.1.0 over 1.0.0 to keep the saved count.
+2. Open Settings → Plugins → vasos-berry. Press OK and choose Settings. Set the goal from 1 to 63 with the arrows. Press OK, choose daily reset on or off and press OK to save.
+3. Under Watch faces select hidratacion. Save a glass in vasos and return home. The ratio and progress bar use the saved count. A check mark appears at the goal. Daily reset takes effect the first time the watch reads the package on a later local date.
+
+In Create app → Vasos, change the count and press OK. Click hidratacion to preview it or Create watch face to add a design. Choose App value, App goal, Value / goal, App progress bar or Dynamic text. Try `{count} / {goal}`. For an image select Show when goal is reached. Choose Save to app, increase the version for updates and export the package. An initial goal of 0 disables the goal settings. Installed preferences take priority over defaults in updates.
 
 From the watch face, tap **OK** to open the menu or hold it pressed to enter settings. Use the buttons on the right to move and the top left to return.
 
@@ -20,7 +26,7 @@ From the watch face, tap **OK** to open the menu or hold it pressed to enter set
 
 ## Change language
 
-On first startup, 0.9.10-alpha.2 uses English unless a language has already been saved. The Spanish edition of this manual uses the Spanish menu names.
+On first startup, 0.9.10-alpha.3 uses English unless a language has already been saved. The Spanish edition of this manual uses the Spanish menu names.
 
 1. From the watch face, hold **OK** (lower left) to open **Settings**.
 2. From the first row tap **↑** once. The last row is **Language**.

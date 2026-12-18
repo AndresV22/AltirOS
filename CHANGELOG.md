@@ -4,6 +4,12 @@
 
 Each section describes the functions and limits of that version. To install the current version, see the [installation guide](README.md#installation). Planned features are listed in the [road map](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.10-alpha.3 · Vasos 1.1.0
+
+- Apps and faces share a counter, daily goal and reset preference. Studio supports linked faces, dynamic text, conditional images and progress bars.
+- Update the firmware with Huge APP and full erase disabled. Install Vasos over the previous version to keep the count and add hidratacion.
+- Local tests cover the VM, SDK, simulator, package update and day rollover. Physical validation is pending.
+
 ## 0.9.10-alpha.2 · AltirOS Studio
 
 - Create Berry apps, drag elements, edit code and simulate buttons. Import or export an app with up to 3 watch faces. The simulator interprets the supported subset in JavaScript.

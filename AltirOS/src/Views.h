@@ -183,7 +183,10 @@ void paint(){
   auto &slot=manager092::catalog.slots[id];
   if(slot.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
   auto face=package98::part(b,slot.size,false,slot.selected());
-  if(!plugin091::checked98(id,face.data,face.size,plugin091::event)){
+  Shared103 shared{};
+  loadShared103(id,b,shared);
+  plugin091::shared103=shared;
+  if(!plugin091::checked98(id,face.data,face.size,plugin091::event,slot.options>>2)){
    fg=dataOS.dark?GxEPD_WHITE:GxEPD_BLACK;bg=dataOS.dark?GxEPD_BLACK:GxEPD_WHITE;
    surface().fillScreen(bg);homeView();
   }
@@ -201,16 +204,23 @@ void paint(){
   bool on=active94(i),confirm=ui.field==Confirm94;
   mid(s.id,43);
   mid(s.multi()?(on?"Paquete activo":"Paquete inactivo"):s.combined()?(on?"App + esfera ON":"App + esfera OFF"):s.app()?(on?"App activa":"App desactivada"):(manager092::catalog.active==i+1?"Esfera en uso":on?"Esfera activa":"Esfera inactiva"),69,1);
+  if(ui.field==Goal103||ui.field==Daily103){
+   bool goal=ui.field==Goal103;
+   mid(goal?"Meta diaria":"Reinicio diario",91,2);
+   mid(goal?String(ui.values[1]):String(ui.values[2]?"Activado":"Desactivado"),120,3);
+   mid(goal?"OK siguiente":"OK guardar",175,1);break;
+  }
   if(ui.field==Browse94){
    mid(String("v")+String(int(s.version[0]))+"."+String(int(s.version[1]))+"."+String(int(s.version[2]))+"   "+String(int(s.size))+" B",91,1);
    mid(String(int(ui.pos)+1)+" / "+String(n),123);
    mid("Arriba / Abajo   OK opciones",179,1);break;
   }
-  mid(confirm?"Borrado permanente":manager092::catalog.active==i+1?"Volver a la esfera integrada":"",86,1);
-  for(int j=0;j<2;j++){
+  if(confirm||!ui.values[1])mid(confirm?"Borrado permanente":manager092::catalog.active==i+1?"Volver a la esfera integrada":"",86,1);
+  bool extra=!confirm&&ui.values[1];
+  for(int j=0;j<(extra?3:2);j++){
    bool selected=ui.values[0]==j;
-   if(selected)surface().fillRoundRect(5,102+34*j,190,31,5,fg);
-   mid(j?"Eliminar":confirm?"Cancelar":on?"Desactivar":"Activar",110+34*j,2,selected);
+   if(selected)surface().fillRoundRect(5,(extra?83:102)+(extra?31:34)*j,190,extra?28:31,5,fg);
+   mid(j==2?"Ajustes":j?"Eliminar":confirm?"Cancelar":on?"Desactivar":"Activar",(extra?89:110)+(extra?31:34)*j,2,selected);
   }
   mid("OK elegir   Atrás volver",180,1);break;
  }
@@ -230,6 +240,9 @@ void paint(){
   if(!raw||ui.pos%3>=s.apps()){free(raw);mid("Error al leer",80);mid("Atras para salir",124,1);break;}
   auto item=package98::part(raw,s.size,true,ui.pos%3);auto b=item.data;
   if(!b||!(b[15]&7)){free(raw);mid("Componente no válido",80,1);break;}
+  Shared103 shared{};
+  if(loadShared103(i,raw,shared))ui.values[4]=0;
+  plugin091::shared103=shared;
   ui.values[3]=b[15]==129;
   ui.values[2]=b[32]==plugin091::BerryApp||b[32]==plugin091::ScriptApp;ui.values[1]=b[15]&7;ui.field%=ui.values[1];
   if(s.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
@@ -276,7 +289,7 @@ void paint(){
   mid("OK guardar",149);mid("Atrás cancelar",179,1);break;
  case VisibilityPage:visibility05();break;
 
- case Credits:mid("AltiroOS 0.9.10-alpha.2",56,1);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
+ case Credits:mid("AltiroOS 0.9.10-alpha.3",56,1);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
  default:homeView();break;
  }
  if(failed){surface().fillRect(0,180,200,20,bg);mid("Error al guardar",183);}

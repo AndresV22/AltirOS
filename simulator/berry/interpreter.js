@@ -1,7 +1,7 @@
 // Interpret only the instructions accepted by Script10.h. Never evaluate source as JavaScript.
 const appLanguage=(en,es)=>lang99==='es'?es:en;
 
-function program10(source,key,state,date,allowed=15){
+function program10(source,key,state,date,allowed=15,settings={}){
  const values=new Map(), shapes=[];
  let inside=false,active=true,font=0,permissions=0,lines=0,draws=0,row=0;
  function check(ok){
@@ -18,6 +18,9 @@ function program10(source,key,state,date,allowed=15){
   if(/^(0|[1-9]\d{0,3})$/.test(s))return Number(s);
   if(values.has(s))return values.get(s);
   if(s==='state_get()')return state;
+  if(s==='state_goal()')return settings.goal||0;
+  if(s==='state_daily()')return Number(!!settings.daily);
+  if(s==='state_progress()')return settings.goal?Math.min(100,Math.floor(100*state/settings.goal)):0;
   const name=s.slice(0,-2);
   check(s.endsWith('()')&&Object.hasOwn(reads,name));
   const [bit,value]=reads[name];permissions|=bit;check(!(bit&~allowed));return value
@@ -33,7 +36,7 @@ function program10(source,key,state,date,allowed=15){
   row=index;
   const s=line.trim();if(!s)continue;
   check(!s.startsWith('var ')||!inside);
-  check(++lines<=24);
+  check(++lines<=32);
   if(s==='end'){check(inside);inside=false;active=true;continue}
   if(s.startsWith('if ')){
    check(!inside);inside=true;

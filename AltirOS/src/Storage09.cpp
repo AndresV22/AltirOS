@@ -105,6 +105,13 @@ struct Close {~Close(){esp_vfs_spiffs_unregister(fs09::label);}};
 #include "Index94.h"
 static void path(char *p,int i,int bank){snprintf(p,32,"/altir/os92_%d%d.altiro",i,bank);}
 #include "Recovery95.h"
+static void forgetSettings103(const char *id){
+ Preferences prefs;
+ if(prefs.begin("altir103",false)){
+  if(prefs.isKey(id))prefs.remove(id);
+  prefs.end();
+ }
+}
 static bool matches(const char *name,const Slot &s,uint8_t *b){
  FILE *f=fopen(name,"rb");if(!f)return false;
  bool ok=fread(b,1,s.size,f)==s.size&&fgetc(f)==EOF&&!ferror(f);
@@ -151,7 +158,9 @@ const char *action(char op,int i,int value){
    if(!openFS())return err;
    Close guard;char name[32];path(name,i,s.bank);
    if(active==i+1)active=0;
+   const Slot removed=s;
    s={};if(!commit(i,s,active))return err;
+   if(removed.multi())forgetSettings103(removed.id);
    return (remove(name)==0||errno==ENOENT)?"OK":"Retirado del catálogo. No se pudo borrar el archivo.";
   }else return "Acción inválida.";
   if(!openFS())return err;
@@ -199,12 +208,13 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  if(update&&s.multi()!=multi&&!migrate)return "Formato incompatible.";
  if(multi){
   if(update&&!migrate){
-   if(s.apps()!=b[14]||s.faces()!=b[15])return "Componentes incompatibles.";
+   if(s.apps()!=b[14]||s.faces()>b[15])return "Componentes incompatibles.";
    auto prev=read(i);if(!prev)return err;
    bool same=true;
-   for(int j=0;j<b[14]+b[15];j++)
+   for(int j=0;j<s.apps()+s.faces();j++)
     if(memcmp(prev+package98::read16(prev+33+6*j)+16,b+package98::read16(b+33+6*j)+16,16))same=false;
    free(prev);if(!same)return "Componentes incompatibles.";
+   s.flags=(s.flags&~96)|(b[15]<<5);
   }else{s.flags=(s.flags&5)|130|(b[14]<<3)|(b[15]<<5);s.options=b[32]<<2;}
  }else if(update&&(s.combined()!=(b[5]==4)||bool(s.module())!=bundle||s.app()!=(b[5]>=2)||s.counter()!=(b[15]==129)))return "Tipo de paquete incompatible.";
  if(!update&&!multi)s.flags=bundle?(factory?38:34):b[5]==4?66:b[5]==2?(b[15]==129?10:2):0;
@@ -224,7 +234,11 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  int seed=bundle?1<<b[14]:!strcmp(s.id,"cumbre")&&s.faces()==1?32:0;
  int active=factory&&!update&&seed==32&&!catalog.active?i+1:catalog.active;
  if(fclose(f)||!ok||!matches(name,s,b)||!commit(i,s,active,seed)){remove(name);return err;}
- if(update)remove(old);else counts94[i]=0;
+ if(update)remove(old);
+ else{
+  counts94[i]=0;
+  if(multi)forgetSettings103(s.id);
+ }
  return "OK";
 }
 }

@@ -10,9 +10,9 @@ function check091(p,singleApp=false){
  if(base>n-4)return false;
  for(let i=0;i<n-4;i++){crc^=p[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
  for(let i=0;i<4;i++)if(((~crc>>>(8*i))&255)!==p[n-4+i])return false;
- if(p[9]===9&&p[10]===10){
-  if(!singleApp||p[5]!==2||p[14]!==1||p[15]!==1||p.slice(32,40).join()!=='37,1,0,0,1,0,0,0'||p[n-5])return false;
-  try{program10(appSource10(p),0,0,new Date(now),p[6]);return true}catch{return false}
+ if(p[9]===9&&p[10]===10&&app){
+  if(!singleApp||p[5]!==2||p[14]!==1||p[15]!==1||p[32]!==37||p[33]!==1||p[34]>63||p[35]>1||(!p[34]&&p[35])||p.slice(36,40).join()!=='1,0,0,0'||p[n-5])return false;
+  try{program10(appSource10(p),0,0,new Date(now),p[6],{goal:p[34],daily:p[35]});return true}catch{return false}
  }
  const end=base;let widgets=0;
  if(mix){
@@ -35,9 +35,22 @@ function check091(p,singleApp=false){
       e!==3||x||y||a!==200||b!==200||off)return false;
    continue
   }
+  if(op===43){
+   const text=String.fromCharCode(...p.slice(base+off,base+off+b)),cells=templateCells103(text);
+   if(app||p[9]!==9||p[10]!==10||!(e&15)||!a||a>12||!b||text.length!==b||
+      cells>33||/[^\x01\x02 -~]/.test(text)||x+cells*6*a>200||y+8*a>200)return false;
+   work+=cells*48*a*a;continue
+  }
+  if(op>=38&&op<=42){
+   const [width,height]=sharedSize103(op,a,b);
+   const length=op===42?Math.ceil(a/8)*b:0;
+   if(app||p[9]!==9||p[10]!==10||!(e&15)||!a||!height||x+width>200||y+height>200||
+      (op<=40&&(a>12||b))||(!length&&off)||base+off+length>n-4)return false;
+   work+=width*height;continue
+  }
   if(op===36){
    const bytes=p.slice(base+off,base+off+b),cut=bytes.indexOf(0);
-   if(mix||p[9]!==9||p[10]!==9||!(e&15)||!a||a>12||base+off+b>n-4||cut<1||cut>33||b-cut<2||b-cut>34||bytes.some((c,k)=>k!==cut&&(c<32||c>126)))return false;
+   if(mix||p[9]!==9||p[10]<9||!(e&15)||!a||a>12||base+off+b>n-4||cut<1||cut>33||b-cut<2||b-cut>34||bytes.some((c,k)=>k!==cut&&(c<32||c>126)))return false;
    const width=6*a*Math.max(cut,b-cut-1);
    if(x+width>200||y+8*a>200)return false;
    work+=width*8*a;continue

@@ -27,7 +27,7 @@ struct Parser {
  }
  bool atom(){
   static const struct {const char *name;unsigned perm;} reads[]={
-   {"event_key()",0},{"event_kind()",0},{"state_get()",0},
+   {"event_key()",0},{"event_kind()",0},{"state_get()",0},{"state_goal()",0},{"state_progress()",0},{"state_daily()",0},
    {"clock_hour()",1},{"clock_minute()",1},{"clock_day()",1},{"clock_month()",1},
    {"battery_percent()",2},{"activity_steps()",4},{"activity_goal()",4},
    {"weather_temperature()",8},{"astro_moon()",1}
@@ -75,7 +75,7 @@ struct Parser {
   unsigned lines=0;
   while(*p){
    space();if(!*p)break;
-   if(*p!='\n'&&(++lines>24||!statement()))return false;
+   if(*p!='\n'&&(++lines>32||!statement()))return false;
    space();if(*p&&*p++!='\n')return false;
   }
   return draws&&!depth;
