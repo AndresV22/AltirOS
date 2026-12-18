@@ -1,4 +1,5 @@
 #include "Storage09.h"
+#include "Package98.h"
 #include <esp_partition.h>
 #include <esp_spiffs.h>
 #include <esp_attr.h>
@@ -106,6 +107,7 @@ static bool matches(const char *name,const Slot &s,uint8_t *b){
  FILE *f=fopen(name,"rb");if(!f)return false;
  bool ok=fread(b,1,s.size,f)==s.size&&fgetc(f)==EOF&&!ferror(f);
  fclose(f);
+ if(s.multi())return ok&&package98::valid(b,s.size)&&s.apps()==b[14]&&s.faces()==b[15]&&!memcmp(b+16,s.id,16)&&!memcmp(b+11,s.version,3);
  return ok&&(s.module()?approved(b,s.size):(plugin091::valid(b,s.size)&&s.app()==(b[5]==2||b[5]==4)&&s.combined()==(b[5]==4)))&&s.counter()==(b[15]==129)&&!memcmp(b+16,s.id,16)&&!memcmp(b+11,s.version,3);
 }
 uint8_t *read(int i){
@@ -117,25 +119,30 @@ uint8_t *read(int i){
  free(b);return nullptr;
 }
 static const char *err="Error de almacenamiento. Revisa Sistema > Archivos.";
-const char *action(char op,int i){
+const char *action(char op,int i,int value){
  if(blocked||i<0||i>=catalog.length)return err;
  Slot s=catalog.slots[i];int active=catalog.active;
   if(!s.size)return "Ranura vacía.";
   if(op=='F'){
-   if(safe95||!s.selectable())return err;
+   if(safe95||!s.selectable()||value<0||value>=s.faces())return err;
    auto data=read(i);if(!data)return err;free(data);
+   if(s.multi()&&s.selected()!=value){
+    s.options=(s.options&252)|value;
+    if(!openFS())return err;
+    Close guard;return commit(i,s,i+1)?"OK":err;
+   }
    return activate(i+1)?"OK":err;
   }
-  if((op=='A'&&s.enabled())||(op=='D'&&s.app()&&!s.enabled()))return "OK";
-  if(op=='A'&&s.app()){
+  if((op=='A'&&s.enabled())||(op=='D'&&!s.enabled()))return "OK";
+  if(op=='A'){
    auto p=read(i);if(!p)return "No se pudo validar la aplicación.";free(p);
   }
-  if(s.app()&&(op=='A'||op=='D')){
+  if(op=='A'||op=='D'){
    if(op=='A')s.flags&=~4;else{s.flags|=4;if(active==i+1)active=0;}
+  }else if(op=='P'&&s.multi()&&value>=0&&value<=63){
+   if(value==(s.options>>2))return "OK";
+   s.options=(value<<2)|s.selected();
   }else if(op=='S'&&s.counter())s.flags^=16;
-  else if(op=='A'){
-   auto p=read(i);if(!p)return err;free(p);active=i+1;
-  }else if(op=='D'&&active==i+1)active=0;
   else if(op=='I'&&!s.module())s.flags^=1;
   else if(op=='X'){
    if(!openFS())return err;
@@ -144,8 +151,6 @@ const char *action(char op,int i){
    s={};if(!commit(i,s,active))return err;
    return (remove(name)==0||errno==ENOENT)?"OK":"Retirado del catálogo. No se pudo borrar el archivo.";
   }else return "Acción inválida.";
-  if(op=='A'&&!s.app())return activate(active)?"OK":err;
-  if(op=='D'&&!s.app())return disable()?"OK":err;
   if(!openFS())return err;
   Close guard;return commit(i,s,active)?"OK":err;
 }
@@ -160,7 +165,7 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  }
  if(n<44||n>65535||memcmp(b,"ALTR",4))return "Cabecera o tamaño inválido.";
  if(b[8]||b[9]>9||(b[9]==9&&b[10]>8))return "El paquete necesita una versión posterior de AltirOS.";
- if(b[4]!=1&&b[4]!=2)return "Formato desconocido.";
+ if(b[4]!=1&&b[4]!=2&&b[4]!=3)return "Formato desconocido.";
  if(b[4]==1){
   if(n>8192)return "El formato 1 admite hasta 8 KiB.";
   if(b[6]&~(b[9]==9&&b[10]>=7?15:7))return "Permisos no admitidos.";
@@ -169,7 +174,7 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  }
  bool bundle=approved(b,n);
  if(!bundle&&b[4]==2)return "El módulo no coincide con la huella de este firmware.";
- if(!bundle&&!plugin091::valid(b,n))return "Revisa los límites de dibujo, eventos y permisos.";
+ if(!bundle&&!(b[4]==3?package98::valid(b,n):plugin091::valid(b,n)))return "Revisa los límites de dibujo, eventos y permisos.";
  int i=-1;
  for(int j=0;j<catalog.length;j++){
   if(!strcmp(catalog.slots[j].id,(char*)b+16)){i=j;break;}
@@ -178,8 +183,18 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  if(i<0)i=catalog.length;
  if(!reserve(i+1))return "Sin recursos para ampliar el catálogo.";
  Slot s=i==catalog.length?Slot{}:catalog.slots[i];bool update=s.size;
- if(update&&(s.combined()!=(b[5]==4)||bool(s.module())!=bundle||s.app()!=(b[5]>=2)||s.counter()!=(b[15]==129)))return "Tipo de paquete incompatible.";
- if(!update)s.flags=bundle?(factory?38:34):b[5]==4?66:b[5]==2?(b[15]==129?10:2):0;
+ if(update&&s.multi()!=(b[4]==3))return "Formato incompatible.";
+ if(b[4]==3){
+  if(update){
+   if(s.apps()!=b[14]||s.faces()!=b[15])return "Componentes incompatibles.";
+   auto prev=read(i);if(!prev)return err;
+   bool same=true;
+   for(int j=0;j<b[14]+b[15];j++)
+    if(memcmp(prev+package98::read16(prev+33+6*j)+16,b+package98::read16(b+33+6*j)+16,16))same=false;
+   free(prev);if(!same)return "Componentes incompatibles.";
+  }else{s.flags=130|(b[14]<<3)|(b[15]<<5);s.options=b[32]<<2;}
+ }else if(update&&(s.combined()!=(b[5]==4)||bool(s.module())!=bundle||s.app()!=(b[5]>=2)||s.counter()!=(b[15]==129)))return "Tipo de paquete incompatible.";
+ if(!update&&b[4]!=3)s.flags=bundle?(factory?38:34):b[5]==4?66:b[5]==2?(b[15]==129?10:2):0;
  if(update&&memcmp(s.version,b+11,3)>=0)return "La actualización requiere una versión superior.";
  fs09::inspect(false);
  if(fs09::report.status!=fs09::Verified)return "En el reloj abre Sistema > Archivos y verifica la memoria.";
@@ -205,17 +220,22 @@ namespace manager092 {
 const char *webCommand95(uint8_t *b,size_t n){
  if(n>=44)return install(b,n,false);
  const char *stale="El catálogo cambió. Recarga Plugins.";
- if(blocked||n<3||!strchr("ADXIS",b[0])||!b[0])return stale;
+ if(blocked||n<3||!strchr("ADXISP",b[0])||!b[0])return stale;
  size_t j=1;int i=0;
  while(j<n&&b[j]>='0'&&b[j]<='9'){
   i=i*10+b[j++]-'0';if(i>=catalog.length)return stale;
  }
  if(j==1||j>=n||b[j++]!=':')return stale;
  auto &s=catalog.slots[i];if(!s.size)return stale;
+ int value=0;
+ if(b[0]=='P'){
+  if(n<3||b[n-3]!='='||b[n-2]<'0'||b[n-2]>'9'||b[n-1]<'0'||b[n-1]>'9')return stale;
+  value=10*(b[n-2]-'0')+b[n-1]-'0';n-=3;if(j>=n)return stale;
+ }
  char token[32];
  int len=snprintf(token,sizeof token,"%s@%u.%u.%u",s.id,unsigned(s.version[0]),unsigned(s.version[1]),unsigned(s.version[2]));
  if(len<0||size_t(len)>=sizeof token||n-j!=size_t(len)||memcmp(b+j,token,len))return stale;
- return action(b[0],i);
+ return action(b[0],i,value);
 }
 const char *command(uint8_t *b,size_t n){return install(b,n,false);}
 #if ALTIR_PREINSTALL
@@ -252,7 +272,7 @@ void provision(bool missing){
    bool exists=false;
    for(int j=0;j<catalog.length;j++)if(!strcmp(catalog.slots[j].id,(char*)buf+16)){
     exists=true;
-    if(!(index94.version&bit)&&openFS()){Close guard;commit(j,catalog.slots[j],i==4&&!catalog.active&&!catalog.slots[j].app()?j+1:catalog.active,bit);}
+    if(!(index94.version&bit)&&openFS()){Close guard;commit(j,catalog.slots[j],i==4&&!catalog.active&&catalog.slots[j].selectable()?j+1:catalog.active,bit);}
     break;
    }
    if(!exists)install(buf,seed.bytes,true);

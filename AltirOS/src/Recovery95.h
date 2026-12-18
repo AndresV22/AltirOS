@@ -64,7 +64,7 @@ bool retire95(bool all){
    catalog.length=0;index94.version=1;
    ok=commit(0,Slot{},0);
   }else{
-   for(int i=0;i<catalog.length;i++)if(catalog.slots[i].app())catalog.slots[i].flags|=4;
+   for(int i=0;i<catalog.length;i++)if(catalog.slots[i].size)catalog.slots[i].flags|=4;
    ok=commit(0,catalog.slots[0],0);
   }
  }

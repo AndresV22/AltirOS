@@ -13,9 +13,16 @@ struct Alarm04 {
 struct Schedule04 {
  Alarm04 alarms[8];
  uint32_t duration;
- uint8_t chime;
+ uint8_t chime,startHour,endHour,marker98;
+ // Ocupa los tres bytes reservados del registro anterior.
+ void normalize98(){
+  if(marker98!=0xa7||startHour>23||endHour>23){startHour=8;endHour=21;marker98=0xa7;}
+ }
+ bool rings(int h)const{
+  return chime==1||(chime==2&&(startHour<=endHour?(h>=startHour&&h<=endHour):(h>=startHour||h<=endHour)));
+ }
  void init(){
-  *this=Schedule04{};duration=300;
+  *this=Schedule04{};duration=300;normalize98();
   for(auto &a:alarms)a.hour=7;
  }
  bool valid()const{

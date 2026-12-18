@@ -3,9 +3,9 @@
 // rendering transactions and storage of shared settings.
 void keyFaces(Key k,int step){
  if(k==Back){goBack();return;}
- if(step){do{ui.pos=cycle(ui.pos,step,faceCount+manager092::catalog.length);}while(!listed093(ui.pos));}
+ if(step){do{ui.pos=cycle(ui.pos,step,faceCount+3*manager092::catalog.length);}while(!listed093(ui.pos));}
  else if(ui.pos>=faceCount){
-  if(strcmp(manager092::action('F',ui.pos-faceCount),"OK")){failed=true;return;}
+  if(strcmp(manager092::action('F',(ui.pos-faceCount)/3,(ui.pos-faceCount)%3),"OK")){failed=true;return;}
   ui.go(Home);
  }
  else{if(!manager092::disable()){failed=true;return;}dataOS.face=ui.pos;dirty=true;ui.go(Home);}

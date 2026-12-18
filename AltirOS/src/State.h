@@ -3,7 +3,7 @@
 #include <string.h>
 namespace altir {
 enum Key : uint8_t { None, Up, Down, Accept, Back, Both, HoldBack, HoldOK };
-enum Page : uint8_t { Home, Menu, Faces, PetView, Breed, Naming, SetClock, Info, Credits, Settings, Tests, KeysPage, MoonPage, EventPage, PowerPage, AlarmPage, ChronoPage, TimerPage, NoticePage, CalendarPage, ActivityPage, VisibilityPage, WeightPage, WeatherPage, NetworkPage, PortalPage, SyncWait, SyncResult, ClockSeconds, TarotPage, External94, Options94, Plugins94, Rescue95 };
+enum Page : uint8_t { Home, Menu, Faces, PetView, Breed, Naming, SetClock, Info, Credits, Settings, Tests, KeysPage, MoonPage, EventPage, PowerPage, AlarmPage, ChronoPage, TimerPage, NoticePage, CalendarPage, ActivityPage, VisibilityPage, WeightPage, WeatherPage, NetworkPage, PortalPage, SyncWait, SyncResult, ClockSeconds, TarotPage, External94, Options94, Plugins94, Rescue95, Chime98 };
 struct Config03 {
  bool h12; uint8_t vibe,rate,links[3];
  bool valid() const {return vibe<4&&rate<4&&links[0]<17&&links[1]<17&&links[2]<17;}

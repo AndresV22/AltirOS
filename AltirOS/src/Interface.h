@@ -10,11 +10,21 @@ void launcher(){
   const bool on=ui.pos==i;int x=34+66*(j%3),y=30+56*(j/3);
   if(on)epd.fillRoundRect(x-30,y,61,54,7,fg);
   if(i>=appCount05){
-   auto &v=manager092::catalog.slots[i-appCount05];
+   int nPart=i-appCount05;
+   auto &v=manager092::catalog.slots[nPart/3];
    auto c=on?bg:fg;
-   epd.drawRoundRect(x-15,y+6,30,28,4,c);
-   label(v.counter()?"+-":"::",x-11,y+13,2,on);
-   String name(v.id);name=name.substring(0,10);
+   String name(v.id);
+   auto p=v.multi()?manager092::read(nPart/3):nullptr;
+   auto item=p?package98::part(p,v.size,true,nPart%3):package98::Part{};
+   if(p)name=(const char*)item.data+16;
+   if(item.icon)epd.drawBitmap(x-16,y+4,item.icon,32,32,c);
+   else{
+    epd.drawRoundRect(x-15,y+6,30,28,4,c);
+    if(v.counter())label("+-",x-11,y+13,2,on);
+    else for(int k=0;k<4;k++)epd.fillRect(x-9+11*(k%2),y+11+11*(k/2),7,7,c);
+   }
+   free(p);
+   name=name.substring(0,10);
    label(name,x-3*name.length(),y+40,1,on);continue;
   }
   if(i==5){
@@ -39,12 +49,12 @@ void launcher(){
  }
 }
 void facePreview(){
- int id=ui.pos,slot=id-faceCount;
+ int id=ui.pos,slot=id<faceCount?-1:(id-faceCount)/3;
  if(!listed093(id)){ui.go(Faces,0);id=0;slot=-1;}
- const char *name=slot<0?faces[id]:manager092::catalog.slots[slot].id;
+ String name=slot<0?faces[id]:manager092::catalog.slots[slot].id;
  bool current=id==currentFace093();
  int total=0,position=0;
- for(int i=0;i<faceCount+manager092::catalog.length;i++)if(listed093(i)){total++;if(i<=id)position++;}
+ for(int i=0;i<faceCount+3*manager092::catalog.length;i++)if(listed093(i)){total++;if(i<=id)position++;}
  GFXcanvas1 thumb(200,200);
  if(!thumb.getBuffer()){title("Esferas");mid(name,84);mid("OK elegir",158);return;}
  target03=&thumb;
@@ -55,7 +65,11 @@ void facePreview(){
   uint8_t saved=dataOS.face;dataOS.face=id;homeView(&thumb);dataOS.face=saved;
  }else{
   auto b=clockOK?manager092::read(slot):nullptr;
-  if(b)plugin091::renderVerified(b,manager092::catalog.slots[slot].size,plugin091::Preview);
+  if(b){
+   auto item=package98::part(b,manager092::catalog.slots[slot].size,false,(id-faceCount)%3);
+   if(b[4]==3)name=(const char*)item.data+16;
+   plugin091::renderVerified(item.data,item.size,plugin091::Preview);
+  }
   else mid(clockOK?"Error al leer":"Revisar RTC",90);
   free(b);
  }
@@ -97,7 +111,7 @@ void settingsView(){
 #include "AuditViews081.h"
 void diagnostics(){
  if(ui.pos){auditView081();return;}
- title("AltirOS 0.9.8-alpha.1");
+ title("AltirOS 0.9.8-alpha.2");
  const int id=accelId();
  label("RTC",9,39,1);label(chip.rtcType==PCF8563?"PCF8563":chip.rtcType==DS3231?"DS3231":"Sin RTC",9,51);
  label("Acelerómetro",9,77,1);label(id==0x13?String("BMA423"):id<0?String("Sin respuesta"):String("ID 0x")+String(id,HEX),9,89);

@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.1
+# AltirOS 0.9.8-alpha.2
 
 AltirOS es un sistema en español para el reloj Watchy. Puedes cambiar la esfera, consultar el tiempo, contar pasos, programar alarmas y cuidar una mascota virtual con cuatro botones. La pantalla de tinta electrónica conserva la imagen mientras el reloj duerme.
 
@@ -73,7 +73,11 @@ La hora cambia cada minuto. El cronómetro muestra centésimas al consultar, mar
 
 ## Esferas y aplicaciones
 
-Un plugin es un archivo `.altiro` que añade una esfera, una aplicación o ambas. Los cinco paquetes de fábrica ya vienen incluidos. Para activar uno, mantén **OK** desde la esfera, abre **Plugins**, busca el nombre con las flechas y confirma **Activar**. Elige la esfera que quieras usar en **Menú → Esferas**.
+Un plugin es un archivo `.altiro` que añade una o varias esferas y aplicaciones. Puedes tener varias esferas activas a la vez. Por ejemplo, si habilitas Estado y Cumbre, ambas aparecerán en **Menú → Esferas**. Usa las flechas para comparar las vistas previas y pulsa **OK** para elegir la que se verá al mirar la hora.
+
+Para recibir una vibración a la hora en punto, abre **Ajustes → Señal horaria**. Está apagada de fábrica. Puedes activarla todo el día o [elegir las horas](Manual.md#señal-horaria-y-memoria).
+
+Los cinco paquetes de fábrica ya vienen incluidos. Para activar uno, mantén **OK** desde la esfera, abre **Plugins**, busca el nombre con las flechas y confirma **Activar**. Elige la esfera que quieras usar en **Menú → Esferas**.
 
 ## Cinco plugins de fábrica
 
@@ -101,6 +105,7 @@ Al encender el reloj por primera vez, verás **Cumbre**. Si ya usabas otra esfer
 
 | Paquete | Qué añade |
 |---|---|
+| [Dúo](Plugins/Duo.altiro) | Dos esferas y dos aplicaciones en un solo archivo. Requiere la alfa 2 o posterior |
 | [Horizonte](Plugins/Horizonte.altiro) | Esfera y aplicación de pasos e iluminación lunar |
 | [Estado](Plugins/Estado.altiro) | Esfera con indicadores de alarmas, cronómetro, temporizador y señal horaria |
 | [Pulso](Plugins/Pulso.altiro) | Aplicación de batería y Luna con vibración al pulsar OK |

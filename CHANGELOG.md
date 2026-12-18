@@ -2,6 +2,14 @@
 
 Cada sección describe las funciones y los límites de esa versión. Para instalar la versión actual, consulta la [guía de instalación](README.md#instalación-en-el-reloj). Las funciones previstas figuran en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.8-alpha.2 · Esferas independientes, paquetes V3 y señal horaria
+
+- Activar una esfera la añade al selector sin modificar la pantalla de inicio. Varias esferas pueden permanecer activas. Las independientes instaladas anteriormente quedan disponibles y se conserva la elección actual.
+- [Dúo](Plugins/Duo.altiro) agrupa dos aplicaciones, dos esferas e iconos. El contador se guarda desde el reloj o el panel web. Los paquetes V1 y V2 siguen funcionando.
+- La señal horaria admite tramos personalizados, incluso de un día a otro. Se conserva el modo anterior y el intervalo inicial de 08 a 21.
+- Para actualizar, conserva Huge APP y el borrado completo desactivado. Instala Dúo después de actualizar. Antes de volver a una versión anterior elimina los paquetes V3 y reactiva las esferas independientes, ya que los gestores anteriores desconocen esos registros.
+- Pruebas locales de compilación, almacenamiento, validación, horarios, portal, Berry y simulador. Pendiente la prueba de esta alfa en el reloj.
+
 ## 0.9.8-alpha.1 · API inicial de Berry
 
 - Añade lecturas de estados, hora, batería, actividad, clima y Luna, y dibujo de dos filas, píxeles, rectángulos rellenos y texto mediante Berry en la esfera opcional Estado.

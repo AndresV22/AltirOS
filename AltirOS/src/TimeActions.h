@@ -1,12 +1,12 @@
 #pragma once
 const char* repeat04[]={"Una vez","Diaria","Lun a vie","Sáb y dom","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"};
-const char* chime04[]={"Apagada","Todo el día","08 a 21 h"};
+const char* chime04[]={"Apagada","Todo el día","Por horario"};
 // Civil time drives alarms. Elapsed time is independent of manual RTC edits.
 uint8_t due04(uint32_t minuteID,int hour,int minute,int weekday){
  uint8_t pattern=0;
  if(minuteID&&minuteID!=tools04.lastMinute){
   tools04.lastMinute=minuteID;
-  if(!minute&&(schedule04.chime==1||(schedule04.chime==2&&hour>=8&&hour<=21)))pattern=1;
+  if(!minute&&schedule04.rings(hour))pattern=1;
   for(int i=0;i<8;i++){
    auto &a=schedule04.alarms[i];
    if(!a.matches(hour,minute,weekday))continue;

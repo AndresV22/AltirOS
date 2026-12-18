@@ -1,4 +1,4 @@
-// AltirOS 0.9.8-alpha.1, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
+// AltirOS 0.9.8-alpha.2, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
 #include <Arduino.h>
 #include <sys/time.h>
 #include "src/TimeTools.h"
@@ -173,6 +173,7 @@ void setup(){
    }
    Schedule04 saved04{};
    if(storage.getBytesLength("schedule04")==sizeof(saved04)&&storage.getBytes("schedule04",&saved04,sizeof(saved04))==sizeof(saved04)&&saved04.valid())schedule04=saved04;
+   schedule04.normalize98();
    Config03 loaded{};
    if(storage.getBytesLength("prefs03")==sizeof(loaded)&&storage.getBytes("prefs03",&loaded,sizeof(loaded))==sizeof(loaded)&&loaded.valid())cfg=loaded;
    storage.end();

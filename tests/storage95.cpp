@@ -67,7 +67,7 @@ static dirent *nextEntry95(DIR *d){
 
 int main(int argc,char **argv){
  using namespace manager092;
- assert(argc==3);
+ assert(argc==5);
  load();foreign=true;provision();assert(!formats&&!catalog.length);
  foreign=false;provision();assert(factoryReady95()&&catalog.length==5&&catalog.active==5);
  // Sin publicación no se debe sembrar, migrar ni limpiar sobre los archivos vivos.
@@ -125,6 +125,32 @@ int main(int argc,char **argv){
  assert(strcmp(action('F',5),"OK"));
  assert(!strcmp(action('A',5),"OK")&&!catalog.active);
  assert(!strcmp(action('F',5),"OK")&&!strcmp(action('X',5),"OK")&&!catalog.active);
+ // Dos esferas independientes permanecen disponibles al alternar el inicio.
+ std::ifstream estado(argv[4],std::ios::binary);
+ bytes.assign(std::istreambuf_iterator<char>(estado),{});p=(uint8_t*)bytes.data();n=bytes.size();
+ assert(!strcmp(webCommand95(p,n),"OK"));
+ assert(!strcmp(action('F',4),"OK")&&!strcmp(action('D',5),"OK"));load();
+ assert(catalog.active==5&&!catalog.slots[5].selectable()&&strcmp(action('F',5),"OK"));
+ assert(!strcmp(web("A"+token(5)),"OK")&&catalog.active==5);
+ assert(!strcmp(action('F',5),"OK"));load();
+ assert(catalog.active==6&&catalog.slots[4].selectable()&&catalog.slots[5].selectable());
+ assert(!strcmp(action('D',5),"OK")&&!catalog.active&&catalog.slots[4].selectable());
+ assert(!strcmp(action('X',5),"OK"));
+ std::ifstream duo(argv[3],std::ios::binary);
+ bytes.assign(std::istreambuf_iterator<char>(duo),{});p=(uint8_t*)bytes.data();n=bytes.size();
+ assert(package98::valid(p,n));
+ for(int off:{6,14,15,32,33,35,37,39,43,57}){
+  p[off]^=128;sign();assert(!package98::valid(p,n));p[off]^=128;sign();
+ }
+ assert(!strcmp(webCommand95(p,n),"OK"));
+ assert(catalog.slots[5].apps()==2&&catalog.slots[5].faces()==2);
+ assert(strcmp(action('F',5,2),"OK")&&!strcmp(action('F',5,1),"OK"));
+ assert(!strcmp(web("P"+token(5)+"=42"),"OK")&&strcmp(web("P"+token(5)+"=64"),"OK"));
+ ++p[13];sign();assert(!strcmp(webCommand95(p,n),"OK"));load();
+ assert(healthy()&&catalog.active==6&&catalog.slots[5].options==169);
+ assert(!strcmp(action('D',5),"OK")&&!catalog.active&&!catalog.slots[5].selectable());
+ assert(!strcmp(action('A',5),"OK")&&!strcmp(action('F',5,0),"OK"));
+ assert(!strcmp(action('X',5),"OK")&&!catalog.active);
  std::ofstream("os92_121.altiro")<<"fragmento";
  std::ofstream("os92_991.altiro")<<"fragmento";
  std::ofstream("otro.altiro")<<"conservar";
@@ -132,7 +158,7 @@ int main(int argc,char **argv){
  assert(orphans95(false)==2&&orphans95(true)==2&&orphans95(false)==0&&std::ifstream("otro.altiro"));
  std::ofstream(indexPath(index94.bank))<<"corrupto";
  load();assert(healthy()&&recovered95&&factoryReady95());
- assert(retire95(false)&&!catalog.active&&!catalog.slots[0].enabled());
+ assert(retire95(false)&&!catalog.active&&!catalog.slots[0].enabled()&&!catalog.slots[4].selectable());
  prefs["profile06"]={1};prefs["ajeno"]={2};
  assert(reset95()&&!prefs.count("profile06")&&prefs.count("ajeno"));
  load();provision();assert(factoryReady95()&&catalog.active==5);

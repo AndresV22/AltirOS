@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.1 · Documentación técnica
+# AltirOS 0.9.8-alpha.2 · Documentación técnica
 
 ## Plataforma y compilación
 
@@ -11,6 +11,14 @@ arduino-cli compile --fqbn esp32:esp32:watchy:Revision=v20,PartitionScheme=huge_
 ```
 
 La compilación de la 0.9.7 ocupa 1.584.018 de 3.145.728 bytes de aplicación y 58.128 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
+
+## Catálogo y horario de la 0.9.8-alpha.2
+
+Con Huge APP el programa ocupa 1.594.486 de 3.145.728 bytes. Las variables globales ocupan 58.504 bytes. El tamaño de la RAM dinámica disponible en ejecución depende del paquete y los servicios activos.
+
+El [formato V3](Plugins/Formato.md#v3-experimental-de-la-098-alpha2) usa una entrada de 24 bytes por paquete. En todas las versiones el bit 2 de flags indica desactivación y catalog.active identifica la ranura elegida más uno, o cero para una esfera interna. En V3 el bit 7 identifica el formato, los bits 3–4 cuentan aplicaciones y 5–6 cuentan esferas. El byte 21 almacena la selección interna en los dos bits inferiores y el contador en los seis superiores. Los registros previos ignoran ese byte. La orden web P utiliza el identificador y versión vigentes seguidos de un signo igual y dos dígitos de 00 a 63.
+
+Schedule04 mantiene 40 bytes. Se usan los tres bytes finales para inicio, fin y marca 0xA7. Al cargar un registro anterior se conserva el modo y se inicializan los límites a 8 y 21. El reloj evalúa ambas horas inclusive y solo escribe al confirmar.
 
 ## API inicial de la 0.9.8-alpha.1
 
@@ -84,7 +92,7 @@ Se probaron navegación, actualización del contador, inversión, almacenamiento
 
 ## Selector de la 0.9.3
 
-El selector omite los ID retirados 5 y 13 y las esferas de paquetes desactivados. A partir de 14 se muestran esferas independientes por índice del catálogo. Minimal siempre está disponible.
+El selector omite los ID retirados 5 y 13 y las esferas de paquetes desactivados. Desde la alfa 2 se reservan tres posiciones de navegación por ranura, omitiendo las que carecen de esfera habilitada. Minimal siempre está disponible.
 
 LCD093.h dibuja HH:MM mediante segmentos biselados con una máscara por cifra. Las variantes externas Principal y Clásica usan la operación 11. No requieren fuentes adicionales ni refrescos por segundo.
 
@@ -94,7 +102,7 @@ GET /perfil devuelve ciudad, SSID, UTC y coordenadas resueltas sin exponer la co
 
 ## Gestor de esferas
 
-Portal092.h sirve GET /plugins y GET /catalogo. La respuesta JSON se envía por fragmentos. POST /plugins acepta un binario de hasta 65.535 bytes o una orden seguida del índice decimal. A activa, D desactiva, I invierte, S cambia el paso y X elimina. El servicio comprueba el origen y el tipo de contenido.
+Portal092.h sirve GET /plugins y GET /catalogo. La respuesta JSON se envía por fragmentos. POST /plugins acepta un binario de hasta 65.535 bytes o una orden seguida del índice decimal. A activa, D desactiva, I invierte, S cambia el paso, P guarda el contador V3 y X elimina. El servicio comprueba el origen y el tipo de contenido.
 
 Index94.h importa el registro plugins92 de NVS. La primera escritura publica dos tipos de datos. SPIFFS contiene el catálogo en bancos alternos y NVS conserva en catalog94 el banco activo, CRC, número de posiciones, esfera seleccionada y marcas de instalación. El firmware relee el índice antes de publicarlo. Las primeras 32 posiciones caben en la caché RTC. Para catálogos mayores se reserva RAM y se recarga el índice al despertar. Volver al firmware antiguo no sincroniza el catálogo.
 

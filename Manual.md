@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.1 · Manual de usuario
+# AltirOS 0.9.8-alpha.2 · Manual de usuario
 
 Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar en Ajustes. Usa los botones de la derecha para desplazarte y el superior izquierdo para volver.
 
@@ -110,7 +110,14 @@ Al terminar sentirás tres pares de pulsos cortos, separados por medio segundo e
 
 ### Señal horaria y memoria
 
-Mantén OK para entrar en Ajustes. Busca Señal horaria con las flechas. En Señal horaria, OK alterna Apagada, Todo el día y 08 a 21 h, ambas horas incluidas. El valor inicial es Apagada. Emite un pulso corto a la hora en punto. Los avisos funcionan aunque la vibración de los botones esté apagada. Si coinciden, prevalece el patrón de alarma, luego el de temporizador y finalmente el de la hora.
+Mantén **OK** y abre **Ajustes → Señal horaria**. La señal emite un pulso corto a la hora en punto.
+
+1. Con las flechas elige **Apagada** (valor inicial), **Todo el día** o **Por horario**. Pulsa **OK**.
+2. Si elegiste **Por horario**, ajusta la primera hora con las flechas y pulsa **OK**. Repite con la última hora para guardar. **Atrás** cancela la edición.
+
+El intervalo inicial incluye las 08:00 y las 21:00. De 22 a 02 suena a las 22, 23, 00, 01 y 02. Si las dos horas coinciden, solo suena una vez al día. El indicador S de Estado significa que la función está habilitada, incluso fuera del horario elegido.
+
+Los avisos funcionan aunque la vibración de los botones esté apagada. Si coinciden, prevalece el patrón de alarma, luego el de temporizador y finalmente el de la hora.
 
 La memoria flash conserva alarmas, duración elegida y señal horaria. Las cuentas en curso, marcas y aplazamientos sobreviven al sueño profundo, pero se pierden al reiniciar o cortar la alimentación. En el simulador revisa el último aviso en Pruebas. Usa +1 segundo, +1 min o +1 hora para avanzar. Cambiar de fecha con los botones de días mantiene el tiempo restante.
 
@@ -137,7 +144,7 @@ En AltirOS.html busca Personalización al final de Ajustes. Guarda los cambios c
 
 ## Selector de esferas
 
-En Menú → Esferas, las flechas recorren siete diseños básicos, las esferas de aplicaciones activas y las esferas independientes instaladas. EXT identifica las que dependen de un archivo. OK confirma el diseño. Si falla la lectura, elige Minimal y revisa Archivos.
+En Menú → Esferas, las flechas recorren siete diseños básicos, las esferas de aplicaciones activas y las esferas independientes habilitadas. EXT identifica las que dependen de un archivo. OK confirma el diseño. Si falla la lectura, elige Minimal y revisa Archivos.
 
 ## Cinco plugins de fábrica
 
@@ -163,8 +170,8 @@ El catálogo crece según el espacio y los recursos del reloj. En la web, **Pers
 
 Abre **Ajustes → Plugins**. Desde Formato pulsa Arriba cuatro veces y luego OK. Con las flechas busca el nombre del paquete. Pulsa OK para ver sus opciones y usa las flechas para elegir.
 
-- **Activar** muestra la aplicación en el menú o selecciona la esfera para la pantalla de inicio. Puedes tener varias aplicaciones activas y una sola esfera en uso.
-- **Desactivar** conserva el archivo y sus ajustes. La aplicación desaparece del menú. Al desactivar una esfera independiente, el reloj vuelve a la anterior del sistema. Las esferas de aplicaciones desactivadas se ocultan.
+- **Activar** añade las aplicaciones al menú y las esferas al selector. Puedes habilitar tantas como tengas instaladas. La esfera en uso se mantiene. Para cambiarla, abre **Menú → Esferas**, busca el diseño y pulsa **OK**.
+- **Desactivar** conserva el archivo y sus ajustes. La aplicación desaparece del menú. Si desactivas la esfera independiente que estás usando, el reloj vuelve a una esfera integrada. Si desactivas otra, la pantalla de inicio se mantiene. Las esferas de aplicaciones desactivadas se ocultan.
 - **Eliminar** abre una confirmación con el nombre del paquete. La selección inicial es Cancelar. Para borrarlo, pulsa Abajo y luego OK. Si era la esfera activa, el reloj vuelve a una esfera disponible. Para recuperarlo tendrás que reinstalar el archivo desde el teléfono.
 
 Atrás permite salir sin confirmar. Aquí solo aparecen archivos externos. Si aparece «Archivo sin borrar», el paquete ya salió del catálogo pero el archivo puede seguir ocupando espacio.
@@ -175,7 +182,7 @@ Atrás permite salir sin confirmar. Aquí solo aparecen archivos externos. Si ap
 2. En el reloj abre **Ajustes → Sistema** y pulsa Arriba. Si aparece «Sin inicializar» o «Disponible», pulsa OK y espera a que aparezca «Verificado». Si indica «Protegido», detente y consulta el apartado Archivos.
 3. Abre **Ajustes → WiFi → Configurar**. Arriba muestra el QR. Conecta el teléfono a la red temporal y conserva la conexión aunque el teléfono avise que no hay Internet.
 4. En Chrome o Safari, fuera de la ventana automática del WiFi, abre [Gestionar plugins](http://192.168.4.1/plugins). Selecciona el archivo y pulsa **Revisar paquete**. Comprueba el identificador, la versión y los permisos. Instala solo archivos de procedencia conocida. Se valida su integridad, pero no hay firma de autor.
-5. Confirma y espera «Cambios guardados» antes de cerrar la red. **Activar** elige una esfera externa. **Invertir tono** cambia el contraste de esa esfera. **Desactivar** conserva el archivo. **Eliminar** lo retira tras confirmar.
+5. Confirma y espera «Cambios guardados» antes de cerrar la red. **Activar** habilita el paquete. Para cambiar la esfera usa **Menú → Esferas** en el reloj. **Invertir tono** cambia el contraste de esa esfera. **Desactivar** conserva el archivo. **Eliminar** lo retira tras confirmar.
 6. Cierra la red con Atrás y regresa a la hora. Elegir una esfera integrada desde el menú del reloj desactiva la externa. Si cambias el diseño integrado desde el teléfono, desactiva también la externa para verlo.
 
 El formato 1 admite hasta 8 KiB por archivo. El formato 2 admite módulos oficiales de hasta 65.535 bytes. Para actualizar usa una versión superior con el mismo identificador y tipo. La versión anterior se conserva si falla la validación.
@@ -211,6 +218,16 @@ Activa tarot en Ajustes → Plugins. Desde la esfera pulsa OK y busca Tarot. El 
 - **Ver dibujo** regresa a la ilustración. Atrás también vuelve al dibujo y otra pulsación sale de Tarot.
 
 Desde Esferas puedes volver al Tarot conservando el modo anterior. [Ver los 22 dibujos](Arcanos.png). La iconografía toma como referencia el [Tarot de Marsella de Camoin y Jodorowsky](https://fr.camoin.com/tarot/Tarot-Marseille-Camoin-Jodorowsky.html). El XIII usa una hoz y espigas y el XV un macho cabrío alado.
+
+## Dúo
+
+Descarga [Duo.altiro](Plugins/Duo.altiro) e instálalo desde el teléfono. Aparecerá una sola entrada **duo** en Ajustes → Plugins. Al desactivarla se ocultan sus cuatro componentes juntos.
+
+- En **Menú → Esferas**, elige **duo-estado** para ver los indicadores o **duo-medianoche** para ver los minutos restantes del día.
+- En el menú, **duo-pulso** muestra batería y Luna. **duo-contador** permite elegir un valor de 0 a 63. Usa las flechas y pulsa **OK** para guardarlo. Salir con **Atrás** descarta los cambios sin guardar.
+- Desde el teléfono, abre **Plugins**, busca **duo**, escribe el valor en **Contador compartido** y pulsa **Guardar valor**. El reloj conserva ese número al reiniciar y al desactivar el paquete. Eliminarlo borra el valor.
+
+En el simulador los paquetes añadidos duran hasta que recargas la página. Para volver a importar Dúo en la misma sesión, elimina antes la copia anterior.
 
 ## Pulso
 
@@ -305,7 +322,7 @@ Mantén **OK** para entrar en Ajustes. Desde Formato pulsa Arriba y confirma Sis
 | Opción | Qué cambia |
 |---|---|
 | Modo seguro | Muestra la hora y pausa los plugins hasta salir del modo seguro o reiniciar normalmente. Mantiene los archivos y su selección. |
-| Desactivar todo | Desactiva las aplicaciones y la esfera externa. Los archivos quedan disponibles para reactivarlos uno a uno. |
+| Desactivar todo | Desactiva todas las aplicaciones y esferas externas. Los archivos quedan disponibles para reactivarlos uno a uno. |
 | Recuperar cinco | Reinstala los paquetes de fábrica ausentes cuando el firmware incluye el instalador. Respeta los que ya existen. Revisa la esfera activa si recuperaste Cumbre. |
 | Limpiar restos | Cuenta los archivos de instalación sin referencia. Confirma para eliminar únicamente esos restos. |
 | Ajustes iniciales | Restablece esfera, diseño, atajos, vibración, formato y preferencias de actividad. Conserva WiFi, alarmas, mascotas, historial y paquetes. |

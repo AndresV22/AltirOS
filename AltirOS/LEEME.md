@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.1 para Watchy v2.0
+# AltirOS 0.9.8-alpha.2 para Watchy v2.0
 
 Esta carpeta contiene el programa del reloj. Para instalarlo por primera vez, sigue la [guía de instalación de Arduino IDE y sus bibliotecas](../README.md#instalación-en-el-reloj). La carga sustituye el programa que hay en el reloj.
 
@@ -18,6 +18,8 @@ Abre [AltirOS.ino](AltirOS.ino) con la carpeta `src` a su lado. El paquete de pl
 Pulsa **Verificar** y después **Subir**. Mantén el reloj conectado hasta que termine la carga. Si actualizas una instalación de AltirOS con las mismas particiones, dejar el borrado completo desactivado permite conservar los ajustes y los plugins.
 
 ## Al encender el reloj
+
+En esta versión, **Ajustes → Plugins** permite activar varias esferas. En **Menú → Esferas**, recórrelas con las flechas y confirma con **OK**. Puedes probar el paquete opcional [Dúo](../Plugins/Duo.altiro) desde el [gestor del teléfono](../Manual.md#gestionar-plugins-desde-el-reloj).
 
 En una instalación nueva, Cumbre es la esfera inicial. Mantén **OK** para abrir Ajustes. En **Plugins** puedes activar Mascota, Astro, Tarot y 18 SEP. Si el reloj se reinicia repetidamente, mantén pulsados los dos botones de la izquierda al arrancar para entrar en modo seguro.
 

@@ -1,15 +1,19 @@
 #pragma once
 #include "Storage09.h"
+#include "Package98.h"
 #include "Modules09.h"
 #include "Bundles94.h"
 // Built-in IDs stay stable. External IDs point to occupied catalog slots.
 int currentFace093(){
  if(manager092::safe95)return 0;
  int i=int(manager092::catalog.active)-1;
- return i>=0&&i<manager092::catalog.length&&manager092::catalog.slots[i].size?faceCount+i:dataOS.face;
+ return i>=0&&i<manager092::catalog.length&&manager092::catalog.slots[i].size?faceCount+3*i+manager092::catalog.slots[i].selected():dataOS.face;
 }
 bool listed093(int id){
- return id<faceCount?faceAvailable94(id):!manager092::safe95&&id<faceCount+manager092::catalog.length&&manager092::catalog.slots[id-faceCount].selectable();
+ if(id<faceCount)return faceAvailable94(id);
+ int n=id-faceCount;
+ if(manager092::safe95||n/3>=manager092::catalog.length)return false;
+ auto &s=manager092::catalog.slots[n/3];return s.selectable()&&n%3<s.faces();
 }
 // Recorre el índice sin reservar una lista proporcional al número de paquetes.
 template<typename Visitor> int visit94(Visitor visit){
@@ -17,7 +21,7 @@ template<typename Visitor> int visit94(Visitor visit){
  for(int i:menu08)if(available94(i)&&daily.visible(i))visit(n++,i);
  for(int i=0;i<manager092::catalog.length;i++){
   const auto &s=manager092::catalog.slots[i];
-  if(!manager092::safe95&&s.enabled()&&!s.module())visit(n++,appCount05+i);
+  if(!manager092::safe95&&s.enabled()&&!s.module())for(int k=0;k<s.apps();k++)visit(n++,appCount05+3*i+k);
  }
  return n;
 }
@@ -25,7 +29,12 @@ int menuItem94(int pos){
  int result=2;visit94([&](int j,int i){if(pos==j)result=i;});return result;
 }
 const char* menuName94(int i){
- return i<appCount05?modules09[i].name:manager092::catalog.slots[i-appCount05].id;
+ if(i<appCount05)return modules09[i].name;
+ int n=i-appCount05;
+ auto &s=manager092::catalog.slots[n/3];
+ if(!s.multi())return s.id;
+ static char name[16];auto p=manager092::read(n/3);if(!p)return s.id;
+ memcpy(name,package98::part(p,s.size,true,n%3).data+16,16);free(p);return name;
 }
 const char* vibeNames[]={"Apagada","Corta","Doble","Larga"};
 const uint8_t rates[]={5,15,30,60};
@@ -68,7 +77,9 @@ void changeSetting(){
  case 2:cfg.vibe=(cfg.vibe+1)%4;buzz(cfg.vibe);break;
  case 3:cfg.rate=(cfg.rate+1)%4;break;
  case 4:case 5:case 6:do{cfg.links[ui.pos-4]=(cfg.links[ui.pos-4]+1)%appCount05;}while(!available94(cfg.links[ui.pos-4]));break;
- case 8:schedule04.chime=(schedule04.chime+1)%3;save04=true;return;
+ case 8:
+  ui.go(Chime98);ui.field=0;ui.values[0]=schedule04.chime;
+  ui.values[1]=schedule04.startHour;ui.values[2]=schedule04.endHour;return;
  case 9:daily.goal=daily.goal>=30000?1000:daily.goal+1000;save05=true;return;
  case 10:daily.stride=daily.stride>=120?40:daily.stride+5;save05=true;return;
  case 11:daily.low=(daily.low+5)%35;sensor05.notified=false;save05=true;return;
@@ -90,7 +101,7 @@ int installed94(int pos,int &slot){
 }
 bool active94(int i){
  auto &s=manager092::catalog.slots[i];
- return s.app()?s.enabled():manager092::catalog.active==i+1;
+ return s.enabled();
 }
 enum PluginStep94 { Browse94, Actions94, Confirm94, Deleted94, Error94, Partial94 };
 void manage94(Key k,int step){
@@ -142,21 +153,35 @@ void input(Key k){
  }
  if(k==Both){ui.go(Credits);return;}
  if(k==HoldBack){ui.go(Home);return;}
+ if(ui.page==Chime98){
+  if(k==Back){ui.go(Settings,8);return;}
+  if(step)ui.values[ui.field]=cycle(ui.values[ui.field],-step,ui.field?24:3);
+  if(k==Accept){
+   if(ui.values[0]==2&&ui.field<2){ui.field++;return;}
+   schedule04.chime=ui.values[0];schedule04.startHour=ui.values[1];schedule04.endHour=ui.values[2];
+   save04=true;ui.go(Settings,8);
+  }
+  return;
+ }
  if(ui.page==Rescue95){repairKey95(k,step);return;}
  if(ui.page==Plugins94){manage94(k,step);return;}
  if(ui.page==External94||ui.page==Options94){
-  int i=ui.pos;
+  int i=ui.pos/3;
   if(i>=manager092::catalog.length||!manager092::catalog.slots[i].enabled()){ui.go(Home);return;}
   auto &s=manager092::catalog.slots[i];
   if(ui.page==Options94){
-   if(k==Back||k==HoldOK)ui.go(External94,i);
+   if(k==Back||k==HoldOK)ui.go(External94,ui.pos);
    else if(step)ui.values[0]=cycle(ui.values[0],step,s.counter()?3:1);
    else if(ui.values[0]==2)manager092::counts94[i]=0;
    else{
     if(strcmp(manager092::action(ui.values[0]?'S':'I',i),"OK"))failed=true;
    }
-  }else if(k==Back)ui.go(Menu,appCount05+i);
-  else if(k==HoldOK||(!step&&s.counter())){ui.values[0]=0;ui.go(Options94,i);}
+  }else if(k==Back)ui.go(Menu,appCount05+ui.pos);
+  else if(k==HoldOK||(!step&&s.counter())){ui.values[0]=0;ui.go(Options94,ui.pos);}
+  else if(s.multi()&&ui.values[3]){
+   if(step)ui.values[4]=cycle(ui.values[4],-step,64);
+   else if(k==Accept&&strcmp(manager092::action('P',i,ui.values[4]),"OK"))failed=true;
+  }
   else if(s.counter()){
    auto &v=manager092::counts94[i];v=constrain(v-step*s.step(),0,9999);
   }else if(step||!ui.values[2])ui.field=cycle(ui.field,step?step:1,ui.values[1]?ui.values[1]:1);
@@ -218,7 +243,7 @@ void input(Key k){
    int j=0,n=visit94([&](int k,int id){if(id==ui.pos)j=k;});
    ui.pos=menuItem94(cycle(j,step,n));
   }else if(ui.pos>=appCount05){
-   ui.field=0;ui.values[1]=1;ui.go(External94,ui.pos-appCount05);
+   ui.field=0;ui.values[1]=1;ui.values[3]=0;ui.values[4]=manager092::catalog.slots[(ui.pos-appCount05)/3].options>>2;ui.go(External94,ui.pos-appCount05);
   }
   else openApp(ui.pos,false);
   break;

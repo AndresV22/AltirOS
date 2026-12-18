@@ -34,12 +34,14 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
   - [ ] Integrar en el simulador un editor web para crear esferas sin programar, con un lienzo de 200 × 200 píxeles y vista previa en tiempo real a 1 bit.
   - [ ] Permitir arrastrar y ordenar por capas la hora, textos, imágenes, figuras e indicadores de batería, pasos, clima y astronomía. Ofrecer selección de tipografías y tamaños.
   - [x] **Alpha 1 · Estados para widgets.** La esfera experimental Estado consulta si hay al menos una alarma habilitada, si el cronómetro está en marcha, si el temporizador está en marcha y si la señal horaria está habilitada.
-  - [x] **Alpha 1 · API de programas residentes.** Dibujo, texto normal y negrita, páginas y botones de Pulso, vibración limitada y recuperación tras errores de ejecución. Los cuatro indicadores de Estado se validaron en el Watchy. Pendiente la prueba física de Pulso.
-  - [ ] **Alpha 2 · Horario de la señal horaria.** Permitir editar y guardar la hora de inicio y la de fin. Ubicación propuesta en Ajustes → Personalización → Señal horaria. Usar el tramo actual de 08:00 a 21:00 como valor inicial y mantener la señal desactivada por defecto.
+  - [x] **Alpha 1 · API de programas residentes.** Dibujo, texto normal y negrita, páginas y botones de Pulso, vibración limitada y recuperación tras errores de ejecución. Los cuatro indicadores de Estado se validaron en el Watchy. Pulso también se validó en el Watchy.
+  - [x] **Alpha 2 · Señal horaria.** Ajustes → Señal horaria guarda el modo y el intervalo, incluidos tramos nocturnos. Apagada por defecto, con horario inicial de 08 a 21.
+  - [x] **Alpha 2 · Catálogo y V3 experimental.** Activación múltiple, selección independiente, iconos, permisos y contador por paquete. Dúo disponible para pruebas físicas.
   - [ ] **Beta 1 · Indicadores en el editor visual.** Añadir cuatro widgets opcionales para mostrar esos estados en las esferas de AltirOS Studio y permitir simularlos en la vista previa.
   - [ ] Convertir imágenes a 1 bit y mostrar el tamaño estimado del paquete.
   - [ ] Importar, editar, validar y exportar archivos `.altiro`.
 - [ ] **0.9.9 · Candidato estable.** Medir estabilidad, autonomía, suspensión, compatibilidad y recuperación en el reloj físico.
+  - [ ] Retirar los plugins experimentales creados para validar el motor, la API y el formato de paquetes. Revisar cuáles deben conservarse como ejemplos del SDK y actualizar la documentación y las descargas.
 - [ ] **1.0.0 · Primera versión estable.** Cerrar la API compatible, distribuir el núcleo, los plugins validados, el manual y las instrucciones de actualización y recuperación.
 
 ### Después de la 1.0.0 · Sin versión asignada

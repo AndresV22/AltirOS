@@ -167,7 +167,8 @@ void paint(){
   if(!b){homeView();break;}
   auto &slot=manager092::catalog.slots[id];
   if(slot.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
-  if(!plugin091::checked98(id,b,slot.size,plugin091::event)){
+  auto face=package98::part(b,slot.size,false,slot.selected());
+  if(!plugin091::checked98(id,face.data,face.size,plugin091::event)){
    fg=dataOS.dark?GxEPD_WHITE:GxEPD_BLACK;bg=dataOS.dark?GxEPD_BLACK:GxEPD_WHITE;
    surface().fillScreen(bg);homeView();
   }
@@ -184,13 +185,13 @@ void paint(){
   auto &s=manager092::catalog.slots[i];
   bool on=active94(i),confirm=ui.field==Confirm94;
   mid(s.id,43);
-  mid(s.combined()?(on?"App + esfera ON":"App + esfera OFF"):s.app()?(on?"App activa":"App desactivada"):(on?"Esfera activa":"Esfera inactiva"),69,1);
+  mid(s.multi()?(on?"Paquete activo":"Paquete inactivo"):s.combined()?(on?"App + esfera ON":"App + esfera OFF"):s.app()?(on?"App activa":"App desactivada"):(manager092::catalog.active==i+1?"Esfera en uso":on?"Esfera activa":"Esfera inactiva"),69,1);
   if(ui.field==Browse94){
    mid(String("v")+String(int(s.version[0]))+"."+String(int(s.version[1]))+"."+String(int(s.version[2]))+"   "+String(int(s.size))+" B",91,1);
    mid(String(int(ui.pos)+1)+" / "+String(n),123);
    mid("Arriba / Abajo   OK opciones",179,1);break;
   }
-  mid(confirm?"Borrado permanente":on&&!s.app()?"Volver a la esfera integrada":"",86,1);
+  mid(confirm?"Borrado permanente":manager092::catalog.active==i+1?"Volver a la esfera integrada":"",86,1);
   for(int j=0;j<2;j++){
    bool selected=ui.values[0]==j;
    if(selected)surface().fillRoundRect(5,102+34*j,190,31,5,fg);
@@ -199,7 +200,7 @@ void paint(){
   mid("OK elegir   Atrás volver",180,1);break;
  }
  case External94:case Options94:{
-  int i=ui.pos;if(i>=manager092::catalog.length)break;
+  int i=ui.pos/3;if(i>=manager092::catalog.length)break;
   auto &s=manager092::catalog.slots[i];
   if(ui.page==Options94){
    title(s.id);
@@ -210,19 +211,31 @@ void paint(){
    }
    mid("OK cambiar   Atras volver",182,1);break;
   }
-  auto b=manager092::read(i);
-  if(!b){mid("Error al leer",80);mid("Atras para salir",124,1);break;}
+  auto raw=manager092::read(i);
+  if(!raw||ui.pos%3>=s.apps()){free(raw);mid("Error al leer",80);mid("Atras para salir",124,1);break;}
+  auto item=package98::part(raw,s.size,true,ui.pos%3);auto b=item.data;
+  ui.values[3]=b[15]==129;
   ui.values[2]=b[32]==plugin091::BerryApp;ui.values[1]=b[15]&7;ui.field%=ui.values[1];
   if(s.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
   if(!clockOK&&(b[6]&1))mid("Revisar RTC",82);
-  else if(!plugin091::checked98(i,b,s.size,plugin091::Event(1<<ui.field),manager092::counts94[i],true)){
+  else if(!plugin091::checked98(i,b,item.size,plugin091::Event(1<<ui.field),s.multi()?ui.values[4]:manager092::counts94[i],true)){
    ui.go(Home);surface().fillScreen(bg);mid("Error de plugin",80);mid("Volver al reloj",116,1);
   }
-  free(b);break;}
+  free(raw);break;}
  case Menu:launcher();break;
 
  case KeysPage:testView();break;
 
+ case Chime98:
+  title("Señal horaria");
+  mid(chime04[ui.values[0]],42);
+  if(ui.values[0]==2){
+   mid(two(ui.values[1])+":00 - "+two(ui.values[2])+":00",82);
+   if(ui.field)surface().drawFastHLine(ui.field==1?22:118,101,60,fg);
+   mid("Incluye ambas horas",117,1);
+  }
+  mid(!ui.field?"Modo":ui.field==1?"Inicio":"Fin",142);
+  mid(ui.values[0]==2&&ui.field<2?"OK siguiente   Atrás salir":"OK guardar   Atrás salir",177,1);break;
  case WeightPage:
   title("Peso en kg");
   mid(ui.field?String(ui.field):"Sin definir",48,ui.field?5:2);
@@ -230,7 +243,7 @@ void paint(){
   mid("OK guardar",149);mid("Atrás cancelar",179,1);break;
  case VisibilityPage:visibility05();break;
 
- case Credits:mid("AltiroOS 0.9.8-alpha.1",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
+ case Credits:mid("AltiroOS 0.9.8-alpha.2",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
  default:homeView();break;
  }
  if(failed){surface().fillRect(0,180,200,20,bg);mid("Error al guardar",183);}

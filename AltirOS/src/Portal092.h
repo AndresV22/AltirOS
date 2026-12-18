@@ -4,8 +4,8 @@
 static const char page092[]=R"web(<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AltirOS · Plugins</title>
 <style>body{background:#eef3ef;color:#12352e;font:16px system-ui;margin:24px auto;max-width:480px;padding:0 16px}section,article{padding:16px;margin:12px 0;background:white;border-radius:16px}button,input{font:inherit;max-width:100%;margin:6px 4px 0 0}button{padding:10px;border:0;border-radius:9px;color:#075748;background:#deeee8}button:first-of-type{background:#116451;color:white}a{color:#116451}small{display:block;margin:6px 0}#msg{font-weight:bold}</style>
 <a href="/">‹ Conexión</a><h1>Plugins</h1><progress id="meter95" style="width:100%;accent-color:#126b58" aria-label="Espacio ocupado"></progress><small id="stats95"></small><p id="space"></p>
-<section><b>Instalar o actualizar</b><p>Elige un archivo .altiro de hasta 8 KiB o un módulo oficial de hasta 65.535 bytes. Para actualizar, usa el mismo identificador y una versión superior.</p><input type=file id=file accept=".altiro"><button id=send>Revisar paquete</button></section>
-<p role=status id=msg></p><div id=list></div><p>Espera la confirmación y cierra la red con Atrás. Las aplicaciones aparecen en el menú y las esferas en Esferas.</p>
+<section><b>Instalar o actualizar</b><p>Elige un archivo .altiro de hasta 8 KiB o un paquete V3 o módulo oficial de hasta 65.535 bytes. Para actualizar, usa el mismo identificador y una versión superior.</p><input type=file id=file accept=".altiro"><button id=send>Revisar paquete</button></section>
+<p role=status id=msg></p><div id=list></div><p>Espera la confirmación y cierra la red con Atrás. Puedes activar varias esferas y elegir una en Menú → Esferas.</p>
 <script>
 const el=id=>document.getElementById(id);let busy=false,room=null;
 async function run(body){
@@ -18,9 +18,15 @@ async function run(body){
  stats.textContent=c.ready?(c.safe?'Modo seguro · Plugins en pausa · ':'')+c.items.length+' instalados · '+(c.safe?0:c.items.filter(v=>v[4]).length)+' activos · '+Math.max(0,c.total-c.used-Math.floor(c.available/1024))+' KiB de reserva':'';
  room=c.ready?c.available:0;el('space').textContent=c.ready?'En uso '+c.used+' / '+c.total+' KiB · Disponible para instalar '+Math.floor(room/1024)+' KiB'+(room<65536?' · Poco espacio. Elimina paquetes antes de instalar uno que supere el margen.':''):'Antes de instalar, verifica Ajustes → Sistema → Archivos en el reloj.';
  el('list').replaceChildren();
- for(let [i,id,v,n,on,inv,app,step,module,combined] of c.items){
- let card=document.createElement('article');card.textContent=(combined?'App + esfera · ':app?'App · ':'Esfera · ')+id+' · '+v+(on?(c.safe?' · Pausada':' · Activa'):' · Inactiva');
- let info=document.createElement('small');info.textContent=n+' bytes · '+(inv?'Invertida':'Normal');card.append(info);
+ for(let [i,id,v,n,on,inv,app,step,module,combined,apps,faces98,val,current] of c.items){
+ let card=document.createElement('article');card.textContent=(apps>=0?apps+' apps · '+faces98+' esferas · ':combined?'App + esfera · ':app?'App · ':'Esfera · ')+id+' · '+v+(on?(c.safe?' · Pausada':' · Activa'):' · Inactiva');
+ let info=document.createElement('small');info.textContent=n+' bytes · '+(inv?'Invertida':'Normal')+(current?' · En uso':'');card.append(info);
+ if(val>=0){
+  let input=document.createElement('input'),save=document.createElement('button');
+  input.type='number';input.min=0;input.max=63;input.required=true;input.value=val;
+  save.textContent='Guardar valor';save.onclick=()=>{if(input.reportValidity())run(new TextEncoder().encode('P'+i+':'+id+'@'+v+'='+String(input.valueAsNumber).padStart(2,'0')))};
+  card.append('Contador compartido (0–63) ',input,save)
+ }
  for(let [op,name] of [[on?'D':'A',on?'Desactivar':'Activar'],...(module?[]:[['I','Invertir tono']]),...(step?[['S','Paso '+step+' · cambiar']]:[]),['X','Eliminar']]){
  let b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(op!=='X'||confirm('¿Eliminar '+id+' del reloj?'))run(new TextEncoder().encode(op+i+':'+id+'@'+v))};card.append(b)}
  el('list').append(card)}
@@ -36,7 +42,7 @@ el('send').onclick=async()=>{
  let perms=['reloj','batería','actividad',b[5]===4||b[4]===1?'clima guardado':'ubicación'].filter((x,i)=>b[6]&(1<<i));
  const faces=['Minimal','Terminal','Analógica','Mascota','18 SEP','','Principal','Clásica','Resumen','Pixel','Lunar','Actividad','Tarot','Cumbre'];
  const exports=b[5]===3?'\nEsferas: '+[...b.slice(34,34+Math.min(b[33],2))].map(i=>faces[i]).join(', '):'';
- if(confirm('¿Instalar '+(b[5]===4?'app + esfera ':b[5]===3?'app con esferas ':b[5]===2?'app ':'esfera ')+id+' '+b.slice(11,14).join('.')+'?\n'+f.size+' bytes · AltirOS mínimo '+b.slice(8,11).join('.')+'\nDatos solicitados: '+perms.join(', ')+exports))run(b)
+ if(confirm('¿Instalar '+(b[4]===3?b[14]+' apps y '+b[15]+' esferas de ':b[5]===4?'app + esfera ':b[5]===3?'app con esferas ':b[5]===2?'app ':'esfera ')+id+' '+b.slice(11,14).join('.')+'?\n'+f.size+' bytes · AltirOS mínimo '+b.slice(8,11).join('.')+'\nDatos solicitados: '+perms.join(', ')+exports))run(b)
 };run()
 </script></html>)web";
 static esp_err_t catalog092(httpd_req_t*r){
@@ -52,7 +58,7 @@ static esp_err_t catalog092(httpd_req_t*r){
   }
   auto &v=c.slots[i];if(!v.size)continue;
   if(!first)s+=",";first=false;
-  s+="["+String(i)+",\""+v.id+"\",\""+String(int(v.version[0]))+"."+String(int(v.version[1]))+"."+String(int(v.version[2]))+"\","+String(v.size)+","+String(int(v.app()?v.enabled():c.active==i+1))+","+String(int(v.inverted()))+","+String(int(v.app()))+","+String(v.counter()?v.step():0)+","+String(v.module())+","+String(int(v.combined()))+"]";
+  s+="["+String(i)+",\""+v.id+"\",\""+String(int(v.version[0]))+"."+String(int(v.version[1]))+"."+String(int(v.version[2]))+"\","+String(v.size)+","+String(int(v.enabled()))+","+String(int(v.inverted()))+","+String(int(v.app()))+","+String(v.counter()?v.step():0)+","+String(v.module())+","+String(int(v.combined()))+","+String(v.multi()?v.apps():-1)+","+String(v.faces())+","+String(v.multi()?v.options>>2:-1)+","+String(int(c.active==i+1))+"]";
  }
  s+="]}";
  if(httpd_resp_send_chunk(r,s.c_str(),s.length())!=ESP_OK)return ESP_FAIL;

@@ -84,3 +84,20 @@ El formato 1, tipo 4, requiere la versión mínima 0.9.7. El byte 15 declara de 
 El segundo byte de cada instrucción mantiene el bit 7 de inversión. Los bits 4–6 indican destino. El valor 0 usa la máscara inferior para elegir páginas de app. El valor 16 la usa para los eventos de esfera. El valor 32 comparte la instrucción entre las páginas elegidas y todos los eventos de esfera. La hora debe cubrir los cuatro eventos y cada página debe tener contenido.
 
 La operación 14 requiere reloj y la expresión literal `return minute*100/1440`. Se permite como máximo una expresión Berry por archivo. La operación 15 reserva seis caracteres para la temperatura (permiso 8) y la 16 cuatro para la iluminación lunar (permiso 1). Las tres también se pueden usar en esferas o apps independientes con mínimo 0.9.7. Consulta [el generador de Horizonte](horizonte.py).
+
+## V3 experimental de la 0.9.8-alpha.2
+
+[duo.py](duo.py) reproduce [Duo.altiro](Duo.altiro) con Python 3. V3 agrupa componentes declarativos V1. Los programas Berry siguen limitados a los admitidos por el firmware. Los iconos pueden compartir almacenamiento. El paquete completo mide como máximo 65.535 bytes, incluido su CRC-32 final. Todos los enteros multibyte se guardan en orden little endian.
+
+| Bytes | Contenido |
+|---|---|
+| 0–7 | ALTR, formato 3, tipo 4, unión exacta de permisos de los componentes y eventos 15 |
+| 8–13 | Versión mínima 0, 9, 8 y versión del paquete en tres bytes, distinta de cero |
+| 14–15 | Número de aplicaciones y de esferas, de 0 a 3 de cada clase y al menos un componente |
+| 16–31 | Identificador V1 de hasta 15 caracteres y relleno de ceros |
+| 32 | Valor inicial del contador del paquete, de 0 a 63 |
+| Desde 33 | Seis bytes por componente, primero aplicaciones y luego esferas |
+
+Cada entrada contiene tres enteros de 16 bits que indican posición absoluta del componente, longitud y posición del icono. Cero en el último campo usa el icono genérico. Tras la tabla se escribe cada componente V1 completo con CRC propio, seguido de su icono nuevo de 32 × 32 a un bit, 128 bytes por filas con el bit más significativo a la izquierda. También se puede apuntar al icono de una entrada previa. No se admiten huecos, identificadores repetidos dentro del paquete ni paquetes anidados.
+
+La actualización conserva el contador y la esfera elegida si el identificador del paquete coincide, la versión aumenta y se mantienen los tipos, el orden y los identificadores de los componentes. El contador se comparte entre componentes de tipo contador del mismo paquete. No se admite almacenamiento arbitrario de scripts.
