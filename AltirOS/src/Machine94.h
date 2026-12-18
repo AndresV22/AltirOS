@@ -43,7 +43,11 @@ struct Machine{
   switch(a[0]){
    case 1:{
     auto s=address(a[6],80);if(!s||!memchr(s,0,80)||w>6)return false;
-    if(x<0)mid((char*)s,y,w,!a[5]);else label((char*)s,x,y,w,!a[5]);break;}
+    // Astro's legacy module formats DD/MM internally. Adapt only its date labels.
+    String caption((char*)s);
+    if(locale99().monthFirst&&io.view.page==MoonPage&&caption.length()==5&&caption[2]=='/')
+     caption=caption.substring(3)+"/"+caption.substring(0,2);
+    if(x<0)mid(caption,y,w,!a[5]);else label(caption,x,y,w,!a[5]);break;}
    case 2:surface().fillRect(x,y,w,h,c);break;
    case 3:surface().drawRect(x,y,w,h,c);break;
    case 4:surface().drawRoundRect(x,y,w,h,a[6],c);break;

@@ -58,7 +58,7 @@ int main(int argc,char **argv){
 ''')
     sp.run(['cc','-O2','-I',berry,'-c',*berry.glob('*.c')],cwd=tmp,check=True)
     sp.run(['c++','-std=c++17','-I',src,test,*Path(tmp).glob('*.o'),'-o','test'],cwd=tmp,check=True)
-    sp.run(['./test',root/'Plugins/Medianoche.altiro',root/'Plugins/Estado.altiro',root/'Plugins/Pulso.altiro'],cwd=tmp,timeout=10,check=True)
+    sp.run(['./test',root/'tests/fixtures/Medianoche.altiro',root/'tests/fixtures/Estado.altiro',root/'tests/fixtures/Pulso.altiro'],cwd=tmp,timeout=10,check=True)
     # Force a failure after staging a frame and check the next VM.
     runtime=(berry/'runtime96.c').read_text().replace(
         'snapshot->app?appSource98:source',

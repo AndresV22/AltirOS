@@ -1,24 +1,30 @@
-"""Generate two declarative apps for AltirOS 0.9.4 with Python 3."""
+"""Generate two declarative apps for AltirOS 0.9.9 with Python 3."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32
+
+import json
+labels=json.loads((Path(__file__).resolve().parents[1]/'i18n/watch.en.json').read_text())
 
 def build(name, permissions, mode, rows):
     instructions, assets = bytearray(), bytearray()
     for page, op, x, y, a, b, inverse in rows:
         offset = 0
-        if op == 2:
+        if op == 36:
             offset = len(assets)
             assets.extend(b)
             b = len(b)
         instructions.extend(pack('<6BH', op, page | (128 if inverse else 0), x, y, a, b, offset))
-    header = pack('<4s12B16s', b'ALTR', 1, 2, permissions, 15, 0, 9, 4,
-                  1, 0, 0, len(rows), mode, name.lower().encode())
+    header = pack('<4s12B16s', b'ALTR', 1, 2, permissions, 15, 0, 9, 9,
+                  1, 1, 0, len(rows), mode, name.lower().encode())
     data = header + instructions + assets
     Path(__file__).with_name(name + '.altiro').write_bytes(data + pack('<I', crc32(data)))
 
 def text(page, y, label, scale=1, inverse=False):
-    return (page, 2, 100 - len(label)*3*scale, y, scale, label.encode('ascii'), inverse)
+    english=labels[label]
+    width=max(len(label),len(english))
+    payload=(english.center(width)+'\0'+label.center(width)).encode('ascii')
+    return (page, 36, 100-width*3*scale, y, scale, payload, inverse)
 
 def rect(page, x, y, w, h):
     return (page, 1, x, y, w, h, False)

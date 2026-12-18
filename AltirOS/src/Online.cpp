@@ -1,5 +1,8 @@
 // Temporary access point, WiFi profile, and time and weather sync.
 #include "PortalPolicy98.h"
+#include "Checks99.h"
+#include "Locale99.h"
+#include "PortalEN99.h"
 #include <Arduino.h>
 #include "config.h"
 #include <WiFi.h>
@@ -217,6 +220,10 @@ static esp_err_t reply06(httpd_req_t *r,const char *status,const char *type,cons
  httpd_resp_set_hdr(r,"Cache-Control","no-store");
  httpd_resp_set_hdr(r,"Connection","close");
  httpd_resp_set_hdr(r,"X-Frame-Options","DENY");
+ String localized;
+ if(!language99&&!strncmp(type,"text/plain",10)&&strcmp(message,"OK")&&strcmp(r->uri,"/datos")){
+  localized=tr99(message);message=localized.c_str();
+ }
  esp_err_t result=httpd_resp_sendstr(r,message);
  if(result==ESP_OK)httpd_sess_trigger_close(r->handle,httpd_req_to_sockfd(r));
  return result;
@@ -248,9 +255,9 @@ static esp_err_t get06(httpd_req_t *r){
   cJSON_Delete(obj);
   return ok?reply06(r,"200 OK","application/json",json):reply06(r,"500 Internal Server Error",plain06,"Error de lectura.");
  }
- if(local&&!strcmp(r->uri,"/plugins"))return reply06(r,"200 OK","text/html; charset=utf-8",page092);
+ if(local&&!strcmp(r->uri,"/plugins"))return reply06(r,"200 OK","text/html; charset=utf-8",language99?page092:page092EN);
  if(local&&!strcmp(r->uri,"/catalogo"))return catalog092(r);
- if(local&&!strcmp(r->uri,"/estilo"))return reply06(r,"200 OK","text/html; charset=utf-8",studioHtml);
+ if(local&&!strcmp(r->uri,"/estilo"))return reply06(r,"200 OK","text/html; charset=utf-8",language99?studioHtml:studioHtmlEN);
  if(local&&!strcmp(r->uri,"/datos")){
   char token[32]={};
   for(int i=0;i<31;i++)token[i]=65+reinterpret_cast<const uint8_t*>(&draft08)[i];
@@ -260,7 +267,7 @@ static esp_err_t get06(httpd_req_t *r){
   httpd_resp_set_hdr(r,"Location","http://192.168.4.1/");
   return reply06(r,"302 Found",plain06,"http://192.168.4.1/");
  }
- return reply06(r,"200 OK","text/html; charset=utf-8",form06);
+ return reply06(r,"200 OK","text/html; charset=utf-8",language99?form06:form06EN);
 }
 static esp_err_t post06(httpd_req_t *r){
  if(!localWrite98(r))
@@ -290,8 +297,7 @@ static esp_err_t post06(httpd_req_t *r){
  Preferences prefs;
  bool ok=false;
  if(prefs.begin("altir02",false)){
-  ok=prefs.putBytes("profile06",&p,sizeof(p))==sizeof(p);
-  if(ok&&moved&&prefs.isKey("weather92"))prefs.remove("weather92");
+  ok=checks99::saveProfile(prefs,p,moved);
   prefs.end();
  }
  if(!ok)return reply06(r,"500 Internal Server Error",plain06,"No se pudo guardar. Vuelve e intenta otra vez.");
@@ -425,7 +431,7 @@ static Result06 resolve071(Profile06 &p){
  if(!locate071(body.c_str(),p.place))return CityUnknown071;
  Preferences n;
  if(!n.begin("altir02",false))return CitySave071;
- bool ok=n.putBytes("profile06",&p,sizeof(p))==sizeof(p);
+ bool ok=checks99::saveProfile(n,p,true);
  n.end();return ok?Ready06:CitySave071;
 }
 static bool fetch06(const Location06 &p,Forecast06 &f){
@@ -469,9 +475,9 @@ uint32_t sync06(Online06 &net){
   net.weather.offset=offset;
   Preferences cached;
   if(cached.begin("altir02",false)){
-   cached.putBytes("weather92",&net.weather,sizeof(net.weather));
+   if(cached.putBytes("weather92",&net.weather,sizeof(net.weather))!=sizeof(net.weather))net.result=StorageFailed06;
    cached.end();
-  }
+  }else net.result=StorageFailed06;
  }
  if(fresh){
   f.updated=local;net.weather=f;

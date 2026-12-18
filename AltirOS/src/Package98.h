@@ -17,7 +17,7 @@ inline Part part(const uint8_t *p,size_t n,bool app,int index){
 }
 // Validate the container, shared resources, and component permissions.
 inline bool valid(const uint8_t *p,size_t n){
- if(n<43||n>65535||memcmp(p,"ALTR\3\4",6)||p[7]!=15||p[8]||p[9]!=9||p[10]!=8||
+ if(n<43||n>65535||memcmp(p,"ALTR\3\4",6)||p[7]!=15||p[8]||p[9]!=9||(p[10]!=8&&p[10]!=9)||
     !(p[11]|p[12]|p[13])||p[14]>3||p[15]>3||!(p[14]+p[15])||p[31]||p[32]>63)return false;
  for(int i=16;i<32;i++){
   int c=p[i];
@@ -31,7 +31,7 @@ inline bool valid(const uint8_t *p,size_t n){
  for(int j=0;j<p[14]+p[15];j++){
   auto q=p+33+j*6;
   unsigned pos=read16(q),len=read16(q+2),icon=read16(q+4);
-  if(pos!=cursor||pos+len>n-4||!plugin091::valid(p+pos,len)||p[pos+5]!=(j<p[14]?2:1))return false;
+  if(pos!=cursor||pos+len>n-4||!plugin091::valid(p+pos,len)||(p[pos+9]==9&&p[pos+10]>p[10])||p[pos+5]!=(j<p[14]?2:1))return false;
   permissions|=p[pos+6];cursor+=len;
   for(int k=0;k<j;k++)if(!memcmp(p+pos+16,p+read16(p+33+k*6)+16,16))return false;
   if(icon){

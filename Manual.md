@@ -1,404 +1,404 @@
-# AltirOS 0.9.8-beta.3 · Manual de usuario
+# AltirOS 0.9.9 · User Manual
 
-Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar en Ajustes. Usa los botones de la derecha para desplazarte y el superior izquierdo para volver.
+**English** | [Español](Manual.es.md)
 
-[Instalar AltirOS](README.md#instalación-en-el-reloj) · [Configurar WiFi y clima](#primera-conexión-desde-el-celular) · [Gestionar plugins](#gestionar-plugins-desde-el-reloj) · [Recuperación](#recuperación)
+From the watch face, tap **OK** to open the menu or hold it pressed to enter settings. Use the buttons on the right to move and the top left to return.
 
-## Cambios de la beta 3
+[Install AltirOS](README.md#installation) · [Configure WiFi and Weather](#phone-setup) · [Manage plugins](#manage-plugins-on-the-watch) · [Recovery](#recovery)
 
-En el navegador del teléfono, abre [Plugins](http://192.168.4.1/plugins) y pulsa **Revisar paquete**. Si ya tienes la misma versión o una posterior, el panel muestra cuál está instalada. Para conservar dos diseños de Studio, exporta el segundo con otro identificador. Para reemplazar uno, conserva su identificador y aumenta su versión.
+## Change language
 
-Si el panel detecta un archivo dañado, vuelve a descargarlo o expórtalo de nuevo. El reloj comprueba los módulos oficiales al recibirlos. Espera el mensaje de confirmación antes de desconectarte. Si el navegador impide guardar, abre [el panel local](http://192.168.4.1/) directamente en Chrome o Safari y recarga la página.
+On first startup, 0.9.9 uses English unless a language has already been saved. The Spanish edition of this manual uses the Spanish menu names.
 
-## Navegación
+1. From the watch face, hold **OK** (lower left) to open **Settings**.
+2. From the first row tap **↑** once. The last row is **Language**.
+3. Press **OK**. You will see **Idioma** and **Español**. Press **Back** to return. Repeat these steps to switch back to English.
 
-| Botón | Desde la esfera | Dentro del menú |
+The watch remembers the language when it restarts. The WiFi panel follows the watch when it opens again. In **AltirOS.html**, use **Español** or **English** at the top of the simulator or inside Studio. The change is applied without closing the design. The browser saves your preference for that file if local storage is allowed. When moving HTML or changing browser it may be necessary to choose the language again.
+
+In English, Friday, September 18th appears as **FRI SEP 18** or **09/18**. In Spanish it is shown as **VIE 18 SEP** or **18/09**. The calendar starts on Monday in both languages. The language change retains the 12 or 24 hour format, time zone and date formats explicitly chosen in Studio.
+
+## Install from the phone
+
+In the phone browser, open [Plugins](http://192.168.4.1/plugins) and click **Review package**. If you already have the same version or a later version, the panel shows which one is installed. To retain two Studio designs, export the second with another identifier. To replace one, it retains its identifier and increases its version.
+
+If the panel detects a damaged file, download it again or expose it again. The watch checks the official modules upon receipt. Wait for the confirmation message before disconnecting. If the browser prevents saving, open [the local panel](http://192.168.4.1/) directly in Chrome or Safari and reload the page.
+
+## Power and buttons
+
+Open **Settings → Power**, just before Plugins. Alternatively, hold **Back + Up + Down** for 3 seconds outside the portal and button test. Use the arrows to select Restart or Power off and press OK. Confirmation starts on Cancel. Press an arrow to select Confirm, then OK. Back cancels.
+
+Power off uses deep sleep. Press OK to wake the watch. The e-paper display retains the message and the battery remains connected. Alarms will not sound while the watch is off. Both actions clear active stopwatches, timers and snoozes. Saved settings are retained.
+
+In **Settings → Tests → Buttons**, the fill indicates a press and clears on release after the screen refreshes. The counter remembers the 4 buttons tested. Hold Back to exit.
+
+The watch checks the language setting immediately after writing it. A failure displays an error and restores the previous language. Keep Huge APP and disable full flash erase during updates. Studio stores its own language preference in the browser.
+
+## Navigation
+
+| Button | From the watch face | Inside the menu |
 |---|---|---|
-| Superior izquierdo | Sistema | Atrás |
-| Superior derecho | Esferas | Anterior |
-| Inferior izquierdo | Aplicaciones | OK |
-| Inferior derecho | Atajo configurable en Ajustes → Abajo | Siguiente |
+| Top left | System | Back |
+| Top right | watch faces | Prev |
+| Lower left | Applications | OK |
+| Lower right | Configurable shortcut in Settings → Down | Next |
 
-Mantén OK unos 0,65 s para abrir Ajustes y mantén Atrás para volver al inicio. Mantén ambas flechas durante tres segundos para ver los créditos. Para una pulsación corta, suelta el botón y espera a que termine el refresco.
+Hold OK about 0.65 s to open settings and hold back to return to start. Keep both arrows for three seconds to see the credits. For a short press, release the button and wait until the screen refresh ends.
 
-- **Aplicaciones.** Las flechas recorren el menú por filas. Desde el primer icono, Arriba lleva al último. El número de páginas depende de las aplicaciones visibles.
-- **Ajustes → WiFi, Pruebas y Sistema.** Desde el primer ajuste pulsa Arriba una vez para llegar a Sistema, dos para Pruebas y tres para WiFi. En Pruebas puedes comprobar los cuatro botones y la vibración. Sistema muestra el diagnóstico. Atrás regresa al ajuste que abriste.
-- **Esferas.** Las flechas muestran una vista previa. OK aplica el diseño y Atrás cancela. Con los cinco paquetes de fábrica activos hay trece diseños.
-- **Ajustes.** Las flechas seleccionan la fila y OK cambia el valor. Hay formatos de 12 y 24 horas, tema claro u oscuro, vibración apagada, corta, doble o larga, y tres accesos configurables. El refresco completo se efectúa tras 5, 15, 30 o 60 cambios de minuto en la esfera. La opción inicial es 30. Si ya había un intervalo guardado se respeta. Para pasar de 15 a 30, abre Ajustes → Refresco y pulsa OK una vez. No genera fotogramas adicionales.
-- **Ajustes → Fecha y hora.** Ajusta año, mes, día, hora de 0 a 23 y minutos. Solo el último OK escribe en el RTC. El cálculo lunar usa el último desfase guardado con el clima o, en su defecto, el configurado. Sin configurar usa UTC−3.
-- **Mascota.** Alimenta y limpia una vez por día. Solo la raza activa envejece. A los 3 días pasa a joven y a los 7 a adulta. Cuatro días seguidos sin comer o sin limpiar provocan la muerte. Las opciones Nombre y Adoptar permiten escribir hasta cinco letras, incluida Ñ. Elige con las flechas, confirma la letra con OK y pulsa de nuevo OK en FIN para guardar. Atrás borra o cancela si no hay letras.
-- **Suspensión.** La esfera se actualiza al cambiar de minuto. WiFi y su portal permanecen abiertos hasta que sales. Las demás pantallas vuelven al inicio pasados dos minutos sin pulsaciones. El reloj duerme entre eventos.
+- **Applications.** The arrows run the menu in rows. From the first icon, Up leads to the last. The number of pages depends on the visible applications.
+- **Settings → WiFi, Tests and System.** From the first setting, press Up once for Language, twice for System, three times for Tests or four times for WiFi. Tests lets you check all four buttons and vibration. System displays diagnostics. Back returns to the setting you opened.
+- **watch faces.** The arrows show a preview. OK applies the design and Back cancels. With the five active factory packages there are thirteen designs.
+- **sets.** The arrows select the row and OK changes the value. There are 12 and 24 hour formats, light or dark theme, muted vibration, short, double or long, and three configurable accesses. The full screen refresh is made after 5, 15, 30 or 60 minute changes in the watch face. The initial option is 30. If there was already a saved interval it is respected. To move from 15 to 30, open Settings → screen refresh and press OK once. It does not generate additional frames.
+- **Settings → Date and time.** Adjust year, month, day, time from 0 to 23 and minutes. Only the last OK writes in the RTC. The lunar calculus uses the last lag saved with the weather or, failing that, the configured one. Unconfigured uses UTC−3.
+- **Mascota.** Feed and clean up once a day. Only the active breed ages. It becomes a juvenile after 3 days and an adult after 7 days. Four consecutive days without food or cleaning cause death. Name and Adopt accept up to five letters, including Ñ. Choose a letter with the arrows and confirm with OK. Press OK on the end option to save. Back deletes a letter or cancels if the name is empty.
+- **Sleep.** The face updates at each minute change. WiFi and its portal stay open until you exit. Other screens return home after two minutes without a button press. The watch sleeps between events.
 
-## Menú de aplicaciones
+## Application Menu
 
-![Ejemplos con datos simulados](Pantallas.png)
+![Examples with simulated data](Pantallas.png)
 
-La tabla muestra el orden con los cuatro módulos activados. Con la configuración de fábrica solo se muestran las nueve aplicaciones básicas.
+The table shows the order with the four modules activated. The factory configuration shows only the nine basic applications.
 
-| Página | Izquierda | Centro | Derecha |
+| Page | Left | Centre | Right |
 |---|---|---|---|
-| 1 · primera fila | Esferas | Alarmas | Crono |
-| 1 · segunda fila | Timer | Calendario | Astro |
-| 1 · tercera fila | Actividad | Clima | Mascota |
-| 2 · primera fila | 18 SEP | Batería | Tarot |
-| 2 · segunda fila | Ajustes | | |
+| 1 · first row | watch faces | Alarms | Chrono |
+| 1 · second row | Timer | Calendar | Astro |
+| 1 · third row | Activity | weather | Mascota |
+| 2 · first row | 18 SEP | Battery | Tarot |
+| 2 · second row | settings | | |
 
-18 SEP muestra los días que faltan para las Fiestas Patrias. Busca la bandera chilena. Para recuperar aplicaciones ocultas entra en Ajustes → Menú visible.
+18 SEP shows the missing days for the Patriotic Feasts. Look for the Chilean flag. To recover hidden applications enter Settings → Visible menu.
 
-## Primera conexión desde el celular
+## Phone setup
 
-Si la red y la ciudad ya están guardadas, abre **Ajustes → WiFi → Sincronizar**. Para configurar el reloj por primera vez o cambiar esos datos, sigue estos pasos.
+If the network and the city are already saved, open **Settings → WiFi → Sync**. To set the watch for the first time or change that data, follow these steps.
 
-1. **En el reloj**, abre **Ajustes → WiFi → Configurar**. Pulsa Arriba para mostrar el QR. Cada sesión genera una clave nueva de 12 caracteres.
-2. **En el teléfono**, escanea el QR y acepta seguir conectado a la red AltirOS aunque aparezca el aviso de que no hay Internet. Si la conexión falla, olvida la red anterior y vuelve a escanear el QR. Abre [el panel local](http://192.168.4.1/) en el navegador.
-3. **En el panel**, escribe el nombre y la contraseña de tu red de 2,4 GHz. Si ya está guardada, deja la contraseña vacía para conservarla. Escribe el nombre de la ciudad chilena o elígela entre las sugerencias. Para una ubicación fuera de Chile o si hay varias ciudades con el mismo nombre, abre **Coordenadas y zona horaria**. La latitud y la longitud tienen prioridad sobre la búsqueda por nombre.
-4. **En el teléfono**, pulsa **Guardar en el reloj** y espera la confirmación. El reloj comprobará la conexión al sincronizar. **En el reloj**, pulsa Atrás para salir del QR y vuelve a pulsarlo desde la pantalla de la clave para cerrar la red temporal.
-5. Elige Sincronizar y pulsa OK. «Sincronizando» aparece antes de encender el WiFi. El reloj consulta la hora UTC por NTP y el clima por HTTPS. Puede tardar más de diez segundos y los botones no se procesan durante la operación. Una vez comprobada la lectura del reloj interno, aparece «Sincronizado» con hora y fecha. Si hay un error, OK reintenta y Atrás vuelve al menú anterior. Vuelve a sincronizar al cambiar el horario de verano.
-6. En Clima consulta temperatura, máxima y mínima del día, sensación térmica y humedad. Si los datos son de ayer o faltan los extremos, pulsa OK para actualizar. Abajo muestra el viento. Desde la primera pantalla, Arriba abre el pronóstico. El pie muestra la fecha y hora de descarga. OK actualiza clima y hora. Si falla la red se conserva la lectura anterior para la misma configuración. Reemplazar el perfil elimina la caché del clima.
+![WiFi setup](WiFi.png)
 
-### Pronóstico sin conexión
+1. **On the watch**, open **Settings → WiFi → Set up**. Click Up to show the QR. Each session generates a new 12-character key.
+2. **On the phone**, scan the QR and agree to remain connected to the AltirOS network even if the notice that there is no Internet appears. If the connection fails, forget the previous network and re-scan the QR. Open [the local panel](http://192.168.4.1/) in the browser.
+3. **In the panel**, enter the name and password of your 2.4 GHz network. If already saved, leave the password empty to keep it. Write the name of the Chilean city or choose it from the suggestions. For a location outside Chile or if there are several cities with the same name, open **Coordinates and time zone**. Latitude and longitude take precedence over search by name.
+4. **On the phone**, tap **Save to watch** and wait for confirmation. The watch will check the connection when syncing. **On the watch**, tap Back to exit the QR and press it again from the key screen to close the temporary network.
+5. Choose Sync and press OK. “Syncing” appears before WiFi starts. The watch requests UTC time over NTP and weather over HTTPS. This can take more than ten seconds. Buttons are unavailable during synchronization. After checking the internal clock, the watch shows “Synced” with the time and date. If an error occurs, OK retries and Back returns to the previous menu. Sync again when daylight saving time changes.
+6. In weather consult temperature, maximum and minimum of the day, thermal sensation and humidity. If the data is from yesterday or the extremes are missing, press OK to update. Down shows the wind. From the first screen, Up opens the forecast. The foot shows the date and time of download. OK update weather and time. If the network fails, the previous reading is retained for the same configuration. Replacing the profile removes weather cache.
 
-Sincroniza una vez para renovar el pronóstico. Pulsa OK en Clima o abre Ajustes → WiFi → Sincronizar. En Clima, pulsa Arriba para ver los tres días siguientes al de la descarga. Abajo vuelve a las condiciones actuales.
+### Forecast offline
 
-Cada fila indica día y mes, mínima y máxima en °C, estado del cielo y probabilidad máxima de precipitación durante el día. Por ejemplo, «9/22 C» indica una mínima de 9 °C y una máxima de 22 °C. El porcentaje es una probabilidad, no una cantidad de agua. Los datos son estimaciones de [Open-Meteo](https://open-meteo.com/en/docs).
+Synchronize once to renew the prognosis. Press OK on weather or open Settings → WiFi → Sync. In weather, tap Up to see the three days following the download. Down below it goes back to the current conditions.
 
-El reloj conserva los datos al apagar el WiFi. Si aparece «Desactualizado», comprueba las fechas y pulsa OK para renovar. Si aparece «Sin pronóstico», la última respuesta no contenía tres días completos. Puedes seguir viendo las condiciones actuales.
+Each row indicates day and month, minimum and maximum in °C, state of the sky and maximum probability of precipitation during the day. For example, "9.22 C" indicates a minimum of 9 °C and a maximum of 22 °C. The percentage is a probability, not a quantity of water. The data are estimates of [Open-Meteo](https://open-meteo.com/en/docs).
 
-### Comprobar la hora
+The watch retains the data when turning off WiFi. If "Unupdated" appears, check the dates and press OK to renew. If "No Prognosis" appears, the last response did not contain three full days. You can continue to see the current conditions.
 
-Desde «Sincronizado» pulsa OK o entra directamente en WiFi → Ver segundos. Cada pulsación corta de OK lee de nuevo la hora del reloj interno, incluidos los segundos, sin abrir WiFi. La pantalla de tinta electrónica conserva la última lectura hasta la siguiente pulsación o el retorno al inicio. La actualización visual introduce una pequeña demora. Atrás vuelve a WiFi o Clima según el origen.
+### Check the time
 
-### Contraseñas
+From "Synchronized" tap OK or enter directly into WiFi → See seconds. Each short press of OK reads again the time of the internal clock, including seconds, without opening WiFi. The electronic ink screen retains the last reading until the next press or return to the start. Visual update introduces a small delay. Back back to WiFi or weather according to origin.
 
-El QR se genera en el reloj y contiene el nombre de la red temporal y su clave. Evita compartir una foto del código mientras la red siga abierta. Mostrar y ocultar el QR mantiene la misma clave. El QR del simulador solo sirve para probar la interfaz.
+### Passwords
 
-La clave del portal se genera al iniciar cada sesión. La versión 0.6.2 elimina la clave fija de la 0.6.1 al iniciar. El perfil WiFi doméstico se conserva y no se incluye en el ZIP. Para compartir el código usa el ZIP del proyecto y evita distribuir copias de la memoria flash del reloj.
+The QR is generated on the watch and contains the name of the temporary network and its key. Avoid sharing a code photo while the network is still open. Show and hide QR keeps the same key. The simulator QR is only used to test the interface.
 
-El portal solo se abre al pedirlo. El formulario usa HTTP dentro de la red temporal protegida. La contraseña se guarda en las preferencias locales de la placa, sin cifrado adicional de AltirOS. No se muestra en la esfera ni se incorpora al código. Al sincronizar, el ESP32 consulta pool.ntp.org o time.google.com y envía las coordenadas a [Open-Meteo](https://open-meteo.com/en/docs) mediante HTTPS con validación del certificado. Para 26 ciudades, entre ellas Villarrica, el firmware ya tiene coordenadas aproximadas. Para otros nombres envía el nombre al [buscador de Open-Meteo](https://open-meteo.com/en/docs/geocoding-api) al sincronizar. Busca una localidad chilena con nombre coincidente entre los primeros cinco resultados y guarda las coordenadas si hay una única coincidencia. Si aparece «Revisa ciudad o coordenadas», corrige el nombre o indica las coordenadas manualmente. La clave y el nombre de tu red no se envían a Open-Meteo. Los datos meteorológicos son estimaciones de modelos. El reloj los consulta al sincronizar manualmente y muestra la última descarga guardada. El clima procede de [Open-Meteo](https://open-meteo.com/) con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Se redondean los datos y se traducen los códigos meteorológicos.
+The portal key is generated by logging in each session. Version 0.6.2 removes the fixed key from the 0.6.1 when starting. The domestic WiFi profile is preserved and not included in the ZIP. To share the code use the ZIP of the project and avoid distributing copies of the flash memory of the watch.
 
-### Si el formulario tarda en abrir
+The portal opens only on request. The form uses HTTP on the password-protected temporary network. The board stores the password in local preferences without additional encryption by AltirOS. It never appears on the face or in the source code. During sync, the ESP32 queries pool.ntp.org or time.google.com and sends coordinates to [Open-Meteo](https://open-meteo.com/en/docs) over HTTPS with certificate validation. The firmware includes approximate coordinates for 26 cities, including Villarrica. For other locations it sends the city name to [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) during sync. It checks the first five results for a matching Chilean location and saves coordinates only for a unique match. If “Check city or coordinates” appears, correct the name or enter coordinates manually. Open-Meteo receives neither your network name nor your password. Weather readings are model estimates. The watch retrieves them during manual sync and displays the last saved download. Data come from [Open-Meteo](https://open-meteo.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). AltirOS rounds the values and translates weather codes.
 
-Comprueba que el celular siga conectado a AltirOS, incluso si avisa que no hay internet. Usa la dirección HTTP completa, sin HTTPS, desde la barra de direcciones. Si utilizas una VPN que impide conexiones locales, permite el acceso a la red local. Para reiniciar el portal pulsa Atrás y vuelve a Configurar.
+### If the form loads slowly
 
-### Si no se actualiza
+Check that the phone is still connected to AltirOS, even if it warns that there is no internet. Use the full HTTP address, without HTTPS, from the address bar. If you use a VPN that prevents local connections, it allows access to the local network. To restart the portal press Back and reset to Configure.
 
-- «Revisa la red y la clave» indica que no se pudo establecer la conexión. Repite Configurar y comprueba que la red sea de 2,4 GHz.
-- «Revisa el reloj interno» indica que no se pudo confirmar la hora en el RTC. Comprueba la lectura en Sistema y reintenta.
-- «Sin respuesta NTP» indica que falló la sincronización. Se conserva la hora del RTC y se omite la consulta HTTPS.
-- «Solo hora» indica que NTP funcionó y falló el clima. Se aplicó la zona UTC de respaldo indicada en el formulario. Comprueba el desfase de la hora local.
-- «Hay un aviso cercano» indica que una alarma o temporizador podría vencer durante la conexión. Reintenta después del aviso.
-- En el simulador, WiFi y Clima reproducen los pasos con datos locales de ejemplo. OK simula el guardado y Atrás cierra el portal. No introduzcas contraseñas reales en el simulador.
+### If synchronization fails
 
-## Funciones de tiempo
+- "Check the network and key" indicates that the connection could not be established. Repeat Configure and check that the network is 2.4 GHz.
+- "Check the internal clock" indicates that the time could not be confirmed in the RTC. Check the system readout and retry.
+- "No NTP response" indicates synchronization failed. The time of the RTC is retained and the HTTPS query is omitted.
+- "Time only" indicates that NTP worked and the weather failed. The fallback UTC offset indicated in the form was applied. Check the local time lag.
+- "Upcoming alert" indicates that an alarm or timer could go off during the connection. Retry after the warning.
+- In the simulator, WiFi and weather play the steps with local example data. OK simulates the save and Back closes the portal. Do not enter real passwords into the simulator.
 
-La pantalla mantiene la última lectura. Para consultar un contador en marcha, pulsa Arriba. Al salir con Atrás o volver al inicio por inactividad, los contadores siguen en marcha. Puedes asignar estas tres herramientas a los accesos directos de Ajustes.
+## Time Functions
 
-### Alarmas
+The screen keeps the last reading. To consult a running counter, tap Up. When you go out with Back or back to the start by inactivity, the counters are still running. You can assign these three tools to settings shortcuts.
 
-Elige una de las ocho con las flechas. OK abre el editor. Ajusta hora en formato de 24 horas, minutos, repetición y estado. Las flechas cambian el valor y OK avanza. En el último campo selecciona Activada y pulsa OK para guardar. Atrás retrocede y desde las horas cancela la edición.
+### Alarms
 
-Puedes elegir una vez, diaria, lunes a viernes, fin de semana o un día concreto de la semana. Una alarma de una vez se desactiva cuando suena. Programa un minuto futuro. Las alarmas y la señal horaria requieren que la fecha y la hora del reloj estén bien ajustadas.
+Use the arrows to select one of eight alarms. Press OK to edit the hour (24-hour format), minutes, repeat schedule and status. The arrows adjust each field and OK advances. In the last field, enable the alarm and press OK to save. Back moves to the previous field or cancels from the hour field.
 
-Al sonar sentirás tres pulsos largos. Pulsa cualquier botón para ver los números de las alarmas pendientes. OK las pospone cinco minutos desde la pulsación y Atrás las descarta. Al volver al inicio sin elegir, el aviso sigue pendiente. Editar y guardar una alarma cancela su aplazamiento.
+Choose once, daily, weekdays, weekends or a specific day of the week. A one-time alarm turns itself off after ringing. Set it for a future minute. Both alarms and the hourly chime depend on the correct date and time.
 
-### Cronómetro
+The alarm vibrates three times with long pulses. Press any button to see the pending alarm numbers. OK snoozes them for five minutes from that press. Back dismisses them. If you return home without choosing, the alert remains pending. Editing and saving an alarm cancels its snooze.
 
-La lectura y las marcas muestran horas, minutos, segundos y centésimas. Por ejemplo, `00:01:15:45` significa un minuto, 15 segundos y 45 centésimas. La pantalla permanece quieta entre consultas. Las dos cifras indican la resolución visual. La precisión tras el sueño profundo aún requiere medición.
+### Stopwatch
+
+The stopwatch and its splits show hours, minutes, seconds and hundredths. For example, `00:01:15:45` means one minute, 15 seconds and 45 hundredths. The display stays still between checks. The last two digits indicate display resolution. Accuracy after deep sleep still needs measurement.
 
 
-OK inicia, pausa o reanuda. En marcha, Abajo guarda el tiempo acumulado como marca. Se conservan las ocho últimas, con la más reciente en la posición 1. En pausa, Arriba recorre las marcas y Abajo borra el tiempo y las marcas. La lectura se muestra en segundos completos.
+OK starts, pauses or resumes timing. While running, Down saves the elapsed time as a split. The eight latest splits are kept, newest in position 1. While paused, Up cycles through splits and Down clears elapsed time and splits. Both the elapsed time and splits include whole seconds followed by hundredths.
 
-### Temporizador
+### Timer
 
-Con el contador detenido, pulsa Abajo. Arriba suma y Abajo resta. OK avanza por horas, minutos y segundos. El último OK guarda una duración entre 00:00:01 y 99:59:59. Atrás vuelve al campo anterior o cancela desde las horas. Pulsa OK otra vez para iniciar. OK también pausa o reanuda. En pausa, Abajo permite editar el tiempo restante y Arriba recupera la duración guardada.
+With the timer stopped, press Down. Up increases the value and Down decreases it. Press OK to advance through hours, minutes and seconds. The last OK saves a duration between 00:00:01 and 99:59:59. Back returns to the previous field or cancels from hours. Press OK again to start. OK also pauses or resumes. While paused, Down edits the remaining time and Up restores the saved duration.
 
-Al terminar sentirás tres pares de pulsos cortos, separados por medio segundo entre pares. Cualquier botón detiene el aviso, incluso en las pausas. Esa pulsación solo silencia el aviso. Si Timer está abierto, al terminar o silenciar el aviso aparece «Finalizado» y «OK repetir». Pulsa OK para iniciar otra cuenta con la misma duración. Si estás en otra pantalla, abre Timer para repetir.
+At the end you will feel three pairs of short pulses, separated by half a second between pairs. Any button stops the warning, even in pauses. That pulsation just silences the warning. If Timer is open, when the notice is finished or muted, "Finished" and "OK repeat" appear. Press OK to start another one with the same duration. If you are on another screen, open Timer to repeat.
 
-### Señal horaria y memoria
+### Hourly chime and memory
 
-Mantén **OK** y abre **Ajustes → Señal horaria**. La señal emite un pulso corto a la hora en punto.
+Hold **OK** and open **Settings → Hourly chime**. The signal emits a short pulse at the hour.
 
-1. Con las flechas elige **Apagada** (valor inicial), **Todo el día** o **Por horario**. Pulsa **OK**.
-2. Si elegiste **Por horario**, ajusta la primera hora con las flechas y pulsa **OK**. Repite con la última hora para guardar. **Atrás** cancela la edición.
+1. With arrows choose **Off** (initial value), **All day** or **Scheduled**. Press **OK**.
+2. If you chose **Scheduled**, adjust the first hour with the arrows and press **OK**. Repeat with the last hour to save. **Back** cancels editing.
 
-El intervalo inicial incluye las 08:00 y las 21:00. De 22 a 02 suena a las 22, 23, 00, 01 y 02. Si las dos horas coinciden, solo suena una vez al día. El indicador S de Estado significa que la función está habilitada, incluso fuera del horario elegido.
+The initial interval includes 08:00 and 21:00. 22 to 02 sounds at 22, 23, 00, 01 and 02. If the two hours match, it only rings once a day. State indicator S means that the function is enabled, even outside the chosen schedule.
 
-Los avisos funcionan aunque la vibración de los botones esté apagada. Si coinciden, prevalece el patrón de alarma, luego el de temporizador y finalmente el de la hora.
+Warnings work even if the vibration of the buttons is off. If they match, the alarm pattern prevails, then the timer pattern and finally the time pattern.
 
-La memoria flash conserva alarmas, duración elegida y señal horaria. Las cuentas en curso, marcas y aplazamientos sobreviven al sueño profundo, pero se pierden al reiniciar o cortar la alimentación. En el simulador revisa el último aviso en Pruebas. Usa +1 segundo, +1 min o +1 hora para avanzar. Cambiar de fecha con los botones de días mantiene el tiempo restante.
+The flash memory retains alarms, chosen duration and hourly chime. Running timers, splits and snoozes survive deep sleep, but are lost by restarting or cutting off the power supply. In the simulator, check the last warning in Tests. Use +1 second, +1 min or +1 hour to move forward. Changing the date with the day buttons keeps the time remaining.
 
-## Calendario, actividad y batería
+## Calendar, activity and battery
 
-- En Calendario usa Arriba y Abajo para cambiar de mes entre 2000 y 2099. OK vuelve al mes actual. La semana comienza el lunes. Hoy se destaca en negro en el tema claro. La semana ISO corresponde a hoy.
-- En Esferas selecciona Actividad. Mantén OK para abrir Ajustes. Meta de pasos comienza en 8.000 y Paso en cm en 75. Mide la distancia de diez pasos normales y divide los centímetros por diez. OK recorre los valores de 40 a 120 cm de cinco en cinco.
-- En Peso en kg pulsa OK. La primera flecha propone 70 kg para iniciar la edición. Ajusta el valor con las flechas y confirma con OK. Atrás cancela. Sin peso guardado se muestra «-- kcal». El peso queda en el dispositivo. El simulador tiene ajustes independientes.
-- La distancia usa el recuento de pasos multiplicado por la longitud de un paso. Las kcal estiman gasto activo al caminar con un coeficiente de 2,4 J/kg/m, basado en el promedio neto de adultos jóvenes de [esta revisión](https://pubmed.ncbi.nlm.nih.gov/31292471/). El valor real varía con el ritmo, la pendiente y la persona. No incluye el gasto en reposo.
-- En Actividad pulsa OK para alternar hoy y siete días. La línea discontinua indica la meta. Un guion indica un día sin lecturas. El sensor cuenta entre despertares y el reloj separa los días a medianoche. Guarda cortes horarios en flash. Tras un reinicio se puede perder la fracción de hora más reciente.
-- En Batería el gráfico abarca 24 h con una muestra cada hora. La autonomía se extrapola con al menos seis horas seguidas y cinco puntos de caída. El voltaje, la carga por USB y el divisor del clon afectan la estimación. Batería baja parte apagada. Ajusta el umbral en incrementos de 5 % hasta 30 %. Vibra una vez y se rearma al subir cinco puntos por encima del umbral.
-- Minimal y Actividad muestran ALM para alarmas, CRO para cronómetro, TMR para temporizador y BAT! para batería baja. Ajustes → Menú visible permite ocultar aplicaciones. Ajustes siempre queda accesible. Los atajos directos siguen funcionando.
-- Se incluye el controlador Bosch de Watchy en src/bosch. En el simulador, Pruebas usa datos de ejemplo que puedes cambiar.
+- In Calendar, use Up and Down to change the month between 2000 and 2099. OK returns to the current month. The week starts on Monday. Today stands out in black on the clear topic. ISO week corresponds to today.
+- Select Activity in Faces. Hold OK to open Settings. The default step goal is 8,000 and step length defaults to 75 cm. Measure ten normal steps and divide the distance in centimeters by ten. OK cycles from 40 to 120 cm in five-centimeter increments.
+- In Weight in kg press OK. The first arrow proposes 70 kg to start editing. Adjust the value with the arrows and confirm with OK. Back off. No saved weight shows "-- kcal". The weight is left on the device. The simulator has independent settings.
+- Distance equals steps multiplied by step length. Active walking calories use a coefficient of 2.4 J/kg/m, based on the average net cost for young adults in [this review](https://pubmed.ncbi.nlm.nih.gov/31292471/). Actual expenditure varies with pace, slope and individual differences. The estimate excludes resting energy expenditure.
+- In Activity, press OK to switch between today and the last seven days. The dashed line marks the goal. A dash indicates a day with no readings. The sensor counts steps between wake-ups. The watch separates days at midnight and saves hourly snapshots to flash. Restarting may lose data since the latest snapshot.
+- The Battery chart covers 24 hours with one sample per hour. The watch estimates battery life after at least six consecutive hours and a drop of five percentage points. Voltage, USB charging and the voltage divider on clone boards affect the estimate. The low battery alert starts off. Set the threshold in 5% increments up to 30%. It vibrates once and resets when the charge rises five points above the threshold.
+- Minimal and Activity show ALM for alarms, CRO for stopwatch, TMR for timer and BAT! for low battery. Settings → Visible menu allows to hide applications. settings is always accessible. The shortcuts are still working.
+- The Watchy Bosch driver is included in src/bosch. In the simulator, Tests uses example data that you can change.
 
-## Personalizar desde el celular
+## Customise from Phone
 
-1. Mantén OK y abre WiFi → Configurar. Conéctate a la red temporal del reloj mediante la clave o el QR de Arriba. Desde el QR pulsa Atrás una vez para volver a la clave.
-2. En Chrome o Safari, fuera de la ventana automática del WiFi, abre [el panel de diseño](http://192.168.4.1/estilo) o pulsa Personalizar en la página principal. Usa el navegador completo si el asistente de conexión del teléfono no ejecuta JavaScript. No necesitas configurar la red doméstica para editar el diseño.
-3. Selecciona una esfera. Configura contraste, texto normal o negrita y una franja inferior opcional con batería, pasos, clima guardado o iluminación lunar. La negrita afecta a texto digital compatible, sin alterar dibujos ni agujas. Cambia entre esferas para editar otras. La última seleccionada queda activa.
-4. Si activaste Tarot, elige una carta fija o diaria. Después, asigna los tres atajos y mueve las aplicaciones con Subir y Bajar. Para recuperar los valores iniciales pulsa Restablecer diseño y atajos. Esta acción conserva mascotas, alarmas, WiFi y visibilidad del menú.
-5. Pulsa Guardar personalización. Espera la confirmación y pulsa Atrás desde la clave en el reloj. Al cerrar la red se aplican los cambios. Regresa a la esfera para verlos.
+1. Hold OK and open WiFi → Set up. Connect to the watch's temporary network using the top key or QR. From the QR press Back once to return to the key.
+2. In Chrome or Safari, outside the automatic WiFi window, open [the design panel](http://192.168.4.1/estilo) or click Customize on the main page. Use the full browser if your phone connection wizard does not execute JavaScript. You don't need to set up the home network to edit the design.
+3. Select a watch face. Set contrast, normal or bold text and an optional bottom strip with battery, steps, saved weather or lunar lighting. Bold affects compatible digital text, without altering drawings or hands. Switch between watch faces to edit others. The last selected is active.
+4. If you activated Tarot, choose a fixed or daily card. Then, assign the three shortcuts and move the applications with Up and Down. To recover the initial values press Reset design and shortcuts. This action preserves pets, alarms, WiFi and menu visibility.
+5. Press Save Customization. Wait for confirmation and press Back from the key on the watch. When closing the network, the changes apply. Go back to the watch face to see them.
 
-En AltirOS.html busca Personalización al final de Ajustes. Guarda los cambios con el botón de esa sección. La simulación es local e independiente del reloj.
+In AltirOS.html searches for Customisation at the end of settings. Save the changes with the button in that section. The simulation is local and independent of the watch.
 
-## Selector de esferas
+## Watch faces selector
 
-En Menú → Esferas, las flechas recorren siete diseños básicos, las esferas de aplicaciones activas y las esferas independientes habilitadas. EXT identifica las que dependen de un archivo. OK confirma el diseño. Si falla la lectura, elige Minimal y revisa Archivos.
+In Menu → Faces, arrows run through seven basic designs, watch faces of active applications, and independent watch faces enabled. EXT identifies those that depend on a file. OK confirms the design. If reading fails, choose Minimal and check Files.
 
-## Cinco plugins de fábrica
+## Five factory plugins
 
-Al encender el reloj por primera vez, verás **Cumbre**. Si ya usabas otra esfera externa se respeta esa elección. Las otras cuatro aplicaciones quedan instaladas y desactivadas. Puedes usarlas sin descargar nada al teléfono.
+When you turn the watch on for the first time, you'll see **Cumbre**. If you've already used another external watch face, that choice is respected. The other four applications are installed and disabled. You can use them without downloading anything on the phone.
 
-| Archivo para reinstalar | Estado inicial | Qué incluye |
+| File to Reinstall | Initial State | What's included |
 |---|---|---|
-| [Cumbre](Plugins/Cumbre.altiro) | Activo | Esfera de montaña con pasos y meta |
-| [Mascota](Plugins/Mascota.altiro) | Desactivado | Cuidados y esferas Mascota y Pixel con la misma mascota |
-| [Astro](Plugins/Astro.altiro) | Desactivado | Astronomía y esfera Lunar |
-| [18 SEP](Plugins/18SEP.altiro) | Desactivado | Cuenta regresiva y esfera con bandera chilena |
-| [Tarot](Plugins/Tarot.altiro) | Desactivado | Galería de 22 cartas y esfera Tarot |
+| [Cumbre](Plugins/Cumbre.altiro) | Assets | Mountain face with steps and daily goal |
+| [Mascota](Plugins/Mascota.altiro) | Disabled | Pet care and the Mascota and Pixel faces, sharing one pet |
+| [Astro](Plugins/Astro.altiro) | Disabled | Astronomy and watch face Lunar |
+| [18 SEP](Plugins/18SEP.altiro) | Disabled | Countdown and watch face with Chilean flag |
+| [Tarot](Plugins/Tarot.altiro) | Disabled | Gallery of 22 cards and watch face Tarot |
 
-**Activar Mascota.** Mantén OK para abrir Ajustes. Desde Formato pulsa cuatro veces Arriba, confirma Plugins y busca mascota con las flechas. Pulsa OK y confirma Activar. En el menú encontrarás Mascota y en Esferas podrás elegir Mascota o Pixel.
+**Enable Mascota.** Hold OK to open Settings. From Format, press Up five times, open Plugins and find mascota with the arrows. Press OK and confirm Enable. Mascota appears in the app menu. In Faces you can choose Mascota or Pixel.
 
-## Gestionar plugins desde el reloj
+## Manage plugins on the watch
 
-Cada archivo se gestiona como una unidad. Desactivar una aplicación de fábrica oculta sus esferas y pausa el envejecimiento de la mascota si corresponde. Se conservan nombres, cuidados, edades y la selección de carta. Al reactivar el paquete, selecciona la esfera que prefieras. Si desactivas o eliminas un paquete mientras usas una de sus esferas, se selecciona Minimal. Una esfera independiente como Cumbre vuelve a la última esfera del sistema disponible.
+Each file is managed as a drive. Disable a factory application hides your watch faces and pauses the aging of the pet if applicable. Names, care, ages and letter selection are preserved. When reactivating the package, select the watch face you prefer. If you disable or remove a package while using one of its watch faces, Minimal is selected. An independent watch face as Cumbre returns to the last available system watch face.
 
-El catálogo crece según el espacio y los recursos del reloj. En la web, **Personalización** y **Plugins** avisan al bajar de 64 KiB disponibles. Puedes seguir instalando archivos más pequeños. Si el archivo elegido no cabe, Plugins indica cuánto falta antes de enviarlo. Para recuperar espacio elimina paquetes. Una actualización necesita espacio temporal para guardar la versión nueva antes de retirar la anterior.
+The catalogue grows according to the space and resources of the watch. On the web, **Customization** and **Plugins** notify you when you get off 64 KiB available. You can continue to install smaller files. If the selected file does not fit, Plugins indicates how much is missing before sending it. To recover space removes packages. An update needs temporary space to save the new version before removing the previous one.
 
-![Información de una esfera, opciones y confirmación de borrado](GestionPlugins.png)
+![Watch face information, options and deletion confirmation](GestionPlugins.png)
 
-Abre **Ajustes → Plugins**. Desde Formato pulsa Arriba cuatro veces y luego OK. Con las flechas busca el nombre del paquete. Pulsa OK para ver sus opciones y usa las flechas para elegir.
+Open **Settings → Plugins**. From Format, press Up five times and then OK. Find the package with the arrows. Press OK to see its options and use the arrows to select one.
 
-- **Activar** añade las aplicaciones al menú y las esferas al selector. Puedes habilitar tantas como tengas instaladas. La esfera en uso se mantiene. Para cambiarla, abre **Menú → Esferas**, busca el diseño y pulsa **OK**.
-- **Desactivar** conserva el archivo y sus ajustes. La aplicación desaparece del menú. Si desactivas la esfera independiente que estás usando, el reloj vuelve a una esfera integrada. Si desactivas otra, la pantalla de inicio se mantiene. Las esferas de aplicaciones desactivadas se ocultan.
-- **Eliminar** abre una confirmación con el nombre del paquete. La selección inicial es Cancelar. Para borrarlo, pulsa Abajo y luego OK. Si era la esfera activa, el reloj vuelve a una esfera disponible. Para recuperarlo tendrás que reinstalar el archivo desde el teléfono.
+- **Enable** adds the applications to the menu and the watch faces to the selector. You can enable as many as you have installed. The watch face in use is maintained. To change it, open **Menu → Faces**, find the design and press **OK**.
+- **Disable** preserves the file and its settings. The app disappears from the menu. If you disable the independent watch face you are using, the watch will return to an integrated watch face. If you turn off another one, the home screen is maintained. The watch faces of deactivated applications are hidden.
+- **Delete** opens a confirmation with the package name. The initial selection is Cancel. To delete it, tap Down and then OK. If it was the watch face active, the watch face returns to a watch face available. To recover it you will have to reinstall the file from your phone.
 
-Atrás permite salir sin confirmar. Aquí solo aparecen archivos externos. Si aparece «Archivo sin borrar», el paquete ya salió del catálogo pero el archivo puede seguir ocupando espacio.
+Back allows you to leave unconfirmed. Only external files appear here. If "File Undelete" appears, the package is already out of the catalog but the file can still take up space.
 
-## Instalar y gestionar esferas desde el celular
+## Install and manage watch faces from the phone
 
-1. Guarda [Clásica](Plugins/Clasica.altiro) en el teléfono. Si eliminaste [Cumbre](Plugins/Cumbre.altiro), puedes reinstalarla con el mismo procedimiento.
-2. En el reloj abre **Ajustes → Sistema** y pulsa Arriba. Si aparece «Sin inicializar» o «Disponible», pulsa OK y espera a que aparezca «Verificado». Si indica «Protegido», detente y consulta el apartado Archivos.
-3. Abre **Ajustes → WiFi → Configurar**. Arriba muestra el QR. Conecta el teléfono a la red temporal y conserva la conexión aunque el teléfono avise que no hay Internet.
-4. En Chrome o Safari, fuera de la ventana automática del WiFi, abre [Gestionar plugins](http://192.168.4.1/plugins). Selecciona el archivo y pulsa **Revisar paquete**. Comprueba el identificador, la versión y los permisos. Instala solo archivos de procedencia conocida. Se valida su integridad, pero no hay firma de autor.
-5. Confirma y espera «Cambios guardados» antes de cerrar la red. **Activar** habilita el paquete. Para cambiar la esfera usa **Menú → Esferas** en el reloj. **Invertir tono** cambia el contraste de esa esfera. **Desactivar** conserva el archivo. **Eliminar** lo retira tras confirmar.
-6. Cierra la red con Atrás y regresa a la hora. Elegir una esfera integrada desde el menú del reloj desactiva la externa. Si cambias el diseño integrado desde el teléfono, desactiva también la externa para verlo.
+1. Save [Clásica](Plugins/Clasica.altiro) on the phone. If you eliminated [Cumbre](Plugins/Cumbre.altiro). You can reinstall it with the same procedure.
+2. On the watch opens **Settings → System** and press Up. If "Uninitialized" or "Available" appears, press OK and wait for "Verified" to appear. If you indicate "Protected", stop and see the Files section.
+3. Open **Settings → WiFi → Set up**. Press Up to display the QR code. Join the temporary network and stay connected even if your phone reports no internet access.
+4. Open [Manage plugins](http://192.168.4.1/plugins) in Chrome or Safari, outside the automatic WiFi sign-in window. Choose the file and tap **Review package**. Check the identifier, version and permissions. Only install files from known sources. The watch checks file integrity but cannot verify the author’s identity.
+5. Confirm and wait for “Changes saved” before closing the network. **Enable** makes the package available. Select your face under **Menu → Faces** on the watch. **Invert tone** reverses the contrast of that face. **Disable** keeps the file. **Remove** deletes it after confirmation.
+6. Press Back to close the network and return to the time display. Selecting a built-in face replaces the external face on the home screen. If you change the built-in design from your phone, switch away from the external face or disable it to see the change.
 
-El formato 1 admite hasta 8 KiB por archivo. El formato 2 admite módulos oficiales de hasta 65.535 bytes. Para actualizar usa una versión superior con el mismo identificador y tipo. La versión anterior se conserva si falla la validación.
+Format 1 supports up to 8 KiB per file. Format 2 supports official modules up to 65,535 bytes. To update, use an upper version with the same identifier and type. The previous version is preserved if validation fails.
 
-## Aplicaciones externas
+## External applications
 
-Descarga [Contador](Plugins/Contador.altiro) y [Panel](Plugins/Panel.altiro) y sigue el mismo procedimiento de instalación que para las esferas. En el portal se identifican como «App». Al instalarlas se activan automáticamente. Puedes tener varias aplicaciones activas y una sola esfera activa. Las aplicaciones aparecen al final del menú, en el orden de sus espacios de almacenamiento. Ocultarlas con **Desactivar** conserva los datos del paquete. **Eliminar** libera su espacio.
+Download [Contador](Plugins/Contador.altiro) and [Panel](Plugins/Panel.altiro). Follow the installation steps for faces. The portal labels them “App” and enables them on installation. Multiple apps and faces can be enabled, with one face selected for home. Apps appear at the end of the menu in storage slot order. **Disable** hides an app and keeps its data. **Remove** frees its space.
 
-![Menú y aplicaciones de ejemplo](Aplicaciones.png)
+![Example Menu and Applications](Aplicaciones.png)
 
-- **Contador** registra de 0000 a 9999. Arriba suma y Abajo resta. OK abre los ajustes. Con las flechas elige tono, paso o puesta a cero. OK cambia la opción seleccionada. «Poner a cero» borra el conteo inmediatamente.
-- **Panel** reúne hora y fecha, pasos y meta, y batería. Cambia de página con las flechas o con OK. Los datos se actualizan al pulsar botones. Mantén OK para invertir el tono.
-- **Atrás** sale de los ajustes y vuelve a la aplicación. Desde la aplicación regresa al menú. Dos minutos sin pulsaciones devuelven el reloj a la esfera.
+- **Contador** counts from 0000 to 9999. Up adds and Down subtracts. OK opens settings. Select tone, step size or reset with the arrows. OK changes the selected option. Reset clears the count immediately.
+- **Panel** gather time and date, steps and goal, and battery. Change page with arrows or OK. The data is updated when you press buttons. Hold OK to reverse the tone.
+- **Back** exits the settings and returns to the application. From the app back to the menu. Two minutes without presses return the watch to the watch face.
 
-El tono y el paso se guardan en el reloj. El conteo sobrevive al sueño profundo, pero se pierde al reiniciar, reprogramar o reinstalar. La migración del catálogo es de una sola vía. Las versiones anteriores pueden mostrar información desactualizada. Guarda tus archivos antes de cambiar de versión.
+The tone and step are stored in the watch. Counting survives deep sleep, but is lost by restarting, reprogramming, or reinstalling. The migration of the catalogue is one-way. Previous versions can show outdated information. Save your files before you change versions.
 
-## Cumbre · Primera esfera .altiro
+## Cumbre · First watch face .altiro
 
-Abre **Menú → Esferas** y busca **cumbre**. Confirma con OK. Al pie del paisaje verás los pasos del día, la meta y una barra de progreso. Puedes invertir el tono desde la web de Plugins.
+Open **Menu → Faces** and search **Cumbre**. Confirm with OK. At the foot of the landscape you will see the steps of the day, the goal and a progress bar. You can reverse the tone from the Plugins website.
 
-![Cumbre en tema claro, oscuro y vista previa](Cumbre.png)
+![Cumbre on clear, dark subject and preview](Cumbre.png)
 
-Cumbre se instala automáticamente en la memoria de archivos. Puedes retirarla y volver a instalarla desde el teléfono. [Ver el formato](Plugins/Formato.md).
+Cumbre is installed automatically in the file memory. You can remove it and reinstall it from the phone. [View Format](Plugins/Formato.md).
 
 ## Tarot
 
-![Ejemplos de Tarot y personalización](Tarot.png)
+![Tarot examples and customization](Tarot.png)
 
-Activa tarot en Ajustes → Plugins. Desde la esfera pulsa OK y busca Tarot. El icono es una carta. Abre con OK y recorre los 22 arcanos con las flechas. OK abre la lectura de la carta. Las interpretaciones son preguntas para reflexionar. Las flechas recorren tres acciones y OK confirma la elegida.
+Enable tarot in Settings → Plugins. Press OK from home and find the card icon for Tarot. Press OK to open it and browse the 22 major arcana with the arrows. OK opens a reading with questions for reflection. Use the arrows to browse three actions and press OK to confirm.
 
-- **Fijar carta** activa la esfera Tarot con esa ilustración hasta que cambies de modo.
-- **Carta diaria** activa la esfera con un ciclo de 22 días. Depende de la fecha del reloj. Reiniciar conserva la carta del día.
-- **Ver dibujo** regresa a la ilustración. Atrás también vuelve al dibujo y otra pulsación sale de Tarot.
+- **Pin card** keeps the chosen illustration on the Tarot face until you change modes.
+- **Daily card** enables a 22-day cycle based on the watch date. Restarting preserves the card of the day.
+- **View art** returns to the illustration. Back also returns to the illustration. Press Back again to exit Tarot.
 
-Desde Esferas puedes volver al Tarot conservando el modo anterior. [Ver los 22 dibujos](Arcanos.png). La iconografía toma como referencia el [Tarot de Marsella de Camoin y Jodorowsky](https://fr.camoin.com/tarot/Tarot-Marseille-Camoin-Jodorowsky.html). El XIII usa una hoz y espigas y el XV un macho cabrío alado.
+From watch faces you can go back to Tarot while retaining the previous mode. [See the 22 drawings](Arcanos.png). The iconography takes as reference the [Tarot of Marseilles of Camoin and Jodorowsky](https://fr.camoin.com/tarot/Tarot-Marseille-Camoin-Jodorowsky.html). The XIII uses a sickle and spikes and the XV a winged goat.
 
-## Actualización de los paquetes oficiales
+## Update of official packages
 
-Desde la beta 2, al arrancar, el reloj actualiza las versiones anteriores de los paquetes oficiales instalados cuando hay espacio suficiente y el sistema de archivos está verificado. Elige Ajustes → Plugins para consultar sus versiones. Los paquetes oficiales migrados muestran v2.0.0.
+Since beta 2, when booting, the watch updates previous versions of official packages installed when there is enough space and the file system is verified. Choose Settings → Plugins to consult their versions. Official packages migrated show v2.0.0.
 
-Las preferencias de mascota, astronomía, tarot, configuración y esfera seleccionada se mantienen en los mismos registros. Se conservan los archivos de terceros. Un plugin eliminado permanece eliminado. Si una instalación requiere más espacio, libera archivos opcionales y vuelve a arrancar. Puedes instalar manualmente los paquetes v2.0.0 desde el teléfono. Si personalizaste una Cumbre antigua y mantuviste su identificador, el reloj conserva esa copia. Para usar ambos diseños, guarda primero tu versión con otro identificador en Studio y comprueba que funciona antes de quitar la anterior.
+Pet preferences, astronomy, tarot, configuration and selected watch face are kept in the same records. Third party files are preserved. A deleted plugin remains deleted. If an installation requires more space, it releases optional files and restarts. You can manually install v2.0.0 packages from your phone. If you customized an old Cumbre and kept its identifier, the watch retains that copy. To use both designs, first save your version with another identifier in Studio and check that it works before removing the previous one.
 
-Para modificar Cumbre, abre su archivo en Studio. El editor extrae la esfera declarativa. Exporta con otro identificador para conservar Cumbre y tu diseño. Los cuatro módulos oficiales emplean un formato de aplicación con código verificado y cuentan con su propio diseño; sus pantallas se modifican desde los archivos fuente del módulo.
+To modify Cumbre, open your file in Studio. The editor extracts the declarative watch face. Export with another identifier to keep Cumbre and your design. The four official modules use an application format with verified code and have their own design; their screens are modified from the module's source files.
 
 ## AltirOS Studio
 
-Abre el archivo local [AltirOS.html](AltirOS.html) y pulsa **Abrir Studio**. El diseño inicial se llama **norte**. Pulsa **Nueva** si prefieres empezar con la hora centrada. Cada cuadrado del lienzo representa un píxel de los 200 × 200 del Watchy.
+The steps widget reserves five digits and displays up to 99999. Studio previews that value. The recorded count is unchanged.
 
-1. Selecciona una capa en la lista o directamente en el lienzo. Arrástrala o usa las flechas para moverla un píxel. Arrastra cualquiera de las cuatro esquinas para cambiar su tamaño, manteniendo la esquina opuesta fija. Las fuentes y los iconos respetan sus escalas disponibles. Las fotos conservan sus proporciones al arrastrar las esquinas. LCD y Panel de estado tienen tamaño fijo. X mide desde la izquierda e Y desde arriba. **Centrar** ajusta la posición horizontal.
-2. En la capa Hora selecciona el formato del reloj, 24 horas o 12 horas. Para mostrar el sufijo elige **12 h con AM/PM**. Si usas LCD de 12 horas, añade **AM / PM** como capa independiente. Pixel permite cambiar la escala. Para añadir elementos, elige el tipo y pulsa **Añadir**. Los textos admiten caracteres ASCII imprimibles, sin tildes ni eñes.
-3. Pulsa **Foto o imagen** y selecciona una foto local. Studio conserva sus proporciones al importarla y la coloca al fondo. Ajusta el umbral para aclararla u oscurecerla y activa el tramado para representar grises mediante puntos. Selecciona la capa de imagen y en **Forma de imagen** elige **Círculo** para recortarla. Ajusta el zoom y la posición horizontal y vertical de la foto dentro del círculo. Puedes volver a la forma rectangular o restablecer el recorte mientras editas. Una vez exportada, la imagen contiene los píxeles recortados. La conversión se realiza en tu dispositivo. La imagen monocroma queda incluida en el archivo que exportes.
-4. Usa **Subir** y **Bajar** para ordenar las capas. Sobre una foto oscura puedes poner la hora en blanco. **Deshacer** recupera cambios recientes.
-5. Añade los indicadores de alarma, cronómetro, temporizador y señal horaria que te interesen. Las casillas bajo el lienzo simulan sus estados. En el reloj solo aparecen los activos. La señal indica que está habilitada, incluso fuera de su horario. Los valores de ejemplo del editor no se guardan en la esfera.
-6. Las esferas nuevas tienen el identificador vacío. Escribe un identificador único obligatorio, por ejemplo `mi-reloj`, y una versión como `1.0.0`. Usa **Probar en reloj virtual** y vuelve con **Abrir Studio**. Exporta antes de recargar o cerrar la pestaña. El límite es de 8192 bytes y 96 capas. Una foto a pantalla completa usa 5000 bytes de imagen.
-7. Transfiere el archivo al teléfono e instálalo desde **Ajustes → WiFi → Configurar** y el gestor de plugins. Elígelo en **Menú → Esferas**. Para actualizarlo conserva el identificador y aumenta la versión.
+Battery, steps, step goal, day progress, temperature, moon illumination and bilingual text layers reserve space on the left. Place the right edge of the frame where you want the text to end. As the step count grows from 6230 to 10000, it expands to the left. If a plugin label has only one version, both languages display it unchanged.
 
-### Crear una esfera analógica
+Open the local file [AltirOS.html](AltirOS.html) and click **Open Studio**. The initial design is called **Norte**. Press **New** if you'd rather start with the centered hour. Each square of the canvas represents a pixel of the Watchy 200 × 200.
 
-Pulsa **Nueva analógica** para empezar con un reloj de agujas. Si ya tienes una foto o un diseño, selecciona **Reloj analógico** y pulsa **Añadir**. El reloj analógico basta para exportar la esfera. También puedes combinarlo con la hora digital.
+1. Select a layer from the list or directly on the canvas. Drag it or use arrows to move a pixel. Drag any of the four corners to change their size, keeping the opposite corner fixed. The fonts and icons respect their available scales. The photos retain their proportions by dragging the corners. LCD and Status Panel have fixed size. X measures from the left and Y from the top. **Center** adjusts the horizontal position.
+2. In the Hora layer select the format of the watch, 24 hours or 12 hours. To show the suffix choose **12 h with AM/PM**. If you use 12-hour LCD, add **AM / PM** as an independent layer. Pixel allows to change the scale. To add items, choose the type and press **Add**. Texts support printable ASCII characters, without ticdes or ñes.
+3. Press **Photo or image** and select a local photo. Studio retains its proportions by importing it and placing it in the background. Adjust the threshold to lighten or darken it and activate dithering to represent gray tones with dots. Select the image layer and in **Image shape** choose **Circle** to trim it. Adjust the zoom and horizontal and vertical position of the photo inside the circle. You can go back to the rectangular shape or reset the crop while editing. Once exported, the image contains the cut pixels. The conversion is done on your device. The monochrome image is included in the file you export.
+4. Use **Up** and **Down** to sort the layers. On a dark photo you can set the time text to white. **Undo** recovers recent changes.
+5. Add alarm, stopwatch, timer and hourly chime indicators that interest you. The squares under the canvas simulate their states. Only active indicators appear on the watch. The signal indicates it's enabled, even outside of your schedule. The editor's example values are not saved in the watch face.
+6. New watch faces have an empty identifier. Write a mandatory unique identifier, for example `mi-reloj`, and a version like `1.0.0`. Use **Try on virtual watch** and come back with **Open Studio**. Export before reloading or closing the tab. The limit is 8192 bytes and 96 layers. A full-screen photo uses 5000 bytes of image.
+7. Transfer the file to the phone and install it from **Settings → WiFi → Set up** and the plugin manager. Select it in **Menu → Faces**. To update it retains the identifier and increases the version.
 
-1. Elige un diámetro de 32 a 200 píxeles. Cambiarlo conserva el centro siempre que el dial quepa en el lienzo.
-2. Selecciona 4, 12 o 60 marcas y elige manecillas finas, clásicas o con contrapeso. Para colocar solo las agujas sobre una imagen, selecciona **Sin marcas** y desactiva **Borde circular**.
-3. Pon el reloj analógico arriba en la lista para que las agujas pasen sobre los demás elementos. Selecciona las capas que quedan debajo desde la lista para moverlas. Usa **Dibujar en blanco** sobre fondos oscuros.
-4. Cambia la hora de prueba para revisar la legibilidad. La aguja corta avanza con los minutos. El reloj actualiza la esfera una vez por minuto y al pulsar los botones.
+### Create an analog clock face
 
-Puedes abrir [Órbita](Plugins/Orbita.altiro) con **Importar .altiro** para editar el ejemplo. Guarda tu diseño antes de cerrar la pestaña con **Exportar .altiro**.
+Press **New analog face** to start with a watch. If you already have a photo or a design, select **Analog clock** and click **Add**. The analog clock is enough to export the watch face. You can also combine it with digital time.
 
-### Configurar los elementos
+1. Choose a diameter from 32 to 200 pixels. Resizing preserves the center as long as the dial fits on the canvas.
+2. Choose 4, 12 or 60 tick marks and thin, classic or counterweighted hands. To show only hands over a picture, choose **No marks** and disable **Circular border**.
+3. Move the analog clock to the top of the layer list so its hands pass over other elements. Select underlying layers from the list to move them. Use **Draw in white** on dark backgrounds.
+4. Change the preview time to check readability. The hour hand advances with the minutes. The watch refreshes the face once per minute and when you press a button.
 
-Selecciona la capa para ver sus opciones. Las guías azules marcan el centro y las rosadas alinean bordes o centros con otras capas. Mantén Alt (Opción en Mac) al arrastrar para moverte libremente o desmarca **Guías y ajuste de alineación**.
+![Analog face and moon phases](Orbita.png)
 
-| Elemento | Qué puedes configurar |
+You can open it [Órbita](Plugins/Orbita.altiro) with **Import .altiro** to edit the example. Save your design before closing the tab with **Export .altiro**.
+
+### Configure Items
+
+Select the layer to see its options. The blue guides mark the center and the pink ones align edges or centers with other layers. Keep Alt (Option on Mac) when dragging to move freely or unmark **Alignment guides and snapping**.
+
+| Element | What you can set |
 |---|---|
-| Fecha | Elige el orden de día, mes y año, un año corto o una sola parte de la fecha. Puedes combinar varias capas para mostrar el día de la semana en otro tamaño. |
-| Círculo | Ajusta el diámetro de 1 a 200 píxeles y elige contorno o relleno. |
-| Fase lunar | Elige hemisferio y escala de 1× a 12×. Cada nivel añade 16 píxeles de diámetro. Desde 3× se ven cráteres y mares. |
-| Progreso Luna | Muestra el porcentaje iluminado. Aumenta hasta la luna llena y disminuye hasta la nueva. |
-| Barra de progreso | Elige pasos respecto de la meta, batería, hora, día, semana, mes, año o iluminación lunar. La semana empieza el lunes. Ajusta ancho y alto. |
-| Pasos de hoy y Meta diaria de pasos | El primero muestra lo que llevas recorrido en pasos y el segundo, el objetivo elegido en Ajustes. |
-| Icono | Elige entre 14 símbolos. La batería refleja la carga. Los demás sirven como etiquetas gráficas. |
+| Date | Choose the order of day, month and year, a short year or a single part of the date. You can combine multiple layers to show the day of the week in another size. |
+| Circle | Adjust the diameter from 1 to 200 pixels and choose contour or fill. |
+| Lunar phase | Choose hemisphere and scale from 1× to 12×. Each level adds 16 pixels in diameter. From 3× you can see craters and seas. |
+| Moon Progress | Shows the illuminated percentage. It increases to the full moon and decreases to the new one. |
+| Progress Bar | Choose steps toward the goal, battery, time, day, week, month, year or lunar lighting. The week starts on Monday. Adjust width and height. |
+| Today's Steps and Daily Step Target | The first shows what you're walking through in steps and the second, the target chosen in settings. |
+| Icon | Choose from 14 symbols. The battery reflects the charge. The others serve as graphic labels. |
 
-**Minutos hasta medianoche**, **Día transcurrido** y **Panel de estado** pueden usarse juntos. El editor ajusta las escalas que ofrece según el espacio que ocuparía el dato más largo. Si superas el límite de dibujo, reduce el tamaño de las capas grandes que se superponen.
+**Minutes to midnight**, **Day elapsed** and **Status panel** can be used together. The editor adjusts the scales it offers according to the space that would occupy the longest data. If you exceed the drawing limit, it reduces the size of the large layers that overlap.
 
-Para probar el diseño, usa **Fecha de prueba**, **Hora de prueba** y los botones de avance de día. Comprueba el cambio de AM a PM a mediodía y el inicio del año al pasar del 31 de diciembre al 1 de enero. La vista previa usa valores de ejemplo para pasos, temperatura y batería.
+To test the design, use **Test date**, **Test time** and the day forward buttons. Check the change from AM to PM at midday and the start of the year as it goes from December 31st to January 1st. The preview uses example values for steps, temperature and battery.
 
-**Importar .altiro** abre esferas independientes V1 y extrae una esfera de paquetes V3. Studio guarda una esfera independiente. Al extraerla de un paquete, dale un identificador nuevo para instalarla junto al original. Una imagen reimportada ya está convertida en blanco y negro. Para cambiar el tramado vuelve a cargar la foto original.
+**Import .altiro** opens independent V1 watch faces and extracts a V3 package watch face. Studio saves a separate watch face. When extracting it from a package, give it a new identifier to install next to the original. A reimported image is already turned into black and white. To change the frame load the original photo again.
 
-## Brisa y Ritmo
+## Brisa and Ritmo
 
-Instala [brisa.altiro](SDK/brisa.altiro) desde el gestor del teléfono. Elige **Menú → Esferas → brisa** para consultar la hora, la fecha, la batería y el avance de tu meta de pasos. Abre **ritmo** en el menú y pulsa Abajo para pasar de la meta diaria al porcentaje del día transcurrido. Pulsa Atrás para salir. En **Ajustes → Plugins**, la entrada **brisa** controla ambas funciones.
+Install [brisa.altiro](SDK/brisa.altiro) from the phone manager. Choose **Menu → Faces → Brisa** to check the time, date, battery and progress of your goal of steps. Open **Ritmo** in the menu and click Down to move from the daily target to the percentage of the day spent. Press back to get out. In **Settings → Plugins**, the entrance **Brisa** controls both functions.
 
-La [guía del SDK](SDK/README.md) incluye la plantilla editable.
+The [SDK guide](SDK/README.md) includes the editable template.
 
-## Dúo
+## Bilingual texts in Studio
 
-Descarga [Duo.altiro](Plugins/Duo.altiro) e instálalo desde el teléfono. Aparecerá una sola entrada **duo** en Ajustes → Plugins. Al desactivarla se ocultan sus cuatro componentes juntos.
+Add a **Free text** layer. Enter `STEPS` in **Default text / English** and `PASOS` in **Spanish text (optional)**. Switch languages in Studio to preview each version. Studio reserves space for the longer label. Each variant supports 1–33 printable ASCII characters, excluding ñ and accented letters. If you fill in only the first field, both languages display the same text.
 
-- En **Menú → Esferas**, elige **duo-estado** para ver los indicadores o **duo-medianoche** para ver los minutos restantes del día.
-- En el menú, **duo-pulso** muestra batería y Luna. **duo-contador** permite elegir un valor de 0 a 63. Usa las flechas y pulsa **OK** para guardarlo. Salir con **Atrás** descarta los cambios sin guardar.
-- Desde el teléfono, abre **Plugins**, busca **duo**, escribe el valor en **Contador compartido** y pulsa **Guardar valor**. El reloj conserva ese número al reiniciar y al desactivar el paquete. Eliminarlo borra el valor.
+Download [Brisa 1.1.0](SDK/brisa.altiro) to test a compatible watch face and application. Install the package once. Change the language and check the texts of **Brisa** in watch faces and **Ritmo** on the menu. Previous versions of firmware need to be updated before installing bilingual packages.
 
-En el simulador los paquetes añadidos duran hasta que recargas la página. Para volver a importar Dúo en la misma sesión, elimina antes la copia anterior.
+![Offline astronomy](Astro.png)
 
-## Pulso
+The examples Dúo, Estado, Horizonte, Medianoche and Pulso pass to the internal tests. This update retains the copies installed on the watch.
 
-Instala [Pulso.altiro](Plugins/Pulso.altiro) en el panel de plugins. Abre **pulso** en el menú para consultar la batería o la iluminación lunar.
+## Astro · Sun and Moon offline
 
-- Arriba y Abajo alternan entre las páginas de batería y Luna.
-- OK solicita una vibración de 60 ms en la misma página. Respeta el ajuste de vibración, la prioridad de las alarmas y un segundo entre pulsos.
-- Mantén OK para invertir el tono desde las opciones. Atrás vuelve al menú.
+The right box in the second row of the menu is called Astro. Keep the accesses that used to open Luna. The watch face Lunar is still available in watch faces.
 
-El simulador muestra el cambio de página y representa la petición de vibración mediante un mensaje. Si la aplicación falla tres veces consecutivas al dibujar, el reloj intenta desactivarla. Puedes volver a activarla en Ajustes → Plugins.
+Use Up and Down to change your view. OK advances the consultation date one day and retains the view. After seven days, another OK returns to today. Back off. When you open Astro again you always start at the current date. The consultation keeps the watch, alarms and age of your pets intact. After two minutes without touching buttons you return to the watch face.
 
-## Esfera Estado
+1. **Moon** shows the disk with the south up, the phase, the illuminated percentage and the full days since the last new moon. The future date uses the same local time.
+2. **Sun** show output, set and duration of the day. The thick bar marks the periods on the horizon between midnight and midnight.
+3. **Twilight** shows the limits of civil, nautical and astronomical light. Each row indicates when the solar center crosses 6°, 12° or 18° below the horizon, in the morning and in the afternoon.
+4. **Local moon** shows output, setting and time on the horizon. The laying can occur before the start of the same day. In that case the bar is divided into two.
+5. **Phases** shows the next four main phases since the time consulted. "Crec." and "Meng." correspond to the growing and waning quarters.
 
-Instala [Estado.altiro](Plugins/Estado.altiro) desde Plugins y elígela en Esferas. Los indicadores muestran A si hay una alarma habilitada, C si el cronómetro está en marcha, T si el temporizador está en marcha y S si la señal horaria está habilitada. La segunda fila usa la temperatura guardada o muestra la iluminación lunar cuando falta el clima.
+The schedules are shown in a 24-hour format. "--:--" indicates that the crossing was not found on the date consulted. The calculus uses an ideal horizon and orbital approaches. Mountains and atmospheric conditions can change what you see. Very short crossings in extreme latitudes can go unnoticed.
 
-## Horizonte
+**Location.** Without a city, Astro continues to show the Moon and the next phases. To calculate the Sun, twilights and the local Moon, it sets up a city. Astro uses the saved location without turning on the radio and applies the same UTC lag to all dates consulted. Re-synchronize when summer time changes.
 
-1. Instala el firmware 0.9.7 con el borrado total desactivado. Descarga [Horizonte.altiro](Plugins/Horizonte.altiro) en el teléfono.
-2. En Ajustes → WiFi → Configurar, pulsa Arriba para ver el QR. Conéctate y abre [Plugins](http://192.168.4.1/plugins) en Chrome o Safari. Revisa y confirma el paquete. Usa hora, batería, actividad y clima guardado.
-3. Sal del panel y abre **horizonte** en el menú. Usa ↑ y ↓ para alternar entre pasos y porcentaje iluminado de la Luna. Mantén OK para invertir el tono de ambas vistas.
-4. En Esferas selecciona **horizonte** y confirma con OK. El porcentaje del día cuenta los minutos transcurridos sobre 1440, redondeado hacia abajo. A mediodía marca 50 %. La temperatura corresponde a la última sincronización y aparece como «-- C» si faltan datos.
-5. En Ajustes → Plugins desactiva el paquete. Ambas entradas desaparecen y, si usabas esa esfera, vuelve la integrada. Al reactivarlo puedes volver a elegirla. Eliminar quita ambas funciones.
+In AltirOS.html opens Tests → City for weather and Astro. Type one of the 26 suggestions and tap Use City. The simulator uses the browser lag and weather example data. The Astro.png image illustrates a test with Villarrica.
 
-![Horizonte en el simulador](Horizonte.png)
+**Check.** The three phases of December 17, 24, and 30, 2026 in UTC were compared with the [tables of the USNO](https://aa.usno.navy.mil/calculated/moon/phases?year=2026). The differences were approximately 2, 8 and 6 minutes. They are three examples, with no guarantee of accuracy for other dates.
 
-Antes de reinstalar un firmware anterior a la 0.9.7 elimina los paquetes combinados. Las versiones anteriores pueden bloquear el catálogo al encontrar el nuevo indicador.
+## Diagnosis and testing of battery life
 
-## Esfera Medianoche
+Hold OK to open Settings. From the first row, press Up twice and select System. With the default shortcuts you can also press Back from the face. Use the arrows to browse six pages. Press Back to exit.
 
-Guarda [Medianoche.altiro](Plugins/Medianoche.altiro) en el teléfono. Conecta el teléfono desde Ajustes → WiFi → Configurar y abre [Plugins](http://192.168.4.1/plugins) en el navegador completo. Revisa y confirma la instalación. Sal del panel y elige **medianoche** en Esferas. El paquete opcional requiere permiso de reloj y batería.
-
-El valor inferior indica los minutos hasta la próxima medianoche según la hora local, sobre un día de 1440 minutos sin ajustes por cambio horario. Si ves cuatro guiones, la ejecución falló. Cambia a otra esfera y desactiva el paquete desde Ajustes → Plugins. El simulador reproduce el cálculo con JavaScript.
-
-## Astro · Sol y Luna sin conexión
-
-La casilla derecha de la segunda fila del menú se llama Astro. Conserva los accesos que antes abrían Luna. La esfera Lunar sigue disponible en Esferas.
-
-Usa Arriba y Abajo para cambiar de vista. OK avanza la fecha de consulta un día y conserva la vista. Después de siete días, otro OK vuelve a hoy. Atrás sale. Al abrir Astro de nuevo siempre empiezas en la fecha actual. La consulta mantiene intactos el reloj, las alarmas y la edad de tus mascotas. Tras dos minutos sin tocar botones vuelves a la esfera.
-
-1. **Luna** muestra el disco con el sur arriba, la fase, el porcentaje iluminado y los días completos desde la última luna nueva. La fecha futura usa la misma hora local.
-2. **Sol** muestra salida, puesta y duración del día. La barra gruesa marca los periodos sobre el horizonte entre medianoche y medianoche.
-3. **Crepúsculo** muestra los límites de la luz civil, náutica y astronómica. Cada fila indica cuándo el centro solar cruza los 6°, 12° o 18° bajo el horizonte, por la mañana y por la tarde.
-4. **Luna local** muestra salida, puesta y tiempo sobre el horizonte. La puesta puede ocurrir antes de la salida del mismo día. En ese caso la barra queda dividida en dos.
-5. **Fases** muestra las próximas cuatro fases principales desde la hora consultada. «Crec.» y «Meng.» corresponden a los cuartos creciente y menguante.
-
-Los horarios se muestran en formato de 24 horas. «--:--» indica que no se encontró ese cruce en la fecha consultada. El cálculo usa un horizonte ideal y aproximaciones orbitales. Las montañas y las condiciones atmosféricas pueden cambiar lo que ves. Los cruces muy breves en latitudes extremas pueden pasar inadvertidos.
-
-**Ubicación.** Sin ciudad, Astro sigue mostrando la Luna y las próximas fases. Para calcular el Sol, los crepúsculos y la Luna local, configura una ciudad. Astro usa la ubicación guardada sin encender la radio y aplica el mismo desfase UTC a todas las fechas consultadas. Vuelve a sincronizar cuando cambie el horario de verano.
-
-En AltirOS.html abre Pruebas → Ciudad para Clima y Astro. Escribe una de las 26 sugerencias y pulsa Usar ciudad. El simulador usa el desfase del navegador y datos meteorológicos de ejemplo. La imagen Astro.png ilustra una prueba con Villarrica.
-
-**Comprobación.** Se compararon las tres fases del 17, 24 y 30 de diciembre de 2026 en UTC con las [tablas del USNO](https://aa.usno.navy.mil/calculated/moon/phases?year=2026). Las diferencias fueron de aproximadamente 2, 8 y 6 minutos. Son tres ejemplos, sin garantía de precisión para otras fechas.
-
-## Diagnóstico y prueba de autonomía
-
-Mantén OK para abrir Ajustes. Desde la primera fila pulsa Arriba una vez y confirma Sistema. Con los atajos de fábrica también puedes pulsar Atrás desde la esfera. Las flechas recorren seis páginas. Atrás sale.
-
-| Página | Qué indica |
+| Page | What does it indicate? |
 |---|---|
-| 1 · Diagnóstico | Reloj interno, acelerómetro, RAM libre en ese momento y tamaño del programa |
-| 2 · RAM libre | Mínimos de memoria dinámica interna libre registrados al usar el portal, hacer solicitudes HTTPS y dibujar |
-| 3 · Flash | Programa, margen de la partición Huge APP y capacidad asignada a SPIFFS. Los 896 KiB son capacidad asignada, no espacio libre medido |
-| 4 · Autonomía | Duración de una prueba manual y lecturas inicial y final de batería |
-| 5 · Recuperación | Modo seguro, plugins, limpieza y restauración |
-| 6 · Archivos | Estado de SPIFFS, capacidad útil y margen prudente |
+| 1 · Diagnosis | Internal clock, accelerometer, free RAM at that time and program size |
+| 2 · Free RAM | Free internal dynamic memory minima recorded when using the portal, making HTTPS requests and drawing |
+| 3 · Flash | Program, Huge APP partition margin and capacity assigned to SPIFFS. The 896 KiB are assigned capacity, not measured free space |
+| 4 · battery life | Duration of a manual test and initial and final battery readings |
+| 5 · Recovery | Safe mode, plugins, cleaning and restoration |
+| 6 · Files | State of SPIFFS, useful capacity and prudent margin |
 
-**Primera comprobación.** El instalador prepara automáticamente una partición correcta que esté completamente vacía. En una memoria ya verificada añade los paquetes pendientes sin reemplazar los existentes. Si faltan paquetes, entra en Ajustes → Sistema, pulsa Arriba y revisa Archivos. Si indica Disponible o Sin inicializar, pulsa OK para preparar y volver a intentar. No borres la flash. Si eliminaste voluntariamente un paquete, el reinicio respeta tu elección.
-- **Verificado** indica que se leyó la marca de prueba. Al crearla se vuelve a montar SPIFFS antes de comprobarla. OK revisa la marca sin reescribirla.
-- **Recuperado** indica que se completó una marca pendiente válida. La siguiente revisión debería indicar «Verificado».
-- **Protegido**, **Otra partición** o **Error de E/S** indican que conviene detener la prueba. Conserva una foto del mensaje y mantén desactivado el borrado de flash. Las funciones integradas siguen disponibles.
-- **Poco espacio** indica que el margen estimado es inferior a 8 KiB para una prueba nueva.
+**First check.** The installer automatically prepares a correct partition that is completely empty. In an already verified memory, add the pending packages without replacing the existing ones. If packages are missing, enter Settings → System, tap Up and check Files. If you indicate Available or Uninitialized, press OK to prepare and try again. Don't erase the flash. If you voluntarily deleted a package, the restart respects your choice.
+- **Verified** indicates that the test mark was read. When creating it, SPIFFS is reassembled before checking it. OK check the mark without rewriting it.
+- **Recovered** indicates that a valid pending mark was completed. The following revision should indicate "Verified".
+- **Protected**, **Other partition** or **I/O error** indicate that the test should be stopped. Keep a photo of the message and keep the flash deletion disabled. Integrated functions remain available.
+- **Low space** indicates that the estimated margin is less than 8 KiB for a new test.
 
-El margen prudente se calcula restando lo ocupado al 75 % de la capacidad útil que comunica SPIFFS, con un mínimo de cero. Los valores de la imagen son ficticios. En el simulador puedes cambiar el estado en Pruebas → Archivos simulados.
+The prudent margin is calculated by subtracting what is occupied to 75% of the useful capacity reported by SPIFFS, with a minimum of zero. The image values are fictitious. In the simulator you can change the status in Tests → Simulated files.
 
 
-![Ejemplo generado con datos simulados](Sistema-ejemplo.png)
+![Example generated with simulated data](Sistema-ejemplo.png)
 
-**RAM libre.** Esta página muestra la memoria mínima disponible durante el dibujo, el uso del panel web y la sincronización. Dos guiones indican que aún falta una medición para esa actividad.
+**Free RAM.** This page shows the minimum memory available during drawing, use of the web panel and synchronization. Two dashes indicate that a measurement is still missing for this activity.
 
-**Autonomía.** Carga el reloj y desconecta el USB. Deja estabilizar el voltaje unos minutos. Desde la primera página de Sistema pulsa Abajo tres veces y luego OK para iniciar. Sal con Atrás y usa el reloj como de costumbre. Tras 24 horas o el intervalo que quieras comparar, vuelve a la cuarta página y pulsa OK para terminar antes de conectar el cargador. Guarda una foto del resultado y anota la esfera, el intervalo de refresco, la actividad y las sincronizaciones.
+**Battery life.** Charge the watch and disconnect the USB. Let the voltage stabilize for a few minutes. From the first System page tap Down three times and then OK to start. Go out with the back and use the watch as usual. After 24 hours or the interval you want to compare, go back to the fourth page and press OK to finish before connecting the charger. Save a photo of the result and write down the watch face, screen refresh interval, activity, and syncs.
 
-El resultado mide un intervalo real, sin extrapolar la duración de una carga completa. El porcentaje procede del voltaje y puede fluctuar. «Posible recarga» indica un aumento de al menos 150 mV sobre el mínimo observado. Si aparece, repite la prueba para obtener una referencia limpia. La prueba en curso sobrevive al sueño profundo, pero se pierde al reiniciar o reprogramar. Se conserva la última prueba terminada que se haya guardado correctamente. OK inicia otra cuando no hay una activa.
+The result measures a real interval, without extrapolating the duration of a full load. The percentage comes from the voltage and can fluctuate. "Possible recharge" indicates an increase of at least 150 mV over the observed minimum. If it appears, repeat the test to get a clean reference. The ongoing test survives deep sleep, but is lost by restarting or reprogramming. The last completed test that has been saved correctly is retained. OK starts another one when there is no active one.
 
-En el simulador, usa Pruebas para cambiar el porcentaje y avanzar la hora. Los valores simulados no miden el consumo del ESP32.
+In the simulator, use Tests to change the percentage and advance the time. Simulated values do not measure ESP32 consumption.
 
-## Recuperación
+## Recovery
 
-Mantén **OK** para entrar en Ajustes. Desde Formato pulsa Arriba y confirma Sistema. Desde Diagnóstico pulsa dos veces Arriba y confirma Recuperación. Usa las flechas para elegir una acción y pulsa OK. Cada confirmación empieza en **Cancelar**. Pulsa Abajo y OK solo si quieres continuar.
+Hold **OK** to open Settings. From Format, press Up twice and select System. From Diagnostics, press Up twice and select Recovery. Use the arrows to choose an action and press OK. Each confirmation starts on **Cancel**. Press Down and OK only if you want to proceed.
 
-![Recuperación, confirmaciones y modo seguro en pantallas simuladas](Recuperacion.png)
+![Recovery, confirmations and safe mode on simulated screens](Recuperacion.png)
 
-| Opción | Qué cambia |
+| Option | What changes |
 |---|---|
-| Modo seguro | Muestra la hora y pausa los plugins hasta salir del modo seguro o reiniciar normalmente. Mantiene los archivos y su selección. |
-| Desactivar todo | Desactiva todas las aplicaciones y esferas externas. Los archivos quedan disponibles para reactivarlos uno a uno. |
-| Recuperar cinco | Reinstala los paquetes de fábrica ausentes cuando el firmware incluye el instalador. Respeta los que ya existen. Revisa la esfera activa si recuperaste Cumbre. |
-| Limpiar restos | Cuenta los archivos de instalación sin referencia. Confirma para eliminar únicamente esos restos. |
-| Ajustes iniciales | Restablece esfera, diseño, atajos, vibración, formato y preferencias de actividad. Conserva WiFi, alarmas, mascotas, historial y paquetes. |
-| Restablecer de fábrica | Borra WiFi, ubicación, clima, mascotas, alarmas, historial, ajustes y plugins del usuario. El reloj se reinicia y en la edición estándar recupera Cumbre activa y los otros cuatro paquetes desactivados. |
+| Safe mode | Shows the time and pauses plugins until you exit safe mode or restart normally. Files and selections remain intact. |
+| Disable all | Disables all external apps and faces. Files remain available for individual reactivation. |
+| Restore five | Reinstalls missing factory packages if the build includes the installer. Existing packages remain untouched. Check the current face after restoring Cumbre. |
+| Clean up | Counts unreferenced installation files. Confirm to remove only those files. |
+| Reset settings | Resets the face, layout, shortcuts, vibration, format and activity preferences. Keeps WiFi, alarms, pets, history and packages. |
+| Factory reset | Erases WiFi settings, location, weather, pets, alarms, history, preferences and user plugins. The watch restarts. The standard edition restores Cumbre enabled and the four other packages disabled. |
 
-**Si el reloj falla al iniciar**, mantén los dos botones izquierdos, Atrás y OK, durante el arranque. Tras tres reinicios consecutivos por fallo de programa o temporizador de vigilancia, el reloj intenta entrar automáticamente en modo seguro. Una desconexión de batería puede reiniciar ese recuento.
+**If the watch fails to start**, hold both left buttons (Back and OK) during startup. After three consecutive software crashes or watchdog resets, the watch attempts to enter safe mode automatically. Disconnecting the battery may reset this count.
 
-Para aislar el fallo, abre Ajustes → Plugins y desactiva el paquete sospechoso. Vuelve a Recuperación y selecciona Salir del modo seguro. Si aparece «Índice dañado», el reloj bloquea los cambios en los paquetes. Evita borrar la memoria y conserva el mensaje para diagnóstico.
+To isolate the fault, open Settings → Plugins and disable the suspect package. Return to Recovery and select Exit safe mode. If “Damaged index” appears, the watch blocks package changes. Avoid erasing flash and record the message for diagnosis.
 
-«Sin copia del índice» indica que falta la copia de respaldo. Reinicia y revisa Recuperación antes de modificar plugins. Si el navegador dice «El catálogo cambió», recarga Plugins y comprueba el nombre y la versión antes de repetir la acción.
+“No index backup” means the redundant copy is missing. Restart and check Recovery before changing plugins. If the browser reports that the catalog changed, reload Plugins and verify the name and version before retrying.
 
-**Antes de restablecer de fábrica**, guarda los archivos que quieras reinstalar. Se requieren dos confirmaciones independientes. En la última, la opción **Borrar mis datos** es irreversible. Si compilaste la edición ligera sin instalador, vuelve a cargar la edición estándar para recuperar los paquetes de fábrica. El simulador solo modifica su propio estado.
+**Before a factory reset**, save the files you want to reinstall. Two separate confirmations are required. The final **Erase my data** action is irreversible. If you built the lightweight edition without the installer, upload the standard edition to restore factory packages. The simulator changes only its own state.
 
-## Simulador y reloj
+## Simulator and watch
 
-El simulador funciona en el navegador de forma independiente. El catálogo inicial incluye cinco paquetes y se restablece al recargar. El simulador reproduce las funciones con JavaScript y estima el espacio. La pestaña Pruebas del navegador permite simular datos y avanzar el tiempo. Es independiente de Ajustes → Pruebas del reloj. El firmware no incluye todavía Bluetooth. El portal web temporal configura la red, la ubicación y la personalización. La hora, la batería y los datos del diagnóstico del simulador no proceden del Watchy.
+The simulator works independently in the browser. The initial catalog includes five packages and is reset when reloading. The simulator reproduces the functions with JavaScript and estimates the space. The Browser Tests tab allows you to simulate data and advance time. It is independent of Settings → Watch tests. The firmware does not include Bluetooth yet. The temporary web portal configures the network, location and customization. The time, battery and diagnostic data of the simulator are not from Watchy.

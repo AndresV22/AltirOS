@@ -15,7 +15,7 @@ void timerView04(){
   if(sel)surface().fillRect(x-26,65,52,40,fg);
   label(two(t.editing?ui.values[i]:vals[i]),x-23,71,4,sel);
   if(i<2)label(":",x+22,73,3);
-  label(fields04[i],x-3*glyphCount(fields04[i]),112,1);
+  label(fields04[i],x-3*glyphCount(tr99(fields04[i])),112,1);
  }
  surface().drawFastHLine(8,131,184,fg);
  if(t.editing){

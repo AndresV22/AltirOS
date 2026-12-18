@@ -1,4 +1,4 @@
-// AltirOS 0.9.8-beta.3, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
+// AltirOS 0.9.9, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
 #include <Arduino.h>
 #include <sys/time.h>
 #include "src/TimeTools.h"
@@ -11,6 +11,10 @@
 #include "src/State.h"
 #include "src/Online.h"
 #include "src/Manager092.h"
+#include "src/Locale99.h"
+RTC_DATA_ATTR uint8_t language99=0;
+RTC_DATA_ATTR bool sleeping99=false;
+uint8_t powerAction99=0,heldMask99=0;
 
 SET_LOOP_TASK_STACK_SIZE(16384);
 using namespace altir;
@@ -50,23 +54,34 @@ const char* breeds[]={"Gato","Conejo","Dragón"};
 const char* faces[]={"Minimal","Terminal","Analógica","Mascota","18 SEP",nullptr,"Principal","Clásica","Resumen","Pixel","Lunar","Actividad","Tarot","Cumbre"};
 constexpr int faceCount=sizeof(faces)/sizeof(faces[0]);
 
-const char* days[]={"DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"};
-const char* months[]={"ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"};
+const char* const* days=daysEN;
+const char* const* months=monthsEN;
+// Rebind the flash tables after each wake instead of persisting pointers.
+void setLanguage99(uint8_t code){
+ language99=validLanguage99(code);
+ days=locale99().days;
+ months=locale99().months;
+}
 const char* actions[]={"Alimentar","Limpiar","Nombre","Cambiar raza"};
 const char* fields[]={"Año","Mes","Día","Hora","Minuto"};
 const uint8_t pins[]={UP_BTN_PIN,DOWN_BTN_PIN,MENU_BTN_PIN,BACK_BTN_PIN};
 uint16_t fg,bg;
 uint32_t pressTime;
-int daysIn(int y,int m){
- static const int lengths[]={31,28,31,30,31,30,31,31,30,31,30,31};
- return lengths[m-1]+(m==2&&y%4==0);
-}
+#include "src/Checks99.h"
+int daysIn(int y,int m){return checks99::monthDays(y,m);}
 #include "src/Bundles94.h"
+// Publish only complete, validated RTC samples. Recompute weekday from the date.
+bool sampleClock99(){
+ if(chip.rtcType!=PCF8563&&chip.rtcType!=DS3231)return false;
+ tmElements_t candidate{};
+ chip.read(candidate);
+ if(!checks99::validClock(candidate))return false;
+ breakTime(makeTime(candidate),stamp);
+ return true;
+}
 void readClock(){
- if(chip.rtcType!=PCF8563&&chip.rtcType!=DS3231)return;
- chip.read(stamp);
- clockOK=stamp.Year>=30&&stamp.Year<=129&&stamp.Month>=1&&stamp.Month<=12&&stamp.Day>0&&stamp.Day<=daysIn(tmYearToCalendar(stamp.Year),stamp.Month)&&stamp.Hour<24&&stamp.Minute<60&&stamp.Second<60;
- if(clockOK){time_t t=makeTime(stamp);breakTime(t,stamp);if(slot94(1)>=0){if(dataOS.advance(t/86400))dirty=true;}else if(dataOS.day!=t/86400){dataOS.day=t/86400;dirty=true;}}
+ clockOK=sampleClock99();
+ if(clockOK){time_t t=makeTime(stamp);if(slot94(1)>=0){if(dataOS.advance(t/86400))dirty=true;}else if(dataOS.day!=t/86400){dataOS.day=t/86400;dirty=true;}}
 }
 void setClock(){
  int *v=ui.values;
@@ -115,7 +130,7 @@ void waitForPortal072(){
   if(ms-poll>=250){
    poll=ms;
    now04=elapsedClock04();
-   if(clockOK&&ms-lastRead081>=1000){chip.read(stamp);lastRead081=ms;}
+   if(ms-lastRead081>=1000){clockOK=sampleClock99();lastRead081=ms;}
    uint8_t signal=due04(civil04(),stamp.Hour,stamp.Minute,stamp.Wday);
    if(signal==3){for(int i=0;i<3;i++){if(i)delay(140);buzz(3);}}
    else if(signal==2){if(playTimerAlert(false))armed=false;}
@@ -147,7 +162,9 @@ static bool bootSafe95(){
 void setup(){
  Wire.begin(SDA,SCL);chip.init();
  auto why=esp_sleep_get_wakeup_cause();
- const bool first=why!=ESP_SLEEP_WAKEUP_EXT1&&why!=ESP_SLEEP_WAKEUP_TIMER;
+ const bool waking99=sleeping99&&why==ESP_SLEEP_WAKEUP_EXT1;
+ sleeping99=false;
+ const bool first=waking99||(why!=ESP_SLEEP_WAKEUP_EXT1&&why!=ESP_SLEEP_WAKEUP_TIMER);
  if(first)manager092::safe95=bootSafe95();
  else guard95=0xa195a500u;
  manager092::load(first);
@@ -157,7 +174,7 @@ void setup(){
   style08.reset();audit081=Audit081{};adjust06=0;load06(net06);
   daily.init();sensor05=Sensor05{};
   schedule04.init();tools04=Tools04{};
-  ui=View{};dataOS.init();cfg=Config03{false,0,2,{0,1,8}};direct=true;
+  language99=0;ui=View{};dataOS.init();cfg=Config03{false,0,2,{0,1,8}};direct=true;
   if(storage.begin("altir02",false)){
    if(storage.getBytesLength("run081")==sizeof(Run081)){
     Run081 savedRun{};
@@ -170,12 +187,13 @@ void setup(){
    if(storage.getBytesLength("daily05")==sizeof(loaded05)&&storage.getBytes("daily05",&loaded05,sizeof(loaded05))==sizeof(loaded05)&&loaded05.valid())daily=loaded05;
    Data saved={};
    if(storage.getBytesLength("state")==sizeof(saved)&&storage.getBytes("state",&saved,sizeof(saved))==sizeof(saved)&&saved.version==dataOS.version&&saved.active<3&&saved.face<faceCount){
-    dataOS=saved;if(dataOS.face==5||dataOS.face==13)dataOS.face=0;
+    dataOS=saved;dataOS.normalizePets99();if(dataOS.face==5||dataOS.face==13)dataOS.face=0;
 
    }
    Schedule04 saved04{};
    if(storage.getBytesLength("schedule04")==sizeof(saved04)&&storage.getBytes("schedule04",&saved04,sizeof(saved04))==sizeof(saved04)&&saved04.valid())schedule04=saved04;
    schedule04.normalize98();
+   language99=readLanguage99(storage);
    Config03 loaded{};
    if(storage.getBytesLength("prefs03")==sizeof(loaded)&&storage.getBytes("prefs03",&loaded,sizeof(loaded))==sizeof(loaded)&&loaded.valid())cfg=loaded;
    storage.end();
@@ -183,10 +201,11 @@ void setup(){
   if(manager092::healthy())normalize94();
   if(manager092::safe95)enterRescue95();
  }
+ setLanguage99(language99);
  readClock();pressTime=millis();
  for(auto pin:pins)pinMode(pin,INPUT);
  now04=elapsedClock04();
- const bool button=why==ESP_SLEEP_WAKEUP_EXT1;
+ const bool button=!waking99&&why==ESP_SLEEP_WAKEUP_EXT1;
  if(first||button)tools04.homeAt=now04+120000;
  uint32_t civil=civil04();
  if(first)tools04.lastMinute=civil;
@@ -208,25 +227,32 @@ void setup(){
  }else if(button){
   uint64_t bits=esp_sleep_get_ext1_wakeup_status();
   Key k=(bits&UP_BTN_MASK)?Up:(bits&DOWN_BTN_MASK)?Down:(bits&MENU_BTN_MASK)?Accept:Back;
-  if(k==Up||k==Down){
-   delay(55);
+  if(ui.page!=KeysPage&&(k==Up||k==Down||k==Back)){
+   // Allow the three physical switches to settle in either order.
+   uint32_t chordStart=millis();
+   while(millis()-chordStart<200&&digitalRead(pins[k-1])&&
+         !(digitalRead(UP_BTN_PIN)&&digitalRead(DOWN_BTN_PIN)))delay(8);
    uint32_t start=millis();
+   bool triple=false;
    while(digitalRead(UP_BTN_PIN)&&digitalRead(DOWN_BTN_PIN)){
-    if(millis()-start>=3000){k=Both;break;}delay(12);
+    bool back=digitalRead(BACK_BTN_PIN);
+    if(triple&&!back){k=None;break;}
+    if(back&&!triple){triple=true;start=millis();}
+    if(millis()-start>=3000){k=triple?PowerChord99:Both;break;}
+    delay(12);
    }
+   if(triple&&k!=PowerChord99)k=None;
   }
   if((k==Accept||k==Back)&&ui.page!=KeysPage){
    int pin=k==Accept?MENU_BTN_PIN:BACK_BTN_PIN;
    while(digitalRead(pin)&&millis()-pressTime<650)delay(10);
    if(digitalRead(pin))k=k==Accept?HoldOK:HoldBack;
-  }else if(k==Back&&ui.page==KeysPage){
-   while(digitalRead(BACK_BTN_PIN)&&millis()-pressTime<650)delay(10);
-   if(digitalRead(BACK_BTN_PIN))k=HoldBack;
+
   }
   bool feedback=k==Accept&&ui.page!=Settings&&ui.page!=Tests&&ui.page!=KeysPage;
   if(ui.page!=ChronoPage)now04=elapsedClock04();
   bool external=ui.page==External94;
-  input(k);
+  if(k!=None)input(k);
   if(external&&ui.page==External94)plugin091::appKey98=k;
   if(feedback&&(!external||ui.page!=External94))buzz(cfg.vibe);
  }
@@ -320,6 +346,7 @@ void setup(){
     if(styleChanged)failed|=storage.putBytes("look08",&style08,sizeof(style08))!=sizeof(style08);
     if(save05)failed|=storage.putBytes("daily05",&daily,sizeof(daily))!=sizeof(daily);
     if(save04)failed|=storage.putBytes("schedule04",&schedule04,sizeof(schedule04))!=sizeof(schedule04);
+
     if(cfgDirty)failed|=storage.putBytes("prefs03",&cfg,sizeof(cfg))!=sizeof(cfg);
     storage.end();}
    else failed=true;
@@ -354,17 +381,37 @@ void setup(){
   epd.epd2.initWatchy();epd.setFullWindow();epd.epd2.asyncPowerOn();paint();epd.display(true);epd.hibernate();
  }
  if(!savedDefaults)persist95();
+ if(powerAction99){
+  uint32_t start=millis();
+  while(digitalRead(MENU_BTN_PIN)&&millis()-start<5000)delay(10);
+  if(!digitalRead(MENU_BTN_PIN)&&!failed){
+   if(powerAction99==1){guard95=0;ESP.restart();return;}
+   // Software off: only OK wakes the board. No minute or alarm timer.
+   if(esp_sleep_enable_ext1_wakeup(MENU_BTN_MASK,ESP_EXT1_WAKEUP_ANY_HIGH)==ESP_OK){
+    sleeping99=true;guard95=0;esp_deep_sleep_start();
+   }
+  }
+  powerAction99=0;ui.go(Home);
+  epd.epd2.initWatchy();epd.setFullWindow();epd.epd2.asyncPowerOn();paint();epd.display(true);epd.hibernate();
+ }
  uint64_t mask=BTN_PIN_MASK;
  for(auto pin:pins){
-  while(digitalRead(pin)&&millis()-pressTime<6000)delay(10);
+  while(digitalRead(pin)&&millis()-pressTime<6000){
+   if((heldMask99&8)&&pin==BACK_BTN_PIN&&millis()-pressTime>=650)ui.go(Tests,0);
+   delay(10);
+  }
+
   if(digitalRead(pin))mask&=~(1ULL<<pin);
+ }
+ if(heldMask99){
+  heldMask99=0;
+  epd.epd2.initWatchy();epd.setFullWindow();epd.epd2.asyncPowerOn();paint();epd.display(true);epd.hibernate();
  }
  if(mask)esp_sleep_enable_ext1_wakeup(mask,ESP_EXT1_WAKEUP_ANY_HIGH);
  // Recheck the RTC after a long key press or display refresh.
  uint64_t t=elapsedClock04();
  uint64_t deadline=(ui.page==Home||ui.page==NetworkPage)?t+60000:tools04.homeAt;
- if(clockOK){
-  chip.read(stamp);
+ if(clockOK&&sampleClock99()){
   bool check=ui.page==Home||schedule04.chime||(stamp.Hour==23&&stamp.Minute>=58)||civil04()/1440!=today05;
   for(auto &a:schedule04.alarms)check|=a.enabled;
   if(check&&stamp.Second<60){

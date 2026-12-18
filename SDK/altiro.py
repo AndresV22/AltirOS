@@ -16,7 +16,7 @@ PERMISSIONS = {1: 'reloj', 2: 'batería', 4: 'actividad', 8: 'clima'}
 # Opcode, permission, and maximum character count.
 WIDGETS = {
     'texto': (2, 0, 0), 'hora': (3, 1, 5), 'fecha': (4, 1, 9),
-    'bateria': (5, 2, 4), 'pasos': (6, 4, 7), 'periodo': (8, 1, 2),
+    'bateria': (5, 2, 4), 'pasos': (6, 4, 5), 'periodo': (8, 1, 2),
     'meta': (9, 4, 5), 'contador': (12, 0, 4), 'minutos': (13, 1, 4),
     'dia': (14, 1, 4), 'temperatura': (15, 8, 6), 'luna': (16, 1, 4),
 }
@@ -88,6 +88,11 @@ def choice(options, value):
 def layer(obj, mask, assets):
     """Encode a layer and compute its maximum display area."""
     kind = obj['tipo']
+    # Single-language labels use the original literal operation in every locale.
+    if kind == 'texto' and isinstance(obj.get('valor'), dict) and len(obj['valor']) == 1:
+        code, literal = next(iter(obj['valor'].items()))
+        require(code in ('en', 'es') and isinstance(literal, str), 'Texto monolingüe inválido')
+        obj = dict(obj, valor=literal)
     x, y = number(obj['x']), number(obj['y'])
     inverse = obj.get('inverso', False)
     require(type(inverse) is bool, 'inverso debe ser true o false')
@@ -147,7 +152,13 @@ def layer(obj, mask, assets):
         allowed += ' escala'
         op, perm, chars = WIDGETS[kind]
         a = number(obj.get('escala', 2), 1, 12)
-        if kind == 'texto':
+        if kind == 'texto' and isinstance(obj.get('valor'),dict):
+            allowed += ' valor'
+            labels = obj['valor']
+            require(set(labels)=={'en','es'} and all(isinstance(v,str) and re.fullmatch('[ -~]{1,33}',v) for v in labels.values()), 'Se necesitan en y es de 1 a 33 caracteres ASCII')
+            op, chars = 36, max(map(len,labels.values()))
+            payload = (labels['en']+'\0'+labels['es']).encode('ascii')
+        elif kind == 'texto':
             allowed += ' valor'
             require(isinstance(obj['valor'], str) and re.fullmatch('[ -~]{1,33}', obj['valor']),
                     'El texto admite entre 1 y 33 caracteres ASCII imprimibles')
@@ -199,7 +210,7 @@ def component(obj, version):
                 raise ValueError(f"Página {page+1}, capa {index+1} — {error}") from error
             operation = record[0]
             ops.add(operation)
-            require(not app or operation < 23, 'Este widget requiere una esfera')
+            require(not app or operation < 23 or operation == 36, 'Este widget requiere una esfera')
             if operation in (3, 11, 35) or (operation == 27 and record[5] != 5):
                 has_time = True
             work += area
@@ -212,6 +223,8 @@ def component(obj, version):
     require(len(records) <= 96*8 and work <= 240000, 'Máximo de 96 capas y 240000 píxeles dibujados')
     mode = 129 if 12 in ops else len(pages) if app else 0
     data = header(1, 2 if app else 1, permissions, version, len(records)//8, mode, obj['id'])
+    if 36 in ops:
+        data = data[:10]+bytes([9])+data[11:]
     result = checksum(data + records + assets)
     require(len(result) <= 8192, 'El componente supera 8 KiB')
     return result
@@ -234,8 +247,10 @@ def build(manifest):
     base = 33 + 6*len(parts)
     icons = {}
     permissions = 0
+    minimum = 8
     for part in parts:
         data = component(part, version)
+        minimum = max(minimum,data[10])
         permissions |= data[6]
         pos = base + len(resources)
         resources.extend(data)
@@ -248,6 +263,7 @@ def build(manifest):
             icon = icons[pixels]
         table.extend(struct.pack('<HHH', pos, len(data), icon))
     data = header(3, 4, permissions, version, apps, len(parts)-apps, manifest['id'])
+    data = data[:10]+bytes([minimum])+data[11:]
     return checksum(data + bytes([number(manifest.get('contador', 0), 0, 63)]) + table + resources)
 
 
@@ -299,7 +315,13 @@ def main():
         template = (SDK/'brisa.json').read_text(encoding='utf8')
         with path.open('x', encoding='utf8') as output:
             app_id = path.stem[:11] + '-app'
-            output.write(template.replace('brisa', path.stem).replace('"ritmo"', json.dumps(app_id)))
+            if app_id == path.stem:
+                app_id = path.stem[:11] + '-alt'
+            project = json.loads(template)
+            project['id'] = project['componentes'][0]['id'] = path.stem
+            project['componentes'][1]['id'] = app_id
+            json.dump(project, output, ensure_ascii=False, indent=2)
+            output.write('\n')
         print(path)
         return
     compiling = args.command == 'compilar'

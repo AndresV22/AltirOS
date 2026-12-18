@@ -37,7 +37,7 @@ double light07(double t){
  return cs07(elong07(t))*cs07(5.128*sn07(93.272095+13.22935024*t));
 }
 void extraView(String time,String dateText){
- const String day=String(days[stamp.Wday-1])+" "+two(stamp.Day)+" "+months[stamp.Month-1];
+ const String day=String(days[stamp.Wday-1])+" "+monthDay99();
  switch(dataOS.face){
  case 6:{
   int bat=batteryPercent();

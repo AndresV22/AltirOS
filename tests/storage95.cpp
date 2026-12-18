@@ -98,7 +98,7 @@ int main(int argc,char **argv){
  assert(bytes.size()>44);
  auto p=(uint8_t*)bytes.data();size_t n=bytes.size();
  used=599*1024;assert(strstr(command(p,n),"Espacio"));used=0;
- p[10]=9;assert(strstr(command(p,n),"posterior"));p[10]=5;
+ p[10]=10;assert(strstr(command(p,n),"posterior"));p[10]=5;
  p[6]|=8;assert(strstr(command(p,n),"Permisos"));p[6]&=7;
  assert(strstr(command(p,n-2),"CRC"));
  auto sign=[&](){uint32_t c=plugin091::crc(p,n-4);memcpy(p+n-4,&c,4);};

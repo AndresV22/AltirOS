@@ -41,7 +41,7 @@ void launcher(){
    if(on!=dataOS.dark)surface().drawRect(left-1,top-1,38,26,GxEPD_WHITE);
   }else for(int r=0;r<14;r++)for(int c=0;c<14;c++)
    if(icons[i][r]&(1u<<(13-c)))epd.fillRect(x-14+2*c,y+6+2*r,2,2,on?bg:fg);
-  label(modules09[i].name,x-3*glyphCount(modules09[i].name),y+40,1,on);
+  label(modules09[i].name,x-3*glyphCount(tr99(modules09[i].name)),y+40,1,on);
  }
  if(base&&n<=15){
   surface().drawFastHLine(10,145,180,fg);
@@ -92,15 +92,16 @@ String settingValue(int i){
  if(i==11)return daily.low?String(int(daily.low))+"%":"Apagado";
  if(i==12)return "Editar";
  if(i==8)return chime04[schedule04.chime];
+ if(i==18)return locale99().name;
  if(i>=14)return "Abrir";
  if(i==7)return "Editar";
  return modules09[cfg.links[i-4]].name;
 }
 void settingsView(){
  title("Ajustes");
- int start=constrain(int(ui.pos)-1,0,14);
+ int start=constrain(settingPos99(ui.pos)-1,0,16);
  for(int j=0;j<4;j++){
-  int i=start+j,y=31+39*j;bool on=i==ui.pos;
+  int i=settingId99(start+j),y=31+39*j;bool on=i==ui.pos;
   if(on)epd.fillRoundRect(6,y,188,37,4,fg);
   label(settingNames[i],13,y+4,1,on);
   label(settingValue(i),13,y+17,2,on);
@@ -111,7 +112,7 @@ void settingsView(){
 #include "AuditViews081.h"
 void diagnostics(){
  if(ui.pos){auditView081();return;}
- mid("AltirOS 0.9.8-beta.3",8,1);
+ mid("AltirOS 0.9.9",8,1);
  surface().drawFastHLine(8,26,184,fg);
  const int id=accelId();
  label("RTC",9,39,1);label(chip.rtcType==PCF8563?"PCF8563":chip.rtcType==DS3231?"DS3231":"Sin RTC",9,51);
@@ -123,14 +124,14 @@ void diagnostics(){
 void testView(){
  title("Pruebas");
  if(ui.page==KeysPage){
-  mid("Pulsa los cuatro",36,1);
+  mid(keyMask==15?"4 de 4 botones":"Pulsa los cuatro",36,1);
   const char* names[]={"Arriba","Abajo","OK","Atrás"};
   for(int i=0;i<4;i++){
    // Key order is Up, Down, Accept, Back. Keep the bit mask in that order.
    int x=i<2?103:9, y=(i==0||i==3)?56:105;
-   bool hit=keyMask&(1u<<i);
+   bool hit=heldMask99&(1u<<i);
    if(hit)epd.fillRect(x,y,88,42,fg);else epd.drawRect(x,y,88,42,fg);
-   label(names[i],x+44-6*glyphCount(names[i]),y+14,2,hit);
+   label(names[i],x+44-6*glyphCount(tr99(names[i])),y+14,2,hit);
   }
   mid("Mantener Atrás para salir",172,1);
  }else{

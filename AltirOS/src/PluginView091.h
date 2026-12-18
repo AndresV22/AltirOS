@@ -125,12 +125,22 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
     continue;}
    case Counter:s=two(count/100)+two(count%100);break;
    case Rect:surface().fillRect(x,y,a,b,color);continue;
-   case Text:{char t[34];memcpy(t,data,b);t[b]=0;s=String(t);break;}
+   case LocalizedText:{
+    const int start=locale99().pluginText?strlen((const char*)data)+1:0;
+    const int len=locale99().pluginText?b-start:strlen((const char*)data);
+    char t[34];memcpy(t,data+start,len);t[len]=0;
+    rawLabel99(t,alignedX99(x,a,b-1-len,len),y,a,inverse);continue;}
+   case Text:{char t[34];memcpy(t,data,b);t[b]=0;
+    if(!strcmp((const char*)p+16,"cumbre"))label(t,x,y,a,inverse);
+    else rawLabel99(t,x,y,a,inverse);
+    continue;}
    case LCDTime:lcd093(x,y,shownHour(),stamp.Minute,color);continue;
    case Time:s=two(shownHour())+":"+two(stamp.Minute);break;
-   case Date:s=String(days[stamp.Wday-1])+" "+two(stamp.Day)+"/"+two(stamp.Month);break;
-   case Battery:s=String(batteryPercent())+"%";break;
-   case Steps:s=steps<0?String("--"):String(min(steps,9999999));break;
+   case Date:s=String(days[stamp.Wday-1])+" "+shortDate99(stamp.Day,stamp.Month);break;
+   case Battery:
+    s=String(batteryPercent())+"%";
+    break;
+   case Steps:s=steps<0?String("--"):String(min(steps,99999));break;
    case Period:s=suffix12();break;
    case Goal:s=String(int(daily.goal));break;
    case Progress:
@@ -147,7 +157,7 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
     }
     continue;
   }
-  label(s,x,y,a,inverse);
+  label(s,alignedX99(x,a,variableCells99(q[0]),s.length()),y,a,inverse);
  }
  return true;
 }

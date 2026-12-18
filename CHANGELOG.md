@@ -1,188 +1,210 @@
-# Historial de AltirOS
+# History of AltirOS
 
-Cada sección describe las funciones y los límites de esa versión. Para instalar la versión actual, consulta la [guía de instalación](README.md#instalación-en-el-reloj). Las funciones previstas figuran en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
+**English** | [Español](CHANGELOG.es.md)
 
-## 0.9.8-beta.3 · Instalación y compatibilidad
+Each section describes the functions and limits of that version. To install the current version, see the [installation guide](README.md#installation). Planned features are listed in the [road map](AltirOS-Hoja-de-ruta-y-plugins.md).
 
-- El panel de plugins comprueba el formato, la versión instalada y la integridad de paquetes declarativos antes de enviarlos. El reloj mantiene la validación final y verifica los módulos oficiales por SHA-256.
-- Las escrituras de configuración y plugins requieren el origen del panel local. El lector distingue componentes declarativos de módulos oficiales y comprueba sus límites antes de mostrarlos.
-- El cálculo CRC-32 procesa cuatro bits por paso. El formato de archivos y las particiones se mantienen. Los comentarios del proyecto y la documentación interna de las funciones están en inglés. La interfaz sigue en español.
-- Para actualizar, carga el sketch con Huge APP y el borrado completo desactivado. Recarga el panel móvil. Los paquetes instalados en beta 2 siguen siendo compatibles.
-- Pruebas locales de 17 archivos y sus copias alteradas, portal, recuperación, señal horaria, simulador y Berry. Pendientes la validación física con el teléfono y la medición de autonomía.
+## 0.9.9 · English and Spanish
 
-## 0.9.8-beta.2 · Migración de los paquetes oficiales
+- The steps widget reserves five digits and displays up to 99999. Studio previews that value. The recorded count is unchanged.
+- Studio previews the battery at 100% so you can position the full value.
+- Settings → Power lets you restart or power off after confirmation. Hold Back + Up + Down for 3 seconds to open the menu. OK wakes the watch from deep sleep. Alarms are suspended while the watch is off.
+- The watch saves and checks the language before refreshing the display. The button test clears each highlight when you release the button.
+- Studio, the simulator and the watch right-align variable values and bilingual labels. The SDK accepts single-language labels. Installed packages remain compatible.
+- To update, keep Huge APP and leave full flash erase disabled. Compilation and local tests passed. These changes still need testing on a physical watch.
 
-- Cumbre utiliza V3 declarativo con una esfera interna editable. Mascota, Astro, 18 SEP y Tarot utilizan un subtipo V3 de módulos oficiales verificados por SHA-256. Conservan sus programas RV32 y sus recursos.
-- Los cinco paquetes de fábrica pasan a la versión 2.0.0. Al actualizar AltirOS, el gestor migra los paquetes antiguos instalados y conserva su ranura, activación, esfera seleccionada e inversión de tono. Respeta las desinstalaciones y usa el índice transaccional existente.
-- Tanto el SDK como el portal y el simulador reconocen el subtipo oficial. Los paquetes anteriores siguen siendo aceptados por el firmware. Para actualizar usa Huge APP y desactiva el borrado completo de flash.
-- La revisión de beta 2 protege las huellas aprobadas durante la generación de módulos. El simulador respeta las modificaciones de Cumbre durante la migración. El panel web identifica Cumbre como esfera y oculta el contador de aplicaciones en paquetes sin aplicaciones.
-- Pruebas locales de almacenamiento, recuperación, migración y validación de 17 paquetes. Se comprobaron el reintento tras fallos de escritura y falta de espacio, y la conservación de una Cumbre modificada. Pendiente comprobar en el reloj físico la migración de cada módulo, sus datos y su autonomía.
+- English is the initial language of the watch and HTML. Settings → Language changes the watch and its WiFi panel. The simulator and Studio share an independent local preference.
+- Day and month names and automatic date formats follow the selected language. Explicit Studio formats remain unchanged.
+- Studio and the SDK support bilingual labels in new packages. Brisa 1.1.0 includes the brisa face and ritmo app. Contador, Panel and Principal also reached 1.1.0. Existing custom text remains unchanged.
+- Dúo, Estado, Horizonte, Medianoche and Pulso moved to the compatibility test suite. The upgrade preserves existing installations.
+- To upgrade, use Huge APP with full flash erase disabled. To switch to Spanish, hold OK from the face, press ↑ once and confirm Language.
+- Compiling for Watchy v2.0 and local testing of both languages, recovery, packages, Studio and simulated preferences. Physical validation of restart, mobile panel, sleep and battery life pending.
 
-## 0.9.8-beta.1.1 · Elementos configurables de Studio
+- Corrected the Emperor reading and shortened the High Priestess title to keep the standard text size. Added tests for all 22 Tarot readings, dynamic plugin labels and the bounds of bundled declarative text.
 
-- Studio exige un identificador para las esferas nuevas y admite recorte circular de imágenes con zoom y posición ajustables.
-- Studio permite redimensionar elementos desde las cuatro esquinas, con deshacer y escalas compatibles.
-- Studio crea esferas analógicas, digitales o mixtas. Incluye un dial configurable y el ejemplo [Órbita](Plugins/Orbita.altiro).
+- Validated RTC readings and pet states. Prevented stale forecasts across location changes and fixed SDK IDs, localized distance and simulator timers. Partitions are unchanged. Physical verification is pending. [Code review](INFORME-REVISION-0.9.9.md)
 
-- Añade guías de alineación, fechas y horas de prueba, círculos, fase lunar por hemisferio, 14 iconos, ocho fuentes de progreso y más formatos de fecha y hora. Incluye la esfera [Selene](Plugins/Selene.altiro).
-- El reloj calcula directamente los minutos restantes, el porcentaje del día y los indicadores del panel de estado. Las tres capas se pueden combinar. El máximo por componente pasa a 96 capas y 240.000 píxeles de dibujo acumulado. El tamaño sigue limitado a 8 KiB.
-- Actualiza el firmware antes de cargar esferas nuevas. Usa Huge APP y mantén desactivado el borrado completo. Los archivos previos siguen siendo compatibles.
-- Compilación para Watchy v2.0 y pruebas locales del SDK, el simulador, la validación y el almacenamiento. Pendiente la prueba en hardware de esta actualización.
+## 0.9.8-beta.3 · Installation and compatibility
+
+- The plugin panel checks the format, installed version and integrity of declarative packages before sending them. The watch maintains final validation and verifies the official modules by SHA-256.
+- Configuration and plugin writes require the origin of the local panel. The reader distinguishes declarative components from official modules and checks their limits before displaying them.
+- The CRC-32 calculation processes four bits per step. File formatting and partitions are maintained. Comments on the project and internal documentation of the functions are in English. The interface is still in Spanish.
+- To update, load the sketch with Huge APP and full flash erase disabled. Reload the mobile panel. Packages installed in beta 2 remain compatible.
+- Local tests of 17 files and their altered copies, portal, recovery, hourly chime, simulator and Berry. Physical validation with the phone and battery life measurement are pending.
+
+## 0.9.8-beta.2 · Migration of official packages
+
+- Cumbre uses V3 declarative with an editable internal clock face. Mascota, Astro, 18 SEP and Tarot use a subtype V3 of official modules verified by SHA-256. They keep their RV32 programs and resources.
+- The five factory packages move to version 2.0.0. When upgrading AltirOS, the manager migrates the old packages installed and retains its slot, activation, selected watch face and tone reversal. Respect the uninstalls and use the existing transactional index.
+- Both the SDK and the portal and simulator recognize the official subtype. The previous packages are still accepted by the firmware. To update use Huge APP and disable full flash erase.
+- The beta 2 review protects approved fingerprints during module generation. The simulator respects the modifications of Cumbre during migration. The web panel identifies Cumbre as a watch face and hides the application counter in packages without applications.
+- Local tests for storage, recovery, migration and validation of 17 packages. The retry was checked after writing failures and lack of space, and the preservation of a modified Cumbre. Pending check on the physical watch the migration of each module, its data and its battery life.
+
+## 0.9.8-beta.1.1 · Studio Configurable Elements
+
+- Studio requires an identifier for new watch faces and supports circular cropping of images with adjustable zoom and position.
+- Studio allows you to resize items from all four corners, with undoing and compatible scales.
+- Studio creates analog, digital or mixed watch faces. Includes a configurable dial and example [Órbita](Plugins/Orbita.altiro).
+
+- Add alignment guides, dates and test hours, circles, lunar phase per hemisphere, 14 icons, eight sources of progress and more date and time formats. Includes the watch face [Selene](Plugins/Selene.altiro).
+- The watch directly calculates the remaining minutes, the percentage of the day and the status panel indicators. The three layers can be combined. The maximum per component passes to 96 layers and 240,000 pixels of accumulated drawing. The size remains limited to 8 KiB.
+- Update firmware before loading new watch faces. Use Huge APP and keep the full flash erase off. Previous files are still supported.
+- Compilation for Watchy v2.0 and local testing of SDK, simulator, validation and storage. The hardware test of this update is pending.
 
 ## 0.9.8-beta.1 · AltirOS Studio
 
-- Studio identifica las capas Berry en la lista y el selector, indica cuál está en uso y evita añadir una segunda. Los avisos de validación distinguen los problemas de hora y dimensiones.
-- El simulador incorpora un editor de esferas por capas con vista previa monocroma, fotos, tipografía Pixel o LCD para la hora, importación V1 y extracción de esferas V3. Exporta archivos V1 independientes.
-- El firmware, el simulador y el SDK incorporan cuatro iconos independientes de estado. Para usarlos actualiza con Huge APP y borrado completo desactivado. Los paquetes existentes se conservan.
-- Brisa y Ritmo se comprobaron en Watchy durante la alfa 3. En esta beta se verificaron compilación, dibujo local, exportación, reimportación y validación de paquetes. Quedan pendientes la revisión visual en navegador y la prueba física de las nuevas esferas.
+- Studio identifies the Berry layers in the list and selector, indicates which one is in use and avoids adding a second one. Validation notices distinguish time and size problems.
+- The simulator incorporates a layered watch faces editor with monochrome preview, photos, Pixel or LCD font for the time, V1 import and V3 watch faces extraction. Exports independent V1 files.
+- The firmware, simulator and SDK incorporate four independent status icons. To use them update with Huge APP and full flash erase disabled. Existing packages are preserved.
+- Brisa and Ritmo were tested in Watchy during alpha 3. In this beta, package compilation, local drawing, export, reimportation and validation were verified. The visual review in browser and the physical test of the new watch faces are pending.
 
-## 0.9.8-alpha.3 · SDK para crear plugins
+## 0.9.8-alpha.3 · SDK to create plugins
 
-- El SDK crea proyectos JSON, genera archivos V3 y permite validar e inspeccionar paquetes V1, V2 oficiales y V3. Incluye el ejemplo editable Brisa con la aplicación Ritmo.
-- Los paquetes V3 generados funcionan desde la alfa 2. Para actualizar el firmware conserva Huge APP y el borrado completo desactivado. Para usar el SDK en el ordenador se requieren Python 3 y un compilador C++17.
-- Se comprobó la compilación para Watchy v2.0, la validación de 15 paquetes, el rechazo de datos dañados y la navegación de Brisa y Ritmo en el simulador. Pendiente la prueba física de Brisa.
+- The SDK creates JSON projects, generates V3 files and allows validation and inspection of official V1, V2 and V3 packages. Includes the editable example Brisa with the Ritmo application.
+- The generated V3 packages work from alpha 2. To update the firmware, keep Huge APP and full flash erase disabled. Using SDK on your computer requires Python 3 and a C++17 compiler.
+- The build for Watchy v2.0, validation of 15 packages, rejection of damaged data and navigation of Brisa and Ritmo were checked in the simulator. The physical test of Brisa is pending.
 
-## 0.9.8-alpha.2 · Esferas independientes, paquetes V3 y señal horaria
+## 0.9.8-alpha.2 · Independent watch faces, V3 packages and hourly chime
 
-- Activar una esfera la añade al selector sin modificar la pantalla de inicio. Varias esferas pueden permanecer activas. Las independientes instaladas anteriormente quedan disponibles y se conserva la elección actual.
-- [Dúo](Plugins/Duo.altiro) agrupa dos aplicaciones, dos esferas e iconos. El contador se guarda desde el reloj o el panel web. Los paquetes V1 y V2 siguen funcionando.
-- La señal horaria admite tramos personalizados, incluso de un día a otro. Se conserva el modo anterior y el intervalo inicial de 08 a 21.
-- Para actualizar, conserva Huge APP y el borrado completo desactivado. Instala Dúo después de actualizar. Antes de volver a una versión anterior elimina los paquetes V3 y reactiva las esferas independientes, ya que los gestores anteriores desconocen esos registros.
-- Pruebas locales de compilación, almacenamiento, validación, horarios, portal, Berry y simulador. Pendiente la prueba de esta alfa en el reloj.
+- Activate a watch face adds it to the selector without modifying the home screen. Several watch faces can stay active. The previously installed independents are available and the current choice is retained.
+- [Dúo](tests/fixtures/Duo.altiro) groups two applications, two watch faces and icons. The counter is saved from the watch or web panel. The V1 and V2 packages are still working.
+- The hourly chime supports personalized stages, even from day to day. The above mode and the initial interval from 08 to 21 are retained.
+- To update, keep Huge APP and full flash erase disabled. Install Dúo after updating. Before returning to an earlier version, remove V3 packages and reactivate independent watch faces, as previous managers are unaware of these records.
+- Local tests of compilation, storage, validation, schedules, portal, Berry and simulator. The test of this alpha is pending on the watch.
 
-## 0.9.8-alpha.1 · API inicial de Berry
+## 0.9.8-alpha.1 · Berry's initial API
 
-- Añade lecturas de estados, hora, batería, actividad, clima y Luna, y dibujo de dos filas, píxeles, rectángulos rellenos y texto mediante Berry en la esfera opcional Estado.
-- Mantiene los formatos anteriores. La actualización utiliza Huge APP con el borrado completo desactivado. Las pruebas locales cubren las 16 combinaciones de indicadores.
-- Pulso incorpora navegación, texto normal y negrita, líneas, círculos, icono, barra de progreso y vibración limitada. Estado deja de dibujar fuera de su área. Se descartan los dibujos incompletos y se intenta desactivar el plugin tras tres fallos consecutivos de ejecución.
-- Los cuatro indicadores de Estado se validaron en el Watchy. Pulso se verificó en el simulador. Los programas Berry de esta alfa están incluidos en el firmware.
+- Add state, time, battery, activity, weather and moon readings, and draw two rows, pixels, filled rectangles and text using Berry in optional status watch face.
+- Maintains the previous formats. The update uses Huge APP with full flash erase disabled. Local tests cover all 16 combinations of indicators.
+- Pulso incorporates navigation, normal and bold text, lines, circles, icon, progress bar and limited vibration. State stops drawing out of its area. Incomplete drawings are discarded and attempts are made to deactivate the plugin after three consecutive execution failures.
+- The four state indicators were validated in the Watchy. Pulso was checked in the simulator. Berry programs of this alpha are included in the firmware.
 
-## 0.9.7 · Componentes compartidos
+## 0.9.7 · Shared components
 
-- Un paquete de tipo 4 ofrece una esfera y una app de hasta cuatro páginas. Comparten permisos, recursos, inversión de tono, activación y eliminación.
-- [Horizonte](Plugins/Horizonte.altiro) añade pasos, Luna, temperatura guardada y avance del día con Berry. Instalación opcional. Se conservan los cinco paquetes originales y el esquema de particiones.
-- La actualización utiliza Huge APP con el borrado completo desactivado. La vuelta a versiones anteriores requiere eliminar primero los paquetes combinados.
-- Compilación, simulador, validación de manifiestos y pruebas locales de almacenamiento superadas. La esfera y la aplicación Horizonte funcionaron en el Watchy.
+- A type 4 package offers a watch face and an app of up to four pages. They share permissions, resources, tone reversal, activation and deletion.
+- [Horizonte](tests/fixtures/Horizonte.altiro) add steps, Moon, temperature saved and day advance with Berry. Optional installation. The original five packages and the partition scheme are preserved.
+- The update uses Huge APP with full flash erase disabled. Returning to previous versions requires first removing the package combinations.
+- Compilation, simulator, validation of manifests and local storage tests exceeded. The watch face and the Horizonte app worked on the Watchy.
 
-## 0.9.6 · Primera integración de Berry
+## 0.9.6 · Berry's first integration
 
-- Motor Berry con una expresión autorizada para esferas y aplicaciones de formato 1. [Medianoche](Plugins/Medianoche.altiro) es opcional. Se conservan los cinco paquetes de fábrica y las particiones.
-- Medianoche requiere instalar primero el firmware 0.9.6 o posterior. Los plugins anteriores siguen siendo compatibles. No se admiten scripts libres.
-- El banco de seguridad independiente superó 13 casos en el Watchy. Se probaron localmente los 1440 minutos, el validador, el almacenamiento y el simulador. Se confirmó el funcionamiento de Medianoche en el reloj.
+- Berry engine with an authorized expression for watch faces and formatting applications 1. [Medianoche](tests/fixtures/Medianoche.altiro) optional. The five factory packages and partitions are preserved.
+- Medianoche requires installing the firmware 0.9.6 or later first. Previous plugins are still supported. Arbitrary scripts are disabled.
+- The independent security bank overtook 13 cases at the Watchy. The 1440 minutes, the validator, storage and simulator were tested locally. The operation of Medianoche was confirmed on the watch.
 
-## 0.9.5 · Seguridad y recuperación
+## 0.9.5 · Security and recovery
 
-- La limpieza se detiene si faltan metadatos necesarios o falla la lectura del directorio. Recuperación avisa si falta la réplica del índice.
-- El panel valida el paquete antes de modificarlo. Recarga las pestañas de Plugins abiertas antes de actualizar. Ajustes iniciales comprueba el guardado antes de mostrar «Listo». [Informe de revisión y pruebas](INFORME-REVISION-0.9.5.md).
+- Cleaning stops if necessary metadata is missing or directory reading fails. Recovery alerts if the index replica is missing.
+- The panel validates the package before modifying it. Reload the open Plugins tabs before updating. initial settings checks the save before displaying "Ready". [Review and evidence report](INFORME-REVISION-0.9.5.md).
 
-- Modo seguro manual con Atrás + OK al arrancar y automático tras tres reinicios consecutivos detectados por pánico o vigilancia. Los plugins quedan en pausa.
-- Ajustes → Sistema → Recuperación incorpora desactivación conjunta, recuperación de los cinco paquetes originales, limpieza de restos, ajustes iniciales y restablecimiento de fábrica con dos confirmaciones.
-- Copia redundante del índice con comprobación CRC. Se protege la escritura si fallan las dos copias. Mensajes diferenciados para permisos, formato, tamaño, integridad y versión.
-- Personalización y Plugins muestran ocupación, reserva, espacio disponible y contadores. El simulador incorpora la navegación y confirmaciones de Recuperación.
-- Al actualizar desde 0.9.4 conserva Huge APP y desactiva el borrado completo. La lectura de la copia redundante requiere un índice publicado válido en NVS.
-- Compilado para Watchy v2.0. Se probaron almacenamiento simulado, cancelación, actualización fallida, índice corrupto, espacio bajo y panel web local.
+- Safe manual mode with Back + OK when booting and automatic after three consecutive restarts detected by panic or surveillance. The plugins are paused.
+- Settings → System → Recovery incorporates joint deactivation, recovery of the five original packages, cleaning of remains, initial settings and factory restoration with two confirmations.
+- Redundant copy of CRC-checked index. Writing is protected if both copies fail. Differentiated messages for permissions, format, size, integrity and version.
+- Customization and Plugins show occupancy, reservation, available space and counters. The simulator incorporates navigation and recovery confirmations.
+- When updating from 0.9.4, keep Huge APP and disable full flash erase. Reading the redundant copy requires a valid published index in NVS.
+- Compiled for Watchy v2.0. Simulated storage, cancellation, failed update, corrupt index, low space and local web panel were tested.
 
-## 0.9.4 · Aplicaciones externas
+## 0.9.4 · External applications
 
-- Cumbre se instala activa por defecto. Mascota, Astro, 18 SEP y Tarot se instalan desactivados. Cada módulo incluye sus esferas y se administra desde el reloj o el teléfono.
-- Catálogo dinámico con migración del registro anterior, avisos de espacio en Personalización y Plugins, y comprobación de tamaño antes del envío. Se mantiene el formato 1 y se añade el formato 2 para módulos verificados.
-- La actualización utiliza Huge APP con el borrado completo desactivado. Las versiones anteriores no leen los cambios del nuevo catálogo. Se probaron el primer inicio, la persistencia, el borrado, los errores de escritura y 275 paquetes en almacenamiento simulado.
+- Cumbre is installed active by default. Mascota, Astro, 18 SEP and Tarot are installed disabled. Each module includes its watch faces and is managed from the watch or phone.
+- Dynamic catalog with previous registry migration, customization and plugins space warnings, and pre-shipment size check. Format 1 is maintained and format 2 is added for verified modules.
+- The update uses Huge APP with full flash erase disabled. Previous versions do not read changes to the new catalogue. The first start, persistence, deletion, write errors and 275 packages in simulated storage were tested.
 
-- Ajustes → Plugins permite activar, desactivar y eliminar paquetes externos desde los botones del reloj y el simulador. El borrado requiere confirmación.
-- Menú dinámico con aplicaciones declarativas de hasta cuatro páginas y un modo contador. Incluye paquetes independientes Contador y Panel.
-- El gestor permite activar varias aplicaciones, ocultarlas, invertir el tono y elegir el paso del contador. Mantener OK dentro de una aplicación abre sus ajustes.
-- Aplicaciones y esferas comparten el espacio de archivos disponible.
-- Simulador con carga de aplicaciones por sesión y guía ilustrada. Pruebas locales con almacenamiento simulado.
+- Settings → Plugins allows you to activate, disable and remove external packages from the watch buttons and simulator. The deletion requires confirmation.
+- Dynamic menu with declarative applications up to four pages and a counter mode. Includes independent Contador and Panel packages.
+- The manager allows you to activate multiple applications, hide them, reverse the tone and choose the counter step. Hold OK within an application opens its settings.
+- Applications and watch faces share the available file space.
+- Simulator with application loading per session and illustrated guide. Local tests with simulated storage.
 
-## 0.9.3 · Selector unificado
+## 0.9.3 · Unified selector
 
-- El portal recupera red, ciudad, coordenadas y UTC sin revelar la clave. Personalización vuelve a leer los ajustes al regresar a la página. Se conserva la caché del clima al cambiar solo la red.
+- The portal retrieves network, city, coordinates and UTC without revealing the key. Customization rereads settings when you return to the page. The weather cache is retained when changing only the network.
 
-- Las esferas externas se incorporan al selector con nombre, vista previa, contador dinámico y activación mediante OK. Se conserva la selección al volver al menú.
-- Nueva operación de hora de siete segmentos en el reloj y el simulador. Variantes externas de Principal y Clásica, conservando los originales y la esfera de respaldo.
-- El simulador admite hasta ocho archivos externos por sesión. Se verificaron localmente actualización, selección y eliminación con huecos en el catálogo.
-- La actualización conserva los paquetes de la 0.9.2 al usar Huge APP con el borrado completo desactivado.
+- The external watch faces are incorporated into the selector with name, preview, dynamic counter and activation using OK. The selection is retained when you return to the menu.
+- New seven-segment time operation on the watch and simulator. External Main and Classic variants, preserving the originals and the back-up watch face.
+- The simulator supports up to eight external files per session. Locally updated, selected, and removed with gaps in the catalog were verified.
+- The update retains the packages of 0.9.2 when using Huge APP with full flash erase disabled.
 
-## 0.9.2 · Gestor de esferas externas
+## 0.9.2 · External Watch Faces Manager
 
-- Panel local para instalar hasta ocho paquetes `.altiro`, actualizarlos, invertir el tono, activar uno, desactivarlo y eliminarlo. Comprobación de versión, permisos, integridad y espacio. Escritura y lectura en una ubicación alternativa antes de cambiar el catálogo.
-- Clima incorpora la máxima y la mínima del día. Tras actualizar, sincroniza por WiFi para renovar la caché. Se mantiene el pronóstico de tres días.
-- Cronómetro y marcas con centésimas en formato `HH:MM:SS:XX`. La pantalla se actualiza al pulsar botones.
-- Ajustes visuales en Analógica, Compañero, Cuenta regresiva, Principal, Clásica, Resumen, Lunar y Actividad. Retoque de Minimal. Se mantienen Pixel, Terminal, Tarot y Cumbre.
-- Retirada la esfera de Pikachu y su imagen del firmware y el simulador. Si estaba seleccionada se abre Minimal. Se mantienen los demás identificadores.
-- Guía ilustrada de instalación, licencia MIT para el código propio y actualización del historial.
-- Compilación y pruebas locales completadas.
+- Local panel for installing up to eight packages `.altiro`, update them, reverse the tone, activate one, disable it and remove it. Version check, permissions, integrity and space. Writing and reading in an alternative location before changing the catalog.
+- Weather incorporates the maximum and minimum of the day. After updating, sync via WiFi to renew the cache. The forecast of three days is maintained.
+- Stopwatch and splits with hundredths in format `HH:MM:SS:XX`. The screen is updated when you press buttons.
+- Visual settings in Analog, Companion, Countdown, Principal, Clásica, Summary, Lunar and Activity. Minimal retouching. Pixel, Terminal, Tarot and Cumbre remain.
+- Remove Pikachu's watch face and image from firmware and simulator. If selected, Minimal opens. The other identifiers are maintained.
+- Illustrated installation guide, MIT license for own code and history update.
+- Compilation and local tests completed.
 
-## 0.9.1 · Primer plugin
+## 0.9.1 · First plugin
 
-Formato binario declarativo `.altiro`, manifiesto, permisos, eventos, diez operaciones de dibujo y verificación CRC-32. Se incorpora Cumbre con un paisaje monocromático, su generador en Python y la vista previa de archivos en el navegador.
+Declarative binary format `.altiro`, manifesto, permissions, events, ten drawing and verification operations CRC-32. It incorporates Cumbre with a monochrome landscape, its generator in Python and preview files in the browser.
 
-## 0.9.0 · Arquitectura modular
+## 0.9.0 · Modular architecture
 
-Registro de 17 módulos internos. Sistema → Archivos permite consultar el espacio de SPIFFS y comprobar la escritura, lectura y recuperación de una marca temporal. Se conserva la distribución Huge APP.
+Registration of 17 internal modules. System → Files allows you to query SPIFFS space and check the writing, reading, and recovery of a temporary mark. The Huge APP distribution is preserved.
 
-## 0.8.1 · Diagnóstico y autonomía
+## 0.8.1 · Diagnosis and battery life
 
-Medición de memoria durante el dibujo, WiFi y HTTPS. Prueba manual de descarga, detección de posibles recargas y reutilización del lienzo de vista previa.
+Memory measurement during drawing, WiFi and HTTPS. Manual test of discharge, detection of possible recharges and reuse of the preview canvas.
 
-## 0.8.0 · Tarot y personalización
+## 0.8.0 · Tarot and customization
 
-- Galería de 22 arcanos, carta fija o diaria y esfera de Tarot. La edición completa refinó las ilustraciones.
-- Personalización de esferas, franjas de información, orden del menú y atajos desde el teléfono.
-- Reorganización de Ajustes, revisión de iconos y bandera chilena en 18 SEP. Pronóstico de tres días, repetición del temporizador y documentación de uso.
+- Gallery of 22 arcanes, fixed or daily chart and watch face of Tarot. The full edition refined the illustrations.
+- Customization of watch faces, information strips, menu order and shortcuts from the phone.
+- Reorganization of settings, revision of icons and Chilean flag in 18 SEP. Three-day forecast, repeat timer and use documentation.
 
-## 0.7.2 · Acceso por QR
+## 0.7.2 · Access by QR
 
-Código QR para entrar a la red temporal desde el teléfono sin transcribir la contraseña.
+QR code to enter the temporary network from the phone without transcribing the password.
 
-## 0.7.1 · Ciudad configurable
+## 0.7.1 · Configurable city
 
-Selección de ciudad desde el portal, búsqueda de coordenadas y uso de la ubicación en Clima y Astro.
+City selection from the portal, search for coordinates and use of location in weather and Astro.
 
-## 0.7.0 · Astronomía
+## 0.7.0 · Astronomy
 
-Fases lunares, salida y puesta del Sol y de la Luna y crepúsculos con cálculos locales.
+Lunar phases, sunrise and sunset of the Sun and Moon and twilight with local calculations.
 
-## 0.6.2 · Sincronización
+## 0.6.2 · Synchronization
 
-Pantallas de progreso y resultado, consulta de la hora con segundos y contraseña temporal aleatoria.
+Progress and result screens, time query with seconds and random temporary password.
 
-## 0.6.1 · Conexión desde el teléfono
+## 0.6.1 · Connection from the phone
 
-Ajustes de acceso y respuesta del portal. La pantalla de WiFi permanece disponible durante la configuración.
+access settings and portal response. The WiFi display remains available during the setup.
 
-## 0.6.0 · WiFi y clima
+## 0.6.0 · WiFi and weather
 
-Red temporal del reloj, formulario web de configuración, sincronización de hora por Internet y condiciones meteorológicas de Open-Meteo.
+Clock temporary network, web configuration form, Internet time synchronization and Open-Meteo weather conditions.
 
-## 0.5.0 · Actividad
+## 0.5.0 · Activity
 
-Lectura del BMA423, pasos, historial, meta diaria y estimaciones de distancia y calorías. Esfera de actividad y seguimiento de batería.
+Reading BMA423, steps, history, daily goal and estimates of distance and calories. watch face activity and battery tracking.
 
-## 0.4.1 · Aviso del temporizador
+## 0.4.1 · Timer warning
 
-Tres pares de vibraciones breves separados por medio segundo. Una pulsación cancela el resto del aviso.
+Three pairs of brief vibrations separated by half a second. One click cancels the rest of the warning.
 
-## 0.4.0 · Herramientas de tiempo
+## 0.4.0 · Time Tools
 
-Calendario mensual, alarmas y repeticiones, cronómetro con marcas, temporizador editable y señal horaria configurable.
+Monthly calendar, alarms and repetitions, stopwatch with splits, editable timer and hourly chime configurable.
 
-## 0.3.1 · Legibilidad
+## 0.3.1 · Legibility
 
-Mejoras de Pixel con paisaje diurno y nocturno, soporte de la ñ y las tildes, corrección de la posición de los botones en Pruebas y refresco completo predeterminado de 30 minutos.
+Pixel enhancements with daytime and nightscape, support of the ñ and tildes, correction of the position of the buttons in Tests and screen complete default refresh of 30 minutes.
 
-## 0.3.0 · Ajustes y diagnóstico
+## 0.3.0 · settings and diagnosis
 
-Accesos directos, opciones de pantalla, vibración, batería, pruebas físicas y datos del sistema.
+Direct access, screen options, vibration, battery, physical testing and system data.
 
-## 0.2.1 · Esferas
+## 0.2.1 · watch faces
 
-Recuperación de diseños del simulador, ajuste de la tipografía de Terminal y manecillas analógicas por encima de las subesferas.
+Recovery of simulator designs, adjustment of Terminal typography and analog handles above the subspheres.
 
-## 0.2 · Primer firmware
+## 0.2 · First firmware
 
-Adaptación al Watchy v2.0, navegación con cuatro botones, esferas, mascotas y edición del nombre en el reloj.
+Adaptation to Watchy v2.0, navigation with four buttons, watch faces, pets and editing of the name on the watch.
 
-## 0.1 · Prototipo
+## 0.1 · Prototype
 
-Simulador local de tinta electrónica, personalización, avance del tiempo, fases lunares, temporizador y tres razas de mascotas con cuidados y evolución. Actualización de la hora por minuto y retorno a la esfera tras dos minutos de inactividad.
+Local electronic ink simulator, personalization, advance of time, lunar phases, timer and three pet breeds with care and evolution. Updating the hour per minute and return to the watch face after two minutes of inactivity.

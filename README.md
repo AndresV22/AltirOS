@@ -1,161 +1,165 @@
-# AltirOS 0.9.8-beta.3
+# AltirOS 0.9.9
 
-AltirOS es un sistema en español para el reloj Watchy. Puedes cambiar la esfera, consultar el tiempo, contar pasos, programar alarmas y cuidar una mascota virtual con cuatro botones. La pantalla de tinta electrónica conserva la imagen mientras el reloj duerme.
+**English** | [Español](README.es.md)
 
-![Nueve esferas de AltirOS, desde Minimal hasta Actividad](Esferas.png)
+AltirOS is a bilingual operating system for Watchy. Use four buttons to switch faces, check the weather, count steps, set alarms and care for a virtual pet. The e-paper display keeps the image visible while the watch sleeps.
 
-Esta versión **beta** está dirigida a Watchy v2.0. Para conocer la interfaz puedes empezar con el simulador. Para usar AltirOS en el reloj necesitas instalar el programa desde un computador una sola vez por versión. Después podrás añadir esferas y aplicaciones desde el teléfono.
+**English is the default.** On the watch, hold OK to open Settings, press Up once to reach Language and press OK to switch. In the simulator, use the language button at the top.
 
-[Instalación](#instalación-en-el-reloj) · [Manual de usuario](Manual.md) · [Historial de cambios](CHANGELOG.md)
+**To switch to Spanish**, hold OK on the watch face, press ↑ once to reach **Language** and confirm with OK. In the simulator, select **Español** next to **Open Studio**. The watch and browser remember their choices separately. The Spanish guide uses Spanish menu names.
 
-## Pruébalo sin reloj
+![Nine watch faces of AltirOS, from Minimal to Activity](Esferas.png)
 
-1. En GitHub, pulsa **Code → Download ZIP** y descomprime el archivo en tu computador.
-2. Abre **AltirOS.html** con Chrome o Safari. Funciona sin instalar programas.
-3. Verás Cumbre. Para probar las aplicaciones opcionales, actívalas desde Ajustes → Plugins.
-4. Pulsa **Enter** para abrir el menú, **↑** o **↓** para moverte y **Esc** para volver. También puedes hacer clic en los botones del reloj.
+This **release candidate** targets Watchy v2.0. Try the simulator first to explore the interface. Install the firmware from a computer once per release. After that you can add watch faces and apps from your phone.
 
-En **Pruebas** puedes adelantar la hora, cambiar la batería y probar una esfera. Los datos del simulador son de ejemplo. Los cambios se quedan en tu navegador.
+[Installation](#installation) · [User Manual](Manual.md) · [History of changes](CHANGELOG.md)
 
-## Instalación en el reloj
+## Try it without a watch
 
-Esta versión está preparada para **Watchy v2.0 con ESP32-PICO-D4**, 4 MB de memoria, pantalla de 200 × 200 y acelerómetro BMA423. Comprueba el modelo antes de continuar. La instalación reemplaza el programa que tiene el reloj. Conserva una copia si quieres recuperarlo.
+1. In GitHub, tap **Code → Download ZIP** and decompress the file on your computer.
+2. Open **AltirOS.html** with Chrome or Safari. Works without installing programs.
+3. Select **Español** to follow the Spanish menu names or keep English for this guide. You will see Cumbre. Enable optional apps under Settings → Plugins.
+4. Press **Enter** to open the menu, **↑** or **↓** to move and **Esc** to come back. You can also click on the buttons on the watch.
 
-Necesitas un cable USB que transmita datos y [Arduino IDE](https://www.arduino.cc/en/software), el programa que envía AltirOS al reloj. Descarga el proyecto completo con **Code → Download ZIP** y descomprímelo. Si ya tienes Arduino IDE configurado con estas versiones, pasa al paso 3.
+In **Tests** you can move the time forward, change the battery and try a watch face. The simulator data is an example. Changes stay in your browser.
 
-### 1. Prepara Arduino IDE
+## Installation
 
-Abre **Preferencias** o **Settings**. En **Additional Boards Manager URLs** agrega esta dirección sin borrar las que ya tengas.
+This version is ready for **Watchy v2.0 with ESP32-PICO-D4**, 4 MB memory, 200 × 200 display and accelerometer BMA423. Check the model before continuing. The installation replaces the current firmware. Keep a copy if you want it back.
+
+You need a USB data cable and [Arduino IDE](https://www.arduino.cc/en/software), the program that uploads AltirOS to the watch. Download the complete project using **Code → Download ZIP** and extract it. If Arduino IDE already has the versions below, skip to step 3.
+
+### 1. Arduino IDE preparation
+
+Open **Preferences** or **Settings**. In **Additional Boards Manager URLs** add this address without deleting the ones you already have.
 
 ```text
 https://espressif.github.io/arduino-esp32/package_esp32_index.json
 ```
 
-En **Boards Manager** busca **esp32 by Espressif Systems** e instala la versión **4.0.0**. Así Arduino reconocerá el modelo Watchy.
+In **Boards Manager** search **esp32 by Espressif Systems** and install version **4.0.0**. So Arduino will recognize the Watchy model.
 
-### 2. Instala las bibliotecas
+### 2. Install libraries
 
-En **Library Manager** busca e instala por separado **GxEPD2**, **Adafruit GFX Library**, **Time** de Paul Stoffregen, **DS3232RTC** y **Rtc_Pcf8563**. Acepta las dependencias que ofrezca Arduino. AltirOS incluye sus propios controladores de Watchy.
+In **Library Manager** search and install separately **GxEPD2**, **Adafruit GFX Library**, **Time** by Paul Stoffregen, **DS3232RTC** and **Rtc_Pcf8563**. Accept the dependencies offered by Arduino. AltirOS includes its own Watchy controllers.
 
-### 3. Conecta y configura el reloj
+### 3. Connect and set the watch
 
-Abre [AltirOS/AltirOS.ino](AltirOS/AltirOS.ino) desde la carpeta descomprimida. Deja la carpeta `src` junto al archivo. Conecta el reloj y revisa **Tools / Herramientas**.
+Open [AltirOS/AltirOS.ino](AltirOS/AltirOS.ino) from the extracted folder. Keep the `src` folder beside the sketch. Connect the watch and check **Tools / Herramientas**.
 
-| Opción | Qué elegir |
+| Option | What to choose |
 |---|---|
 | Board | esp32 → Watchy |
 | Board Revision | Watchy v2.0 |
 | Partition Scheme | Huge APP (3MB No OTA/1MB SPIFFS) |
 | Upload Speed | 115200 |
-| Erase All Flash Before Sketch Upload | **Disabled** para conservar los datos |
-| Port | El puerto que aparece al conectar el reloj |
+| Erase All Flash Before Sketch Upload | **Disabled** to keep the data |
+| Port | The port that appears when connecting the watch |
 
-Si la luz de carga se enciende y el puerto sigue sin aparecer, prueba otro cable de datos y conecta el reloj directamente al computador.
+If the charging light is turned on and the port still doesn't appear, try another data cable and connect the watch directly to the computer.
 
-### 4. Envía AltirOS
+### 4. Send AltirOS
 
-Pulsa **✓ Verificar** y espera a que termine. Si solo aparece el aviso de compatibilidad AVR de Rtc_Pcf8563 y la compilación termina correctamente, puedes continuar. Pulsa **→ Subir** y deja el cable conectado hasta que Arduino confirme la carga. El reloj se reiniciará. Comprueba la versión en **Ajustes → Sistema**.
+Click **✓ Verify** and wait for compilation to finish. If it succeeds with only the Rtc_Pcf8563 AVR compatibility warning, continue. Click **→ Upload** and leave the cable connected until Arduino confirms completion. The watch restarts. Check the version in **Settings → System**.
 
-## Primeros pasos
+## First steps
 
-| Botón | Función |
+To restart or power off, open [Settings → Power](Manual.md#power-and-buttons). Press OK to wake the watch.
+
+| Button | Function |
 |---|---|
-| Superior izquierdo | Atrás |
-| Inferior izquierdo | Menú y OK. Mantenlo pulsado desde la esfera para abrir Ajustes |
-| Superior derecho | Arriba |
-| Inferior derecho | Abajo |
+| Top left | Back |
+| Lower left | Menu and OK. Keep it pressed from the watch face to open settings |
+| Top right | Up |
+| Lower right | Down |
 
-La hora cambia cada minuto. El cronómetro muestra centésimas al consultar, marcar o pausar. Para ahorrar batería, las cifras se mantienen quietas entre pulsaciones.
+The time updates once per minute. The stopwatch shows hundredths when you check the time, record a split or pause it. To conserve battery power, the display stays still between button presses.
 
-![Cronómetro con centésimas, temperaturas del día y esfera Cumbre](Novedades.png)
+![stopwatch with hundredths, day temperatures and watch face Cumbre](Novedades.png)
 
-**Hora y clima.** Abre **Ajustes → WiFi → Configurar**. Pulsa Arriba para ver el QR y escanéalo con el teléfono. Acepta permanecer en la red sin Internet. Abre [el panel del reloj](http://192.168.4.1/), guarda tu red y ciudad, cierra el panel con Atrás en el reloj y elige Sincronizar. Si la red ya está guardada, verás su nombre y la ubicación. Deja la contraseña vacía para conservarla.
+**Time and weather.** Open **Settings → WiFi → Set up**. Press Up to show the QR code and scan it with your phone. Stay connected even without internet access. Open [the watch panel](http://192.168.4.1/), save your network and city, close the panel with Back on the watch and select Sync. If the network is already saved, its name and location appear. Leave the password blank to keep it.
 
-## Esferas y aplicaciones
+## Watch faces and applications
 
-Un plugin es un archivo `.altiro` que añade una o varias esferas y aplicaciones. Puedes tener varias esferas activas a la vez. Por ejemplo, si habilitas Estado y Cumbre, ambas aparecerán en **Menú → Esferas**. Usa las flechas para comparar las vistas previas y pulsa **OK** para elegir la que se verá al mirar la hora.
+A plugin is an `.altiro` file that adds one or more faces or apps. Several faces can stay enabled. For example, if you already have Estado installed and enable both Estado and Cumbre, both appear in **Menu → Faces**. Use the arrows to compare previews and press **OK** to select your home face.
 
-Para recibir una vibración a la hora en punto, abre **Ajustes → Señal horaria**. Está apagada de fábrica. Puedes activarla todo el día o [elegir las horas](Manual.md#señal-horaria-y-memoria).
+For a vibration on the hour, open **Settings → Hourly chime**. It is off by default. Enable it all day or [choose the hours](Manual.md#hourly-chime-and-memory).
 
-Los cinco paquetes de fábrica ya vienen incluidos. Para activar uno, mantén **OK** desde la esfera, abre **Plugins**, busca el nombre con las flechas y confirma **Activar**. Elige la esfera que quieras usar en **Menú → Esferas**.
+The five factory packages are already included. To activate one, hold **OK** from the watch face, open **Plugins**, find the name with the arrows and confirm **Enable**. Choose the watch face you want to use in **Menu → Faces**.
 
-## Cinco plugins de fábrica
+## Five factory plugins
 
-Al encender el reloj por primera vez, verás **Cumbre**. Si ya usabas otra esfera externa se respeta esa elección. Las otras cuatro aplicaciones quedan instaladas y desactivadas. Puedes usarlas sin descargar nada al teléfono.
+When you turn the watch on for the first time, you'll see **Cumbre**. If you've already used another external watch face, that choice is respected. The other four applications are installed and disabled. You can use them without downloading anything on the phone.
 
-| Archivo para reinstalar | Estado inicial | Qué incluye |
+| File to Reinstall | Initial State | What's included |
 |---|---|---|
-| [Cumbre](Plugins/Cumbre.altiro) | Activo | Esfera de montaña con pasos y meta |
-| [Mascota](Plugins/Mascota.altiro) | Desactivado | Cuidados y esferas Mascota y Pixel con la misma mascota |
-| [Astro](Plugins/Astro.altiro) | Desactivado | Astronomía y esfera Lunar |
-| [18 SEP](Plugins/18SEP.altiro) | Desactivado | Cuenta regresiva y esfera con bandera chilena |
-| [Tarot](Plugins/Tarot.altiro) | Desactivado | Galería de 22 cartas y esfera Tarot |
+| [Cumbre](Plugins/Cumbre.altiro) | Assets | Mountain face with steps and daily goal |
+| [Mascota](Plugins/Mascota.altiro) | Disabled | Pet care and the Mascota and Pixel faces, sharing one pet |
+| [Astro](Plugins/Astro.altiro) | Disabled | Astronomy and watch face Lunar |
+| [18 SEP](Plugins/18SEP.altiro) | Disabled | Countdown and watch face with Chilean flag |
+| [Tarot](Plugins/Tarot.altiro) | Disabled | Gallery of 22 cards and watch face Tarot |
 
-## Instalar un plugin desde el teléfono
+## Install a plugin from your phone
 
-1. Descarga el archivo `.altiro` en el teléfono mientras tengas Internet. En GitHub abre el archivo y pulsa el botón de descarga.
-2. Abre **Ajustes → WiFi → Configurar** en el reloj. Pulsa **Arriba** y escanea el QR. Acepta seguir conectado aunque el teléfono avise que la red carece de Internet.
-3. Abre [el gestor de plugins](http://192.168.4.1/plugins) en Chrome o Safari. Si la ventana automática de la red impide seleccionar archivos, ciérrala y usa el navegador.
-4. Selecciona el archivo, pulsa **Revisar paquete**, revisa los permisos y confirma. Cuando aparezca «Cambios guardados», vuelve a la pantalla de la clave y pulsa **Atrás** para cerrar la red.
-5. Busca las aplicaciones en el menú y las esferas en **Esferas**. Desde **Ajustes → Plugins** puedes activar, desactivar o eliminar cada paquete. Desactivarlo conserva sus archivos. Eliminarlo libera espacio.
+1. Download the file `.altiro` on the phone while you have the Internet. In GitHub, open the file and press the download button.
+2. Open **Settings → WiFi → Set up** on the watch. Press **Up** and scan the QR. Choose to stay connected even if the phone warns that the network lacks the Internet.
+3. Open [plugin manager](http://192.168.4.1/plugins) in Chrome or Safari. If the automatic network window prevents selecting files, close it and use the browser.
+4. Select the file, tap **Review package**, check permissions and confirm. When “Changes saved” appears, return to the password screen and press **Back** to close the network.
+5. Search for apps in the menu and watch faces in **Faces**. From **Settings → Plugins** you can activate, disable, or delete each package. Deactivating it keeps its files. Removing it frees up space.
 
-[Gestión y solución de problemas](Manual.md#gestionar-plugins-desde-el-reloj)
+[Management and problem-solving](Manual.md#manage-plugins-on-the-watch)
 
-### Diseña tu esfera sin programar
+### Design a face without coding
 
-Descarga el proyecto y abre [AltirOS.html](AltirOS.html) en tu navegador. Pulsa **Abrir Studio**. Puedes arrastrar la hora, colocar una foto de fondo y añadir indicadores. Elige **Probar en reloj virtual** para ver la esfera en el simulador. **Exportar .altiro** guarda el archivo que puedes instalar desde el celular. [Guía paso a paso](Manual.md#altiros-studio).
+Download the project and open [AltirOS.html](AltirOS.html) in your browser. Press **Open Studio**. You can drag the time, place a background photo and add indicators. Choose **Try on virtual watch** to see the watch face in the simulator. **Export .altiro** saves the file you can install from your phone. [Step by step guide](Manual.md#altiros-studio).
 
-Pulsa **Nueva analógica** para empezar con agujas o añade la capa **Reloj analógico** a tu diseño. [Órbita](Plugins/Orbita.altiro) combina manecillas, fecha, batería y Luna. Puedes mover cada elemento desde la lista de capas.
+Press **New analog face** to start with hands or add the **Analog clock** layer to your design. [Órbita](Plugins/Orbita.altiro) combines hands, date, battery and moon phase. Move each element from the layer list.
 
-![Órbita con tres posiciones de las manecillas y fases de la Luna](Orbita.png)
+![Órbita with three positions of the hands and phases of the Moon](Orbita.png)
 
-Prueba [Selene](Plugins/Selene.altiro) en **Abrir Studio → Importar .altiro**. Cambia la fecha de prueba y observa cómo varían la fase lunar, el porcentaje de iluminación y la barra. Para instalar los nuevos elementos en el reloj, usa la versión 0.9.8-beta.1.1 o una posterior.
+Test [Selene](Plugins/Selene.altiro) in **Open Studio → Import .altiro**. Change the test date and see how the lunar phase, the illuminated percentage and the bar vary. To install the new elements on the watch, use the 0.9.9 firmware.
 
-![Selene con la Luna creciente, llena y menguante](Selene.png)
+![Selene with the waxing, full and waning moon](Selene.png)
 
-### Crea tu propio plugin
+### Create your own plugin
 
-Para probar un ejemplo, instala [Brisa](SDK/brisa.altiro) desde el teléfono y elige **brisa** en Esferas. En el menú encontrarás **ritmo**, con tu meta de pasos y el porcentaje del día transcurrido. Si quieres cambiar el diseño, la [guía del SDK](SDK/README.md) explica cómo editar una plantilla y convertirla en un archivo instalable.
+To try an example, install [Brisa](SDK/brisa.altiro) from your phone and choose **Brisa** in Faces. Open **Ritmo** from the menu to see your step goal and the percentage of the day elapsed. The [SDK guide](SDK/README.md) explains how to edit a template and turn it into an installable file.
 
-### Actualización desde una versión anterior
+### Update from previous version
 
-Si ya usas la beta 2, instala la beta 3 sin borrar la memoria. Puedes conservar tus archivos .altiro. En el teléfono, vuelve a abrir **Plugins** para ver el panel actualizado. Al pulsar **Revisar paquete** te avisará si ya tienes esa versión.
+To move to 0.9.9, preserve **Huge APP** and leave **Erase All Flash Before Sketch Upload** in **Disabled**. You don't need to reinstall your packages. When you open the WiFi panel again, you will see the language chosen on the watch.
 
-Desde la beta 2, al arrancar el reloj actualiza los paquetes de fábrica que siguen instalados si hay espacio para una copia temporal. Comprueba la versión 2.0.0 en **Ajustes → Plugins**. Mascota, Astro, 18 SEP y Tarot conservan sus funciones. Cumbre puede abrirse como una esfera editable en Studio. Las extensiones que hayas eliminado siguen fuera del catálogo.
+Test [Brisa 1.1.0](SDK/brisa.altiro) to see how a watch face and an application change their texts when they change language. To view the Contador, Panel or Principal labels in both languages, install version 1.1.0 of each package from the downloads below. Old packages that offer a single text retain it. In Studio you can add a second Spanish version to each free text layer.
 
-Conserva Huge APP y el borrado completo desactivado al cargar el firmware. Los nuevos archivos de los cinco paquetes requieren beta 2. Para más información consulta el [manual](Manual.md).
+### Optional Downloads
 
-### Descargas opcionales
-
-| Paquete | Qué añade |
+| Package | What's added |
 |---|---|
-| [Dúo](Plugins/Duo.altiro) | Dos esferas y dos aplicaciones en un solo archivo. Requiere la alfa 2 o posterior |
-| [Horizonte](Plugins/Horizonte.altiro) | Esfera y aplicación de pasos e iluminación lunar |
-| [Estado](Plugins/Estado.altiro) | Esfera con indicadores de alarmas, cronómetro, temporizador y señal horaria |
-| [Pulso](Plugins/Pulso.altiro) | Aplicación de batería y Luna con vibración al pulsar OK |
-| [Medianoche](Plugins/Medianoche.altiro) | Esfera con los minutos restantes del día |
-| [Contador](Plugins/Contador.altiro) y [Panel](Plugins/Panel.altiro) | Contador manual y panel de actividad, hora y batería |
-| [Principal](Plugins/Principal.altiro) y [Clásica](Plugins/Clasica.altiro) | Esferas digitales de siete segmentos |
+| [Contador](Plugins/Contador.altiro) and [Panel](Plugins/Panel.altiro) | Manual counter and activity panel, time and battery |
+| [Principal](Plugins/Principal.altiro) and [Clásica](Plugins/Clasica.altiro) | Digital seven-segment faces |
 
-![Esfera y dos páginas de Horizonte en el simulador](Horizonte.png)
+Experimental examples were removed from the downloads. If you have already installed them, you can keep them or remove them from Settings → Plugins.
 
-## Si el reloj se reinicia
+## If the watch restarts
 
-Si aparece **Índice dañado**, evita borrar la memoria. El reloj bloquea los cambios para proteger los plugins. Consulta la [guía de recuperación](Manual.md#recuperación).
+If **Damaged index** appears, avoid erasing memory. The watch blocks changes to protect plugins. Refer to [recovery guide](Manual.md#recovery).
 
-Mantén **Atrás y OK** pulsados al arrancar el reloj. Son los dos botones de la izquierda. En modo seguro verás la hora y podrás revisar los plugins sin ejecutarlos. Para volver al modo normal entra en **Ajustes → Sistema**, pulsa dos veces Arriba y abre **Recuperación**.
+Hold **Back and OK**, the two left buttons, while the watch starts. Safe mode shows the time and lets you inspect plugins without running them. To resume normal operation, open **Settings → System**, press Up twice and open **Recovery**.
 
-**Restablecer de fábrica** borra los datos personales y los plugins añadidos, y recupera los cinco paquetes originales en la instalación estándar. Para resolver un problema con una esfera, prueba primero a desactivarla desde Ajustes → Plugins.
+**Factory reset** deletes personal data and added plugins, and retrieves the original five packages in standard installation. To solve a problem with a watch face, try first to disable it from Settings → Plugins.
 
-[Ver opciones de recuperación](Manual.md#recuperación)
+[See Recovery Options](Manual.md#recovery)
 
-## Más información
+## More information
 
-- [Manual de usuario](Manual.md) · Botones, funciones y solución de problemas.
-- [Documentación técnica](Documentacion-tecnica.md) · Arquitectura, compilación, almacenamiento y pruebas.
-- [Formato de las esferas](Plugins/Formato.md) · Cómo crear un archivo `.altiro`.
-- [Historial de cambios](CHANGELOG.md) y [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
+- [Code review](INFORME-REVISION-0.9.9.md)
 
-## Licencia
+- [User Manual](Manual.md) · Buttons, functions and troubleshooting.
+- [Sketch notes](AltirOS/LEEME.md) · Upload checklist and first boot.
+- [Technical documentation](Documentacion-tecnica.md) · Architecture, compilation, storage and testing.
+- [Format of the watch faces](Plugins/Formato.md) · How to create a file `.altiro`.
+- [History of changes](CHANGELOG.md) and [road map](AltirOS-Hoja-de-ruta-y-plugins.md).
 
-El código original de AltirOS se publica bajo la [licencia MIT](LICENSE). Los componentes de terceros conservan sus propios avisos y condiciones. Consulta la [licencia de SQFMI](AltirOS/LICENSE), la [licencia de Berry](AltirOS/src/berry/LICENSE), los [controladores Bosch](AltirOS/src/bosch/) y la atribución de [pantalla](AltirOS/src/Display.h). Las imágenes de esta guía se generaron con datos de prueba.
+## Licence
+
+The original AltirOS code is published under the [MIT license](LICENSE). Third party components retain their own notices and conditions. Refer to [SQIMF license](AltirOS/LICENSE), [Berry license](AltirOS/src/berry/LICENSE), [bosch controllers](AltirOS/src/bosch/) and the attribution of [display](AltirOS/src/Display.h). The images in this guide were generated with test data.

@@ -23,9 +23,9 @@ bool packet94(int module,int face,Key key){
   q.hour=shownHour();q.minute=stamp.Minute;q.realHour=stamp.Hour;q.local=makeTime(stamp);
   if(module==5)q.remaining=septemberDays();
   snprintf(q.time,sizeof q.time,"%02d:%02d",q.hour,q.minute);
-  snprintf(q.day,sizeof q.day,"%s %02d %s",days[stamp.Wday-1],stamp.Day,months[stamp.Month-1]);
+  snprintf(q.day,sizeof q.day,"%s %s",days[stamp.Wday-1],monthDay99().c_str());
   snprintf(q.date,sizeof q.date,"%s %d",q.day,tmYearToCalendar(stamp.Year));
-  snprintf(q.shortDate,sizeof q.shortDate,"%02d/%02d",stamp.Day,stamp.Month);
+  shortDate99(stamp.Day,stamp.Month).toCharArray(q.shortDate,sizeof q.shortDate);
  }
  bool ok=vm->run(code+40,manager092::catalog.slots[i].size-40);
  if(ok&&key!=None){

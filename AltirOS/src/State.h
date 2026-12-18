@@ -2,8 +2,8 @@
 #include <stdint.h>
 #include <string.h>
 namespace altir {
-enum Key : uint8_t { None, Up, Down, Accept, Back, Both, HoldBack, HoldOK };
-enum Page : uint8_t { Home, Menu, Faces, PetView, Breed, Naming, SetClock, Info, Credits, Settings, Tests, KeysPage, MoonPage, EventPage, PowerPage, AlarmPage, ChronoPage, TimerPage, NoticePage, CalendarPage, ActivityPage, VisibilityPage, WeightPage, WeatherPage, NetworkPage, PortalPage, SyncWait, SyncResult, ClockSeconds, TarotPage, External94, Options94, Plugins94, Rescue95, Chime98 };
+enum Key : uint8_t { None, Up, Down, Accept, Back, Both, HoldBack, HoldOK, PowerChord99 };
+enum Page : uint8_t { Home, Menu, Faces, PetView, Breed, Naming, SetClock, Info, Credits, Settings, Tests, KeysPage, MoonPage, EventPage, PowerPage, AlarmPage, ChronoPage, TimerPage, NoticePage, CalendarPage, ActivityPage, VisibilityPage, WeightPage, WeatherPage, NetworkPage, PortalPage, SyncWait, SyncResult, ClockSeconds, TarotPage, External94, Options94, Plugins94, Rescue95, Chime98, PowerMenu99 };
 struct Config03 {
  bool h12; uint8_t vibe,rate,links[3];
  bool valid() const {return vibe<4&&rate<4&&links[0]<17&&links[1]<17&&links[2]<17;}
@@ -25,6 +25,13 @@ struct Data {
  Pet pets[3];
  uint8_t active, face;
  bool dark;
+ // Keep sprite indices within the five mood frames of every growth stage.
+ void normalizePets99(){
+  for(auto &p:pets){
+   if(p.hunger>4)p.hunger=4;
+   if(p.dirt>4)p.dirt=4;
+  }
+ }
  Pet& pet(){return pets[active];}
  void init(){
   *this=Data{};version=0x020001;

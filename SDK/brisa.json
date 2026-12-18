@@ -1,6 +1,6 @@
 {
   "id": "brisa",
-  "version": [1, 0, 0],
+  "version": [1, 1, 0],
   "componentes": [
     {
       "tipo": "esfera", "id": "brisa",
@@ -10,7 +10,7 @@
         {"tipo":"rectangulo", "x":10, "y":40, "ancho":180, "alto":2},
         {"tipo":"hora", "x":12, "y":61, "escala":6},
         {"tipo":"rectangulo", "x":10, "y":126, "ancho":180, "alto":2},
-        {"tipo":"texto", "x":10, "y":145, "valor":"PASOS", "escala":1},
+        {"tipo":"texto", "x":10, "y":145, "valor":{"en": "STEPS", "es": "PASOS"}, "escala":1},
         {"tipo":"pasos", "x":107, "y":139},
         {"tipo":"progreso", "x":10, "y":172, "ancho":180, "alto":10}
       ]
@@ -19,14 +19,14 @@
       "tipo":"app", "id":"ritmo",
       "paginas":[
         [
-          {"tipo":"texto", "x":12, "y":14, "valor":"RITMO   1/2"},
-          {"tipo":"texto", "x":12, "y":60, "valor":"META DIARIA"},
+          {"tipo":"texto", "x":12, "y":14, "valor":{"en": "PACE    1/2", "es": "RITMO   1/2"}},
+          {"tipo":"texto", "x":12, "y":60, "valor":{"en": "DAILY GOAL", "es": "META DIARIA"}},
           {"tipo":"meta", "x":12, "y":94, "escala":5},
           {"tipo":"progreso", "x":12, "y":161, "ancho":176, "alto":12}
         ],
         [
-          {"tipo":"texto", "x":12, "y":14, "valor":"RITMO   2/2"},
-          {"tipo":"texto", "x":12, "y":60, "valor":"DIA TRANSCURRIDO", "escala":1},
+          {"tipo":"texto", "x":12, "y":14, "valor":{"en": "PACE    2/2", "es": "RITMO   2/2"}},
+          {"tipo":"texto", "x":12, "y":60, "valor":{"en": "DAY ELAPSED", "es": "DIA TRANSCURRIDO"}, "escala":1},
           {"tipo":"dia", "x":12, "y":94, "escala":5},
           {"tipo":"hora", "x":12, "y":161}
         ]

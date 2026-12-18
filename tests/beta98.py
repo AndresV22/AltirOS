@@ -13,7 +13,7 @@ def run(*args):
 
 with TemporaryDirectory() as tmp:
     dest = Path(tmp)
-    files = sorted((root/'Plugins').glob('*.altiro')) + [root/'SDK/brisa.altiro']
+    files = sorted((root/'Plugins').glob('*.altiro')) + sorted((root/'tests/fixtures').glob('*.altiro')) + [root/'SDK/brisa.altiro']
     for file in files:
         raw = file.read_bytes()
         altiro.validate(raw, dest)

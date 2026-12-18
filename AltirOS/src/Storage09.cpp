@@ -168,7 +168,7 @@ static const char *install(uint8_t *b,size_t n,bool factory){
   return action(b[0],i);
  }
  if(n<44||n>65535||memcmp(b,"ALTR",4))return "Cabecera o tamaño inválido.";
- if(b[8]||b[9]>9||(b[9]==9&&b[10]>8))return "El paquete necesita una versión posterior de AltirOS.";
+ if(b[8]||b[9]>9||(b[9]==9&&b[10]>9))return "El paquete necesita una versión posterior de AltirOS.";
  if(b[4]!=1&&b[4]!=2&&b[4]!=3)return "Formato desconocido.";
  if(b[4]==1){
   if(n>8192)return "El formato 1 admite hasta 8 KiB.";
@@ -325,7 +325,7 @@ bool reset95(){
  if(!retire95(true))return false;
  Preferences n;if(!n.begin("altir02",false))return false;
  bool ok=true;
- for(auto key:{"state","prefs03","schedule04","daily05","look08","weather92","profile06","run081","plugins92","cumbre091","apKey061"})
+ for(auto key:{"state","lang99","prefs03","schedule04","daily05","look08","weather92","profile06","run081","plugins92","cumbre091","apKey061"})
   if(n.isKey(key)&&!n.remove(key))ok=false;
  n.end();return ok;
 }

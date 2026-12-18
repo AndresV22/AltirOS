@@ -40,7 +40,7 @@ const char* menuName94(int i){
 }
 const char* vibeNames[]={"Apagada","Corta","Doble","Larga"};
 const uint8_t rates[]={5,15,30,60};
-const char* settingNames[]={"Formato","Tema","Vibración","Refresco","Arriba","Abajo","Atrás","Fecha y hora","Señal horaria","Meta de pasos","Paso en cm","Batería baja","Menú visible","Peso en kg","Plugins","WiFi","Pruebas","Sistema"};
+const char* settingNames[]={"Formato","Tema","Vibración","Refresco","Arriba","Abajo","Atrás","Fecha y hora","Señal horaria","Meta de pasos","Paso en cm","Batería baja","Menú visible","Peso en kg","Plugins","WiFi","Pruebas","Sistema","Idioma","Energía"};
 void buzz(uint8_t pattern){
  if(!pattern)return;
  pinMode(VIB_MOTOR_PIN,OUTPUT);
@@ -72,6 +72,10 @@ void goBack(){
  }
  if(direct)ui.go(Home);else ui.go(Menu,origin);}
 #include "TimeActions.h"
+// Insert Power before Plugins without renumbering saved settings destinations.
+int settingPos99(int id){return id==19?14:id>=14?id+1:id;}
+int settingId99(int pos){return pos==14?19:pos>14?pos-1:pos;}
+void openPower99(){ui.go(PowerMenu99);ui.field=0;ui.values[0]=0;}
 void changeSetting(){
  switch(ui.pos){
  case 0:cfg.h12=!cfg.h12;break;
@@ -87,6 +91,17 @@ void changeSetting(){
  case 11:daily.low=(daily.low+5)%35;sensor05.notified=false;save05=true;return;
  case 13:ui.field=daily.weight;ui.go(WeightPage);return;
  case 12:ui.go(VisibilityPage);while(!available94(menu08[ui.pos]))ui.pos++;return;
+ case 19:openPower99();return;
+ case 18:{
+  const uint8_t previous=language99;
+  if(!storage.begin("altir02",false)){failed=true;return;}
+  language99=(previous+1)%languageCount99;
+  bool saved=writeLanguage99(storage);
+  storage.end();
+  setLanguage99(saved?language99:previous);
+  if(!saved)failed=true;
+  return;
+ }
  case 14:ui.field=0;ui.go(Plugins94);return;
  case 15:case 16:case 17:case 7:{int id=ui.pos==15?15:ui.pos==16?7:ui.pos==17?8:3;openApp(id,direct);origin=2;fromSettings=true;return;}
  }
@@ -153,6 +168,19 @@ void input(Key k){
   }
   return;
  }
+ if(k==PowerChord99){openPower99();return;}
+ if(ui.page==PowerMenu99){
+  if(k==Back||k==HoldBack){
+   if(ui.field)ui.field=0;else ui.go(Settings,19);
+  }else if(step){
+   if(ui.field)ui.values[0]^=1;else ui.pos^=1;
+  }else if(k==Accept){
+   if(!ui.field){ui.field=1;ui.values[0]=0;}
+   else if(!ui.values[0])ui.field=0;
+   else powerAction99=ui.pos+1;
+  }
+  return;
+ }
  if(k==Both){ui.go(Credits);return;}
  if(k==HoldBack){ui.go(Home);return;}
  if(ui.page==Chime98){
@@ -210,8 +238,7 @@ void input(Key k){
   mod->key(k,step);return;
  }
  if(ui.page==KeysPage){
-  keyMask |= 1u<<(k-1);
-  if(keyMask==15)ui.go(Tests,0);
+  if(k>=Up&&k<=Back){heldMask99=1u<<(k-1);keyMask|=heldMask99;}
   return;
  }
  if(ui.page==Home){

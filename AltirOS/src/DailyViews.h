@@ -17,7 +17,7 @@ void calendar05(){
   label(String(i+1),x-(i<9?5:11),top+3,2,today);
  }
  surface().drawFastHLine(3,174,194,fg);
- label(String(days[stamp.Wday-1])+" "+two(stamp.Day)+" "+months[stamp.Month-1],5,183,1);
+ label(String(days[stamp.Wday-1])+" "+monthDay99(),5,183,1);
  label(ui.field?"OK volver a hoy":String("Semana ")+String(isoWeek05(y,m,stamp.Day)),103,183,1);
 }
 void status05(int y,bool right=false){
@@ -32,12 +32,12 @@ void status05(int y,bool right=false){
 }
 String km05(uint32_t steps){
  uint32_t tenths=(steps*daily.stride+5000)/10000;
- return String(tenths/10)+","+String(tenths%10)+" km";
+ return String(tenths/10)+(language99?",":".")+String(tenths%10)+" km";
 }
 void activity05(bool face){
  auto &g=surface();
  if(face){
-  label(String(days[stamp.Wday-1])+" "+two(stamp.Day)+" "+months[stamp.Month-1],7,8);
+  label(String(days[stamp.Wday-1])+" "+monthDay99(),7,8);
   String b=String(pct05)+"%";label(b,194-b.length()*12,8);
   g.drawFastHLine(7,29,186,fg);g.fillRoundRect(5,78,190,37,5,fg);
   mid(two(shownHour())+":"+two(stamp.Minute),38,5);

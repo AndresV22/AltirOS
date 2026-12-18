@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AltirOS 0.9.8-beta.3 · Simulador</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AltirOS 0.9.9 · Simulador</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#192923;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--teal:#086555;--edge:#dce2dd}header,main,footer{max-width:1150px;margin:auto;padding:0 28px}header,footer,.row,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:90px}h1{font-size:23px;letter-spacing:-.8px;margin:0}h1 span,.mono,kbd,.tag{font:12px ui-monospace,Menlo,monospace;letter-spacing:0}h1 span{background:#dcece5;color:#175d50;vertical-align:middle;padding:4px 7px;border-radius:5px;margin-left:4px}small,.sub,footer{font-size:13px;color:#586861;line-height:1.55}main{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(365px,1fr);gap:22px}section{border-radius:21px;border:1px solid var(--edge);overflow:hidden;background:white}.stage{display:flex;flex-direction:column;background:#e7eeea;position:relative}.bar{padding:21px 24px;font-weight:600;z-index:1}.tag{color:#3e574d}.device{flex:1;min-height:496px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(#78988840 .85px,transparent 1px) center/15px 15px;isolation:isolate}.device:before{content:"";width:194px;height:100%;position:absolute;background:linear-gradient(90deg,#181b1b,#353938 5%,#202322 12%,#282a2a 50%,#171a19 94%,#333635 98%,#101212);box-shadow:11px 10px 25px #233d3433;mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent)}
 .case{position:relative;background:linear-gradient(132deg,#434747,#191c1b 28%,#242726 59%,#101211);width:328px;height:356px;border-radius:43px;box-shadow:inset 1px 2px 2px #ffffff46,inset 0 0 0 4px #141616,0 6px 0 #101212,0 20px 32px #12241d47,0 4px 8px #132a2444;display:grid;place-items:center}
@@ -8,8 +8,10 @@
 canvas{width:264px;height:264px;image-rendering:auto;border-radius:6px;box-shadow:0 0 0 5px #0d0f0f,0 0 0 6px #ffffff23;background:#d7dccf}
 button,input,select{font:inherit;color:inherit;border:1px solid #d3ddd7;background:white;border-radius:9px;padding:10px 12px;min-width:0}button,select{cursor:pointer}button:hover{background:#edf5f0}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #e8953b;outline-offset:3px}.side{position:absolute;left:-30px;top:51px;width:43px;height:74px;background:none!important;border:0;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}.side:before{content:"";position:absolute;top:10px;right:13px;width:12px;height:49px;background:linear-gradient(#676d69,#eaede5 12%,#969e98 27%,#b8bfbc 75%,#606562);border:2px solid #464944;border-radius:4px 0 0 4px;box-shadow:0 3px 2px #0003}.right{left:auto;right:-30px}.right:before{transform:scaleX(-1);left:13px}.low{top:auto;bottom:51px}.side span{position:absolute;right:40px;top:15px;font-size:12px;color:#44544e;white-space:nowrap}.right span{right:auto;left:40px}.keys button.pressed{background:#5bc4a7}.side:active:before,.side.pressed:before{background:#5bc4a7}kbd{background:#fff9;padding:4px 7px;border-radius:5px;display:block;width:fit-content;margin:0 auto 5px;box-shadow:0 1px 2px #0002}.keys{display:flex;gap:7px;padding:0 20px 14px}.keys button{touch-action:none;-webkit-user-select:none;user-select:none;flex:1;font-size:13px;padding:11px 4px;background:#ffffffa8}.status{padding:16px 22px;background:#dce7e1;font-size:13px}.dot{display:inline-block;background:#188465;width:8px;height:8px;border-radius:100%;margin-right:7px}.panel{padding:22px;min-height:630px}nav{background:#f0f3f0;padding:4px;border-radius:11px;gap:2px}nav button{border:0;background:none;flex:1;font-size:14px;padding:10px 3px;font-weight:500}nav button.active{background:white;box-shadow:0 1px 4px #132a2420;color:var(--teal);font-weight:650}h2{font-size:21px;letter-spacing:-.6px;margin:25px 0 6px}p{margin:6px 0 16px;line-height:1.5}label{display:block;font-size:13px;font-weight:600;margin:17px 0 0}select,input{width:100%;margin-top:7px;font-weight:400;font-size:15px;height:42px}input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal);margin:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{background:var(--teal);border:0;color:white;width:100%;font-weight:600;margin:20px 0 10px;padding:13px}.primary:hover{background:#104b41}.check{font-weight:450;font-size:14px}.line{border-bottom:1px solid var(--edge);padding:13px 0;font-size:14px}.line b{font-weight:550;text-align:right}.actions{display:flex;gap:8px;margin:14px 0}.actions button{flex:1;font-size:14px;padding:10px 3px}#log{font:12px/1.75 ui-monospace,monospace;color:#2b5246;white-space:pre-wrap}.note{background:#f1f6f2;border-radius:10px;padding:12px;font-size:13px;color:#34574a;margin:16px 0}.quiet{background:none;border:0;color:var(--teal);font-size:13px;padding:6px}footer{padding:18px 28px 28px;flex-wrap:wrap}summary{cursor:pointer} [hidden]{display:none!important}
 @media(max-width:1070px){.side span{display:none}.case{zoom:.9}main{gap:12px;padding:0 14px}}@media(max-width:790px){main{grid-template-columns:1fr;max-width:600px}.device{min-height:395px}.panel{min-height:0}header{height:68px;padding:0 18px}.bar{padding:15px 18px}.case{zoom:.85}.panel{padding:18px}.keys{padding:0 10px 12px}.status{padding:14px}.keys button{font-size:12px}.tag{font-size:11px}}@media(max-width:365px){.case{zoom:.72}.device{min-height:335px}}
+.languages99{display:flex;align-items:center;gap:8px}#language99{font-size:14px;padding:9px 12px;color:var(--teal);background:white;border:1px solid #96b9af;font-weight:600}
+@media(max-width:520px){header{flex-wrap:wrap;gap:10px}.languages99 button{padding:8px!important;font-size:13px!important}}
 </style>
-<header><h1>AltirOS <span>0.9.8-beta.3</span></h1><button id="openStudio">Abrir Studio</button></header>
+<header><h1>AltirOS <span>0.9.9</span></h1><div class="languages99"><button id="language99" type="button" translate="no">Español</button><button id="openStudio">Abrir Studio</button></div></header>
 <main><section class="stage">
 <div class="bar"><span id="title">Reloj</span><span class="tag">200 × 200 · 1 bit</span></div>
 <div class="device"><div class="case"><i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
@@ -34,7 +36,9 @@ button,input,select{font:inherit;color:inherit;border:1px solid #d3ddd7;backgrou
 <small>Para ponerle nombre, abre Mascota → Nombre en el reloj.</small>
 <label class="row check">Mostrar batería en la esfera principal<input id="battery" type="checkbox"></label>
 <button class="primary">Guardar y mostrar esfera</button><small id="saved" role="status">Elige una esfera y pulsa el botón para verla en el reloj.</small></form><section id="studio">
-<style>#studio{font:15px system-ui;color:#163a31;background:#f4f7f3;padding:16px;border-radius:15px;margin:16px auto;max-width:480px}#studio select,#studio button{font:inherit;padding:10px;border:1px solid #afc4bd;border-radius:8px;width:100%;margin:4px 0 12px}#studio select{background:white;color:#163a31}#studio button{background:#12604f;color:white}#studio .duo{display:flex;gap:6px}#studio h3{margin:8px 0}#studio small{display:block;margin:6px 0 14px}</style>
+<style>#studio{font:15px system-ui;color:#163a31;background:#f4f7f3;padding:16px;border-radius:15px;margin:16px auto;max-width:480px}#studio select,#studio button{font:inherit;padding:10px;border:1px solid #afc4bd;border-radius:8px;width:100%;margin:4px 0 12px}#studio select{background:white;color:#163a31}#studio button{background:#12604f;color:white}#studio .duo{display:flex;gap:6px}#studio h3{margin:8px 0}#studio small{display:block;margin:6px 0 14px}.languages99{display:flex;align-items:center;gap:8px}#language99{font-size:14px;padding:9px 12px;color:var(--teal);background:white;border:1px solid #96b9af;font-weight:600}
+@media(max-width:520px){header{flex-wrap:wrap;gap:10px}.languages99 button{padding:8px!important;font-size:13px!important}}
+</style>
 <h2>Personalización</h2><progress id="meter95" max="816" style="width:100%;accent-color:#126b58" aria-label="Uso simulado"></progress><p id="space94"></p>
 <label>Esfera activa<select id="sf"></select></label>
 <small>Elige una esfera para editar su diseño. Cada una conserva sus ajustes.</small>
@@ -133,8 +137,10 @@ button,input,select{font:inherit;color:inherit;border:1px solid #d3ddd7;backgrou
 #atelier #trash{color:#a43731}
 @media(max-width:1000px){#atelier .workspace{grid-template-columns:1fr 1fr}#atelier .preview{grid-column:1/-1;grid-row:1}#atelier .board{padding:20px}}
 @media(max-width:570px){#atelier .workspace{grid-template-columns:1fr;margin-top:10px}#atelier .tools{gap:5px}#atelier strong{width:100%}#atelier .panel{padding:12px}#atelier .board{padding:14px}#atelier #sheet{width:min(100%,320px)}#atelier .tools button{font-size:12px;padding:7px}}
+.languages99{display:flex;align-items:center;gap:8px}#language99{font-size:14px;padding:9px 12px;color:var(--teal);background:white;border:1px solid #96b9af;font-weight:600}
+@media(max-width:520px){header{flex-wrap:wrap;gap:10px}.languages99 button{padding:8px!important;font-size:13px!important}}
 </style>
-<div class="tools"><button id="exitEditor">‹ Simulador</button><strong>AltirOS <span>Studio</span></strong>
+<div class="tools"><button id="exitEditor">‹ Simulador</button><strong>AltirOS <span>Studio</span></strong><button type="button" translate="no" id="studioLang99">Español</button>
 <button id="fresh">Nueva digital</button><button id="freshAnalog">Nueva analógica</button><button id="importFace">Importar .altiro</button><input id="binaryFile" type="file" accept=".altiro" hidden>
 <button id="undoEdit">Deshacer</button><button id="tryFace">Probar en reloj virtual</button><button id="downloadFace" class="primary">Exportar .altiro ↓</button></div>
 <div class="workspace">
@@ -160,7 +166,7 @@ button,input,select{font:inherit;color:inherit;border:1px solid #d3ddd7;backgrou
 <div class="panel">
 <h2 id="propTitle">Propiedades</h2>
 <div id="props">
-<label id="copyRow">Texto<input id="copyText" maxlength="33"></label>
+<label id="copyRow">Texto base / inglés<input id="copyText" maxlength="33"></label><label id="copyESRow" hidden>Texto en español (opcional)<input id="copyES" maxlength="33"></label>
 <label id="formatRow"><span id="formatName"></span><select id="formatLayer"></select></label>
 <div id="handControls">
 <label>Manecillas<select id="hands98"><option value="0">Finas</option><option value="1">Clásicas</option><option value="2">Con contrapeso</option></select></label>
@@ -190,19 +196,82 @@ button,input,select{font:inherit;color:inherit;border:1px solid #d3ddd7;backgrou
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+// BEGIN LOCALE
+const catalog99={"% de la meta":"% of goal","% iluminada":"% lit","+ Subir   - Bajar":"+ Up   - Down","+1 día":"+1 day","-- sin medición":"-- not measured","/4   Suciedad":"/4   Waste","1 = reciente":"1 = newest","1/6   ^ v páginas   OK salir":"1/6   ^ v pages   OK exit","18 SEP EN":"SEP 18 IN","2/6   ^ v páginas   OK salir":"2/6   ^ v pages   OK exit","3/6   ^ v páginas   OK salir":"3/6   ^ v pages   OK exit","4 de 4 botones":"4 of 4 buttons","4/6   ^ v páginas   Atrás":"4/6   ^ v pages   Back","5 de 5":"5 of 5","5/6   ^ v páginas   Atrás":"5/6   ^ v pages   Back","6/6   ^ v páginas   Atrás":"6/6   ^ v pages   Back","7 días":"7 days","ALBA":"DAWN","Abajo":"Down","Abajo: pronóstico 3 días":"Down: 3-day forecast","Abre en el celular":"Open on phone","Abre http://192.168.4.1/ para configurar.":"Open http://192.168.4.1/ to configure.","Abril":"April","Abrir":"Open","Acción inválida.":"Invalid action.","Acelerómetro":"Accelerometer","Activada":"On","Activar":"Enable","Actividad":"Activity","Actual":"Current","Actualizar para ver hoy":"Refresh to see today","Acércate con calma a lo":"Face difficulty calmly.","Acércate con calma a lo difícil. ¿Qué puedes domar con paciencia?":"Face difficulty calmly. What can you tame with patience?","Adoptar":"Adopt","Adulto":"Adult","Agosto":"August","Ahora":"Now","Ajusta la fecha":"Set date","Ajustes":"Settings","Ajustes > Fecha":"Settings > Date","Ajustes > Sistema > Recuperar":"Settings > System > Recovery","Ajustes iniciales":"Reset settings","Alarma":"Alarm","Alarmas":"Alarms","Algo llega a su fin. ¿Qué":"Something is ending.","Algo llega a su fin. ¿Qué espacio se abre al dejarlo atrás?":"Something is ending. What space opens when you leave it behind?","Alimentar":"Feed","Analógica":"Analog","Apagada":"Off","Apagado":"Off","Apagar":"Power off","Aplicaciones":"Apps","App + esfera OFF":"App + face OFF","App + esfera ON":"App + face ON","App activa":"App enabled","App desactivada":"App disabled","Aprendizaje":"Learning","Aprox.":"Approx.","Arcano XIII":"Arcanum XIII","Archivo sin borrar":"File not deleted","Archivos":"Files","Archivos sin referencia":"Unused files","Armonía":"Harmony","Arriba":"Up","Arriba +    Abajo -":"Up +    Down -","Arriba +    Abajo -    Atrás <":"Up +    Down -    Back <","Arriba / Abajo   OK opciones":"Up / Down   OK options","Arriba A":"Up A","Arriba consultar":"Up refresh","Arriba consultar   Abajo marcar":"Up refresh   Down lap","Arriba marcas   Abajo reiniciar":"Up laps   Down reset","Arriba reiniciar   Abajo editar":"Up reset   Down edit","Arriba: ver QR WiFi":"Up: WiFi QR code","Astr.":"Astro.","Astronomía":"Astronomy","Atras":"Back","Atras borrar":"Back delete","Atras cancelar":"Back cancel","Atras para salir":"Back to exit","Atras salir":"Back exit","Atras volver":"Back return","Atrás":"Back","Atrás cancelar":"Back cancel","Atrás descartar":"Back dismiss","Atrás para cerrar la red":"Back to stop hotspot","Atrás para salir":"Back to exit","Atrás para volver":"Back to return","Atrás salir":"Back exit","Atrás volver":"Back return","Atrás: borrar":"Back: delete","Atrás: cancelar":"Back: cancel","Autonomía":"Battery life","Avanza con tu propia luz.":"Follow your own light.","Avanza con tu propia luz. ¿Qué cambia cuando bajas el ritmo?":"Follow your own light. What changes when you slow down?","Año":"Year","BATERIA":"BATTERY","BATERIA DEL RELOJ":"WATCH BATTERY","Bajar":"Down","Batería":"Battery","Batería baja":"Low battery","Borra datos, WiFi y plugins":"Erase data, WiFi and plugins","Borrado permanente":"Permanent deletion","Borrar mis datos":"Erase my data","Botones":"Buttons","C    Mín":"C    Low","CONTADOR":"COUNTER","CRC incorrecto. Descarga el archivo de nuevo.":"CRC error. Download the file again.","CRO":"SW","Cabecera o tamaño inválido.":"Invalid header or size.","Calendario":"Calendar","Calorías al caminar":"Walking calories","Calorías y km estimados":"Estimated kcal and km","Cambiar raza":"Change breed","Cambio":"Change","Cancelar":"Cancel","Carga incompleta.":"Incomplete upload.","Carta diaria":"Daily card","Catálogo recuperado":"Catalog restored","Celebra algo compartido.":"Celebrate a shared joy.","Celebra algo compartido. ¿A quién quieres darle las gracias?":"Celebrate a shared joy. Who would you like to thank?","Chubascos":"Showers","Claridad":"Clarity","Claro":"Light","Clave":"Password","Clima":"Weather","Clásica":"Classic","Combina dos ritmos. ¿Qué":"Blend two rhythms.","Combina dos ritmos. ¿Qué pequeño ajuste te devuelve el equilibrio?":"Blend two rhythms. What small change restores your balance?","Comió":"Fed","Comparte una lección. ¿A":"Share a lesson.","Comparte una lección. ¿A quién puedes escuchar con humildad?":"Share a lesson. Who can you listen to with humility?","Componente no válido":"Invalid component","Componentes incompatibles.":"Incompatible components.","Conejo":"Rabbit","Confianza":"Trust","Configurar":"Set up","Confirmar":"Confirm","Confirmar cambio":"Confirm change","Conserva WiFi y mascotas":"Keep WiFi and pets","Conserva los archivos":"Keep files","Consultar sin WiFi":"Check offline","Continuar":"Continue","Coordina fuerzas":"Bring forces together.","Coordina fuerzas distintas. ¿Dónde quieres poner tu energía?":"Bring forces together. Where do you want to direct your energy?","Corta":"Short","Creación":"Creation","Creado por Relojes Altiro":"Created by Relojes Altiro","Crec.":"Wax.","Creciente":"Waxing","Crepúsculo":"Twilight","Crono":"Stopwatch","Cronómetro":"Stopwatch","Cría":"Baby","Crítico":"Critical","Cuarto crec.":"First quarter","Cuarto meng.":"Last quarter","Cuida una esperanza":"Nurture a specific hope.","Cuida una esperanza concreta. ¿Qué gesto puede alimentarla hoy?":"Nurture a specific hope. What can you do for it today?","DIA TRANSCURRIDO":"DAY ELAPSED","DO":"SU","Da el primer paso sin":"Take the first step","Da el primer paso sin pedir certezas. ¿Qué aventura te llama?":"Take the first step without certainty. What adventure calls to you?","Dale forma a una idea.":"Give an idea form.","Dale forma a una idea. ¿Qué necesita tu atención para crecer?":"Give an idea form. What needs your attention to grow?","Datos":"Data","Desactivar":"Disable","Desactivar todo":"Disable all","Desactualizado - OK renovar":"Outdated - OK refresh","Desconecta el USB y usa":"Disconnect USB and use","Deseo":"Desire","Despejado":"Clear","Diaria":"Daily","Dibujo":"Drawing","Diciembre":"December","Dirección":"Direction","Diseño inválido.":"Invalid design.","Disponible":"Available","Distingue los hechos de":"Separate the facts","Distingue los hechos de tus miedos. ¿Qué sigue en la sombra?":"Separate the facts from your fears. What remains in shadow?","Doble":"Double","Domingo":"Sunday","Dragón":"Dragon","Duración":"Duration","Duración observada":"Time observed","Día":"Day","Días":"Days","ENERGIA":"ENERGY","ESTADO":"STATUS","Edad":"Age","Editar":"Edit","El Carro":"The Chariot","El Colgado":"The Hanged Man","El Diablo":"The Devil","El Emperador":"The Emperor","El Enamorado":"The Lovers","El Ermitaño":"The Hermit","El Juicio":"Judgement","El Loco":"The Fool","El Mago":"The Magician","El Mundo":"The World","El Papa":"The Hierophant","El Sol":"The Sun","El catálogo cambió. Recarga Plugins.":"Catalog changed. Reload Plugins.","El módulo no coincide con la huella de este firmware.":"Module hash does not match this firmware.","El paquete necesita una versión posterior de AltirOS.":"A newer AltirOS version is required.","Elección":"Choice","Elegir":"Choose","Eliminado":"Deleted","Eliminar":"Delete","En curso":"Running","En marcha":"Running","En pausa":"Paused","Energía":"Power","Enero":"January","Equilibrio":"Balance","Error al guardar":"Save failed","Error al leer":"Read error","Error de E/S":"I/O error","Error de almacenamiento. Revisa Sistema > Archivos.":"Storage error. Check System > Files.","Error de lectura.":"Read error.","Error de plugin":"Plugin error","Error de red temporal":"Hotspot error","Escritura bloqueada":"Writes blocked","Escucha una voz que":"A voice returns.","Escucha una voz que vuelve. ¿Qué decisión has dejado pendiente?":"A voice returns. What decision have you left pending?","Esfera activa":"Face enabled","Esfera en uso":"Face in use","Esfera inactiva":"Face disabled","Esferas":"Faces","Espacio insuficiente.":"Insufficient storage.","Español":"Español","Espera un momento":"Please wait","Estado":"Status","Estructura":"Structure","Exploración":"Exploration","FIN":"END","FIN  OK: guardar":"END  OK: save","Fallo al buscar ciudad":"City lookup failed","Falta comida":"Needs food","Falta limpiar":"Needs care","Fases":"Phases","Febrero":"February","Fecha":"Date","Fecha y hora":"Date and time","Feliz":"Happy","Fiestas Patrias":"National Day","Fijar carta":"Pin card","Fijo":"Fixed","Fin":"End","Finalizada":"Finished","Finalizado":"Finished","Flechas cambiar    Atrás volver":"Arrows change    Back return","Flechas elegir alarma":"Arrows select alarm","Flechas: elegir":"Arrows: select","Formato":"Format","Formato desconocido.":"Unknown format.","Formato incompatible.":"Incompatible format.","Formulario no válido.":"Invalid form.","Gato":"Cat","Gibosa crec.":"Waxing gibbous","Gibosa meng.":"Waning gibbous","Guarda un momento de":"Sit in silence.","Guarda un momento de silencio. ¿Qué sabes y todavía no has dicho?":"Sit in silence. What do you know but have yet to say?","Guardado. Pulsa Atrás en el reloj para cerrar la red y luego elige Sincronizar.":"Saved. Press Back to close the hotspot, then select Sync.","HORIZONTE":"HORIZON","HOY":"TODAY","Hambre":"Hunger","Hay caminos que compiten.":"Two paths compete.","Hay caminos que compiten. ¿Cuál refleja mejor lo que valoras?":"Two paths compete. Which reflects what you value most?","Hay un aviso cercano":"Alert due soon","Hora":"Hour","Hora OK, fallo al guardar":"Time OK, save failed","Hora del reloj":"Watch time","Hora y clima":"Time & weather","Hora y clima OK":"Time & weather OK","Hora y clima actualizados":"Time and weather updated","Hora y clima por WiFi":"Time and weather via WiFi","Horario de 24 h":"24 h format","Horas":"Hours","Hoy es 18 SEP":"Today is SEP 18","Humedad":"Humidity","ILUMINADA":"LIT","Idioma":"Language","Incluye ambas horas":"Both hours included","Iniciativa":"Initiative","Inicio":"Start","Instala desde el panel WiFi":"Install from WiFi panel","Instala solo los ausentes":"Install missing packages","Intuición":"Intuition","JU":"TH","Joven":"Young","Jueves":"Thursday","Julio":"July","Junio":"June","LU":"MO","LUNA":"MOON","LUZ DEL DÍA":"DAYLIGHT","La Emperatriz":"The Empress","La Estrella":"The Star","La Fuerza":"Strength","La Justicia":"Justice","La Luna":"The Moon","La Papisa":"High Priestess","La Rueda":"Wheel of Fortune","La Templanza":"Temperance","La Torre":"The Tower","La actualización requiere una versión superior.":"A higher version is required.","La esfera anterior necesita una migración manual.":"Migrate the old face manually.","Larga":"Long","Lectura actual":"Current reading","Limpiar":"Clean","Limpiar restos":"Clean up","Limpio":"Clean","Listo":"Done","Llamado":"Calling","Llena":"Full","Llovizna":"Drizzle","Lluvia":"Rain","Lun a vie":"Weekdays","Luna":"Moon","Luna local":"Local moon","Lunar":"Moon","Lunes":"Monday","MA":"TU","MEDIANOCHE":"MIDNIGHT","META":"GOAL","MI":"WE","MODO SEGURO":"SAFE MODE","MOVIMIENTO":"MOVEMENT","Mantener Atrás para salir":"Hold Back to exit","Mantener OK para ajustes":"Hold OK for settings","Marca":"Lap","Margen para firmware":"Firmware space","Margen prudente:":"Safe margin:","Martes":"Tuesday","Marzo":"March","Mascota":"Pet","Mayo":"May","Meng.":"Wan.","Menguante":"Waning","Menú":"Menu","Menú visible":"Visible menu","Mes":"Month","Meta":"Goal","Meta de pasos":"Step goal","Minuto":"Minute","Minutos":"Minutes","Mira de frente tus apegos.":"Look at your attachments.","Mira de frente tus apegos. ¿Qué hábito te quita libertad?":"Look at your attachments. Which habit limits your freedom?","Mira los recursos a tu":"Look at your resources.","Mira los recursos a tu alcance. ¿Qué puedes crear hoy con ellos?":"Look at your resources. What can you create with them today?","Misterio":"Mystery","Miércoles":"Wednesday","Modo":"Mode","Modo normal":"Normal mode","Modo seguro":"Safe mode","Modo seguro activo":"Safe mode on","Murió":"Died","Máx":"High","Mín/Máx   OK actualizar":"Low/High   OK refresh","Mínimo 1 s":"Minimum 1 s","Mínimos desde el arranque":"Lows since startup","Módulos internos activos":"Internal modules active","NIVEL ESTIMADO":"ESTIMATED LEVEL","NO":"NO","Niebla":"Fog","Nieve":"Snow","No completado":"Not completed","No se guardó la ubicación":"Location not saved","No se pudo guardar. Vuelve e intenta otra vez.":"Save failed. Please try again.","No se pudo validar la aplicación.":"Could not validate app.","Nombre":"Name","Noviembre":"November","Nubes y claros":"Partly cloudy","Nublado":"Cloudy","Nueva":"New","Náut.":"Naut.","OK abrir":"OK open","OK abrir     Atrás salir":"OK open     Back exit","OK abrir WiFi":"OK open WiFi","OK actualizar":"OK refresh","OK ajustes     Atras salir":"OK settings    Back exit","OK cambiar":"OK change","OK cambiar    Atrás salir":"OK change    Back exit","OK cambiar   Atras volver":"OK change   Back return","OK confirmar":"OK confirm","OK crea SPIFFS y prueba":"OK creates SPIFFS and tests","OK editar":"OK edit","OK elegir":"OK select","OK elegir   Atrás cancelar":"OK select   Back cancel","OK elegir   Atrás volver":"OK select   Back return","OK guardar":"OK save","OK guardar   Atrás salir":"OK save   Back exit","OK hoy":"OK today","OK iniciar":"OK start","OK leer   ^ v explorar":"OK read   ^ v browse","OK nueva prueba":"OK new test","OK o flechas   7 días":"OK or arrows   7 days","OK opciones":"OK options","OK para encender":"OK to power on","OK pausar":"OK pause","OK preparar":"OK prepare","OK probar":"OK test","OK reanudar":"OK resume","OK reintentar":"OK retry","OK repetir":"OK repeat","OK revisar":"OK check","OK salir":"OK exit","OK segundos":"OK seconds","OK siguiente":"OK next","OK siguiente   Atrás salir":"OK next   Back exit","OK terminar":"OK finish","OK volver":"OK return","OK volver a hoy":"OK today","OK: letra":"OK: letter","Observa el asunto desde":"Try another angle.","Observa el asunto desde otro ángulo. ¿Qué puedes soltar por hoy?":"Try another angle. What can you let go of for today?","Octubre":"October","Open-Meteo  ^ v   OK actualizar":"Open-Meteo  ^ v   OK refresh","Oscuro":"Dark","Otra letra":"Next letter","Otra partición":"Other partition","PARA LAS 00":"TO 00","PASOS":"STEPS","PASOS    1/2":"STEPS    1/2","PASOS  --":"STEPS  --","PASOS DE HOY":"STEPS TODAY","PUESTA":"SET","Paquete activo":"Package enabled","Paquete inactivo":"Package off","Para kcal, ajusta tu peso":"Set weight for calories","Partición vacía de 896 KiB":"Empty 896 KiB partition","Paso 1":"Step 1","Paso 5":"Step 5","Paso en cm":"Stride in cm","Pasos":"Steps","Pausa":"Pause","Pausa temporal de plugins":"Pause plugins","Permisos no admitidos.":"Unsupported permissions.","Perspectiva":"Perspective","Pesa los hechos antes de":"Weigh the facts first.","Pesa los hechos antes de decidir. ¿Qué sería justo para todos?":"Weigh the facts first. What would be fair to everyone?","Peso en kg":"Weight in kg","Plenitud":"Fulfillment","Plugins en pausa":"Plugins paused","Plugins y ajustes":"Plugins & settings","Poco espacio":"Low space","Pon un límite claro. ¿Qué":"Set a clear boundary.","Pon un límite claro. ¿Qué orden te daría más libertad?":"Set a clear boundary. What structure could expand your freedom?","Poner a cero":"Reset to zero","Por horario":"Scheduled","Posible recarga":"Possible charge","Preparando...":"Preparing...","Principal":"Main","Programa / Huge APP":"Program / Huge APP","Pronóstico":"Forecast","Protegido":"Protected","Prueba manual":"Manual test","Pruebas":"Tests","Próximas fases - hora local":"Next phases - local time","Pulsa los cuatro":"Press all four","Pulso enviado":"Pulse sent","RAM libre":"Free RAM","RAM libre / Flash programa":"Free RAM / Program flash","REGISTRO MANUAL":"MANUAL LOG","RELOJ":"CLOCK","Ranura vacía.":"Empty slot.","Recibido. Cierra la red con Atrás en el reloj para aplicar y guardar.":"Received. Press Back on the watch to close the hotspot and save changes.","Reconoce el camino":"Honor your journey.","Reconoce el camino recorrido. ¿Qué ciclo puedes cerrar con alegría?":"Honor your journey. What cycle can you close with joy?","Recuperación":"Recovery","Recuperado":"Recovered","Recuperar cinco":"Restore five","Red guardada":"Network saved","Red temporal":"Hotspot","Red temporal para el celular":"Hotspot for phone","Refresco":"Refresh","Refresco completo":"Full refresh","Reiniciar":"Restart","Reloj":"Watch","Repetir":"Repeat","Restablecer":"Factory","Restablecer de fábrica":"Factory reset","Resumen":"Summary","Retirado":"Removed","Retirado del catálogo. No se pudo borrar el archivo.":"Removed from catalog. Could not delete file.","Revelación":"Revelation","Revisa Sistema > Archivos":"Check System > Files","Revisa ciudad o coordenadas":"Check city or coordinates","Revisa el reloj interno":"Check internal clock","Revisa la ciudad (hasta 16 bytes), ambos campos de red y el par de coordenadas. Vuelve e intenta otra vez.":"Check the city (up to 16 bytes), network details and both coordinates. Try again.","Revisa la red y la clave":"Check network and password","Revisa los límites de dibujo, eventos y permisos.":"Check drawing limits, events and permissions.","Revisar RTC":"Check RTC","SA":"SA","SALIDA":"RISE","SI":"YES","SOBRE EL HORIZONTE":"ABOVE THE HORIZON","SPIFFS asignado: 896 KiB":"SPIFFS allocated: 896 KiB","Salir del modo seguro":"Exit safe mode","Se detienen los contadores":"Running timers will stop","Se perderán tus datos":"Your data will be lost","Segundos":"Seconds","Semana":"Week","Sensación":"Feels like","Septiembre":"September","Señal horaria":"Hourly chime","Sin RAM.":"Not enough RAM.","Sin RTC":"No RTC","Sin alarmas hasta encender":"Alarms off until power on","Sin borrado automático":"No automatic erase","Sin ciudad":"No city","Sin clima - sincroniza":"No weather - sync","Sin conexión":"Offline","Sin configurar":"Not set","Sin consultar":"Not checked","Sin copia del índice":"No index backup","Sin datos":"No data","Sin definir":"Not set","Sin extremos de hoy":"No daily range","Sin inicializar":"Uninitialized","Sin lectura":"No reading","Sin marcas":"No laps","Sin nombre":"Unnamed","Sin pasos":"No steps","Sin plugins":"No plugins","Sin plugins de fábrica":"No bundled plugins","Sin pronóstico":"No forecast","Sin recursos para ampliar el catálogo.":"Insufficient memory to expand catalog.","Sin respuesta":"No response","Sin respuesta NTP":"No NTP response","Sin señal":"No signal","Sin sincronizar":"Not synced","Sin tendencia de descarga":"No discharge trend","Sincronizado":"Synced","Sincronizando":"Syncing","Sincronizar":"Sync","Sistema":"System","Sol":"Sun","Solo hora (UTC de respaldo)":"Time only (UTC fallback)","Subir":"Up","Subir / bajar":"Up / down","Sáb y dom":"Weekends","Sábado":"Saturday","Sí":"Yes","TAROT":"TAROT","Tamaño inválido.":"Invalid size.","Tema":"Theme","Templanza":"Temperance","Temporizador":"Timer","Tipo de paquete incompatible.":"Incompatible package type.","Todo el día":"All day","Tono invertido":"Inverted","Tono normal":"Normal","Tormenta":"Storm","Transformación":"Transformation","Triste":"Sad","Ubicación pendiente":"Location pending","Un ciclo gira. ¿Qué":"A cycle turns.","Un ciclo gira. ¿Qué quieres conservar al entrar en otra etapa?":"A cycle turns. What will you keep in the next chapter?","Una certeza se mueve. ¿Qué":"A certainty shifts.","Una certeza se mueve. ¿Qué parte de tus planes merece otra mirada?":"A certainty shifts. Which plans deserve another look?","Una vez":"Once","Usa http://192.168.4.1/plugins":"Use http://192.168.4.1/plugins","Usado / total SPIFFS":"SPIFFS used / total","VI":"FR","Ver dibujo":"View art","Ver segundos":"Show seconds","Verificado":"Verified","Vibración":"Vibration","Viento":"Wind","Viernes":"Friday","Volver a la esfera integrada":"Return to built-in face","Volver al reloj":"Back to clock","Vuelven los 5 plugins de fábrica":"Restore 5 bundled plugins","WiFi > Configurar":"WiFi > Set up","WiFi > Sincronizar":"WiFi > Sync","^ v elegir   OK confirmar":"^ v select   OK confirm","^ v elegir   OK continuar":"^ v select   OK continue","alcance. ¿Qué puedes crear":"What can you create","alimentarla hoy?":"for it today?","archivos sin referencia":"unused files","atrás?":"you leave it behind?","aventura te llama?":"adventure calls to you?","batería":"battery","con paciencia?":"with patience?","concreta. ¿Qué gesto puede":"What can you do","de":"of","de fábrica":"reset","decidir. ¿Qué sería justo":"What would be fair","dejado pendiente?":"left pending?","difícil. ¿Qué puedes domar":"What can you tame","distintas. ¿Dónde quieres":"Where do you want to","día":"day","día para 18 SEP":"day to SEP 18","días":"days","días para 18 SEP":"days to SEP 18","el equilibrio?":"restores your balance?","el reloj sin cargarlo.":"the watch off charge.","el ritmo?":"you slow down?","entrar en otra etapa?":"in the next chapter?","espacio se abre al dejarlo":"What space opens when","gracias?":"to thank?","hoy":"today","hoy con ellos?":"with them today?","humildad?":"with humility?","la escritura y lectura.":"reading and writing.","la sombra?":"remains in shadow?","libertad?":"your freedom?","orden te daría más":"What structure could expand","otra mirada?":"another look?","otro ángulo. ¿Qué puedes":"What can you let go","para":"to","para crecer?":"to grow?","para todos?":"to everyone?","parte de tus planes merece":"Which plans deserve","pedir certezas. ¿Qué":"without certainty. What","pequeño ajuste te devuelve":"What small change","poner tu energía?":"direct your energy?","puedes cerrar con alegría?":"close with joy?","pág.":"p.","páginas":"pages","quieres conservar al":"What will you keep","quién puedes escuchar con":"Who can you listen to","recorrido. ¿Qué ciclo":"What cycle can you","salir":"exit","silencio. ¿Qué sabes y":"What do you know but","soltar por hoy?":"of for today?","todavía no has dicho?":"have yet to say?","tus miedos. ¿Qué sigue en":"from your fears. What","valoras?":"you value most?","vuelve. ¿Qué decisión has":"What decision have you","y":"and","¿A quién quieres darle las":"Who would you like","¿Apagar?":"Power off?","¿Cuál refleja mejor lo que":"Which reflects what","¿Qué cambia cuando bajas":"What changes when","¿Qué hábito te quita":"Which habit limits","¿Qué necesita tu atención":"What needs your attention","¿Reiniciar?":"Restart?","Índice dañado":"Damaged index","+ 1 día":"+ 1 day","+ Añadir":"+ Add","+1 hora":"+1 hour","+1 segundo":"+1 second","+7 días":"+7 days","12 h con AM/PM":"12 h with AM/PM","12 horas":"12 hours","2 min sin actividad":"2 min idle","24 horas":"24 hours","4 días sin cuidados":"4 days without care","4 marcas":"4 markers","60 minutos":"60 minutes","896 KiB asignados":"896 KiB allocated","AAAA-MM-DD":"YYYY-MM-DD","ARRIBA / ABAJO     OK PULSO":"UP / DOWN     OK PULSE","Abre Ajustes → WiFi → Configurar. En Configurar, ↑ muestra el QR de ejemplo. Atrás vuelve a la clave y otra pulsación cierra la red. Elige la ciudad en Pruebas para simular el guardado. Sincronizar genera un ejemplo local. En Clima pulsa ↑ para ver los tres días siguientes. No introduzcas claves. En el reloj real, conéctate a AltirOS con el QR del reloj o la clave de pantalla, abre http://192.168.4.1 y guarda la red. Pulsa Atrás en el reloj y elige Sincronizar. La red sigue activa hasta que pulses Atrás. Cada sesión usa una clave nueva de 12 caracteres. Al terminar la sincronización pulsa OK para ver segundos y otra vez para actualizar la lectura, sin reconectar.":"Open Settings → WiFi → Set up. Press ↑ for a sample QR code. Back returns to the password. Press Back again to close the hotspot.","Abrir Astro":"Open Astro","Abrir Studio":"Open Studio","Acceso Atrás":"Back shortcut","Acceso ↑":"Shortcut ↑","Acceso ↓":"Shortcut ↓","Actividad simulada":"Simulated activity","Actividad · corredor":"Activity · runner","Adopta desde Mascota":"Adopt in Pet","Ajusta el diámetro, los índices y las manecillas. Puedes ocultar el borde para superponerlas a una foto.":"Adjust diameter, markers and hands. Hide the border to overlay a photo.","Ajustar":"Set","Alarma activa":"Active alarm","Alarma pospuesta":"Alarm snoozed","Almacenamiento local no disponible.":"Local storage unavailable.","AltirOS 0.9.9 · Simulador":"AltirOS 0.9.9 · Simulator","AltirOS mínimo":"Minimum AltirOS","AltirOS · Conexión":"AltirOS · Connection","AltirOS · Diseño":"AltirOS · Design","Alto":"Height","Ancho":"Width","Antes de instalar, verifica Ajustes → Sistema → Archivos en el reloj.":"Before installing, check Settings → System → Files on the watch.","Aplicado al simulador":"Applied to simulator","App + esfera":"App + face","App + esfera ·":"App + face ·","App con esferas ·":"App with faces ·","App externa":"External app","Archivo":"File","Archivo dañado. Vuelve a descargarlo o expórtalo de nuevo.":"Damaged file. Download or export it again.","Archivo demasiado grande.":"File too large.","Archivos simulados":"Simulated files","Arrastra la capa para moverla. Los elementos LCD y el panel de estado tienen tamaño fijo.":"Drag to move. LCD elements and the status panel have fixed sizes.","Arrastra las esquinas para cambiar el tamaño o el centro para mover la capa.":"Drag the corners to resize or the center to move.","Arriba +    Abajo −":"Up +    Down −","Atajos desde la esfera":"Watch face shortcuts","Atrás para borrar":"Back to delete","Atrás para cancelar":"Back to cancel","Aumentar":"Increase","Aviso silenciado":"Alert muted","Avisos":"Alerts","Ayuda":"Help","Azul indica el centro y rosa la alineación entre capas. Mantén Alt para mover libremente. La hora y los datos son de ejemplo. Al instalar la esfera, el reloj usará sus propios datos.":"Blue marks the center and pink shows aligned layers. Hold Alt to move freely. Test time and date affect the preview only.","Añade una capa":"Add a layer","Añade una hora para completar la esfera.":"Add a clock to complete the face.","Año transcurrido":"Year elapsed","Aún no hay extensiones.":"No extensions yet.","Barra de progreso":"Progress bar","Barra ·":"Bar ·","Batería (%)":"Battery (%)","Batería con carga":"Battery level","Batería del reloj":"Watch battery","Batería restante":"Battery remaining","Borde circular":"Circular border","Borra los datos del simulador":"Erase simulator data","Borrar":"Delete","Botón":"Button","Botón o retorno":"Button or timeout","Cambio de fecha":"Date change","Cambio de minuto":"Minute change","Cambios aplicados en el simulador.":"Changes applied in simulator.","Cambios guardados.":"Changes saved.","Capa":"Layer","Capas":"Layers","Carta del día":"Card of the day","Centrar":"Center","Ciudad de Chile":"City in Chile","Ciudad en Pruebas · OK":"City in Tests · OK","Ciudad guardada":"City saved","Ciudad para Clima y Astro":"City for Weather and Astro","Clave de ejemplo":"Sample password","Clima guardado":"Saved weather","Clásicas":"Classic","Comió hoy":"Fed today","Comprueba Archivos en Ajustes → Sistema.":"Check Files in Settings → System.","Comprueba el espacio o usa otro identificador.":"Check storage or choose a different ID.","Con contrapeso":"Counterbalanced","Configura tu primera conexión":"Set up your first connection","Configuración guardada en el reloj":"Settings saved on watch","Conservar o usar −3":"Keep current or use −3","Consultando memoria…":"Checking storage…","Contador compartido (0–63)":"Shared counter (0–63)","Contorno":"Outline","Contraseña WiFi":"WiFi password","Contraste":"Contrast","Coordenadas y zona horaria":"Coordinates and time zone","Corazón":"Heart","Crepúsculos":"Twilight","Cronómetro en marcha":"Stopwatch running","Créditos":"Credits","Cuarto creciente":"First quarter","Cuarto menguante":"Last quarter","Cuenta regresiva":"Countdown","Cuidados":"Care","Cuidados de hoy completos":"Daily care complete","Cumbre migrada":"Cumbre migrated","Cumbre ya está instalada":"Cumbre is already installed","Círculo":"Circle","Cómo navegar":"Navigation","DD/MM/AA":"DD/MM/YY","DD/MM/AAAA":"DD/MM/YYYY","Dar comida y limpiar":"Feed and clean","Datos simulados":"Simulated data","Datos solicitados":"Requested data","Demasiada superficie de dibujo. Reduce las capas superpuestas.":"Too much drawing area. Reduce overlapping layers.","Desactualizado · OK renovar":"Outdated · OK refresh","Descarga simulada":"Simulated discharge","Descartada":"Dismissed","Desechos":"Waste","Deshacer":"Undo","Diagnóstico":"Diagnostics","Diana":"Target","Dibujar en blanco":"Draw in white","Diseño":"Design","Diseño de la esfera":"Watch face design","Distribución de referencia":"Reference layout","Diámetro en píxeles":"Diameter in pixels","Duplicar":"Duplicate","Día a día":"Day by day","Día de la semana":"Weekday","Día del mes":"Day of month","Día semanal + DD/MM":"Weekday + MM/DD","Día transcurrido":"Day elapsed","Ejemplo":"Example","Ejemplo · Mín/Máx · OK actualizar":"Sample · Low/High · OK refresh","Ejemplo · ↑ ↓ · OK actualizar":"Sample · ↑ ↓ · OK refresh","El archivo no superó la validación. Revisa las dimensiones y los datos de las capas importadas.":"Validation failed. Check the imported layers and dimensions.","El formato 1 admite hasta 8 KiB.":"Format 1 supports up to 8 KiB.","El identificador debe comenzar con una letra minúscula y tener hasta 15 caracteres.":"Start with a lowercase letter and use up to 15 characters.","El paquete carece de esferas válidas.":"No valid faces in this package.","El reloj envía las coordenadas a Open-Meteo y el nombre si necesita buscarlo. La contraseña queda en el reloj.":"The watch sends coordinates to Open-Meteo and the city name when a lookup is needed. The password stays on the watch.","El texto debe tener entre 1 y 33 caracteres ASCII imprimibles.":"Enter 1 to 33 printable ASCII characters.","Elige 12 o 24 horas y el estilo de los dígitos.":"Choose 12 or 24 hours and a digit style.","Elige el orden de día, mes y año.":"Choose the order of day, month and year.","Elige qué dato determina la longitud de la barra.":"Choose what determines the length of the bar.","Elige un archivo .altiro de hasta 8 KiB o un paquete V3 o módulo oficial de hasta 65.535 bytes. Para actualizar, usa el mismo identificador y una versión superior.":"Choose an .altiro file up to 8 KiB or a V3 package or official module up to 65,535 bytes. Updates require the same ID and a higher version.","Elige un símbolo. El icono de batería refleja la carga.":"Choose an icon. The battery shows its current charge.","Elige una de ocho alarmas y pulsa OK. Ajusta hora, minutos, repetición y estado con las flechas. OK avanza y guarda al final. Cuando vibre, pulsa cualquier botón para ver el aviso. OK pospone cinco minutos y Atrás descarta. En Ajustes puedes activar la señal horaria.":"Choose one of eight alarms. Press OK and adjust hours, minutes, repeat and status with the arrows. OK advances and saves at the end.","Elige una esfera del paquete.":"Choose a face from the package.","Elige una esfera para editar su diseño. Cada una conserva sus ajustes.":"Choose a face to edit. Each face keeps its own settings.","Elige una esfera para editar su diseño. Cada una conserva sus ajustes. Las esferas externas se gestionan en Plugins.":"Choose a face to edit. Each face keeps its settings. Manage external faces under Plugins.","Elige una esfera y pulsa el botón para verla en el reloj.":"Choose a face and press the button to see it on the watch.","Elige una sugerencia local para simular la ubicación.":"Select a local suggestion to simulate the location.","En":"In","En Ajustes → Sistema pulsa ↑ para abrir Archivos o ↑ dos veces para abrir Autonomía. OK inicia o termina la prueba. Usa la pestaña Pruebas para variar el nivel de batería y avanzar la hora. La RAM real se mide solo en el reloj.":"In Settings → System press ↑ for Files or twice for Battery life. OK starts or ends the test.","En Ajustes → Sistema pulsa ↑ y luego OK. El simulador usa datos ficticios y no accede al reloj.":"In Settings → System press ↑ and then OK. This simulator uses sample data and never connects to the watch.","En Astro usa ↑ y ↓ para cambiar de vista y OK para avanzar hasta 7 días. Se usa la ciudad elegida y el desfase UTC de tu navegador. Fase e iluminación aproximadas. Sur arriba. Relieve simplificado.":"In Astro, switch views with ↑ and ↓. Press OK to advance up to 7 days using your chosen city.","En Menú → Mascota, usa ↑ y ↓ para elegir Alimentar, Limpiar o Cambiar raza y pulsa OK. Cada raza conserva su edad y cuidados mientras está en pausa. La activa pasa a joven a los 3 días y adulta a los 7. Al cambiar el día local, cada cuidado omitido suma una falta. Comer o limpiar borra las faltas correspondientes. Cuatro días seguidos sin uno de los cuidados provocan la muerte. Elige Nombre o, si murió, Adoptar. Pulsa ↑ o ↓ para seleccionar una letra y OK para ingresarla. Cuando veas FIN, pulsa OK para guardar o continúa con ↑ ↓ hasta completar cinco letras. Atrás borra o cancela.":"In Menu → Pet, choose Feed, Clean or Change breed with ↑ and ↓ and press OK. Each breed keeps its progress while inactive. Care for your pet every day. After four days without food or cleaning, it dies.","En inicio":"Home","En uso":"Used","Enviando y verificando el paquete…":"Sending and checking package…","Enviando…":"Sending…","Escala":"Scale","Escribe el nombre completo o elige una sugerencia. Las demás ciudades de Chile se buscan al sincronizar. Máximo 16 bytes.":"Enter a full name or choose a suggestion. Other Chilean cities are looked up during sync.","Escribe el nombre de la esfera que quieres extraer.":"Enter the face name to extract.","Escribe la contraseña":"Enter your password","Escribe tu ciudad":"Enter your city","Escribe un identificador para exportar o probar la esfera.":"Enter an identifier to export or test the face.","Escritura interrumpida":"Interrupted write","Ese nombre ya está instalado. Cambia el identificador para probar tu diseño.":"This name is installed. Change the ID to test your design.","Esfera":"Watch face","Esfera activa ·":"Active face ·","Esfera disponible":"Available face","Esfera extraída de V3. Se exportará por separado. Usa un identificador libre.":"Face extracted from V3. It will be exported separately. Choose a new ID.","Esfera ·":"Face ·","Espacio insuficiente. Faltan":"Not enough space. You need another","Espacio ocupado":"Space used","Espera la confirmación y cierra la red con Atrás. Puedes activar varias esferas y elegir una en Menú → Esferas.":"Wait for confirmation and press Back to close the hotspot. Enable multiple faces and pick one in Menu → Faces.","Espera un momento…":"Please wait…","Estado de la partición":"Partition status","Este paquete requiere una versión posterior de AltirOS.":"This package needs a newer version of AltirOS.","Estilo":"Style","Exportar .altiro ↓":"Export .altiro ↓","FIN   ·   ↑ ↓ Otra letra":"END   ·   ↑ ↓ Next letter","Faltan":"Remaining","Fase lunar":"Moon phase","Fecha de prueba":"Test date","Fin del temporizador":"Timer finished","Fin del temporizador · 3 pares completados":"Timer finished · 3 pairs completed","Finas":"Thin","Flecha":"Arrow","Fondo":"Background","Forma de imagen":"Image shape","Formato desconocido. Selecciona un archivo .altiro compatible.":"Unknown format. Select a compatible .altiro file.","Franja inferior":"Bottom strip","Funcionan la navegación, las esferas, el calendario, la mascota y los contadores de tiempo. Los pasos, el clima, los horarios solares, las conexiones y las notificaciones son simulados. Los avisos de vibración se muestran solo en el panel Pruebas.":"You can try navigation, faces, calendar, pets and timers. Steps, battery and weather use sample data.","Gestionar plugins":"Manage plugins","Gestionar plugins →":"Manage plugins →","Gibosa creciente":"Waxing gibbous","Gibosa menguante":"Waning gibbous","Gota":"Drop","Guardada en el reloj":"Saved on watch","Guardado simulado":"Simulated save","Guardado.":"Saved.","Guardar":"Save","Guardar en el reloj":"Save to watch","Guardar personalización":"Save changes","Guardar valor":"Save value","Guardar y mostrar esfera":"Save and show face","Guía":"Guide","Guías y ajuste de alineación":"Alignment guides and snapping","HORAS":"HOURS","Hecho":"Done","Hemisferio":"Hemisphere","Hora LCD":"LCD time","Hora actual":"Current time","Hora de prueba":"Test time","Hora local del Mac · Datos de sensores de ejemplo":"Computer time · Sample sensor data","Hora militar":"24-hour time","Hora mundial":"World time","Hora simulada":"Simulated time","Hora transcurrida":"Hour elapsed","Hora y clima · ejemplo":"Time & weather · sample","Hoy":"Today","Icono":"Icon","Identificador":"Identifier","Idioma del texto":"Text language","Iluminación lunar":"Moon illumination","Imagen":"Image","Importa una esfera independiente V1 o un paquete V3 con esferas.":"Import a standalone V1 face or V3 package with faces.","Importar .altiro":"Import .altiro","Iniciar":"Start","Inicio directo":"Go home","Instalar o actualizar":"Install or update","Invertida":"Inverted","Invertido":"Inverted","Invertir tono":"Invert colors","KiB de reserva":"KiB reserved","KiB disponibles para instalar.":"KiB available for installation.","KiB en uso":"KiB used","KiB en uso ·":"KiB used ·","KiB para instalar.":"KiB available.","KiB · Disponible para instalar":"KiB · Available for installation","KiB. Elimina un paquete y vuelve a intentar.":"KiB. Remove a package and try again.","LCD · como el reloj":"LCD · watch setting","LUN 18/09":"MON 09/18","La esfera admite hasta 96 capas.":"A face supports up to 96 layers.","La hora importada tiene eventos incompletos. Sustitúyela por una nueva capa Hora.":"Imported clock events are incomplete. Add a new time layer.","La iluminación cambia con la fecha de prueba.":"Lighting changes with the test date.","La simulación admite las 26 sugerencias locales. El clima usa datos de ejemplo.":"The simulator supports 26 local suggestions. Weather uses sample data.","Las capas superiores se dibujan al frente. Selecciona una capa para moverla con las flechas.":"Top layers appear in front. Select a layer to move it with the arrow keys.","Las flechas cambian de mes y OK vuelve a hoy. Ajustes → Menú visible permite ocultar aplicaciones.":"Arrows change the month. OK returns to today. Hide apps in Settings → Visible menu.","Las kcal activas se estiman con los pasos, el peso y la longitud del paso.":"Active calories are estimated from steps, weight and stride length.","Latitud":"Latitude","Leyendo el reloj…":"Reading watch…","Limpio hoy":"Clean today","Lista":"List","Listo · pulsa Atrás para aplicar":"Ready · press Back to apply","Llamada perdida":"Missed call","Longitud":"Longitude","Los cambios de orden respetan las aplicaciones ocultas.":"Changing the order keeps hidden apps hidden.","Los saltos de tiempo usan una copia de las mascotas. Al retroceder de día se recalcula desde el estado guardado. Volver a hoy descarta la prueba.":"Time jumps use a temporary copy of your pets. Going back recalculates from the saved state. Return to today to restore your pets.","Los saltos de tiempo usan una copia temporal.":"Time jumps use a temporary copy.","Luna llena":"Full moon","Luna nueva":"New moon","MM/DD/AA":"MM/DD/YY","MM/DD/AAAA":"MM/DD/YYYY","Manecillas":"Hands","Mantén Atrás":"Hold Back","Mantén Atrás para salir":"Hold Back to exit","Mantén Menú":"Hold Menu","Marca pendiente":"Marker pending","Marcas":"Markers","Mascota ·":"Pet ·","Mascota, Astro, 18 SEP y Tarot ya están instalados. Actívalos desde Ajustes → Plugins. Cumbre empieza activa. Recargar restaura los cinco paquetes de fábrica.":"Pet, Astro, 18 SEP and Tarot are installed. Enable them in Settings → Plugins. Cumbre is enabled by default.","Mascotas en modo de prueba.":"Pets in test mode.","Medición solo en el reloj":"Watch only","Mensaje recibido":"Message received","Menú / OK":"Menu / OK","Menú / elegir":"Menu / select","Menú o aceptar":"Menu or confirm","Mes abreviado":"Short month","Mes numérico":"Month number","Mes transcurrido":"Month elapsed","Meta diaria de pasos":"Daily step goal","Minutos hasta medianoche":"Minutes to midnight","Modo seguro · Plugins en pausa ·":"Safe mode · Plugins paused ·","Modo simulador":"Simulator mode","Mostrar batería en la esfera principal":"Show battery on the main face","Mover abajo":"Move down","Mover arriba":"Move up","Muestra AM o PM según la hora.":"Shows AM or PM according to the time.","Mundo":"World","Muy triste":"Very sad","Máx 29 °C · Mín 14 °C":"High 29 °C · Low 14 °C","Mínimo 1 segundo":"Minimum 1 second","Navegar / acceso rápido":"Navigate / shortcut","Negrita":"Bold","No se pudo leer el archivo. Selecciónalo otra vez.":"Cannot read file. Select it again.","No se pudo leer el reloj. Recarga la página.":"Could not read the watch. Reload the page.","No se pudo leer la foto. Prueba con un archivo PNG o JPEG.":"Cannot read photo. Try a PNG or JPEG file.","Nombre guardado":"Name saved","Norte":"North","Notificaciones":"Notifications","Nube":"Cloud","Nueva analógica":"New analog face","Nueva digital":"New digital face","Número de pasos fijado como objetivo diario.":"Daily step target.","OK cambiar   Atrás salir":"OK change   Back exit","OK cambiar · Atrás volver":"OK change · Back return","OK guardar · Atrás salir":"OK save · Back exit","OK inicia o pausa. En marcha, ↑ consulta y ↓ registra una marca. En pausa, ↑ recorre las ocho últimas marcas y ↓ reinicia.":"Press OK to start or pause. While running, ↑ refreshes and ↓ records a lap. While paused, ↑ cycles through the last eight laps and ↓ resets.","OK inicia, pausa o reanuda. Durante la cuenta, ↑ consulta el tiempo. En pausa, ↓ edita el tiempo restante y ↑ recupera la duración guardada. Al finalizar, en Pruebas verás tres pares de pulsos con medio segundo entre pares. Cualquier botón del reloj silencia el aviso, incluso durante las pausas. Si sigues en Timer, aparece OK repetir.":"Press OK to start, pause or resume. While running, ↑ shows the time left. While paused, ↓ edits the remaining time.","OK leer   ↑ ↓ explorar":"OK read   ↑ ↓ browse","OK o flechas · 7 días":"OK or arrows · 7 days","OK para guardar":"OK save","OK para ingresar":"OK enter","OK siguiente · Atrás salir":"OK next · Back exit","Opciones externas":"External options","Orden del menú":"Menu order","PULSO":"PULSE","Panel de estado":"Status panel","Panel web":"Web panel","Pantalla del reloj":"Watch display","Paquete dañado o incompatible. Se mantiene la esfera anterior.":"Damaged or incompatible package. The previous face was kept.","Paquete instalado":"Package installed","Paquete local":"Local package","Para ponerle nombre, abre Mascota → Nombre en el reloj.":"To name your pet, open Pet → Name on the watch.","Paraguas":"Umbrella","Paso":"Step","Pasos de hoy":"Steps today","Pausa el tiempo, abre el menú y avanza 119 s. La imagen debe seguir igual. Avanza un segundo más para volver al reloj.":"Pause time, open the menu and advance 119 seconds. The display should stay unchanged. Advance one more second to return home.","Pausado":"Paused","Pausar":"Pause","Pausar tiempo":"Pause time","Personaliza tu peso, longitud de paso y meta en Ajustes. En la aplicación, OK alterna entre hoy y siete días. Las métricas de Pruebas son ejemplos. ALM indica alarma, TMR temporizador y CRO cronómetro.":"Set your weight, stride and daily goal in Settings. Press OK to switch between today and the past seven days. Measurements are estimates.","Personaliza tu reloj":"Customize your watch","Personalización":"Customization","Personalizar esferas, Tarot, atajos y menú →":"Customize faces, Tarot, shortcuts and menu →","Peso en kg (opcional)":"Weight in kg (optional)","Pixel · como el reloj":"Pixel · watch setting","Plugin local":"Local plugin","Plugins de esfera y aplicaciones":"Watch faces and apps","Poco espacio. Elimina paquetes si el próximo archivo supera el espacio disponible.":"Low storage. Remove packages if the next file will not fit.","Poco espacio. Elimina paquetes si necesitas más.":"Low space. Remove packages to free space.","Porcentaje iluminado del disco lunar.":"Percentage of the moon illuminated.","Portal · HTTPS · Dibujo":"Portal · HTTPS · Drawing","Posición horizontal de la foto":"Horizontal photo position","Posición vertical de la foto":"Vertical photo position","Pospuesta 5 min":"Snoozed 5 min","Probar Cumbre":"Try Cumbre","Probar en reloj virtual":"Try on virtual watch","Progreso Luna":"Moon progress","Progreso de":"Progress of","Propiedades":"Properties","Prueba":"Test","Prueba simulada":"Simulated test","Prueba temporal. Volver a hoy restaura tu mascota.":"Trial mode. Return to today to restore your pet.","Pruebas → Ciudad":"Tests → City","Próximas fases · hora local":"Upcoming phases · local time","Próximo refresco":"Next refresh","Pulsa Guardar para confirmar.":"Press Save to confirm.","Pulsa los cuatro botones":"Press all four buttons","Pulsa ↓ para editar. Usa ↑ y ↓ para ajustar cada cifra y OK para pasar de horas a minutos y segundos. El último OK guarda. Atrás retrocede un campo y cancela desde las horas.":"Press ↓ to edit. Change each value with ↑ and ↓ and use OK to move through hours, minutes and seconds.","Pulsación doble":"Double press","Pulsación larga":"Long press","Pulso de 60 ms · simulación":"60 ms pulse · simulation","Pulso simulado":"Simulated pulse","Rayo":"Lightning","Raza activa":"Active breed","Reanudar":"Resume","Recorre la cuadrícula con ↑ y ↓. En Esferas, OK guarda y Atrás cancela. El simulador no configura el reloj físico.":"Use ↑ and ↓ to navigate. In Faces, OK saves and Back cancels. The simulator does not configure the physical watch.","Rectángulo":"Rectangle","Red de 2,4 GHz":"2.4 GHz network","Red de ejemplo":"Sample network","Redimensionar desde la esquina":"Resize from corner","Reducir":"Decrease","Relleno":"Filled","Reloj analógico":"Analog clock","Reloj virtual":"Virtual watch","Reloj ·":"Watch ·","Restablecer diseño y atajos":"Reset design and shortcuts","Restablecer preferencias":"Reset preferences","Restablecer recorte":"Reset crop","Retorno al inicio":"Return to home","Reunión a las 16 h":"Meeting at 4 PM","Revisa la conexión y vuelve a intentar.":"Check the connection and try again.","Revisar paquete":"Review package","SEG":"SEC","Se perdió la conexión. Vuelve a abrir Plugins y verifica el catálogo.":"Disconnected. Reopen Plugins and check the catalog.","Selecciona un paquete de 44 a 65535 bytes.":"Select a package between 44 and 65535 bytes.","Seleccione":"Select","Semana desde el lunes":"Week from Monday","Sensación 25 °C · 47 %":"Feels like 25 °C · 47 %","Señal horaria activa":"Hourly chime on","Si mantienes la misma red, deja la contraseña vacía para conservarla. Para cambiar de red escribe su contraseña.":"Leave the password empty to keep it on the same network. Enter the password when switching networks.","Siguiente":"Next","Simulación":"Simulation","Simulación ·":"Simulation ·","Simulación · Atrás para volver":"Simulation · Back to return","Simulador":"Simulator","Simulador local":"Local simulator","Simular indicadores":"Simulate indicators","Sin archivos huérfanos":"No orphan files","Sin avisos":"No alerts","Sin clima":"No weather","Sin comer":"No food","Sin conexión al reloj físico":"Not connected to a physical watch","Sin conexión · simulación":"Offline · simulation","Sin cuidados":"No care","Sin datos guardados":"No saved data","Sin enlace":"Disconnected","Sin franja":"No strip","Sin limpieza":"Not clean","Sin radio física":"No physical radio","Sin restos simulados":"No simulated leftovers","Sin tendencia":"No trend","Sincronización simulada":"Simulated sync","Solo AM/PM":"AM/PM only","Solo con Atrás":"Back only","Solo para esta sesión.":"This session only.","Solo para precisar un lugar o usar otra ciudad fuera de Chile. Las coordenadas tienen prioridad.":"Use these to refine a location or choose a city outside Chile. Coordinates take priority.","Solo simulación":"Simulation only","Superas 8 KiB. Reduce el tamaño de las imágenes.":"Over 8 KiB. Reduce image size.","Sur":"South","Símbolo":"Symbol","Temporizador en marcha":"Timer running","Temporizador silenciado":"Timer muted","Texto":"Text","Texto base / inglés":"Default text / English","Texto en español":"Spanish text","Texto en español (opcional)":"Spanish text (optional)","Texto libre":"Free text","Tiempo y cuidados":"Time and pet care","Timer finalizado":"Timer finished","Tipo de capa":"Layer type","Tipografía digital":"Digital font","Tokio":"Tokyo","Tramado de grises":"Grayscale dithering","UTC de respaldo":"Fallback UTC offset","Ubicación":"Location","Umbral de la foto":"Photo threshold","Usa el panel del Mac":"Use the computer panel","Usa letras minúsculas, números y guiones. Para actualizar una esfera instalada, aumenta su versión.":"Use lowercase letters, numbers and hyphens. Increase the version to update an installed face.","Usa tres números de 0 a 255 para la versión, por ejemplo 1.0.0.":"Use three numbers from 0 to 255, e.g. 1.0.0.","Usar ciudad en el simulador":"Use city in simulator","Uso simulado":"Simulated usage","Ver Luna":"View moon","Ver actividad":"View activity","Ver batería":"View battery","Ver mascota":"View pet","Ver próxima luna llena →":"Next full moon →","Versión":"Version","Viento 8 km/h":"Wind 8 km/h","Vista previa local":"Local preview","Vista previa local de un archivo .altiro":"Preview a local .altiro file","Volver":"Return","Volver a hoy":"Back to today","Volver al inicio":"Go home","Vuelve a abrir el panel.":"Reopen the panel.","WiFi y clima":"WiFi and weather","WiFi, Pruebas, Sistema y Fecha y hora están en Ajustes.":"Find WiFi, Tests, System and Date and time in Settings.","Ya comió hoy":"Already fed today","Ya está limpio":"Already clean","Zoom del recorte":"Crop zoom","\\nEsferas:":"\\nFaces:","actividad":"activity","activos":"active","activos ·":"active ·","app + esfera":"app + face","app con esferas":"app with faces","apps y":"apps and","bytes · Solo en este navegador":"bytes · This browser only","carece de eventos. Vuelve a añadirla.":"has no events. Add it again.","clima guardado":"saved weather","del reloj?":"from watch?","ej. mi-reloj":"e.g. my-watch","esfera":"face","esferas":"faces","esferas de":"faces from","esferas ·":"faces ·","instalados":"installed","instalados ·":"installed ·","para el 18 SEP":"until SEP 18","refresco":"refresh","refrescos":"refreshes","reloj":"clock","sale del lienzo. Reduce la escala o el contenido.":"extends beyond the canvas. Reduce its scale or content.","texto":"text","tiene datos incompletos. Vuelve a importar la imagen.":"is incomplete. Import the image again.","tiene tamaño inválido. Ajusta sus dimensiones.":"has an invalid size. Check its dimensions.","ubicación":"location","ya está instalado. Abre Ajustes → Plugins para activarlo.":"is already installed. Enable it in Settings → Plugins.","ya está instalado. Usa una versión superior o cambia el identificador para guardar otra copia.":"is installed. Use a higher version or change the ID to save a copy.","¡Comió!":"Fed!","¡Hola!":"Hello!","¡Hola,":"Hello,","¡Hoy es 18 SEP!":"Today is SEP 18!","¡Todo limpio!":"All clean!","¡Todo listo!":"All set!","· Activa":"· Active","· App + esfera":"· App + face","· Añadida al menú":"· Added to menu","· Clima simulado. Astro usa las coordenadas elegidas.":"· Sample weather. Astro uses the selected coordinates.","· Día":"· Day","· En uso":"· In use","· Inactiva":"· Inactive","· OK hoy":"· OK today","· Pausada":"· Paused","· Poco espacio. Elimina paquetes antes de instalar uno que supere el margen.":"· Low storage. Remove packages to make room.","· Pulsa un botón del reloj":"· Press a watch button","· cambiar":"· change","¿Actualizar desde":"Update from","¿Eliminar":"Delete","¿Instalar":"Install","Árbol":"Tree","Último aviso de vibración":"Last vibration alert","Últimos 7 días":"Last 7 days","Últimos refrescos":"Recent refreshes","‹ Atrás":"‹ Back","‹ Conexión":"‹ Connection","‹ Simulador":"‹ Simulator","← Volver a conexión":"← Back to connection","↑ Consultar   ↓ Marcar":"↑ Refresh   ↓ Lap","↑ Consultar tiempo":"↑ Refresh time","↑ Marcas   ↓ Reiniciar":"↑ Laps   ↓ Reset","↑ Reiniciar   ↓ Editar":"↑ Reset   ↓ Edit","↑ Subir":"↑ Up","↑ Sumar    ↓ Restar":"↑ Increase    ↓ Decrease","↑ Ver QR · Atrás cerrar":"↑ Show QR · Back close","↑ y ↓":"↑ and ↓","↑ ↓ Cambiar    Atrás volver":"↑ ↓ Change    Back return","↑ ↓ Cambiar ciudad":"↑ ↓ Change city","↑ ↓ Elegir    OK Confirmar":"↑ ↓ Select    OK Confirm","↑ ↓ Elegir   OK Cambiar":"↑ ↓ Select   OK Change","↑ ↓ Elegir alarma":"↑ ↓ Choose alarm","↑ ↓ Elegir letra":"↑ ↓ Choose letter","↑ ↓ Ver avisos":"↑ ↓ View alerts","↑ ↓ elegir":"↑ ↓ choose","↑ ↓ elegir   OK confirmar":"↑ ↓ choose   OK confirm","↑ ↓ elegir   OK continuar":"↑ ↓ select   OK continue","↑ ↓ elegir   OK opciones":"↑ ↓ select   OK options","↓ Bajar":"↓ Down","↓ Editar duración":"↓ Edit duration","− 1 día":"− 1 day","−1 día":"−1 day","−7 días":"−7 days","○ Pausa":"○ Pause","● Vibrando":"● Vibrating","＋ Foto o imagen":"＋ Photo or image"};
+// END LOCALE
+// Keep Spanish navigation keys separate from translated display labels.
+const locales99={
+ en:{labels:catalog99,days:'SUN MON TUE WED THU FRI SAT',months:'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC',name:'English',monthFirst:true,region:'en-US'},
+ es:{labels:{},days:'DOM LUN MAR MIÉ JUE VIE SÁB',months:'ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC',name:'Español',monthFirst:false,region:'es-CL'}
+};
+let lang99='en';
+const codes99=Object.keys(locales99);
+const next99=()=>codes99[(codes99.indexOf(lang99)+1)%codes99.length];
+try{const saved=localStorage.getItem('altir.language');if(codes99.includes(saved))lang99=saved}catch{}
+const original99=new WeakMap(),attrs99=new WeakMap();
+const words99=new Map();
+for(const k of [...new Set(Object.values(locales99).flatMap(locale=>Object.keys(locale.labels)))].sort((a,b)=>b.length-a.length)){
+ if(!words99.has(k[0]))words99.set(k[0],[]);
+ words99.get(k[0]).push(k)
+}
+function tr99(value){
+ if(lang99==='es'||typeof value!=='string')return value;
+ const labels=locales99[lang99].labels;
+ if(Object.hasOwn(labels,value))return labels[value];
+ const letter=c=>!!c&&/[a-zA-ZÀ-ÿ_]/.test(c);
+ let result='';
+ for(let i=0;i<value.length;){
+  const candidates=words99.get(value[i]);
+  const match=candidates&&!letter(value[i-1])&&candidates.find(k=>value.startsWith(k,i)&&!letter(value[i+k.length]));
+  if(match){result+=labels[match]??match;i+=match.length}else result+=value[i++]
+ }
+ return result
+}
+// Translate text nodes without replacing controls or modifying the user's inputs.
+function translate99(node){
+ if(node.nodeType===3){
+  const parent=node.parentElement;
+  if(!parent||!node.data.trim()||parent.closest('script,style,textarea,[translate=no]'))return;
+  if(parent.tagName==='OPTION'&&!parent.hasAttribute('value'))parent.value=parent.text;
+  const prev=original99.get(node),source=prev&&prev.last===node.data?prev.source:node.data;
+  const last=tr99(source);original99.set(node,{source,last});
+  if(last!==node.data)node.data=last;
+  return
+ }
+ if(node.nodeType!==1||node.matches('script,style,textarea,[translate=no]'))return;
+ if(!attrs99.has(node))attrs99.set(node,['aria-label','placeholder','title','alt'].filter(k=>node.hasAttribute(k)).map(k=>[k,node.getAttribute(k)]));
+ for(const [key,val] of attrs99.get(node))node.setAttribute(key,tr99(val));
+ for(const child of node.childNodes)translate99(child)
+}
+function applyLocale99(){
+ if(!document.documentElement)return;
+ document.documentElement.lang=lang99;
+ $('language99').textContent=$('studioLang99').textContent=locales99[next99()].name;
+ translate99(document.documentElement)
+}
+function toggleLocale99(){
+ lang99=next99();
+ try{localStorage.setItem('altir.language',lang99)}catch{}
+ days=locales99[lang99].days.split(' ');months=locales99[lang99].months.split(' ');
+ applyLocale99();draw(new Date(now));diagnose()
+}
+$('language99').onclick=toggleLocale99;
 const faces=['Principal','Clásica','Minimal','Resumen','Pixel','Terminal','Lunar','Analógica','Mascota','18 SEP','','Actividad','Tarot','Cumbre'];
 const apps=['Esferas','Calendario','Clima','Astronomía','Actividad','Mascota','Alarmas','Cronómetro','Temporizador','Cuenta regresiva','Hora mundial','Notificaciones','WiFi','Bluetooth','Panel web','Ajustes','Batería','Fecha y hora','Pruebas','Sistema','Tarot'];
 const defaults={face:0,fmt:0,theme:0,up:0,down:0,back:19,vibe:0,rate:2,goal:8000,weight:0,stride:75,low:0,hidden:0,battery:true};
 let pref={...defaults},pending=null;
 try{Object.assign(pref,JSON.parse(localStorage.getItem('AltirOS01')||'{}'))}catch{}
 if(pref.face===10||pref.face>=14)pref.face=2;
-const pad=n=>String(n).padStart(2,'0'),days=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'],months='ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC'.split(' ');
+const pad=n=>String(n).padStart(2,'0');
+let days=locales99[lang99].days.split(' '),months=locales99[lang99].months.split(' ');
+const monthDay99=d=>locales99[lang99].monthFirst?months[d.getMonth()]+' '+pad(d.getDate()):pad(d.getDate())+' '+months[d.getMonth()];
+const shortDate99=d=>widgetDate(d,locales99[lang99].monthFirst?3:2);
 const wrap=(n,l)=>(n%l+l)%l, clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 let now=Date.now(),offset=0,paused=false,last=now,minute=Math.floor(now/60000),page='Reloj',selected=0,idx=0,month=0,count=0,log=[];
 let chrono={total:0,start:null},timer={total:0,start:null},timerMax=300;
 const elapsed=t=>t.total+(t.start===null?0:now-t.start),seconds=t=>Math.floor(elapsed(t)/1000);
 const clock=d=>pad(pref.fmt?d.getHours()%12||12:d.getHours())+':'+pad(d.getMinutes());
-const date=d=>days[d.getDay()]+' '+pad(d.getDate())+' '+months[d.getMonth()];
+const date=d=>days[d.getDay()]+' '+monthDay99(d);
 const stamp=d=>pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
 function until(d){let y=d.getFullYear(),a=Date.UTC(y,d.getMonth(),d.getDate()),b=Date.UTC(y,8,18);return ((a>b?Date.UTC(y+1,8,18):b)-a)/86400000}
 function setPage(p){skyDay=0;alarmDraft=null;petMode='main';petMessage='';editTime=null;page=p;idx=p==='Esferas'?pref.face:0;month=0;if(apps.includes(p))selected=apps.indexOf(p)}
@@ -392,9 +461,11 @@ function silence04(){
  return active
 }
 function signals04(start,end){
+ if(page==='Apagado')return;
  let finished=false;
  let notes=[];
  if(timer.start!==null&&!timerNotified&&timer.total+end-timer.start>=timerMax*1000){
+  timer={start:null,total:timerMax*1000};
   timerNotified=true;finished=true;notes.push('Fin del temporizador')
  }
  snoozeAt.forEach((at,i)=>{if(at&&end>=at){ringing|=1<<i;snoozeAt[i]=0;notes.push('Alarma pospuesta '+(i+1))}})
@@ -459,7 +530,7 @@ function shiftSteps05(t){
  stepDates05.set(dayKey05(now),steps05());
  $('steps05').value=stepDates05.get(dayKey05(t))??0
 }
-function wifiPinned(){return page==='WiFi'||page==='Red temporal'}
+function wifiPinned(){return page==='Apagado'|| page==='WiFi'||page==='Red temporal'}
 function tick(t){
  shiftSteps05(t);
  signals04(now,t);
@@ -496,7 +567,7 @@ function timerKey(k){
  }
 }
 function drawTimer(){
- const left=remaining(),running=left>0&&timer.start!==null,pausedTimer=timer.start===null&&timer.total>0;
+ const left=remaining(),running=left>0&&timer.start!==null,pausedTimer=left>0&&timer.start===null&&timer.total>0;
  const values=editTime||splitTime(left);
  const label=editTime?'Ajustar '+['horas','minutos','segundos'][field]:!left?'Finalizado':running?'En marcha':pausedTimer?'En pausa':'Duración';
  center(label,46,14);
@@ -656,7 +727,7 @@ function onlineView06(){
   let seconds=page==='Hora del reloj',d=new Date(now);
   center(seconds?'Lectura actual':'Hora y clima · ejemplo',46,13);
   center(clock(d)+(seconds?':'+pad(d.getSeconds()):''),85,seconds?39:46);
-  center(pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+'   '+(pref.fmt?(d.getHours()<12?'AM':'PM'):'24 h'),118,12);
+  center(shortDate99(d)+'/'+d.getFullYear()+'   '+(pref.fmt?(d.getHours()<12?'AM':'PM'):'24 h'),118,12);
   box(8,138,184,32);center(seconds?'OK actualizar':'OK segundos',154,16,true);center('Atrás volver',187,12)
  }else if(page==='Red temporal'){
   if(showQR072){drawQR072();return}
@@ -670,7 +741,7 @@ function onlineView06(){
    center(place071?.[0]||'Ejemplo',36,12);
    [['Nublado','9/22','20'],['Lluvia','7/15','85'],['Despejado','6/24','5']].forEach(([sky,temp,rain],i)=>{
     let dt=new Date(weather06),y=55+40*i;dt.setDate(dt.getDate()+i+1);
-    text(pad(dt.getDate())+'/'+pad(dt.getMonth()+1),8,y,17);text(temp+' °C',190,y,17,'right');
+    text(shortDate99(dt),8,y,17);text(temp+' °C',190,y,17,'right');
     text(sky,8,y+17,12);text('Lluvia '+rain+'%',190,y+17,12,'right');box(6,y+25,188,1)
    });
    center(new Date(now).toDateString()!==weather06.toDateString()?'Desactualizado · OK renovar':'Ejemplo · Mín/Máx · OK actualizar',183,11);return
@@ -739,14 +810,14 @@ function unpack98(p){
  const n=p.length,parts=[],icons=new Set(),ids=new Set();
  const word=i=>p[i]+256*p[i+1];
  let cursor=33+6*(p[14]+p[15]),permissions=0,crc=-1;
- if(n<43||n>65535||p.slice(0,6).join()!=='65,76,84,82,3,4'||p.slice(7,11).join()!=='15,0,9,8'||!(p[11]|p[12]|p[13])||p[14]>3||p[15]>3||cursor<=33||cursor>n-4||p[32]>63||!/^[a-z][a-z0-9-]*\x00+$/.test(String.fromCharCode(...p.slice(16,32))))return;
+ if(n<43||n>65535||p.slice(0,6).join()!=='65,76,84,82,3,4'||!['15,0,9,8','15,0,9,9'].includes(p.slice(7,11).join())||!(p[11]|p[12]|p[13])||p[14]>3||p[15]>3||cursor<=33||cursor>n-4||p[32]>63||!/^[a-z][a-z0-9-]*\x00+$/.test(String.fromCharCode(...p.slice(16,32))))return;
  for(let i=0;i<n-4;i++){crc^=p[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
  for(let i=0;i<4;i++)if(((~crc>>>(8*i))&255)!==p[n-4+i])return;
  for(let j=0;j<p[14]+p[15];j++){
   let q=33+6*j,off=word(q),len=word(q+2),icon=word(q+4);
   if(off!==cursor||off+len>n-4)return;
   const item=p.slice(off,off+len),id=String.fromCharCode(...item.slice(16,32)).split('\0')[0];
-  if(!check091(item)||item[5]!== (j<p[14]?2:1)||ids.has(id))return;
+  if(!check091(item)||item[9]===9&&item[10]>p[10]||item[5]!== (j<p[14]?2:1)||ids.has(id))return;
   cursor+=len;ids.add(id);permissions|=item[6];
   if(icon&&!icons.has(icon)){if(icon!==cursor||cursor+128>n-4)return;icons.add(icon);cursor+=128}
   parts.push({id,p:item})
@@ -849,7 +920,7 @@ function activity05(d,face){
  text(n,9,y+12,27);text('PASOS',10,y+29,10);text('META',190,y+5,10,'right');text(pref.goal,190,y+23,19,'right');
  frame(10,y+37,180,12);box(12,y+39,Math.floor(176*Math.min(1,n/pref.goal)),8);
  text(kcal05(n)+' kcal',9,y+65,17,'left',false,700,89);
- text((n*pref.stride/100000).toFixed(1).replace('.',',')+' km',191,y+65,17,'right');
+ text((n*pref.stride/100000).toFixed(1).replace('.',lang99==='es'?',':'.')+' km',191,y+65,17,'right');
  if(face){text(percent+'%',9,186,16);text(status05(),192,187,11,'right')}
  else{center(percent+'% de la meta',133,17);center(pref.weight?'Calorías y km estimados':'Para kcal, ajusta tu peso',155,12);center('OK o flechas · 7 días',183,12)}
 }
@@ -884,7 +955,7 @@ function isoWeek05(d){
 }
 function calendar05(d){
  let a=new Date(d.getFullYear(),d.getMonth()+month,1),n=new Date(a.getFullYear(),a.getMonth()+1,0).getDate(),first=(a.getDay()+6)%7;
- let s=a.toLocaleDateString('es-CL',{month:'long'});
+ let s=a.toLocaleDateString(locales99[lang99].region,{month:'long'});
  center(s[0].toUpperCase()+s.slice(1)+' '+a.getFullYear(),13,18);
  box(143,24,55,19);
  ['LU','MA','MI','JU','VI','SA','DO'].forEach((w,i)=>text(w,16+28*i,34,14,'center',i>4));
@@ -904,7 +975,30 @@ function visibility05(){
  });
  center('OK cambiar   Atrás salir',186,12)
 }
+let confirmPower99=false,acceptPower99=false;
+const settingOrder99=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,19,14,15,16,17,18];
+function openPower99(){
+ confirmPower99=acceptPower99=false;setPage('Energía')
+}
+function energyKey99(k,v){
+ if(k==='back'){
+  if(confirmPower99)confirmPower99=false;
+  else{setPage('Ajustes');idx=19}
+ }else if(v){
+  if(confirmPower99)acceptPower99=!acceptPower99;else idx^=1
+ }else if(k==='ok'){
+  if(!confirmPower99){confirmPower99=true;acceptPower99=false}
+  else if(!acceptPower99)confirmPower99=false;
+  else{
+   timer={start:null,total:0};chrono={start:null,total:0};laps=[];lapIndex=0;
+   timerNotified=false;ringing=0;snoozeAt.fill(0);
+   setPage(idx?'Apagado':'Reloj')
+  }
+ }
+}
 function adjust(){
+ if(idx===19){openPower99();return}
+ if(idx===18){toggleLocale99();return}
  if(idx===9||idx===10||idx===11){
   if(idx===9)pref.goal=pref.goal>=30000?1000:pref.goal+1000;
   if(idx===10)pref.stride=pref.stride>=120?40:pref.stride+5;
@@ -927,10 +1021,13 @@ function adjust(){
  save();syncForm()
 }
 function drawSettings(){
- let rows=[['Formato',pref.fmt?'12 h':'24 h'],['Tema',pref.theme?'Oscuro':'Claro'],['Vibración',patterns[pref.vibe]],['Refresco completo',rates[pref.rate]+' min'],['Arriba',apps[pref.up]],['Abajo',apps[pref.down]],['Atrás',apps[pref.back]],['Fecha y hora','Editar'],['Señal horaria',chime04[chime]],['Meta de pasos',pref.goal],['Paso en cm',pref.stride+' cm'],['Batería baja',pref.low?pref.low+'%':'Apagado'],['Menú visible','Editar'],['Peso en kg',pref.weight?pref.weight+' kg':'Sin definir'],['Plugins','Abrir'],['WiFi','Abrir'],['Pruebas','Abrir'],['Sistema','Abrir']];
- let start=clamp(idx-1,0,rows.length-4);
+ let rows=[['Formato',pref.fmt?'12 h':'24 h'],['Tema',pref.theme?'Oscuro':'Claro'],['Vibración',patterns[pref.vibe]],['Refresco completo',rates[pref.rate]+' min'],['Arriba',apps[pref.up]],['Abajo',apps[pref.down]],['Atrás',apps[pref.back]],['Fecha y hora','Editar'],['Señal horaria',chime04[chime]],['Meta de pasos',pref.goal],['Paso en cm',pref.stride+' cm'],['Batería baja',pref.low?pref.low+'%':'Apagado'],['Menú visible','Editar'],['Peso en kg',pref.weight?pref.weight+' kg':'Sin definir'],['Plugins','Abrir'],['WiFi','Abrir'],['Pruebas','Abrir'],['Sistema','Abrir'],['Idioma',locales99[lang99].name]];
+ rows.push(['Energía','Abrir']);
+ rows=settingOrder99.map(i=>rows[i]);
+ const cursor=settingOrder99.indexOf(idx);
+ let start=clamp(cursor-1,0,rows.length-4);
  rows.slice(start,start+4).forEach(([k,v],j)=>{
-  let y=31+39*j,on=idx===j+start;
+  let y=31+39*j,on=cursor===j+start;
   if(on)box(6,y,188,37);
   text(k,13,y+10,11,'left',on);text(v,13,y+26,15,'left',on,700,155);if(on)text('›',183,y+19,18,'right',true)
  });
@@ -999,6 +1096,10 @@ function preview(d){
 }
 
 function act(k,long=false){
+ if(page==='Apagado'){
+  if(k==='ok'){last=now;setPage('Reloj');refresh('OK');diagnose()}
+  return
+ }
  if(page==='Sincronizando')return;
  if(silence04())return;
  if(pending){pref=pending;pending=null;$('saved').textContent='Cambios aplicados en el simulador.'}
@@ -1016,6 +1117,7 @@ function act(k,long=false){
    ringing=0;setPage('Reloj');$('signal04').textContent=k==='ok'?'Pospuesta 5 min':'Descartada'
   }
  }
+ else if(page==='Energía')energyKey99(k,v);
  else if(page==='Créditos'||long&&k==='back')setPage('Reloj');
  else if(page==='Recuperación')repair95(k,v,long);
  else if(page==='Plugins')manage94(k,v,long);
@@ -1034,9 +1136,9 @@ function act(k,long=false){
   else if(app.p[32]===18&&!v){$('result091').textContent='Pulso de 60 ms · simulación'}
   else app.index=wrap(app.index+(v||1),app.p[15])
  }
- else if(long&&k==='ok')launch(15,true);
+ else if(long&&k==='ok'&&page!=='Botones')launch(15,true);
  else if(page==='Botones'){
-  keysTest|=1<<['up','down','ok','back'].indexOf(k);if(keysTest===15)setPage('Pruebas')
+  keysTest|=1<<['up','down','ok','back'].indexOf(k)
  }
  else if(page==='Fecha y hora'){if(clockKey(k,v))return}
  else if(page==='Reloj'){if(k==='ok'){selected=visible05()[0];setPage('Menú')}else launch(pref[k],true)}
@@ -1115,7 +1217,7 @@ function act(k,long=false){
   if(k==='up'&&chrono.start===null&&laps.length)lapIndex=(lapIndex+1)%laps.length;
   if(k==='ok'){lapIndex=0;if(chrono.start===null)chrono.start=now;else chrono={total:elapsed(chrono),start:null}}
  }
- else if(page==='Ajustes'){if(v)idx=wrap(idx+v,18);else adjust()}
+ else if(page==='Ajustes'){if(v)idx=settingOrder99[wrap(settingOrder99.indexOf(idx)+v,20)];else adjust()}
  else idx=wrap(idx+(v||1),3);
  refresh(long?'Pulsación larga':'Botón');diagnose()
 }
@@ -1124,7 +1226,7 @@ const canvas=$('screen'),ctx=canvas.getContext('2d',{willReadFrequently:true}),i
 function box(x,y,w,h,c=ink){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 function frame(x,y,w,h,n=1){box(x,y,w,h);box(x+n,y+n,w-2*n,h-2*n,paper)}
 function text(str,x,y,size=13,align='left',inverse=false,weight=700,max=185){
- ctx.font=weight+' '+size+'px Arial';ctx.fillStyle=inverse?paper:ink;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(str,x,y,max)}
+ ctx.font=weight+' '+size+'px Arial';ctx.fillStyle=inverse?paper:ink;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(tr99(str),x,y,max)}
 const center=(s,y,z=14,b=false)=>text(s,100,y,z,'center',b);
 function line(x,y,a,b,n=1){ctx.strokeStyle=ink;ctx.lineWidth=n;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
 function circle(x,y,r,c=ink){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
@@ -1190,7 +1292,7 @@ function drawSky07(d){
  const z=-d.getTimezoneOffset(),base=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()+skyDay)-z*60000;
  const day=base/86400000-10957.5,t=d.getTime()/86400000-10957.5+skyDay;
  const local=u=>new Date(Math.round((u+10957.5)*1440+z)*60000);
- const dm=q=>pad(q.getUTCDate())+'/'+pad(q.getUTCMonth()+1);
+ const dm=q=>locales99[lang99].monthFirst?pad(q.getUTCMonth()+1)+'/'+pad(q.getUTCDate()):pad(q.getUTCDate())+'/'+pad(q.getUTCMonth()+1);
  const hh=n=>n<0?'--:--':pad(Math.floor(Math.round(n)/60))+':'+pad(Math.round(n)%60);
  const event=(moon,angle)=>events07(day,place071[1],place071[2],moon,angle);
  text(['Luna','Sol','Crepúsculos','Luna local','Fases'][idx],7,13,17);
@@ -1314,7 +1416,7 @@ function terminal(d,s,mer){
  function mono(str,y,size=15,right=false){
   ctx.font='bold '+size+'px Menlo,monospace';
   ctx.textAlign=right?'right':'left';ctx.textBaseline='middle';
-  ctx.fillStyle=paper;ctx.fillText(str,right?187:13,y,175)
+  ctx.fillStyle=paper;ctx.fillText(tr99(str),right?187:13,y,175)
  }
  mono('watch ~ % ./showTime',19,14);
  mono(s,59,mer?44:50);
@@ -1334,7 +1436,7 @@ function analog(d){
   }
  }
  circle(100,100,98);circle(100,100,96,paper);marks(100,100,92,60,5);
- center('12',32,21);center(pad(d.getDate())+' '+months[d.getMonth()],162,13);
+ center('12',32,21);center(monthDay99(d),162,13);
  for(let x of [51,149]){
   circle(x,100,27);circle(x,100,25,paper);
   const battery=x===51;
@@ -1468,9 +1570,9 @@ function widgetPermission(op,b){
 }
 function widgetDate(d,b){
  const dd=pad(d.getDate()),mm=pad(d.getMonth()+1),year=String(d.getFullYear()),yy=year.slice(-2);
- const month='ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC'.split(' ')[d.getMonth()];
+ const month=months[d.getMonth()];
  return [dd+'/'+mm+'/'+year,mm+'/'+dd+'/'+year,dd+'/'+mm,mm+'/'+dd,year+'-'+mm+'-'+dd,
-  ['DOM','LUN','MAR','MIE','JUE','VIE','SAB'][d.getDay()],dd,month,year,dd+' '+month,dd+'/'+mm+'/'+yy,mm+'/'+dd+'/'+yy,mm][b]
+  (lang99==='en'?days:['DOM','LUN','MAR','MIE','JUE','VIE','SAB'])[d.getDay()],dd,month,year,dd+' '+month,dd+'/'+mm+'/'+yy,mm+'/'+dd+'/'+yy,mm][b]
 }
 function barFraction(op,d,battery){
  const year=d.getFullYear(),month=d.getMonth(),day=d.getDate();
@@ -1568,7 +1670,7 @@ function widget98(op,x,y,a,b,d,battery,fill,write,lcd){
 
 function check091(p){
  const n=p.length;
- if(n<44||n>8192||p.slice(0,5).join()!=='65,76,84,82,1'||![1,2,4].includes(p[5])||p[6]>15||p[7]!==15||p[8]||p[9]>9||(p[9]===9&&p[10]>8)||!(p[11]|p[12]|p[13])||!p[14]||p[14]>96||p[31])return false;
+ if(n<44||n>8192||p.slice(0,5).join()!=='65,76,84,82,1'||![1,2,4].includes(p[5])||p[6]>15||p[7]!==15||p[8]||p[9]>9||(p[9]===9&&p[10]>9)||!(p[11]|p[12]|p[13])||!p[14]||p[14]>96||p[31])return false;
  const mix=p[5]===4,modern=p[9]===9&&p[10]>=7,app=mix||p[5]===2,counter=p[15]===129;
  if((mix||p[6]>7)&&!modern||mix&&counter)return false;
  if(app?(!counter&&(p[15]<1||p[15]>4)):p[15]!==0)return false;
@@ -1595,13 +1697,20 @@ function check091(p){
    if(p[9]!==9||p[10]<6||String.fromCharCode(...p.slice(base+off,base+off+b))!==(op===13?'return 1440-minute':'return minute*100/1440'))return false;
   }
   if(op===18){
-   if(p[5]!==2||p[15]!==2||p[14]!==1||p[9]!==9||p[10]!==8||p[6]!==15||
+   if(p[5]!==2||p[15]!==2||p[14]!==1||p[9]!==9||p[10]<8||p[6]!==15||
       e!==3||x||y||a!==200||b!==200||off)return false;
    continue
   }
+  if(op===36){
+   const bytes=p.slice(base+off,base+off+b),cut=bytes.indexOf(0);
+   if(mix||p[9]!==9||p[10]!==9||!(e&15)||!a||a>12||base+off+b>n-4||cut<1||cut>33||b-cut<2||b-cut>34||bytes.some((c,k)=>k!==cut&&(c<32||c>126)))return false;
+   const width=6*a*Math.max(cut,b-cut-1);
+   if(x+width>200||y+8*a>200)return false;
+   work+=width*8*a;continue
+  }
   if(op>=23&&op<=35){
    const [w,hgt]=widgetSize(op,a,b);
-   if(app||!modern||p[10]!==8||off||!(e&15)||!a||!w||!hgt||x+w>200||y+hgt>200||
+   if(app||!modern||p[10]<8||off||!(e&15)||!a||!w||!hgt||x+w>200||y+hgt>200||
       (widgetPermission(op,b)&~p[6]))return false;
    if((op===23||op===24)&&b>1||op===25&&b>=symbolNames.length||op===27&&b>5)return false;
    if(op>=24&&op<=27&&(op===27&&(b===3||b===4)?a!==174:a>12))return false;
@@ -1610,15 +1719,15 @@ function check091(p){
    work+=w*hgt;continue
   }
   if(op>=19&&op<=22){
-   if(app||p[9]!==9||p[10]!==8||!(p[6]&1)||!(e&15)||!a||a>12||b||off||x+8*a>200||y+8*a>200)return false;
+   if(app||p[9]!==9||p[10]<8||!(p[6]&1)||!(e&15)||!a||a>12||b||off||x+8*a>200||y+8*a>200)return false;
    work+=64*a*a;continue
   }
   if(!op||op>17||(op===11&&(a!==174||b!==49))||!(e&15)||!a||(op===2&&(!b||b>33)))return false;
   if(op===17){
-   if(mix||app||p[9]!==9||p[10]!==8||p[6]!==15||a!==2||b||off||x+144>200||y+38>200)return false;
+   if(mix||app||p[9]!==9||p[10]<8||p[6]!==15||a!==2||b||off||x+144>200||y+38>200)return false;
    work+=144*38;continue
   }
-  let chars=[0,0,b,5,9,4,7,0,2,5,0,0,4,4,4,6,4][op],size=op===7?Math.ceil(a/8)*b:(op===2||op===13||op===14)?b:0;
+  let chars=[0,0,b,5,9,4,5,0,2,5,0,0,4,4,4,6,4][op],size=op===7?Math.ceil(a/8)*b:(op===2||op===13||op===14)?b:0;
   let w=chars?6*chars*a:a,height=chars?8*a:b;
   if((chars&&(a>12||(op!==2&&op!==13&&op!==14&&b)))||([0,0,0,1,1,2,4,0,1,4,4,1,0,1,1,8,1][op]&~p[6])||!height||x+w>200||y+height>200||(!size&&off)||base+off+size>n-4)return false;
   if(op===2&&p.slice(base+off,base+off+b).some(v=>v<32||v>126))return false;
@@ -1654,6 +1763,11 @@ function paintStatus98(op,x,y,scale,fill){
  [126,66,36,24,24,36,90,126],[0,36,90,90,90,90,36,0]][op-19];
  rows.forEach((bits,r)=>{for(let c=0;c<8;c++)if(bits&(128>>c))fill(x+c*scale,y+r*scale,scale,scale)})
 }
+// Hold the right edge fixed when a number or translated label changes length.
+const variableCells99={5:4,6:5,9:5,14:4,15:6,16:4};
+function alignedX99(x,scale,value,op,cells=variableCells99[op]||0){
+ return x+Math.max(0,cells-String(value).length)*6*scale
+}
 function draw091(d,app){
  const p=app?app.p:external093[pref.face-14]||built091,mix=p[5]===4,end=32+8*p[14],base=end+(mix?8:0),event=app?1<<app.index:page==='Esferas'?8:event091;
  const inverted=app?.inv??(mix&&plugins94.find(a=>a.p===p)?.inv);
@@ -1664,6 +1778,11 @@ function draw091(d,app){
   if(mix&&(app?target===16:!target))continue;
   if((app||target!==32)&&!(event&e))continue;
   const inv=!!(e&128)!==!!inverted,color=inv?paper:ink;
+  if(op===36){
+   const value=String.fromCharCode(...p.slice(off,off+b)).split('\0')[lang99==='es'?1:0];
+   ctx.font='bold '+(a*9)+'px monospace';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=color;
+   ctx.fillText(value,alignedX99(x,a,value,op,b-1-value.length),y+4*a,6*a*value.length+.01);continue
+  }
   if(op>=23){
    widget98(op,x,y,a,b,d,battery05(),
     (u,v,w,h,alt)=>box(u,v,w,h,alt?(inv?ink:paper):color),
@@ -1698,9 +1817,10 @@ function draw091(d,app){
    for(let j=0;j<b;j++)for(let k=0;k<a;k++)if(p[off+j*Math.ceil(a/8)+(k>>3)]&(128>>(k%8)))box(x+k,y+j,1,1,color);
    continue
   }
-  let val=op===16?lunar(d).percent+'%':op===15?(weather06?'26 C':'-- C'):op===14?Math.floor((d.getHours()*60+d.getMinutes())*100/1440)+'%':op===13?String(1440-d.getHours()*60-d.getMinutes()).padStart(4,'0'):op===12?String(app.count).padStart(4,'0'):op===2?String.fromCharCode(...p.slice(off,off+b)):op===3?clock(d):op===4?days[d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1):op===5?battery05()+'%':op===6?steps05():op===8?(pref.fmt?(d.getHours()<12?'AM':'PM'):''):pref.goal;
+  let val=op===16?lunar(d).percent+'%':op===15?(weather06?'26 C':'-- C'):op===14?Math.floor((d.getHours()*60+d.getMinutes())*100/1440)+'%':op===13?String(1440-d.getHours()*60-d.getMinutes()).padStart(4,'0'):op===12?String(app.count).padStart(4,'0'):op===2?String.fromCharCode(...p.slice(off,off+b)):op===3?clock(d):op===4?days[d.getDay()]+' '+shortDate99(d):op===5?battery05()+'%':op===6?Math.min(99999,steps05()):op===8?(pref.fmt?(d.getHours()<12?'AM':'PM'):''):pref.goal;
   ctx.font='bold '+(a*9)+'px monospace';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=color;
-  ctx.fillText(String(val),x,y+4*a,6*a*String(val).length+0.01)
+  if(op===2&&String.fromCharCode(...p.slice(16,22))==="cumbre")val=tr99(val);
+  ctx.fillText(String(val),alignedX99(x,a,val,op),y+4*a,6*a*String(val).length+0.01)
  }
 }
 function select091(p){
@@ -1813,7 +1933,7 @@ function nativeHome(d){let s=clock(d),day=date(d),mer=pref.fmt?(d.getHours()<12?
  const p=animal();for(let x of [28,48,151,171]){box(x-3,73+x%31,7,1);box(x,70+x%31,1,7)}center(s+' '+mer,23,36);creature(100,145,3,group().active,p.age,sad(p));
  center(p.name+' · '+(dead(p)?'Murió':stageName(p)),157,15);center(day+' · Día '+p.age,182,13);break}
  case 9:for(let i=0;i<12;i++)for(let j=0;j<7;j++)box(4+16*i+j,73+j,13-2*j,1);center(s+' '+mer,27,32);center(day,57);box(10,72,180,2);countdown(d);break;
- case 12:{let i=currentArc(d);center(s+' '+mer,14,25);arcPic(i,32);text(pad(d.getDate())+'/'+pad(d.getMonth()+1),4,14,11);center(deck08[i][0]+' '+deck08[i][1],192,12);break}
+ case 12:{let i=currentArc(d);center(s+' '+mer,14,25);arcPic(i,32);text(shortDate99(d),4,14,11);center(deck08[i][0]+' '+deck08[i][1],192,12);break}
  }
 }
 function list(items,i){let first=clamp(i-2,0,Math.max(0,items.length-6));items.slice(first,first+6).forEach((a,j)=>{let on=i===first+j;if(on)box(6,32+j*27,188,25);text(a,13,45+j*27,14,'left',on);if(on)text('›',182,44+j*27,20,'right',true)})}
@@ -1851,7 +1971,10 @@ function repair95(k,v,long){
   const opts=$('face').options;if(opts)while(opts.length>14)opts[14].remove();
   homePets=family();previewPets=null;storePets();
   alarms=Array.from({length:8},()=>[7,0,0,0]);chime=0;startHour=8;endHour=21;timerMax=300;store04();
-  chrono={total:0,start:null};timer={total:0,start:null};laps=[];snoozeAt.fill(0);wifi06=false;weather06=run081=null;
+  chrono={total:0,start:null};timer={total:0,start:null};laps=[];lapIndex=0;snoozeAt.fill(0);
+  ringing=0;timerNotified=false;alarmDraft=editTime=null;
+  clearTimeout(alertTimeout04);alertStart04=alertTimeout04=null;
+  $('signal04').textContent='';wifi06=false;weather06=run081=null;
  }
  if(idx===2||idx===5){
   for(let a of factoryApps95())if(!plugins94.some(t=>t.id===a.id))plugins94.push(a);
@@ -1874,7 +1997,7 @@ function drawRepair95(){
 }
 function system081(){
  center(['Diagnóstico','RAM libre','Flash','Autonomía','Recuperación','Archivos'][idx],47,17);
- if(idx===0){center('AltirOS 0.9.8-beta.3',86,21);center('Simulador local',126)}
+ if(idx===0){center('AltirOS 0.9.9',86,21);center('Simulador local',126)}
  if(idx===1){center('Portal · HTTPS · Dibujo',88);center('Medición solo en el reloj',125,13)}
  if(idx===2){center('Huge APP · 3072 KiB',87);center('SPIFFS · 896 KiB',115);center('Distribución de referencia',146,11)}
  if(idx===3){
@@ -1912,16 +2035,30 @@ function draw(d){
  else if(page==='Créditos'){
   frame(6,6,188,188,2);
   for(let i=-1;i<=1;i++){let x=100+i*23;box(x-2,27,4,12);box(x-6,31,12,4)}
-  center('AltiroOS 0.9.8-beta.3',67,23);
+  center('AltiroOS 0.9.9',67,23);
   box(24,88,152,2);
   center('Creado por Relojes Altiro',112,14);
   center('Chatgpt Astra 6.3',137,15);
   box(96,164,8,8)
  }
  else{
- let pos=page==='Ajustes'?(idx+1)+'/18':page==='Alarmas'?(idx+1)+'/8':'';
+ let pos=page==='Ajustes'?(settingOrder99.indexOf(idx)+1)+'/20':page==='Alarmas'?(idx+1)+'/8':'';
  text(page==='Mascota'&&petMode==='main'?'Mascota · '+animal().name:page,9,15,16);text(pos,191,15,12,'right');box(7,27,186,2);
  switch(page){
+ case 'Apagado':center('OK para encender',110,15);break;
+ case 'Energía':{
+  if(confirmPower99){
+   center(idx?'¿Apagar?':'¿Reiniciar?',44,16);
+   center(idx?'Sin alarmas hasta encender':'Se detienen los contadores',66,12)
+  }
+  const labels=confirmPower99?['Cancelar','Confirmar']:['Reiniciar','Apagar'];
+  labels.forEach((name,i)=>{
+   const on=i===(confirmPower99?Number(acceptPower99):idx),y=85+39*i;
+   if(on)box(8,y,184,33);
+   center(name,y+17,16,on)
+  });
+  center('OK elegir   Atrás volver',180,11);break
+ }
  case 'Plugins':drawManager94();break;
  case 'Fecha y hora':{
  const [y,m,day,h,min]=clockFields;
@@ -1930,9 +2067,9 @@ function draw(d){
  center(clockIndex===4?'OK guardar':'OK siguiente',177);break}
  case 'Pruebas':list(['Botones','Vibración'],idx);center(motorTest?'Pulso simulado':keysTest===15?'4 de 4 botones':'OK probar',145);center('Solo simulación',180,12);break;
  case 'Botones':['Arriba','Abajo','OK','Atrás'].forEach((s,i)=>{
- let x=i<2?103:9,y=(i===0||i===3)?52:102,on=!!(keysTest&(1<<i));
+ let x=i<2?103:9,y=(i===0||i===3)?52:102,on=pressed.has(['up','down','ok','back'][i]);
  if(on)box(x,y,88,42);else frame(x,y,88,42);text(s,x+44,y+21,15,'center',on)
- });center('Pulsa los cuatro botones',168,13);center('Mantén Atrás para salir',186,11);break;
+ });center(keysTest===15?'4 de 4 botones':'Pulsa los cuatro botones',168,13);center('Mantén Atrás para salir',186,11);break;
  case 'Sistema':system081();break;
  case 'Menú visible':visibility05();break;
  case 'Señal horaria':
@@ -1949,7 +2086,7 @@ function draw(d){
  case 'Temporizador':drawTimer();break;
  case 'Cronómetro':chronoDraw04();break;
  case 'Cuenta regresiva':center(date(d),53);countdown(d);break;
- case 'Hora mundial':card(d.toLocaleTimeString('es-CL',{timeZone:['America/Santiago','Europe/Madrid','Asia/Tokyo'][idx],hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),['Santiago','Madrid','Tokio'][idx],'↑ ↓ Cambiar ciudad');break;
+ case 'Hora mundial':card(d.toLocaleTimeString(locales99[lang99].region,{timeZone:['America/Santiago','Europe/Madrid','Asia/Tokyo'][idx],hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),['Santiago','Madrid','Tokio'][idx],'↑ ↓ Cambiar ciudad');break;
  case 'Notificaciones':card('Ejemplo',['Mensaje recibido','Llamada perdida','Reunión a las 16 h'][idx],'↑ ↓ Ver avisos');break;
  case 'Bluetooth':card('Sin enlace','Modo simulador','Sin radio física');break;
  case 'Panel web':card('Ajustes','Usa el panel del Mac','Vista previa local');break;
@@ -2064,7 +2201,10 @@ const pressed=new Map(),keys={ArrowUp:'up',ArrowDown:'down',Enter:'ok',Escape:'b
 const chordKeys=new Set();
 let eggTimeout=null,chordStart=0;
 function revealEgg(){
- if(page==='Red temporal')return;
+ if(['Red temporal','Apagado','Sincronizando','Botones'].includes(page)||ringing)return;
+ if(chordKeys.size===3&&['up','down','back'].every(k=>pressed.has(k))){
+  last=now;openPower99();refresh('Energía');diagnose();eggTimeout=null;return
+ }
  if(!pressed.has('up')||!pressed.has('down')||chordKeys.size!==2)return;
  if(!paused){let t=Date.now()+offset;signals04(now,t);now=t}
  last=now;setPage('Créditos');refresh('Pulsación doble');diagnose();
@@ -2078,7 +2218,10 @@ function start(k){
  if(silence04())return;
  if(pressed.has(k))return;
  last=now;pressed.set(k,performance.now());all('[data-key="'+k+'"]').forEach(b=>b.classList.add('pressed'));
- if((k==='up'||k==='down')&&pressed.has('up')&&pressed.has('down')){
+ if(page==='Botones'){refresh('Botones');return}
+ if(['up','down','back'].includes(k)&&pressed.has('up')&&pressed.has('down')){
+  clearTimeout(eggTimeout);
+  if(pressed.has('back'))chordKeys.add('back');
   chordKeys.add('up');chordKeys.add('down');chordStart=performance.now();
   eggTimeout=setTimeout(revealEgg,3000)
  }
@@ -2095,6 +2238,7 @@ function end(k,cancel=false){
   chordKeys.delete(k)
  }
  pressed.delete(k);all('[data-key="'+k+'"]').forEach(b=>b.classList.remove('pressed'));
+ if(page==='Botones'&&cancel)refresh('Botones');
  if(!cancel&&!combo){if(!paused){let t=Date.now()+offset;signals04(now,t);now=t}act(k,held>=650)}
 }
 all('[data-key]').forEach(b=>{let k=b.dataset.key;
@@ -2135,9 +2279,10 @@ function setupStudio(){
  const el=id=>document.getElementById(id);
  const dialog=el('atelier'),canvas=el('art'),g=canvas.getContext('2d');
  const names=['','Rectángulo','Texto libre','Hora','Fecha','Batería (%)','Pasos de hoy','Imagen','AM / PM','Meta diaria de pasos','Barra de progreso','Hora LCD','','Minutos hasta medianoche','Día transcurrido (%)','Temperatura (°C)','Progreso Luna','Panel de estado','','Alarma activa','Cronómetro en marcha','Temporizador en marcha','Señal horaria activa','Círculo','Fase lunar','Icono','Fecha','Hora'];
- const chars=[0,0,0,5,9,4,7,0,2,5,0,0,0,4,4,6,4];
+ const chars=[0,0,0,5,9,4,5,0,2,5,0,0,0,4,4,6,4];
  const permissions=[0,0,0,1,1,2,4,0,1,4,4,1,0,1,1,8,1,15,0,1,1,1,1];
- const sample=['','','','10:58','LUN 18/09','82%','6230','','AM','8000','','','','0782','45%','16 C','72%'];
+ const previewBattery=100;
+ const sample=['','','','10:58','LUN 18/09',previewBattery+'%','99999','','AM','8000','','','','0782','45%','16 C','72%'];
  const glyphs=Uint8Array.from(atob('AAAAAAAAAF8AAAAHAAcAFH8UfxQkKn8qEiMTCGRiNklWIFAACAcDAAAcIkEAAEEiHAAqHH8cKggIPggIAIBwMAAICAgICAAAYGAAIBAIBAI+UUlFPgBCf0AAcklJSUYhQUlNMxgUEn8QJ0VFRTk8SklJMUEhEQkHNklJSTZGSUkpHgAAFAAAAEA0AAAACBQiQRQUFBQUAEEiFAgCAVkJBj5BXVlOfBIREnx/SUlJNj5BQUEif0FBQT5/SUlJQX8JCQkBPkFBUXN/CAgIfwBBf0EAIEBBPwF/CBQiQX9AQEBAfwIcAn9/BAgQfz5BQUE+fwkJCQY+QVEhXn8JGSlGJklJSTIDAX8BAz9AQEA/HyBAIB8/QDhAP2MUCBRjAwR4BANhWUlNQwB/QUFBAgQIECAAQUFBfwQCAQIEQEBAQEAAAwcIACBUVHhAfyhERDg4REREKDhERCh/OFRUVBgACH4JAhikpJx4fwgEBHgARH1AACBAQD0AfxAoRAAAQX9AAHwEeAR4fAgEBHg4REREOPwYJCQYGCQkGPx8CAQECEhUVFQkBAQ/RCQ8QEAgfBwgQCAcPEAwQDxEKBAoREyQkJB8RGRUTEQACDZBAAAAdwAAAEE2CAACAQIEAg=='),c=>c.charCodeAt(0));
  const history=[],toggles=[];
  let layers=[],selected=0,drag=null,output;
@@ -2187,7 +2332,7 @@ function setupStudio(){
   if(l.op===17)return [144,38];
   if(l.op>=23)return widgetSize(l.op,l.a,l.b);
   if(l.op>=19)return [8*l.a,8*l.a];
-  const cells=l.op===2?Math.max(1,l.text.length):chars[l.op];
+  const cells=l.op===2?Math.max(1,l.text.length,l.es?.length||0):chars[l.op];
   return cells?[6*l.a*cells,8*l.a]:[l.a,l.b]
  }
  function canResize(l){return !isLCD(l)&&l.op!==17}
@@ -2254,16 +2399,17 @@ function setupStudio(){
    if(l.op===7&&!l.gray&&l.bytes.length!==Math.ceil(w/8)*h)throw Error(title+' tiene datos incompletos. Vuelve a importar la imagen.');
    if(l.x+w>200||l.y+h>200)throw Error(title+' sale del lienzo. Reduce la escala o el contenido.');
    if(l.op===2&&!/^[ -~]{1,33}$/.test(l.text))throw Error('El texto debe tener entre 1 y 33 caracteres ASCII imprimibles.');
-   const data=l.op===7?packPixels(l):ascii(l.op===2?l.text:l.op===13?'return 1440-minute':l.op===14?'return minute*100/1440':'');
+   if(l.op===2&&l.es&&!/^[ -~]{1,33}$/.test(l.es))throw Error('El texto debe tener entre 1 y 33 caracteres ASCII imprimibles.');
+   const data=l.op===7?packPixels(l):ascii(l.op===2?l.text+(l.es?'\0'+l.es:''):l.op===13?'return 1440-minute':l.op===14?'return minute*100/1440':'');
    const offset=data.length?assets.length:0;
-   records.push(l.op,l.mask|(l.inv?128:0),l.x,l.y,l.a,[2,13,14].includes(l.op)?data.length:l.b,offset&255,offset>>8);
+   records.push(l.op===2&&l.es?36:l.op,l.mask|(l.inv?128:0),l.x,l.y,l.a,[2,13,14].includes(l.op)?data.length:l.b,offset&255,offset>>8);
    assets.push(...data);perms|=l.op>=23?widgetPermission(l.op,l.b):permissions[l.op]
   }
   const p=new Uint8Array(36+records.length+assets.length);
   el('sizeReport').textContent=p.length+' / 8192 B';
   if(p.length>8192)throw Error('Superas 8 KiB. Reduce el tamaño de las imágenes.');
   if(area>240000)throw Error('Demasiada superficie de dibujo. Reduce las capas superpuestas.');
-  p.set([65,76,84,82,1,1,perms,15,0,9,8,...version.map(Number),layers.length,0,...ascii(id)]);
+  p.set([65,76,84,82,1,1,perms,15,0,9,layers.some(l=>l.op===2&&l.es)?9:8,...version.map(Number),layers.length,0,...ascii(id)]);
   p.set(records,32);p.set(assets,32+records.length);
   let crc=-1;
   for(const byte of p.subarray(0,-4)){
@@ -2278,7 +2424,7 @@ function setupStudio(){
   if(p[4]===3&&p[5]===4){
    const parts=unpack98(p)?.filter(item=>item.p[5]===1);
    if(!parts?.length)throw Error('El paquete carece de esferas válidas.');
-   const chosen=parts.length===1?parts[0].id:prompt('Escribe el nombre de la esfera que quieres extraer. '+parts.map(a=>a.id).join(', '),parts[0].id);
+   const chosen=parts.length===1?parts[0].id:prompt(tr99('Escribe el nombre de la esfera que quieres extraer. ')+parts.map(a=>a.id).join(', '),parts[0].id);
    const choice=parts.find(a=>a.id===chosen);
    if(!choice)throw Error('Elige una esfera del paquete.');
    p=choice.p
@@ -2287,7 +2433,8 @@ function setupStudio(){
   const result=[],base=32+p[14]*8;
   for(let i=32;i<base;i+=8){
    const [op,event,x,y,a,b,lo,hi]=p.slice(i,i+8),start=base+lo+256*hi;
-   const l=make(op,x,y,a,b);
+   const l=make(op===36?2:op,x,y,a,b);
+   if(op===36)[l.text,l.es]=String.fromCharCode(...p.slice(start,start+b)).split("\0");
    l.mask=event&15;l.inv=!!(event&128);
    if(op===2)l.text=String.fromCharCode(...p.slice(start,start+b));
    if(op===7){
@@ -2334,7 +2481,7 @@ function drawLCD(x,y,value='10:58'){
   g.fillStyle=l.inv?'white':'black';
   if(op>=23){
    const d=previewTime();
-   widget98(op,x,y,a,b,d,82,(u,v,w,h,alt)=>{
+   widget98(op,x,y,a,b,d,previewBattery,(u,v,w,h,alt)=>{
     g.fillStyle=l.inv!==!!alt?'white':'black';g.fillRect(u,v,w,h)
    },value=>lettering(value,x,y,a),value=>drawLCD(x,y,value));
   }else if(op===1||op===10)g.fillRect(x,y,op===10?Math.floor(a*6230/8000):a,b);
@@ -2349,8 +2496,10 @@ function drawLCD(x,y,value='10:58'){
    lettering('16 C',x,y+22,2)
   }else{
    const d=previewTime(),minute=d.getHours()*60+d.getMinutes();
-   const dynamic={3:clock(d),4:widgetDate(d,5)+' '+widgetDate(d,2),8:pref.fmt?(d.getHours()<12?'AM':'PM'):'',13:String(1440-minute).padStart(4,'0'),14:Math.floor(minute*100/1440)+'%',16:lunar(d).percent+'%'};
-   lettering(op===2?l.text:dynamic[op]??sample[op],x,y,a)
+   const dynamic={3:clock(d),4:widgetDate(d,5)+' '+shortDate99(d),8:pref.fmt?(d.getHours()<12?'AM':'PM'):'',13:String(1440-minute).padStart(4,'0'),14:Math.floor(minute*100/1440)+'%',16:lunar(d).percent+'%'};
+   const value=op===2?(lang99==='es'&&l.es?l.es:l.text):dynamic[op]??sample[op];
+   const cells=op===2?Math.max(l.text.length,l.es?.length||0):variableCells99[op];
+   lettering(value,alignedX99(x,a,value,op,cells),y,a)
   }
  }
  function paint(){
@@ -2381,7 +2530,8 @@ function drawLCD(x,y,value='10:58'){
   for(let i=layers.length-1;i>=0;i--){
    const item=layers[i],button=document.createElement('button'),symbol=document.createElement('b');
    symbol.textContent=item.op===2?'T':item.op===1?'■':item.op===7?'▧':item.op>=19?'◇':'◷';
-   button.append(symbol,item.op===2?item.text.slice(0,14):layerName(item));
+   if(item.op===2)button.setAttribute('translate','no');
+   button.append(symbol,item.op===2?(lang99==='es'&&item.es?item.es:item.text).slice(0,14):layerName(item));
    button.className=i===selected?'chosen':'';
    button.onclick=()=>{selected=i;refreshEditor();canvas.focus({preventScroll:true})};
    el('stack').append(button)
@@ -2390,7 +2540,7 @@ function drawLCD(x,y,value='10:58'){
   el('raise').disabled=!l||selected===layers.length-1;el('lower').disabled=selected<=0;
   el('undoEdit').disabled=!history.length;
   if(l){
-   coords();el('copyRow').hidden=l.op!==2;el('copyText').value=l.text;
+   coords();el('copyRow').hidden=l.op!==2;el('copyText').value=l.text;el('copyESRow').hidden=l.op!==2;el('copyES').value=l.es||'';
    formatControls(l);
    el('cropRow').hidden=l.op!==7;
    el('cropShape').value=l.cropShape||'rect';
@@ -2524,6 +2674,10 @@ function drawLCD(x,y,value='10:58'){
  el('dither').onchange=e=>change(l=>{l.dither=e.target.checked});
  el('tone').onpointerdown=remember;
  el('tone').oninput=e=>{layers[selected].tone=Number(e.target.value);paint()};
+ el('copyES').onfocus=remember;
+ el('copyES').oninput=e=>{
+  const l=layers[selected];l.es=e.target.value;position(l,l.x,l.y);coords();paint()
+ };
  el('copyText').onfocus=remember;
  el('copyText').oninput=e=>{
   const l=layers[selected];l.text=e.target.value;position(l,l.x,l.y);coords();paint();
@@ -2675,11 +2829,21 @@ function drawLCD(x,y,value='10:58'){
    if(bytes[4]===3)report('Esfera extraída de V3. Se exportará por separado. Usa un identificador libre.')
   }catch(error){report(error.message,true)}
  };
+ el('studioLang99').onclick=()=>{toggleLocale99();refreshEditor()};
  el('exitEditor').onclick=()=>dialog.close();
  el('openStudio').onclick=()=>{dialog.showModal();refreshEditor()};
  initial()
 }
 setupStudio();
+}
+applyLocale99();
+if(document.documentElement&&typeof MutationObserver!=='undefined'){
+ new MutationObserver(records=>{
+  for(const record of records){
+   if(record.type==='characterData')translate99(record.target);
+   else for(const node of record.addedNodes)translate99(node)
+  }
+ }).observe(document.documentElement,{childList:true,characterData:true,subtree:true})
 }
 })();
 </script></html>

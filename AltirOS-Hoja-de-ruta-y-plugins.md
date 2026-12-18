@@ -1,149 +1,148 @@
-# AltirOS · Hoja de ruta y sistema de plugins
+# AltirOS · Roadmap and plugin system
 
-**Base 0.9.8-beta.3 en pruebas · Meta 1.0.0**
+**English** | [Español](AltirOS-Hoja-de-ruta-y-plugins.es.md)
 
-Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. El gestor admite esferas, aplicaciones, paquetes con varios componentes y módulos oficiales. Las casillas permiten seguir el avance.
+**Baseline 0.9.9 in tests · Target 1.0.0**
 
-## Objetivo
+Planning document for Watchy v2.0 with ESP32-PICO-D4, electronic ink display 200 × 200 and 4 MiB flash. The manager supports watch faces, applications, packages with various components and official modules. The boxes allow to follow the progress.
 
-Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin conectar el reloj por USB ni recompilar el firmware cada vez. El núcleo seguirá funcionando aunque se eliminen todos los plugins. Una función que necesite capacidades nuevas del núcleo podrá requerir actualizar AltirOS.
+## Objective
 
-## Hoja de ruta
+Install and update watch faces, applications and resources from the phone, without connecting the watch via USB or recompiling the firmware every time. The kernel will continue to function even if all plugins are removed. A function that needs new core capabilities may require upgrading of AltirOS.
 
-[Historial por versión](CHANGELOG.md). La 0.9.8-beta.3 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
+## Road map
 
-- [x] **0.8.1 · Estabilización.** Corregir errores, auditar la flash y medir la RAM libre durante el portal, las consultas HTTPS y el dibujo. Registrar autonomía de referencia.
-- [x] **0.9.0 · Arquitectura modular.** Separar el núcleo de los módulos y habilitar el sistema de archivos. Verificar espacio útil y recuperación antes de decidir si se cambian las particiones.
-- [x] **0.9.1 · Plugins declarativos.** Definir el paquete `.altiro`, el manifiesto, las instrucciones gráficas, los eventos y la primera esfera de prueba.
-- [x] **Antes de la 0.9.2 o como parte de ella · Diseño de esferas.** Refinar la composición, la tipografía, los márgenes y el contraste para que cada esfera tenga identidad propia y la hora se lea de un vistazo en tinta electrónica de 200 × 200 a 1 bit.
-  - [x] Rediseñar Analógica, Compañero, Cuenta regresiva, Principal, Clásica, Resumen, Lunar y Actividad.
-  - [x] Dar un retoque sutil a Minimal. Conservar su sencillez y afinar proporciones, alineación y espacios.
-  - Mantener sin cambios Pixel, Cumbre, Terminal y Tarot.
-- [ ] **0.9.2 · Gestor web, clima y cronómetro.** Instalar, configurar, actualizar, activar, desactivar y desinstalar paquetes desde el celular.
-  - [ ] **Clima.** Mostrar en la pantalla principal la máxima y la mínima previstas para hoy en °C junto a la temperatura actual. Conservar el pronóstico de los tres días siguientes.
-  - [ ] **Cronómetro.** Mostrar el tiempo en formato `HH:MM:SS:XX`, con dos cifras para las centésimas de segundo (00 a 99), al consultar, pausar o marcar una vuelta. Refrescar la pantalla solo al pulsar un botón. Verificar en el reloj la precisión real de la medición, incluso tras el sueño profundo.
-- [ ] **0.9.3 · Esferas.** Registro dinámico y selector unificado con vista previa. Migración gradual a archivos independientes, con Minimal integrada como respaldo. Verificar consumo y legibilidad en el reloj.
-- [ ] **0.9.4 · Aplicaciones.** Aplicaciones externas, menús dinámicos y ajustes por plugin implementados. Incluye paquetes con aplicación y esferas, catálogo dinámico, alertas de espacio y preinstalación de Cumbre activa junto a Mascota, Astro, 18 SEP y Tarot desactivados. Validar Contador y Panel en el reloj y probar la activación, desactivación y eliminación desde Ajustes → Plugins.
-- [ ] **0.9.5 · Seguridad y recuperación.** Implementados modo seguro, índice redundante, comprobación de paquetes, restauración y limpieza. Pruebas locales completadas. Validar en el reloj los arranques, cortes de energía, tiempos, memoria dinámica y autonomía antes de cerrar.
-- [x] **0.9.6 · Scripts.** Berry seleccionado por memoria y latencia. Pruebas aisladas superadas en Watchy. Integración inicial limitada a una expresión aprobada. El usuario confirmó el funcionamiento en hardware. La medición eléctrica se pospone.
-- [ ] **0.9.7 · Componentes compartidos.** Implementados manifiesto, recursos y widgets compartidos para una app y una esfera por paquete. Falta validar Horizonte en hardware.
-- [ ] **0.9.8 · SDK, documentación y editor visual de esferas.** Publicar la especificación del formato, la API, ejemplos, herramientas de validación y una guía para desarrolladores.
-  - [ ] Añadir comentarios breves y precisos para facilitar la lectura del código a desarrolladores y asistentes de IA.
-    - Al inicio de cada archivo, resumir en una o dos líneas su objetivo y su responsabilidad dentro de AltirOS.
-    - Antes de cada función o método, indicar qué hace y qué significan sus parámetros. Aclarar unidades, valor de retorno y efectos secundarios cuando sean relevantes. Evitar repetir lo evidente.
-  - [x] Integrar en el simulador un editor web para crear esferas sin programar, con un lienzo de 200 × 200 píxeles y vista previa en tiempo real a 1 bit.
-  - [x] Permitir arrastrar y ordenar por capas la hora, textos, imágenes, figuras e indicadores de batería, pasos, clima y astronomía. Ofrecer selección de tipografías y tamaños.
-  - [x] **Alpha 1 · Estados para widgets.** La esfera experimental Estado consulta si hay al menos una alarma habilitada, si el cronómetro está en marcha, si el temporizador está en marcha y si la señal horaria está habilitada.
-  - [x] **Alpha 1 · API de programas residentes.** Dibujo, texto normal y negrita, páginas y botones de Pulso, vibración limitada y recuperación tras errores de ejecución. Los cuatro indicadores de Estado se validaron en el Watchy. Pulso también se validó en el Watchy.
-  - [x] **Alpha 2 · Señal horaria.** Ajustes → Señal horaria guarda el modo y el intervalo, incluidos tramos nocturnos. Apagada por defecto, con horario inicial de 08 a 21.
-  - [x] **Alpha 2 · Catálogo y V3 experimental.** Activación múltiple, selección independiente, iconos, permisos y contador por paquete. Dúo disponible para pruebas físicas.
-  - [x] **Alpha 3 · SDK.** Generador de proyectos JSON, compilación V3, validación e inspección de paquetes, guía y ejemplo Brisa con Ritmo, comprobados en Watchy.
+[History by version](CHANGELOG.md). 0.9.9 is implemented and pending physical validation. The new original watch face that will replace the retired design is no longer assigned version.
 
-  - [x] **Beta 1 · Indicadores en el editor visual.** Añadir cuatro widgets opcionales para mostrar esos estados en las esferas de AltirOS Studio y permitir simularlos en la vista previa.
-  - [x] Convertir imágenes a 1 bit y mostrar el tamaño estimado del paquete.
-  - [x] Importar y editar esferas V1 o extraídas de V3, validar y exportar esferas independientes V1.
-  - [x] **Beta 1.1 · Studio.** Guías, formatos de fecha y hora, fase lunar, círculos, iconos, barras y capas de estado combinables. Dial analógico configurable y ejemplos Selene y Órbita disponibles para probar en el reloj.
-  - [x] **Beta 2 · Migración.** Cumbre en V3 declarativo. Mascota, Astro, 18 SEP y Tarot en V3 oficial con verificación SHA-256. Migración transaccional sin alterar estados, preferencias ni recursos. Pruebas locales de falta de espacio, fallo de escritura y conservación de Cumbre personalizada. Prueba física pendiente.
-  - [x] **Beta 3 · Instalación y compatibilidad.** Validación previa en el teléfono, controles de escritura y de componentes, CRC optimizado, comentarios y pruebas de regresión locales. Pendiente de prueba física.
-- [ ] **0.9.9 · Candidato estable.** Medir estabilidad, autonomía, suspensión, compatibilidad y recuperación en el reloj físico.
-  - [ ] Retirar los plugins experimentales creados para validar el motor, la API y el formato de paquetes. Revisar cuáles deben conservarse como ejemplos del SDK y actualizar la documentación y las descargas.
-- [ ] **1.0.0 · Primera versión estable.** Cerrar la API compatible, distribuir el núcleo, los plugins validados, el manual y las instrucciones de actualización y recuperación.
+- [x] **0.8.1 · Stabilization.** Correct errors, audit flash and measure free RAM during portal, HTTPS queries and drawing. Register battery life reference.
+- [x] **0.9.0 · Modular architecture.** Separate the kernel from the modules and enable the file system. Verify useful space and recovery before deciding whether to change partitions.
+- [x] **0.9.1 · Declarative plugins.** Define Package `.altiro`, the manifest, the graphic instructions, the events and the first test watch face.
+- [x] **Before or as part of 0.9.2 · Watch faces design.** Refine the composition, typography, margins and contrast so that each watch face has its own identity and the time is read at a glance in electronic ink of 200 × 200 to 1 bit.
+  - [x] Redesign Analog, Companion, Countdown, Principal, Clásica, Summary, Lunar and Activity.
+  - [x] Give a subtle touch to Minimal. Maintain its simplicity and fine tune proportions, alignment and spaces.
+  - Keep Pixel, Cumbre, Terminal and Tarot unchanged.
+- [ ] **0.9.2 · Web manager, weather and stopwatch.** Install, configure, update, activate, disable, and uninstall packages from your phone.
+  - [ ] **Weather.** Show on the main screen the maximum and minimum currently planned at °C next to the current temperature. Keep the forecast for the next three days.
+  - [ ] **Stopwatch.** Show formatting time `HH:MM:SS:XX`, with two figures for the hundredths of second (00 to 99), when consulting, pausing or dialing a spin. Refresh the screen only when you press a button. Check the real measurement accuracy on the watch, even after deep sleep.
+- [ ] **0.9.3 · watch faces.** Unified dynamic log and selector with preview. Gradual migration to independent files, with Minimal integrated as backup. Verify consumption and readability on the watch.
+- [ ] **0.9.4 · Applications.** External applications, dynamic menus and plugin settings implemented. Includes application and watch face packages, dynamic catalog, space alerts and active Cumbre pre-installation next to Mascota, Astro, 18 SEP and Tarot disabled. Validate Counter and Panel on the watch and test activation, deactivation and removal from Settings → Plugins.
+- [ ] **0.9.5 · Security and recovery.** Implemented safe mode, redundant index, package checking, restoration and cleaning. Local tests completed. Validate on the watch starters, power outages, times, dynamic memory and battery life before closing.
+- [x] **0.9.6 · Scripts.** Berry selected by memory and latency. Isolated tests passed in Watchy. Initial integration limited to an approved expression. The user confirmed the hardware operation. The electrical measurement is postponed.
+- [ ] **0.9.7 · Shared components.** Explicit exports, shared resources and widgets for an app and a watch face per package. Horizonte needs to be validated in hardware.
+- [x] **0.9.8 · SDK, documentation and visual editor of watch faces.** Publish the format specification, API, examples, validation tools and a developer guide.
+  - [ ] Add brief and accurate comments to facilitate code reading to AI developers and assistants.
+    - At the beginning of each file, summarize in one or two lines its objective and its responsibility within AltirOS.
+    - Before each function or method, indicate what it does and what its parameters mean. Clarify units, return value and side effects when relevant. Avoid repeating the obvious.
+  - [x] Integrate a web editor into the simulator to create unprogrammed watch faces, with a canvas of 200 × 200 pixels and real-time preview at 1 bit.
+  - [x] Allow to drag and sort by layers the time, texts, images, figures and battery indicators, steps, weather and astronomy. Offer selection of fonts and sizes.
+  - [x] **Alpha 1 · States for widgets.** The experimental watch face State consults if there is at least one alarm enabled, if the stopwatch is running, if the timer is running and if the hourly chime is enabled.
+  - [x] **Alpha 1 · API of resident programs.** Drawing, plain and bold text, pages and buttons of Pulso, limited vibration and recovery after execution errors. The four state indicators were validated in the Watchy. Pulso was also validated in the Watchy.
+  - [x] **Alpha 2 · hourly chime.** Settings → hourly chime saves mode and interval, including nightly stretches. Default shut down, starting time from 08 to 21.
+  - [x] **Alpha 2 · Catalogue and experimental V3.** Multiple activation, independent selection, icons, permissions and counter per package. Dúo available for physical testing.
+  - [x] **Alpha 3 · SDK.** JSON Project Generator, V3 build, package validation and inspection, guide and example Brisa with Ritmo, checked in Watchy.
 
-### 1.1.0 · Inglés (propuesta)
+  - [x] **Beta 1 · Indicators in the visual editor.** Add four optional widgets to display those states in the AltirOS Studio watch faces and allow them to simulate in the preview.
+  - [x] Convert images to 1 bit and display the estimated size of the package.
+  - [x] Import and edit watch faces V1 or extracted from V3, validate and export watch faces independent V1.
+  - [x] **Beta 1.1 · Studio.** Guides, date and time formats, lunar phase, circles, icons, bars and combinable state layers. Configurable analog dial and Selene and Órbita examples available to test on the watch.
+  - [x] **Beta 2 · Migration.** Cumbre at V3 declaratory. Mascota, Astro, 18 SEP and Tarot on V3 official with SHA-256 verification. Transactional migration without altering states, preferences or resources. Local evidence of lack of space, write failure and custom Cumbre conservation. Physical evidence pending.
+  - [x] **Beta 3 · Installation and compatibility.** Pre-validation on the phone, write and component controls, optimized CRC, local feedback and regression tests. Physical proof pending.
+- [ ] **0.9.9 · Stable candidate.** Measure stability, battery life, sleep, compatibility and recovery on the physical watch.
+  - [x] Default English and Spanish in Settings → Language. Independent watch and HTML settings. The mobile panel follows the language of the watch.
+  - [x] Days, months and dates located. Reusable catalogues, bilingual texts in Studio and SDK, Brisa 1.1.0.
+  - [x] Transfer the five experimental packages to internal testing and update downloads and documentation.
+  - [ ] Test the Watchy language change after restarting, the mobile panel and the two views of Brisa.
+- [ ] **1.0.0 · First stable version.** Close the supported API, distribute the kernel, validated plugins, manual, and update and recovery instructions.
 
-- [ ] Añadir **Ajustes → Idioma → Español / English**. Mantener el español por defecto y guardar la selección entre reinicios.
-- [ ] Traducir los menús, mensajes, fechas y días de la semana del reloj, el panel WiFi, el simulador y Studio. Comprobar la legibilidad en 200 × 200 y medir el uso de memoria.
-- [ ] Adaptar los paquetes oficiales y definir cómo los plugins pueden consultar el idioma. Los paquetes anteriores conservan sus textos originales.
+### After 1.0.0 · No assigned version
 
-### Después de la 1.0.0 · Sin versión asignada
+- [ ] Integrate Bluetooth and phone notifications into AltirOS. Measure the impact on the battery life and check the coexistence with WiFi.
+- [ ] Plan a complementary app for Android and iOS with Flutter as proposed technology. Evaluate on each platform the permissions and the connection and notification delivery options.
 
-- [ ] Integrar Bluetooth y las notificaciones del teléfono en AltirOS. Medir el impacto en la autonomía y comprobar la convivencia con WiFi.
-- [ ] Planificar una app complementaria para Android e iOS con Flutter como tecnología propuesta. Evaluar en cada plataforma los permisos y las opciones de conexión y entrega de notificaciones.
+## Memory budget
 
-## Presupuesto de memoria
+The full 0.8.0 compilation uses the Huge APP without OTA schema of Espressif 4.0.0. Figures come from the local compilation and partition table `huge_app.csv`.
 
-La compilación 0.8.0 completa usa el esquema Huge APP sin OTA de Espressif 4.0.0. Las cifras provienen de la compilación local y de la tabla de particiones `huge_app.csv`.
-
-| Recurso | Capacidad o consumo |
+| Resource | Capacity or consumption |
 |---|---:|
-| Flash física | 4 MiB |
-| Partición de aplicación | 3.145.728 bytes |
-| Firmware de referencia 0.8.0 | 1.450.218 bytes · 46 % |
-| Margen en la partición de aplicación | 1.695.510 bytes · 1,62 MiB |
-| Partición de archivos SPIFFS | 917.504 bytes · 896 KiB |
-| Presupuesto orientativo para SPIFFS | 672 KiB antes de descontar otros archivos y reservas |
-| RAM global estática | 58.096 de 327.680 bytes · 17 % según el compilador |
+| Physical flash | 4 MiB |
+| Application partition | 3,145,728 bytes |
+| Reference firmware 0.8.0 | 1,450,218 bytes · 46 % |
+| Margin on Application Partition | 1,695,510 bytes · 1.62 MiB |
+| SPIFFS file partition | 917,504 bytes · 896 KiB |
+| Guidance budget for SPIFFS | 672 KiB before discounting other files and reservations |
+| Static global RAM | 58,096 of 327,680 bytes · 17 % according to compiler |
 
-El espacio libre de la partición de aplicación no se suma automáticamente al almacenamiento de plugins. [Espressif estima que SPIFFS puede aprovechar de manera fiable alrededor del 75 % de su partición](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/spiffs.html). Antes de asignar cuotas hay que medir la ocupación real y reservar espacio para actualizaciones y recuperación. La RAM estática tampoco refleja el pico de consumo de WiFi, TLS, JSON, imágenes o un intérprete.
+The free space of the application partition does not automatically add up to plugin storage. [Espressif estimates that SPIFFS can reliably leverage around 75% of its partition](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/spiffs.html). Before allocating quotas you have to measure the actual occupancy and reserve space for updates and recovery. The static RAM also does not reflect the peak consumption of WiFi, TLS, JSON, images or an interpreter.
 
-La modularidad permite elegir qué instalar. El motor de plugins y los paquetes instalados también consumen flash. Conviene medir el ahorro real antes de modificar la tabla de particiones y preparar una migración que proteja ajustes y mascotas.
+Modularity allows you to choose which to install. The plugins engine and installed packages also consume flash. Real savings should be measured before modifying the partition table and preparing a migration that protects settings and pets.
 
-## Arquitectura propuesta
+## Proposed architecture
 
-### Núcleo permanente
+### Permanent core
 
-- Pantalla, motor gráfico, refresco, botones y vibración.
-- Reloj, fecha, batería, acelerómetro, energía y suspensión profunda.
-- Configuración, WiFi, servidor web y, cuando esté disponible, Bluetooth.
-- Sistema de archivos, gestor de plugins, permisos, API y recuperación.
-- Esfera predeterminada y acceso a Ajustes incluso si falla un paquete.
+- Display, graphic engine, screen refresh, buttons and vibration.
+- Clock, date, battery, accelerometer, energy and deep sleep.
+- Configuration, WiFi, web server and, when available, Bluetooth.
+- File system, plugin manager, permissions, API and recovery.
+- Default watch face and access settings even if a package fails.
 
-### Cinco familias de plugins
+### Five Families of Plugins
 
-| Familia | Ejemplos |
+| Family | Examples |
 |---|---|
-| Esferas | Terminal, analógica, Cumbre, Tarot |
-| Aplicaciones | Calendario, mascota virtual, astronomía |
-| Widgets | Batería, pasos, temperatura, fase lunar |
-| Paquetes gráficos | Iconos, fuentes, ilustraciones, razas de mascotas |
-| Servicios | Proveedores de clima, sincronización, notificaciones |
+| Watch faces | Terminal, analogue, Cumbre, Tarot |
+| Applications | Calendar, Virtual mascot, astronomy |
+| Widgets | Battery, steps, temperature, lunar phase |
+| Graphic packages | Icons, fountains, illustrations, pet breeds |
+| Services | Weather Providers, Synchronization, Notifications |
 
-Una aplicación podrá incluir su propia esfera. Separar ilustraciones y lógica permitirá cambiar la baraja del Tarot o añadir mascotas sin reemplazar el motor correspondiente.
+An application may include its own watch face. Separate illustrations and logic will allow changing the deck of the Tarot or adding pets without replacing the corresponding engine.
 
-### Elección del motor
+### Choice of engine
 
-| Opción | Ventajas | Límites y decisión |
+| Option | Advantages | Limits and decision |
 |---|---|---|
-| Declarativa | Poco uso de RAM, instrucciones acotadas, distribución sencilla | Primera etapa. El núcleo debe conocer cada operación |
-| Scripts con Lua o Berry | Reglas, condiciones y estados propios | Segunda etapa si las pruebas permiten limitar CPU, RAM y permisos |
-| Módulos nativos compilados | Máxima flexibilidad y rendimiento potencial | Aplazados por compatibilidad binaria, acceso al hardware y recuperación |
+| Declarative | Low RAM usage, narrowed instructions, easy distribution | Stage one. The kernel must know every operation |
+| Scripts with Lua or Berry | Rules, conditions and states of its own | Second stage if tests allow to limit CPU, RAM and permissions |
+| Compiled native modules | Maximum flexibility and potential performance | Postponed for binary compatibility, hardware access and recovery |
 
-El enfoque recomendado es híbrido. Empezar con un formato declarativo para texto, hora, fecha, imágenes, formas y datos compartidos. Evaluar scripts después, por ejemplo para reglas de evolución de una mascota.
+The recommended approach is hybrid. Start with a declarative format for text, time, date, images, shapes and shared data. Evaluate scripts later, for example for rules of evolution of a pet.
 
-### Estimaciones iniciales por paquete
+### Initial estimates per package
 
-Son aproximaciones en KB, no límites ni mediciones de paquetes terminados. Dependen de la compresión, los recursos y las funciones que comparta el núcleo.
+They are approximations in KB, not limits or measurements of finished packages. They depend on the compression, resources and functions shared by the kernel.
 
-| Paquete | KB estimados |
+| Package | Estimated KB |
 |---|---:|
 | Terminal | 2–5 |
-| Analógica | 3–8 |
-| Cumbre | 1,94 |
+| Analogue | 3–8 |
+| Cumbre | 1.94 |
 | Tarot | 65–85 |
-| Mascota virtual | 15–35 |
-| Astronomía | 15–30 |
-| Clima | 5–15 |
-| Calendario | 3–8 |
-| Actividad física | 5–15 |
+| Virtual pet | 15–35 |
+| Astronomy | 15–30 |
+| Weather | 5–15 |
+| Calendar | 3–8 |
+| Physical activity | 5–15 |
 | 18 SEP | 2–5 |
-| Colección de iconos | 5–20 |
+| Collection of icons | 5–20 |
 
-Como referencia real, los 22 mapas de bits actuales de Tarot ocupan 63.536 bytes a 152 × 152 píxeles y un bit por píxel, sin contar textos ni código.
+As a real reference, Tarot's current 22 bit maps occupy 63,536 bytes at 152 × 152 pixels and one bit per pixel, without counting text or code.
 
-## Instalación desde el teléfono
+## Installation from the phone
 
-1. Descargar el archivo `.altiro` en el teléfono antes de conectarse a la red temporal del reloj.
-2. Abrir **Ajustes → WiFi → Configurar**, pulsar Arriba y escanear el QR. También se podrá usar la clave temporal.
-3. Abrir **http://192.168.4.1/** y entrar en **Gestionar plugins de esfera**.
-4. Seleccionar el archivo y pulsar **Revisar paquete**. Revisar versión, tamaño, permisos, compatibilidad y espacio restante.
-5. Validar el paquete antes de activarlo. Si una actualización falla, conservar la última versión funcional.
-6. Activar o invertir el tono y cerrar la red para volver al modo de bajo consumo.
+1. Download the file `.altiro` on the phone before connecting to the watch's temporary network.
+2. Open **Settings → WiFi → Set up**, press Up and scan the QR. You can also enter the temporary password.
+3. Open **http://192.168.4.1/** and enter **Manage Watch Face Plugins**.
+4. Select the file and press **Review package**. Review version, size, permissions, compatibility and remaining space.
+5. Validate the package before activating it. If an update fails, keep the latest functional version.
+6. Enable the package or invert its colors, then close the network to return to low-power operation.
 
-El gestor mostrará almacenamiento ocupado y disponible, nombre, versión, tamaño y estado de cada plugin. Permitirá actualizar, configurar, activar, desactivar, desinstalar, reordenar, exportar la configuración y restaurar valores iniciales. Desactivar conserva el archivo. Desinstalar libera espacio y debe aclarar qué sucede con los datos guardados.
+The manager will display busy and available storage, name, version, size and status of each plugin. It will allow you to update, configure, activate, disable, uninstall, reorder, export the settings and restore initial values. Deactivate retains the file. Uninstalling frees up space and should clarify what happens to saved data.
 
-## Formato conceptual .altiro
+## Conceptual format .altiro
 
-Ejemplo para una futura versión con soporte de scripts. En la primera etapa se usaría una descripción declarativa en lugar de `main.script`. El contenedor, el esquema definitivo y el mecanismo de firma quedan por definir.
+Example for a future version supported by scripts. In the first stage a declarative description would be used instead of `main.script`. The container, the final scheme and the signature mechanism remain to be defined.
 
 ```text
 Tarot.altiro
@@ -159,7 +158,7 @@ Tarot.altiro
     └── significados.json
 ```
 
-Ejemplo de manifiesto
+Example of manifest
 
 ```json
 {
@@ -174,39 +173,39 @@ Ejemplo de manifiesto
 }
 ```
 
-Validar el identificador, la versión del sistema, las rutas internas, los tamaños, los recursos, los permisos solicitados y la integridad antes de instalar. Para distribuir paquetes de terceros, definir cómo autenticar su origen y revocar versiones defectuosas. Mantener los datos de cada plugin separados de las credenciales y preferencias del reloj.
+Validate the identifier, system version, internal paths, sizes, resources, requested permissions, and integrity before installing. To distribute third party packages, define how to authenticate their origin and revoke faulty versions. Keep the data of each plugin separate from the credentials and preferences of the watch.
 
-## API propuesta para desarrolladores
+## Proposed API for Developers
 
-| Funciones conceptuales | Responsabilidad |
+| Conceptual functions | Liability |
 |---|---|
-| `clock.time()`, `clock.date()` | Hora y fecha locales |
-| `battery.level()`, `activity.steps()` | Batería y pasos |
-| `weather.current()`, `moon.phase()` | Último clima guardado y fase lunar |
-| `screen.text()`, `screen.image()`, `screen.circle()` | Texto, mapas de bits y figuras |
-| `motor.vibrate()` | Solicitar vibración dentro de la política del sistema |
-| `storage.save()`, `storage.load()` | Preferencias y datos privados del plugin |
-| `buttons.onPress()` | Recibir pulsaciones autorizadas |
+| `clock.time()`, `clock.date()` | Local time and date |
+| `battery.level()`, `activity.steps()` | Battery and steps |
+| `weather.current()`, `moon.phase()` | Last weather saved and lunar phase |
+| `screen.text()`, `screen.image()`, `screen.circle()` | Text, bitmaps and figures |
+| `motor.vibrate()` | Request vibration within the system policy |
+| `storage.save()`, `storage.load()` | Plugin Private Preferences and Data |
+| `buttons.onPress()` | Receive authorized pulses |
 
-Los plugins reutilizarán servicios del núcleo. Por ejemplo, una esfera que muestre temperatura debe leer la caché compartida sin abrir una conexión WiFi cada minuto.
+Plugins will reuse kernel services. For example, a temperature-showing watch face should read the shared cache without opening a WiFi connection every minute.
 
-## Eventos y autonomía
+## Events and battery life
 
-| Evento | Cuándo se ejecuta |
+| Event | When it runs |
 |---|---|
-| `onOpen` | Al abrir la aplicación |
-| `onClose` | Al salir |
-| `onButton` | Al pulsar un botón |
-| `onMinute` | Al cambiar el minuto con la esfera visible |
-| `onDay` | Al procesar el cambio de fecha en un despertar oportuno |
-| `onSync` | Durante una sincronización autorizada |
-| `onAlarm` | Al vencer una alarma |
+| `onOpen` | When opening the application |
+| `onClose` | ♪ On the way out ♪ |
+| `onButton` | Pressing a button |
+| `onMinute` | When changing the minute with the visible watch face |
+| `onDay` | When processing the change of date in a timely awakening |
+| `onSync` | During an authorized synchronization |
+| `onAlarm` | Beating an alarm |
 
-El núcleo decidirá cuándo despertar y refrescar la tinta electrónica. Un plugin inactivo no debe mantener despierto el ESP32. Limitar tiempo de ejecución, RAM, almacenamiento, red, vibraciones y frecuencia de refresco. Mantener el regreso al reloj tras dos minutos de inactividad, con la excepción explícita del portal WiFi. Conservar avisos puntuales como el refresco al terminar Timer.
+The core will decide when to wake up and refresh the electronic ink. An inactive plugin should not keep the ESP32 awake. Limit running time, RAM, storage, network, vibrations and screen refresh frequency. Keep the watch back after two minutes of inactivity, with the explicit exception of the WiFi portal. Keep spot alerts such as screen refresh at the end of Timer.
 
-## Catálogo y herramientas futuras
+## Catalogue and future tools
 
-Un repositorio gratuito en GitHub podría organizar las descargas sin mantener un servidor propio.
+A free repository in GitHub could organize downloads without maintaining a server of its own.
 
 ```text
 AltirOS-Plugins/
@@ -218,9 +217,18 @@ AltirOS-Plugins/
 └── catalog.json
 ```
 
-Primero se descargarían los paquetes al teléfono. Más adelante, el panel podría mostrar un catálogo con vistas previas y compatibilidad. Habrá que resolver el acceso a internet cuando el celular esté conectado a la red temporal del reloj.
+The packages would first be downloaded to the phone. Later, the panel could display a catalog with previews and compatibility. Internet access will have to be resolved when the phone is connected to the watch's temporary network.
 
 
-## Primera prueba recomendada
+## First recommended test
 
-Tras la auditoría, instalar una esfera declarativa sencilla desde el celular. Comprobar que puede mostrar hora, fecha y batería, conservar sus ajustes al reiniciar, respetar la suspensión y desinstalarse sin afectar al reloj. Repetir con un paquete corrupto y una actualización interrumpida. Comparar el consumo con la 0.8.0 antes de migrar las aplicaciones restantes.
+After the audit, install a simple declarative watch face from the phone. Check that you can display time, date and battery, keep your settings when restarting, respect the sleep, and uninstall without affecting the watch. Repeat with a corrupt package and an interrupted update. Compare consumption to 0.8.0 before migrating the remaining applications.
+
+## First compatibility exercise
+
+See the [technical guide](Documentacion-tecnica.md) for current limits.
+
+1. Follow [phone setup](Manual.md#phone-setup) and install [Brisa](SDK/brisa.altiro).
+2. Keep Cumbre enabled. Confirm both faces appear and Ritmo opens from the app menu.
+3. Switch languages and check dates and bilingual labels. Restart and verify the selection persists.
+4. Disable Brisa, check that its components disappear, then enable it again. Test recovery separately with saved copies of your packages.

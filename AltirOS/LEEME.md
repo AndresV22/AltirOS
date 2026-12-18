@@ -1,36 +1,44 @@
-# AltirOS 0.9.8-beta.3 para Watchy v2.0
+# AltirOS 0.9.9 for Watchy v2.0
 
-Esta carpeta contiene el programa del reloj. Para instalarlo por primera vez, sigue la [guía de instalación de Arduino IDE y sus bibliotecas](../README.md#instalación-en-el-reloj). La carga sustituye el programa que hay en el reloj.
+**English** | [Español](LEEME.es.md)
 
-## Configuración de Arduino IDE
+This folder contains the watch program. To install it for the first time, follow the [installation guide for Arduino IDE and its libraries](../README.md#installation). Uploading replaces the program on the watch.
 
-Abre [AltirOS.ino](AltirOS.ino) con la carpeta `src` a su lado. El paquete de placas utilizado es **esp32 by Espressif Systems 4.0.0**.
+## Language on startup
 
-| Opción en Herramientas | Valor |
+The watch starts in English if you do not have a saved preference. Hold OK on the watch face, tap ↑ from the first row of **Settings** and press OK on **Language**. To follow this guide, choose **Español** also in AltirOS.html. The WiFi panel of the phone uses the language of the watch.
+
+## Arduino IDE Configuration
+
+Open [AltirOS.ino](AltirOS.ino) with the `src` folder beside it. Use the **esp32 by Espressif Systems 4.0.0** board package.
+
+| Tool Option | Value |
 |---|---|
 | Board | Watchy |
 | Board Revision | Watchy v2.0 |
 | Partition Scheme | Huge APP (3MB No OTA/1MB SPIFFS) |
 | Upload Speed | 115200 |
 | Erase All Flash Before Sketch Upload | Disabled |
-| Port | El que aparece al conectar el reloj con un cable USB de datos |
+| Port | The one that appears when connecting the watch with a USB data cable |
 
-Pulsa **Verificar** y después **Subir**. Mantén el reloj conectado hasta que termine la carga. Si actualizas una instalación de AltirOS con las mismas particiones, dejar el borrado completo desactivado permite conservar los ajustes y los plugins.
+Click **Verify** and then **Upload**. Keep the watch connected until the upload finishes. When updating AltirOS with the same partition layout, disable full flash erase to preserve settings and plugins.
 
-## Al encender el reloj
+## When the watch is turned on
 
-En esta versión, **Ajustes → Plugins** permite activar varias esferas. En **Menú → Esferas**, recórrelas con las flechas y confirma con **OK**. Puedes probar el paquete opcional [Dúo](../Plugins/Duo.altiro) desde el [gestor del teléfono](../Manual.md#gestionar-plugins-desde-el-reloj).
+In this version, **Settings → Plugins** allows you to activate multiple watch faces. In **Menu → Faces**, browse them with arrows and confirm with **OK**. You can try the optional package [Brisa](../SDK/brisa.altiro) from the [phone plugin manager](../Manual.md#manage-plugins-on-the-watch).
 
-En una instalación nueva, Cumbre es la esfera inicial. Mantén **OK** para abrir Ajustes. En **Plugins** puedes activar Mascota, Astro, Tarot y 18 SEP. Si el reloj se reinicia repetidamente, mantén pulsados los dos botones de la izquierda al arrancar para entrar en modo seguro.
+In a new installation, Cumbre is the initial watch face. Hold **OK** to open settings. In **Plugins** you can activate Mascota, Astro, Tarot and 18 SEP. If the watch restarts repeatedly, hold the two buttons on the left when booting to enter safe mode.
 
-[Manual de usuario](../Manual.md) · [Recuperación](../Manual.md#recuperación) · [Cambios por versión](../CHANGELOG.md)
+[User Manual](../Manual.md) · [Recovery](../Manual.md#recovery) · [Changes by version](../CHANGELOG.md)
 
-El [SDK opcional](../SDK/README.md) permite crear plugins en el ordenador. Para probar el ejemplo, instala [Brisa](../SDK/brisa.altiro) desde el teléfono.
+The [Optional SDK](../SDK/README.md) allows you to create plugins on your computer. To test the example, install [Brisa](../SDK/brisa.altiro) from the phone.
 
-Para crear una esfera con una foto, abre AltirOS.html y pulsa **Abrir Studio**. Los cuatro indicadores independientes requieren el firmware beta 1 o posterior. [Manual de Studio](../Manual.md#altiros-studio).
+To create a watch face with a photo, open AltirOS.html and press **Open Studio**. All four independent indicators require firmware beta 1 or later. [Studio Manual](../Manual.md#altiros-studio).
 
-Para usar Órbita, Selene y las nuevas capas de Studio, comprueba que Ajustes → Sistema indique 0.9.8-beta.3. Abre [el manual de Studio](../Manual.md#altiros-studio) para configurar las capas.
+To use Órbita, Selene and the new Studio layers, check that Settings → System shows 0.9.9. Open [the Studio manual](../Manual.md#altiros-studio) to configure the layers.
 
-La beta 3 conserva los paquetes y ajustes de la beta 2. Abre el panel en el navegador completo del teléfono desde http://192.168.4.1/ para guardar cambios.
+Version 0.9.9 retains existing packages and settings. To save changes, open http://192.168.4.1/ in the full browser on your phone.
 
-Desde la beta 2, el reloj migra los paquetes oficiales instalados a v2.0.0 si hay espacio temporal. Comprueba las versiones en Ajustes → Plugins. Conserva Huge APP y mantén el borrado completo desactivado. Si ya eliminaste un paquete, la migración no lo reinstala.
+Since beta 2, the watch migrates official packages installed to v2.0.0 if there is temporary space. Check the versions in Settings → Plugins. Keep Huge APP and keep full flash erase disabled. If you have already deleted a package, the migration does not reinstall it.
+
+[Local portal](http://192.168.4.1/) · [Technical guide](../Documentacion-tecnica.md)

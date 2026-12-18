@@ -1,4 +1,14 @@
-# Crear plugins para AltirOS · 0.9.8-alpha.3
+# Crear plugins para AltirOS · 0.9.9
+
+## Texto en dos idiomas
+
+[Brisa 1.1.0](brisa.json) incluye ejemplos en una esfera y en una aplicación. En una capa de texto usa un valor fijo o un objeto con las claves `en` y `es`.
+
+```json
+{"tipo":"texto","x":10,"y":145,"valor":{"en":"STEPS","es":"PASOS"},"escala":1}
+```
+
+Cada versión admite entre 1 y 33 caracteres ASCII imprimibles. La más larga determina el tamaño. El SDK asigna la versión mínima 0.9.9 al componente y al paquete que lo contiene. Las capas con un único texto conservan la codificación anterior.
 
 El SDK convierte una descripción JSON en un archivo V3 que se instala desde el teléfono. Para probar el resultado directamente, descarga [brisa.altiro](brisa.altiro). Incluye la esfera Brisa y la aplicación Ritmo.
 
@@ -17,7 +27,7 @@ python3 SDK/altiro.py inspeccionar aurora.altiro
 2. **Compilar** genera el paquete junto al original. Puedes elegir otra ruta con `-o salida.altiro`. Cada compilación válida sustituye la salida anterior.
 3. **Validar** comprueba el archivo. **Inspeccionar** añade el tamaño, la versión y, en V3, las entradas y los permisos. Ambas órdenes aceptan V1, V2 oficial y V3.
 4. Abre AltirOS.html, entra en **Pruebas** y carga aurora.altiro. En **Esferas** busca aurora. En el menú abre aurora-app y cambia de página con las flechas. Para repetir la importación, elimina el paquete del simulador o recarga la página.
-5. Sigue las [instrucciones de instalación desde el teléfono](../Manual.md#gestionar-plugins-desde-el-reloj). Para actualizar un paquete instalado aumenta la versión, por ejemplo de `[1,0,0]` a `[1,0,1]`. Conserva el identificador y el orden de los componentes de cada tipo.
+5. Sigue las [instrucciones de instalación desde el teléfono](../Manual.es.md#gestionar-plugins-desde-el-reloj). Para actualizar un paquete instalado aumenta la versión, por ejemplo de `[1,0,0]` a `[1,0,1]`. Conserva el identificador y el orden de los componentes de cada tipo.
 
 ## Editar el diseño
 
@@ -47,7 +57,7 @@ El SDK deriva los permisos de las capas. Cada componente admite hasta 96 capas, 
 
 Si una capa sale de la pantalla, revisa la página y la posición indicadas en el error. Para calcular el ancho de la hora a escala 6, multiplica sus cinco caracteres por 6 píxeles y por 6 de escala. Ocupa 180 píxeles, así que x puede ir de 0 a 20.
 
-Consulta el [formato binario](../Plugins/Formato.md) y la [API de los programas Berry residentes](API-alpha.1.md). Esta versión admite los programas Berry predefinidos. El [editor visual](../Manual.md#altiros-studio) está integrado en el simulador.
+Consulta el [formato binario](../Plugins/Formato.md) y la [API de los programas Berry residentes](API-alpha.1.md). Esta versión admite los programas Berry predefinidos. El [editor visual](../Manual.es.md#altiros-studio) está integrado en el simulador.
 
 ## Paquetes oficiales desde beta 2
 
@@ -85,3 +95,8 @@ Para crear una esfera analógica, guarda este contenido como `agujas.json` y eje
   }]
 }
 ```
+
+
+### Plugins de un solo idioma
+
+Una cadena literal se muestra igual en ambos idiomas. El SDK también acepta un objeto con una sola clave, por ejemplo `{"es":"PASOS"}` o `{"en":"STEPS"}`, y lo convierte en texto fijo. Si incluyes ambas claves, el reloj elige según su idioma. Los datos automáticos, como el día de la semana, siguen la configuración del reloj.

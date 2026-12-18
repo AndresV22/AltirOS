@@ -6,6 +6,17 @@
 #include <vector>
 int main(int argc,char **argv){
  assert(plugin091::crc((const uint8_t*)"123456789",9)==0xcbf43926u);
+ for(auto op:{plugin091::Battery,plugin091::Steps,plugin091::Goal,plugin091::DayPercent,plugin091::Temperature,plugin091::MoonLight}){
+  const int cells=plugin091::variableCells99(op);
+  assert(cells>=4);
+  if(op==plugin091::Steps)assert(cells==5);
+  for(int scale=1;scale<=4;scale++)for(int length=1;length<=cells;length++){
+   int x=200-cells*6*scale;
+   assert(plugin091::alignedX99(x,scale,cells,length)+length*scale*6==200);
+  }
+ }
+ assert(plugin091::alignedX99(14,2,5,3)==38);
+ assert(plugin091::alignedX99(14,2,3,5)==14);
  const char *host="192.168.4.1",*origin="http://192.168.4.1";
  assert(portal98::writable(host,origin)&&portal98::writable("192.168.4.1:80",origin));
  assert(!portal98::writable(host,nullptr)&&!portal98::writable(host,"null"));

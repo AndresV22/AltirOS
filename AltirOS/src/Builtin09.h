@@ -14,7 +14,7 @@ void keyFaces(Key k,int step){
 void drawFaces(){facePreview();}
 void keySettings(Key k,int step){
  if(k==Back){goBack();return;}
- if(step)ui.pos=cycle(ui.pos,step,18);else changeSetting();
+ if(step)ui.pos=settingId99(cycle(settingPos99(ui.pos),step,20));else changeSetting();
 }
 
 void drawSettings(){settingsView();}

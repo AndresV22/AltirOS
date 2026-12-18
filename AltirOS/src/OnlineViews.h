@@ -22,7 +22,7 @@ void wifiView06(){
  title("WiFi");
  if(ui.page==PortalPage){
   mid("Red temporal",34,1);mid("AltirOS",48);
-  mid("Clave",73,1);mid(pass06,86);
+  mid("Clave",73,1);rawLabel99(pass06,100-6*strlen(pass06),86);
   mid("Abre en el celular",113,1);mid("http://192.168.4.1/",132,1);
   mid("Arriba: ver QR WiFi",156,1);
   mid("Atrás para cerrar la red",181,1);
@@ -60,7 +60,7 @@ void syncView062(){
  String t=two(shownHour())+":"+two(stamp.Minute);
  if(seconds)t+=":"+two(stamp.Second);
  mid(t,seconds?72:65,seconds?4:5);
- mid(two(stamp.Day)+"/"+two(stamp.Month)+"/"+String(tmYearToCalendar(stamp.Year))+"  "+(cfg.h12?suffix12():String("24 h")),112,1);
+ mid(shortDate99(stamp.Day,stamp.Month)+"/"+String(tmYearToCalendar(stamp.Year))+"  "+(cfg.h12?suffix12():String("24 h")),112,1);
  surface().fillRect(8,138,184,32,fg);
  mid(seconds?"OK actualizar":"OK segundos",147,2,true);
  mid("Atrás volver",184,1);
@@ -86,12 +86,12 @@ void weatherView06(){
  }
  if(ui.pos==2){
   title("Pronóstico");
-  mid(net06.place.city,32,1);
+  rawLabel99(net06.place.city,100-3*glyphCount(net06.place.city),32,1);
   if(!f.hasDays){mid("Sin pronóstico",85);mid("OK actualizar",167);return;}
   for(int i=0;i<3;i++){
    tmElements_t d;breakTime(f.updated+(i+1)*86400UL,d);
    auto &a=f.days[i];int y=47+i*40;
-   label(two(d.Day)+"/"+two(d.Month),6,y);
+   label(shortDate99(d.Day,d.Month),6,y);
    label(String(int(a.lo))+"/"+String(int(a.hi))+" C",82,y);
    label(sky06(a.code),7,y+20,1);
    label(String("Lluvia ")+String(int(a.rain))+"%",118,y+20,1);
@@ -99,7 +99,8 @@ void weatherView06(){
   }
   mid(clockOK&&makeTime(stamp)/86400!=f.updated/86400?"Desactualizado - OK renovar":"Mín/Máx   OK actualizar",179,1);return;
  }
- mid(net06.place.city,6,glyphCount(net06.place.city)>15?1:2);
+ int cells=glyphCount(net06.place.city),size=cells>15?1:2;
+ rawLabel99(net06.place.city,100-3*size*cells,6,size);
  surface().drawFastHLine(8,26,184,fg);
  mid(String(int(f.temp))+" C",35,4);
  mid(sky06(f.code),74);
@@ -114,6 +115,6 @@ void weatherView06(){
  }
  tmElements_t dt={};breakTime(f.updated,dt);
  surface().drawFastHLine(8,139,184,fg);
- mid(String("Datos ")+two(dt.Day)+"/"+two(dt.Month)+" "+two(dt.Hour)+":"+two(dt.Minute),150,1);
+ mid(String("Datos ")+shortDate99(dt.Day,dt.Month)+" "+two(dt.Hour)+":"+two(dt.Minute),150,1);
  mid(net06.result==Joined06||net06.result==Ready06?"Open-Meteo  ^ v   OK actualizar":result06(),177,1);
 }

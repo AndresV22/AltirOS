@@ -7,7 +7,7 @@ int glyphCount(const String &s){
  return n;
 }
 bool bold08=false;
-void label(String s,int x,int y,int size=2,bool inv=false){
+void rawLabel99(String s,int x,int y,int size=2,bool inv=false){
  auto &g=surface();
  const uint16_t color=inv?bg:fg;
  g.setTextSize(size);g.setTextColor(color);g.setCursor(x,y);
@@ -44,7 +44,22 @@ void label(String s,int x,int y,int size=2,bool inv=false){
   g.print(String(char(ch)));
  }
 }
-void mid(String s,int y,int size=2,bool inv=false){label(s,100-glyphCount(s)*3*size,y,size,inv);}
+void label(String s,int x,int y,int size=2,bool inv=false){
+ rawLabel99(tr99(s),x,y,size,inv);
+}
+void mid(String s,int y,int size=2,bool inv=false){
+ s=tr99(s);
+ int cells=glyphCount(s);
+ if(!language99&&cells*6*size>202&&size>1)size=max(1,200/(6*cells));
+ rawLabel99(s,100-cells*3*size,y,size,inv);
+}
+String two(int n);
+String shortDate99(int day,int month){
+ return two(locale99().monthFirst?month:day)+"/"+two(locale99().monthFirst?day:month);
+}
+String monthDay99(){
+ return !locale99().monthFirst?two(stamp.Day)+" "+months[stamp.Month-1]:String(months[stamp.Month-1])+" "+two(stamp.Day);
+}
 String two(int n){return (n<10?"0":"")+String(n);}
 void title(String s){mid(s,6);surface().drawFastHLine(8,26,184,fg);}
 int batteryPercent(){return pct05;}
@@ -66,7 +81,7 @@ void faceContent(){
 
  if(!clockOK){mid("Revisar RTC",65);mid("Ajustes > Fecha",116);return;}
  String time=two(shownHour())+":"+two(stamp.Minute);
- String dateText=String(days[stamp.Wday-1])+" "+two(stamp.Day)+" "+months[stamp.Month-1]+" "+String(tmYearToCalendar(stamp.Year));
+ String dateText=String(days[stamp.Wday-1])+" "+monthDay99()+" "+String(tmYearToCalendar(stamp.Year));
  if(int id=owner94(dataOS.face)){drawPacket94(id,dataOS.face);return;}
  switch(dataOS.face){
  case 0:
@@ -90,7 +105,7 @@ void faceContent(){
   }
   for(int x:{51,149})for(int i=0;i<24;i++)surface().drawPixel(x+22*sin(i*PI/12),98+22*cos(i*PI/12),fg);
   for(int i=0;i<60;i++){float a=i*PI/30;surface().fillCircle(100+89*sin(a),98-89*cos(a),i%5?1:3,fg);}
-  mid("12",23);mid(two(stamp.Day)+" "+months[stamp.Month-1],151);
+  mid("12",23);mid(monthDay99(),151);
   surface().drawCircle(51,98,26,fg);surface().drawCircle(149,98,26,fg);
   String bat=String(batteryPercent())+"%";int size=bat.length()==4?1:2;
   label(bat,51-3*size*bat.length(),size==1?95:91,size);label(days[stamp.Wday-1],131,91);
@@ -225,6 +240,23 @@ void paint(){
   free(raw);break;}
  case Menu:launcher();break;
 
+ case PowerMenu99:{
+  if(powerAction99==2){
+   mid("Apagado",74);mid("OK para encender",112,1);break;
+  }
+  title("Energía");
+  if(ui.field){
+   mid(ui.pos?"¿Apagar?":"¿Reiniciar?",42);
+   mid(ui.pos?"Sin alarmas hasta encender":"Se detienen los contadores",68,1);
+  }
+  for(int i=0;i<2;i++){
+   bool on=i==(ui.field?ui.values[0]:int(ui.pos));
+   int y=86+39*i;
+   if(on)surface().fillRoundRect(8,y,184,33,4,fg);
+   mid(ui.field?(i?"Confirmar":"Cancelar"):(i?"Apagar":"Reiniciar"),y+9,2,on);
+  }
+  mid("OK elegir   Atrás volver",178,1);break;
+ }
  case KeysPage:testView();break;
 
  case Chime98:
@@ -244,7 +276,7 @@ void paint(){
   mid("OK guardar",149);mid("Atrás cancelar",179,1);break;
  case VisibilityPage:visibility05();break;
 
- case Credits:mid("AltiroOS 0.9.8-beta.3",56,1);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
+ case Credits:mid("AltiroOS 0.9.9",56,1);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
  default:homeView();break;
  }
  if(failed){surface().fillRect(0,180,200,20,bg);mid("Error al guardar",183);}

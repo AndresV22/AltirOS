@@ -1,4 +1,4 @@
-"""Generate two external variants for AltirOS 0.9.3 without dependencies."""
+"""Generate two external variants for AltirOS 0.9.9 without dependencies."""
 from pathlib import Path
 from struct import pack
 from zlib import crc32
@@ -9,11 +9,14 @@ def export(name, rows):
     for op, x, y, a, b, inverse in rows:
         offset = 0
         if op == 2:
+            if b==b'BATERIA':
+                op,b=36,b'BATTERY\0BATERIA'
             offset = len(assets)
             assets.extend(b)
             b = len(b)
         code.extend(pack('<6BH', op, 143 if inverse else 15, x, y, a, b, offset))
-    body = pack('<4s12B16s', b'ALTR', 1, 1, 3, 15, 0, 9, 3, 1, 0, 0,
+    minimum,minor=(9,1) if name=='Principal' else (3,0)
+    body = pack('<4s12B16s', b'ALTR', 1, 1, 3, 15, 0, 9, minimum, 1, minor, 0,
                 len(rows), 0, name.lower().encode()) + code + assets
     Path(__file__).with_name(name+'.altiro').write_bytes(body + pack('<I', crc32(body)))
 

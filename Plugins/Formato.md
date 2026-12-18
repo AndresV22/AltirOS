@@ -68,7 +68,7 @@ Para regenerar usa `python3 Plugins/modulos/build.py` con el compilador de Espre
 
 ## Operación 13 en 0.9.6
 
-BerryMinutes requiere permiso 1, versión mínima declarada 0.9.6 o 0.9.7, escala 1 a 6 y espacio para cuatro dígitos. Desde la beta 1.1 se pueden combinar estas operaciones. El campo b contiene la longitud y el desplazamiento apunta al texto ASCII exacto `return 1440-minute` sin terminador. El reloj valida el texto y ejecuta su propia copia revisada. Ver [generador de Medianoche](medianoche.py).
+BerryMinutes requiere permiso 1, versión mínima declarada 0.9.6 o 0.9.7, escala 1 a 6 y espacio para cuatro dígitos. Desde la beta 1.1 se pueden combinar estas operaciones. El campo b contiene la longitud y el desplazamiento apunta al texto ASCII exacto `return 1440-minute` sin terminador. El reloj valida el texto y ejecuta su propia copia revisada. Ver [generador de Medianoche](../tests/fixtures/medianoche.py).
 
 ## Paquetes combinados de la 0.9.7
 
@@ -83,16 +83,16 @@ El formato 1, tipo 4, requiere la versión mínima 0.9.7. El byte 15 declara de 
 
 El segundo byte de cada instrucción mantiene el bit 7 de inversión. Los bits 4–6 indican destino. El valor 0 usa la máscara inferior para elegir páginas de app. El valor 16 la usa para los eventos de esfera. El valor 32 comparte la instrucción entre las páginas elegidas y todos los eventos de esfera. La hora debe cubrir los cuatro eventos y cada página debe tener contenido.
 
-La operación 14 requiere reloj y la expresión literal `return minute*100/1440`. Desde la beta 1.1 este cálculo se ejecuta de forma nativa. La operación 15 reserva seis caracteres para la temperatura (permiso 8) y la 16 cuatro para la iluminación lunar (permiso 1). Las tres también se pueden usar en esferas o apps independientes con mínimo 0.9.7. Consulta [el generador de Horizonte](horizonte.py).
+La operación 14 requiere reloj y la expresión literal `return minute*100/1440`. Desde la beta 1.1 este cálculo se ejecuta de forma nativa. La operación 15 reserva seis caracteres para la temperatura (permiso 8) y la 16 cuatro para la iluminación lunar (permiso 1). Las tres también se pueden usar en esferas o apps independientes con mínimo 0.9.7. Consulta [el generador de Horizonte](../tests/fixtures/horizonte.py).
 
 ## V3 experimental de la 0.9.8-alpha.2
 
-[duo.py](duo.py) reproduce [Duo.altiro](Duo.altiro) con Python 3. V3 agrupa componentes declarativos V1. Los programas Berry siguen limitados a los admitidos por el firmware. Los iconos pueden compartir almacenamiento. El paquete completo mide como máximo 65.535 bytes, incluido su CRC-32 final. Todos los enteros multibyte se guardan en orden little endian.
+[duo.py](../tests/fixtures/duo.py) reproduce [Duo.altiro](../tests/fixtures/Duo.altiro) con Python 3. V3 agrupa componentes declarativos V1. Los programas Berry siguen limitados a los admitidos por el firmware. Los iconos pueden compartir almacenamiento. El paquete completo mide como máximo 65.535 bytes, incluido su CRC-32 final. Todos los enteros multibyte se guardan en orden little endian.
 
 | Bytes | Contenido |
 |---|---|
 | 0–7 | ALTR, formato 3, tipo 4, unión exacta de permisos de los componentes y eventos 15 |
-| 8–13 | Versión mínima 0, 9, 8 y versión del paquete en tres bytes, distinta de cero |
+| 8–13 | Versión mínima 0, 9, 8 o 0, 9, 9 y versión del paquete en tres bytes, distinta de cero |
 | 14–15 | Número de aplicaciones y de esferas, de 0 a 3 de cada clase y al menos un componente |
 | 16–31 | Identificador V1 de hasta 15 caracteres y relleno de ceros |
 | 32 | Valor inicial del contador del paquete, de 0 a 63 |
@@ -129,3 +129,7 @@ Los indicadores 19 a 22 admiten escalas hasta 12 desde esta revisión. El dispos
 El subtipo 3 de V3 mantiene la estructura del módulo oficial V2. Los bytes 4 y 10 pasan a 3 y 8, y la versión del paquete pasa de 1.0.0 a 2.0.0. El identificador, la descripción de las pantallas y el binario desde el byte 40 permanecen iguales. El validador utiliza SHA-256 de todo el archivo según su formato y número de módulo. Las huellas oficiales V2 se mantienen para la actualización de instalaciones existentes. Las huellas aprobadas se mantienen en AltirOS/src/Hashes94.h. Tanto build.py como migrate.py comprueban las imágenes antes de publicar los módulos. Si la compilación produce bytes distintos, revisa las fuentes y la cadena de compilación antes de aprobar otra huella.
 
 Los paquetes V3 declarativos de tipo 4 siguen usando su tabla de componentes y CRC-32. Cumbre es un contenedor de este tipo con una sola esfera V1.
+
+## Operación 36 · Texto bilingüe de 0.9.9
+
+Un componente V1 de tipo 1 o 2 puede incluir esta operación desde la 0.9.9. El campo a indica la escala y b la longitud total del recurso, de 3 a 67 bytes. El recurso contiene texto inglés, un único separador NUL y texto español sin terminador final. Cada texto contiene de 1 a 33 bytes ASCII imprimibles. El área se calcula con la mayor longitud. No requiere permisos. El contenedor V3 debe declarar como mínimo la versión de sus componentes. La operación 2 sigue representando texto fijo.
