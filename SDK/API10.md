@@ -1,4 +1,4 @@
-# Berry apps · 0.9.10-alpha.1
+# Berry apps · 0.9.10-alpha.2
 
 **English** | [Español](API10.es.md)
 
@@ -13,7 +13,7 @@ Install [vasos.altiro](vasos.altiro) from Plugins in your phone browser. Enable 
 
 ## Execution
 
-The watch starts a fresh VM on entry and on button presses. Redraw the entire scene each time. Back exits. Holding OK opens system options. The browser simulator does not execute scripts in this alpha.
+The watch starts a fresh VM on entry and on button presses. Redraw the entire scene each time. Back exits. Holding OK opens system options. Open AltirOS.html and choose **Create app → Vasos** to try the example offline.
 
 - Use one statement per line, up to 24 nonempty lines, 768 ASCII bytes and 8 drawing calls including both branches. Use spaces. Strings use single quotes without escapes.
 - Declare variables a through h outside conditions. Assign a literal integer from 0 to 9999, a variable or a getter. You can add or subtract one integer literal. Use a single level of if with end and ==, !=, <, >, <= or >=. Compare the language with ==. No loops, imports, custom functions or direct hardware access.

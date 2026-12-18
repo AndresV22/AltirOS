@@ -4,6 +4,12 @@
 
 Cada sección describe las funciones y los límites de esa versión. Para instalar la versión actual, consulta la [guía de instalación](README.es.md#instalación-en-el-reloj). Las funciones previstas figuran en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.es.md).
 
+## 0.9.10-alpha.2 · AltirOS Studio
+
+- Crea aplicaciones Berry, arrastra elementos, edita código y simula los botones. Importa o exporta una aplicación con hasta 3 esferas. El simulador interpreta el subconjunto compatible en JavaScript.
+- Las fuentes modulares del simulador generan un único HTML sin conexión. Abre el archivo actualizado para usar el editor. Los paquetes utilizan el motor de la 0.9.10-alpha.1. Conserva Huge APP y desactiva el borrado completo al actualizar el reloj.
+- Vasos se probó en el reloj físico con alpha.1. Las pruebas locales de alpha.2 cubren la compilación, los botones, la exportación del SDK y la validación de paquetes. Falta la prueba física del paquete combinado.
+
 ## 0.9.10-alpha.1 · Berry
 
 - El SDK empaqueta un script Berry restringido con permisos declarados para los datos. El reloj valida el script antes de ejecutarlo y solo dibuja el resultado si termina correctamente.

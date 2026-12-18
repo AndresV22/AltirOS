@@ -1,8 +1,8 @@
-# AltirOS 0.9.10-alpha.1 for Watchy v2.0
+# AltirOS 0.9.10-alpha.2 for Watchy v2.0
 
 **English** | [Español](LEEME.es.md)
 
-**Experimental release.** Install the firmware before trying [Vasos](../SDK/vasos.altiro). This small Berry app counts glasses of water. The browser simulator cannot run custom scripts yet.
+**Experimental release.** For the physical watch, install the firmware before trying [Vasos](../SDK/vasos.altiro). This small Berry app counts glasses of water. Open AltirOS.html and choose **Create app → Vasos** to try the example offline.
 
 This folder contains the watch program. To install it for the first time, follow the [installation guide for Arduino IDE and its libraries](../README.md#installation). Uploading replaces the program on the watch.
 
@@ -37,9 +37,9 @@ The [Optional SDK](../SDK/README.md) allows you to create plugins on your comput
 
 To create a watch face with a photo, open AltirOS.html and press **Open Studio**. All four independent indicators require firmware beta 1 or later. [Studio Manual](../Manual.md#altiros-studio).
 
-To use Órbita, Selene and the new Studio layers, check that Settings → System shows 0.9.10-alpha.1. Open [the Studio manual](../Manual.md#altiros-studio) to configure the layers.
+To use Órbita, Selene and the new Studio layers, check that Settings → System shows 0.9.10-alpha.2. Open [the Studio manual](../Manual.md#altiros-studio) to configure the layers.
 
-Version 0.9.10-alpha.1 retains existing packages and settings. To save changes, open http://192.168.4.1/ in the full browser on your phone.
+Version 0.9.10-alpha.2 retains existing packages and settings. To save changes, open http://192.168.4.1/ in the full browser on your phone.
 
 Since beta 2, the watch migrates official packages installed to v2.0.0 if there is temporary space. Check the versions in Settings → Plugins. Keep Huge APP and keep full flash erase disabled. If you have already deleted a package, the migration does not reinstall it.
 

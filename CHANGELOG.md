@@ -4,6 +4,12 @@
 
 Each section describes the functions and limits of that version. To install the current version, see the [installation guide](README.md#installation). Planned features are listed in the [road map](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.10-alpha.2 · AltirOS Studio
+
+- Create Berry apps, drag elements, edit code and simulate buttons. Import or export an app with up to 3 watch faces. The simulator interprets the supported subset in JavaScript.
+- Modular simulator sources generate a single offline HTML file. Open the updated file to use the editor. Packages use the 0.9.10-alpha.1 runtime. Select Huge APP and disable full flash erase when updating the watch.
+- Vasos was tested on a physical watch with alpha.1. Local alpha.2 checks cover the build, buttons, SDK export and package validation. Physical testing of the combined package is pending.
+
 ## 0.9.10-alpha.1 · Berry
 
 - The SDK packages a restricted Berry script with declared data permissions. The watch validates the script before execution and publishes the frame only after success.

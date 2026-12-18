@@ -1,0 +1,56 @@
+<dialog id="atelier" aria-label="AltirOS Studio">
+<style>
+{{styles/face-studio.css}}
+</style>
+<div class="tools"><button id="exitEditor">‹ Simulador</button><strong>AltirOS <span>Studio</span></strong><button type="button" translate="no" id="studioLang99">Español</button>
+<button id="fresh">Nueva digital</button><button id="freshAnalog">Nueva analógica</button><button id="importFace">Importar .altiro</button><input id="binaryFile" type="file" accept=".altiro" hidden>
+<button id="undoEdit">Deshacer</button><button id="tryFace">Probar en reloj virtual</button><button id="downloadFace" class="primary">Exportar .altiro ↓</button></div>
+<div class="workspace">
+<div class="panel">
+<h2>Capas</h2>
+<div class="pair"><select id="kind" aria-label="Tipo de capa"></select><button id="insert" class="primary">+ Añadir</button></div>
+<button style="width:100%;margin-top:8px" id="addPhoto">＋ Foto o imagen</button><input type="file" accept="image/png,image/jpeg,image/webp" id="photoFile" hidden>
+<small id="layerHelp"></small>
+<div id="stack"></div>
+<div class="pair"><button id="raise">↑ Subir</button><button id="lower">↓ Bajar</button></div>
+<small>Las capas superiores se dibujan al frente. Selecciona una capa para moverla con las flechas.</small>
+</div>
+<div class="panel preview">
+<div class="meta"><span>200 × 200 · 1 bit</span><span id="sizeReport"></span></div>
+<div class="board"><div id="sheet"><canvas id="art" width="200" height="200" tabindex="0" aria-label="Diseño de la esfera"></canvas><div id="bounds"><span class="resizeCorner" data-corner="nw" title="Redimensionar desde la esquina"></span><span class="resizeCorner" data-corner="ne" title="Redimensionar desde la esquina"></span><span class="resizeCorner" data-corner="sw" title="Redimensionar desde la esquina"></span><span class="resizeCorner" data-corner="se" title="Redimensionar desde la esquina"></span></div><div id="guides"></div></div></div>
+<label><input id="snap" type="checkbox" checked> Guías y ajuste de alineación</label>
+<div id="feedback" role="status"></div>
+<div class="pair"><label>Fecha de prueba<input type="date" id="dateTest"></label><label>Hora de prueba<input type="time" id="timeTest" value="10:58"></label></div>
+<div class="pair"><button id="prevDate">− 1 día</button><button id="nextDate">+ 1 día</button></div>
+<h3>Simular indicadores</h3><div class="checks" id="switches"></div>
+<small>Azul indica el centro y rosa la alineación entre capas. Mantén Alt para mover libremente. La hora y los datos son de ejemplo. Al instalar la esfera, el reloj usará sus propios datos.</small>
+</div>
+<div class="panel">
+<h2 id="propTitle">Propiedades</h2>
+<div id="props">
+<label id="copyRow">Texto base / inglés<input id="copyText" maxlength="33"></label><label id="copyESRow" hidden>Texto en español (opcional)<input id="copyES" maxlength="33"></label>
+<label id="formatRow"><span id="formatName"></span><select id="formatLayer"></select></label>
+<div id="handControls">
+<label>Manecillas<select id="hands98"><option value="0">Finas</option><option value="1">Clásicas</option><option value="2">Con contrapeso</option></select></label>
+<label><input type="checkbox" id="rim98"> Borde circular</label>
+</div>
+<label id="diameterRow">Diámetro en píxeles<input id="diameter" type="number" min="1" max="200"></label>
+<div class="pair"><label>X<input type="number" id="posX" min="0"></label><label>Y<input type="number" id="posY" min="0"></label></div>
+<label id="zoomRow">Escala<select id="zoomLayer"></select></label>
+<div class="pair" id="dimensions"><label>Ancho<input id="widthLayer" type="number" min="1" max="200"></label><label>Alto<input id="heightLayer" type="number" min="1" max="200"></label></div>
+<div id="cropRow" hidden>
+<label>Forma de imagen<select id="cropShape"><option value="rect">Rectángulo</option><option value="circle">Círculo</option></select></label>
+<div id="cropControls" hidden>
+<label>Zoom del recorte<input id="cropZoom" type="range" min="100" max="400" step="5" value="100"></label>
+<label>Posición horizontal de la foto<input id="cropX" type="range" min="0" max="100" value="50"></label>
+<label>Posición vertical de la foto<input id="cropY" type="range" min="0" max="100" value="50"></label>
+<button id="resetCrop" type="button">Restablecer recorte</button>
+</div></div>
+<div id="toneRow"><label>Umbral de la foto<input type="range" min="1" max="254" id="tone"></label><label><input id="dither" type="checkbox"> Tramado de grises</label></div>
+<label><input id="reverse" type="checkbox"> Dibujar en blanco</label>
+<div class="pair"><button id="centerLayer">Centrar</button><button id="trash">Eliminar</button></div>
+</div>
+<hr><h2>Archivo</h2><label>Identificador<input id="fileName" maxlength="15" spellcheck="false" required placeholder="ej. mi-reloj" autocomplete="off"></label>
+<label>Versión<input id="fileVersion" placeholder="1.0.0"></label>
+<small>Usa letras minúsculas, números y guiones. Para actualizar una esfera instalada, aumenta su versión.</small>
+</div></div></dialog>

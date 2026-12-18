@@ -1,8 +1,8 @@
-# AltirOS 0.9.10-alpha.1
+# AltirOS 0.9.10-alpha.2
 
 **English** | [Español](README.es.md)
 
-**Experimental release.** Install the firmware before trying [Vasos](SDK/vasos.altiro). This small Berry app counts glasses of water. The browser simulator cannot run custom scripts yet. [Developer guide](SDK/API10.md).
+**Experimental release.** For the physical watch, install the firmware before trying [Vasos](SDK/vasos.altiro). This small Berry app counts glasses of water. Open AltirOS.html and choose **Create app → Vasos** to try the example offline. [Developer guide](SDK/API10.md).
 
 AltirOS is a bilingual operating system for Watchy. Use four buttons to switch faces, check the weather, count steps, set alarms and care for a virtual pet. The e-paper display keeps the image visible while the watch sleeps.
 
@@ -119,7 +119,7 @@ Press **New analog face** to start with hands or add the **Analog clock** layer 
 
 ![Órbita with three positions of the hands and phases of the Moon](Orbita.png)
 
-Test [Selene](Plugins/Selene.altiro) in **Open Studio → Import .altiro**. Change the test date and see how the lunar phase, the illuminated percentage and the bar vary. To install the new elements on the watch, use the 0.9.10-alpha.1 firmware.
+Test [Selene](Plugins/Selene.altiro) in **Open Studio → Import .altiro**. Change the test date and see how the lunar phase, the illuminated percentage and the bar vary. To install the new elements on the watch, use the 0.9.10-alpha.2 firmware.
 
 ![Selene with the waxing, full and waning moon](Selene.png)
 
@@ -129,7 +129,7 @@ To try an example, install [Brisa](SDK/brisa.altiro) from your phone and choose 
 
 ### Update from previous version
 
-To move to 0.9.10-alpha.1, preserve **Huge APP** and leave **Erase All Flash Before Sketch Upload** in **Disabled**. You don't need to reinstall your packages. When you open the WiFi panel again, you will see the language chosen on the watch.
+To move to 0.9.10-alpha.2, preserve **Huge APP** and leave **Erase All Flash Before Sketch Upload** in **Disabled**. You don't need to reinstall your packages. When you open the WiFi panel again, you will see the language chosen on the watch.
 
 Test [Brisa 1.1.0](SDK/brisa.altiro) to see how a watch face and an application change their texts when they change language. To view the Contador, Panel or Principal labels in both languages, install version 1.1.0 of each package from the downloads below. Old packages that offer a single text retain it. In Studio you can add a second Spanish version to each free text layer.
 

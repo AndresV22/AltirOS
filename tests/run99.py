@@ -6,6 +6,7 @@ sys.path.insert(0,str(root/'SDK'))
 import altiro
 def run(*args):
     subprocess.run(args,cwd=root,check=True)
+run(sys.executable,'simulator/build.py','--check')
 run(sys.executable,'tests/beta98.py')
 run('node','tests/locale99.cjs')
 with tempfile.TemporaryDirectory() as folder:

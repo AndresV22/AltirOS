@@ -1,4 +1,4 @@
-# Aplicaciones Berry · 0.9.10-alpha.1
+# Aplicaciones Berry · 0.9.10-alpha.2
 
 [English](API10.md) | **Español**
 
@@ -13,7 +13,7 @@ Instala [vasos.altiro](vasos.altiro) desde Plugins en el navegador del teléfono
 
 ## Ejecución
 
-El reloj inicia una máquina virtual nueva al entrar y al pulsar botones. Dibuja toda la escena en cada ejecución. Atrás sale. Mantener OK abre las opciones del sistema. El simulador del navegador todavía no ejecuta scripts en esta alfa.
+El reloj inicia una máquina virtual nueva al entrar y al pulsar botones. Dibuja toda la escena en cada ejecución. Atrás sale. Mantener OK abre las opciones del sistema. Abre AltirOS.html y elige **Crear aplicación → Vasos** para probar el ejemplo sin conexión.
 
 - Usa una instrucción por línea, hasta 24 líneas no vacías, 768 bytes ASCII y 8 llamadas de dibujo contando ambas ramas. Usa espacios. Los textos llevan comillas simples sin escapes.
 - Declara variables de la a a la h fuera de las condiciones. Asigna un entero literal de 0 a 9999, una variable o una función de lectura. Puedes sumar o restar un entero literal. Usa un solo nivel de if con end y ==, !=, <, >, <= o >=. Compara el idioma con ==. No se admiten bucles, importaciones, funciones propias ni acceso directo al hardware.

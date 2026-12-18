@@ -1,6 +1,14 @@
-# AltirOS 0.9.10-alpha.1 · User Manual
+# AltirOS 0.9.10-alpha.2 · User Manual
 
 **English** | [Español](Manual.es.md)
+
+## Create an app
+
+Open AltirOS.html in a browser and choose **Create app**. Start with the counter or choose **Vasos**. Try the arrows, save with OK and press Back to reopen with the saved value. Test values last for the session. Export uses the initial value.
+
+Choose an element and click Add. Drag it on the canvas to change its coordinates. Edit text, scale and button actions in the Berry code. The preview follows the selected language. A drawing with computed coordinates is positioned in code.
+
+Enter a short lowercase ID. Use a unique name for each component. **Add watch face** attaches up to 3 compatible faces exported from Studio. Choose **Export .altiro**. Under Tests load the package and open the app from the watch menu. Its faces appear in the face selector. To update an installed package, import it, retain its identifiers and component order and increase its version.
 
 ## Test Vasos on the watch
 
@@ -12,7 +20,7 @@ From the watch face, tap **OK** to open the menu or hold it pressed to enter set
 
 ## Change language
 
-On first startup, 0.9.10-alpha.1 uses English unless a language has already been saved. The Spanish edition of this manual uses the Spanish menu names.
+On first startup, 0.9.10-alpha.2 uses English unless a language has already been saved. The Spanish edition of this manual uses the Spanish menu names.
 
 1. From the watch face, hold **OK** (lower left) to open **Settings**.
 2. From the first row tap **↑** once. The last row is **Language**.

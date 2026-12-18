@@ -1,6 +1,14 @@
-# AltirOS 0.9.10-alpha.1 · Manual de usuario
+# AltirOS 0.9.10-alpha.2 · Manual de usuario
 
 [English](Manual.md) | **Español**
+
+## Crear una aplicación
+
+Abre AltirOS.html en un navegador y elige **Crear aplicación**. Empieza con el contador o elige **Vasos**. Prueba las flechas, guarda con OK y pulsa Atrás para volver a abrir con el valor guardado. Los valores de prueba duran la sesión. La exportación usa el valor inicial.
+
+Elige un elemento y pulsa Añadir. Arrástralo sobre el lienzo para cambiar sus coordenadas. Edita el texto, la escala y las acciones de los botones en el código Berry. La vista previa sigue el idioma seleccionado. Los dibujos con coordenadas calculadas se posicionan desde el código.
+
+Introduce un ID corto en minúsculas. Usa un nombre distinto para cada componente. **Añadir esfera** adjunta hasta 3 esferas compatibles exportadas desde Studio. Pulsa **Exportar .altiro**. En Pruebas carga el paquete y abre la aplicación desde el menú del reloj. Sus esferas aparecen en el selector. Para actualizar un paquete instalado, impórtalo, conserva sus identificadores y el orden de los componentes y aumenta la versión.
 
 ## Probar Vasos en el reloj
 
@@ -12,7 +20,7 @@ Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar
 
 ## Cambiar el idioma
 
-La primera vez que inicias la versión 0.9.10-alpha.1, el idioma es inglés si no hay una elección guardada. Los pasos de este manual usan los nombres en español.
+La primera vez que inicias la versión 0.9.10-alpha.2, el idioma es inglés si no hay una elección guardada. Los pasos de este manual usan los nombres en español.
 
 1. Desde la esfera, mantén pulsado **OK** (abajo a la izquierda) para abrir **Settings**.
 2. Desde la primera fila pulsa **↑** una vez. La última fila es **Language**.
