@@ -162,6 +162,49 @@ int main(int argc,char **argv){
  prefs["profile06"]={1};prefs["ajeno"]={2};
  assert(reset95()&&!prefs.count("profile06")&&prefs.count("ajeno"));
  load();provision();assert(factoryReady95()&&catalog.active==5);
+ // Simula un catálogo previo con módulos V2 y una Cumbre V1.
+ assert(retire95(true));load();
+ for(int j=0;j<5;j++){
+  const auto &seed=seeds94[j];
+  std::vector<uint8_t> legacy(seed.bytes);
+  assert(tinfl_decompress_mem_to_mem(legacy.data(),legacy.size(),seed.data,seed.packed,TINFL_FLAG_PARSE_ZLIB_HEADER)==seed.bytes);
+  if(j<4){legacy[4]=2;legacy[10]=4;legacy[11]=1;assert(approved(legacy.data(),legacy.size()));}
+  else {auto part=package98::part(legacy.data(),legacy.size(),false,0);std::vector<uint8_t> face(part.data,part.data+part.size);legacy.swap(face);}
+  assert(!strcmp(install(legacy.data(),legacy.size(),true),"OK"));
+ }
+ assert(catalog.active==5&&!catalog.slots[4].multi());
+ assert(!strcmp(action('A',0),"OK")&&!strcmp(action('I',4),"OK"));
+ assert(!strcmp(action('X',1),"OK")); // Un módulo eliminado no vuelve durante la migración.
+ // El espacio para una copia completa es temporal. Reintentar sin borrar.
+ used=599*1024;provision();used=0;load();
+ assert(healthy()&&catalog.active==5&&!catalog.slots[4].multi());
+ // Si NVS rechaza la publicación, los archivos anteriores siguen siendo legibles.
+ reject=true;provision();reject=false;load();
+ assert(healthy()&&catalog.active==5&&!catalog.slots[4].multi());
+ for(int j:{0,2,3,4}){
+  auto before=read(j);assert(before&&before[4]==(j==4?1:2));free(before);
+ }
+ provision();load();
+ assert(healthy()&&catalog.active==5&&catalog.slots[4].multi()&&catalog.slots[4].inverted());
+ assert(catalog.slots[0].enabled()&&catalog.slots[0].module()==1&&catalog.slots[0].version[0]==2);
+ assert(!catalog.slots[1].size&&catalog.slots[2].module()==5&&!catalog.slots[2].enabled());
+ for(int j:{0,2,3,4}){auto migrated=read(j);assert(migrated&&migrated[4]==3);free(migrated);}
+ provision();assert(!catalog.slots[1].size&&catalog.active==5);
+ // Una edición V1 válida con el mismo nombre debe quedar intacta.
+ auto original=read(4);assert(original);
+ auto component=package98::part(original,catalog.slots[4].size,false,0);
+ std::vector<uint8_t> custom(component.data,component.data+component.size);free(original);
+ custom[12]=1;
+ uint32_t crc=plugin091::crc(custom.data(),custom.size()-4);
+ memcpy(custom.data()+custom.size()-4,&crc,4);
+ assert(!strcmp(action('X',4),"OK"));
+ assert(!strcmp(install(custom.data(),custom.size(),false),"OK"));
+ int slot=0;while(slot<catalog.length&&strcmp(catalog.slots[slot].id,"cumbre"))slot++;
+ assert(slot<catalog.length&&!strcmp(action('D',slot),"OK"));
+ provision();load();
+ auto kept=read(slot);
+ assert(kept&&!catalog.active&&!catalog.slots[slot].enabled()&&catalog.slots[slot].size==custom.size());
+ assert(!memcmp(kept,custom.data(),custom.size()));free(kept);
  for(int bank:{0,1})std::ofstream(indexPath(bank))<<"corrupto";
  load();assert(!healthy()&&!retire95(true)&&orphans95(true)<0);
  puts("OK · recuperación y almacenamiento");

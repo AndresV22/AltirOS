@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.3 · Manual de usuario
+# AltirOS 0.9.8-beta.2 · Manual de usuario
 
 Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar en Ajustes. Usa los botones de la derecha para desplazarte y el superior izquierdo para volver.
 
@@ -218,6 +218,57 @@ Activa tarot en Ajustes → Plugins. Desde la esfera pulsa OK y busca Tarot. El 
 - **Ver dibujo** regresa a la ilustración. Atrás también vuelve al dibujo y otra pulsación sale de Tarot.
 
 Desde Esferas puedes volver al Tarot conservando el modo anterior. [Ver los 22 dibujos](Arcanos.png). La iconografía toma como referencia el [Tarot de Marsella de Camoin y Jodorowsky](https://fr.camoin.com/tarot/Tarot-Marseille-Camoin-Jodorowsky.html). El XIII usa una hoz y espigas y el XV un macho cabrío alado.
+
+## Actualización de los paquetes oficiales
+
+Al arrancar con beta 2, el reloj actualiza las versiones anteriores de los paquetes oficiales instalados cuando hay espacio suficiente y el sistema de archivos está verificado. Elige Ajustes → Plugins para consultar sus versiones. Los paquetes oficiales migrados muestran v2.0.0.
+
+Las preferencias de mascota, astronomía, tarot, configuración y esfera seleccionada se mantienen en los mismos registros. Se conservan los archivos de terceros. Un plugin eliminado permanece eliminado. Si una instalación requiere más espacio, libera archivos opcionales y vuelve a arrancar. Puedes instalar manualmente los paquetes v2.0.0 desde el teléfono. Si personalizaste una Cumbre antigua y mantuviste su identificador, el reloj conserva esa copia. Para usar ambos diseños, guarda primero tu versión con otro identificador en Studio y comprueba que funciona antes de quitar la anterior.
+
+Para modificar Cumbre, abre su archivo en Studio. El editor extrae la esfera declarativa. Exporta con otro identificador para conservar Cumbre y tu diseño. Los cuatro módulos oficiales emplean un formato de aplicación con código verificado y cuentan con su propio diseño; sus pantallas se modifican desde los archivos fuente del módulo.
+
+## AltirOS Studio
+
+Abre el archivo local [AltirOS.html](AltirOS.html) y pulsa **Abrir Studio**. El diseño inicial se llama **norte**. Pulsa **Nueva** si prefieres empezar con la hora centrada. Cada cuadrado del lienzo representa un píxel de los 200 × 200 del Watchy.
+
+1. Selecciona una capa en la lista o directamente en el lienzo. Arrástrala o usa las flechas para moverla un píxel. Arrastra cualquiera de las cuatro esquinas para cambiar su tamaño, manteniendo la esquina opuesta fija. Las fuentes y los iconos respetan sus escalas disponibles. Las fotos conservan sus proporciones al arrastrar las esquinas. LCD y Panel de estado tienen tamaño fijo. X mide desde la izquierda e Y desde arriba. **Centrar** ajusta la posición horizontal.
+2. En la capa Hora selecciona el formato del reloj, 24 horas o 12 horas. Para mostrar el sufijo elige **12 h con AM/PM**. Si usas LCD de 12 horas, añade **AM / PM** como capa independiente. Pixel permite cambiar la escala. Para añadir elementos, elige el tipo y pulsa **Añadir**. Los textos admiten caracteres ASCII imprimibles, sin tildes ni eñes.
+3. Pulsa **Foto o imagen** y selecciona una foto local. Studio conserva sus proporciones al importarla y la coloca al fondo. Ajusta el umbral para aclararla u oscurecerla y activa el tramado para representar grises mediante puntos. Selecciona la capa de imagen y en **Forma de imagen** elige **Círculo** para recortarla. Ajusta el zoom y la posición horizontal y vertical de la foto dentro del círculo. Puedes volver a la forma rectangular o restablecer el recorte mientras editas. Una vez exportada, la imagen contiene los píxeles recortados. La conversión se realiza en tu dispositivo. La imagen monocroma queda incluida en el archivo que exportes.
+4. Usa **Subir** y **Bajar** para ordenar las capas. Sobre una foto oscura puedes poner la hora en blanco. **Deshacer** recupera cambios recientes.
+5. Añade los indicadores de alarma, cronómetro, temporizador y señal horaria que te interesen. Las casillas bajo el lienzo simulan sus estados. En el reloj solo aparecen los activos. La señal indica que está habilitada, incluso fuera de su horario. Los valores de ejemplo del editor no se guardan en la esfera.
+6. Las esferas nuevas tienen el identificador vacío. Escribe un identificador único obligatorio, por ejemplo `mi-reloj`, y una versión como `1.0.0`. Usa **Probar en reloj virtual** y vuelve con **Abrir Studio**. Exporta antes de recargar o cerrar la pestaña. El límite es de 8192 bytes y 96 capas. Una foto a pantalla completa usa 5000 bytes de imagen.
+7. Transfiere el archivo al teléfono e instálalo desde **Ajustes → WiFi → Configurar** y el gestor de plugins. Elígelo en **Menú → Esferas**. Para actualizarlo conserva el identificador y aumenta la versión.
+
+### Crear una esfera analógica
+
+Pulsa **Nueva analógica** para empezar con un reloj de agujas. Si ya tienes una foto o un diseño, selecciona **Reloj analógico** y pulsa **Añadir**. El reloj analógico basta para exportar la esfera. También puedes combinarlo con la hora digital.
+
+1. Elige un diámetro de 32 a 200 píxeles. Cambiarlo conserva el centro siempre que el dial quepa en el lienzo.
+2. Selecciona 4, 12 o 60 marcas y elige manecillas finas, clásicas o con contrapeso. Para colocar solo las agujas sobre una imagen, selecciona **Sin marcas** y desactiva **Borde circular**.
+3. Pon el reloj analógico arriba en la lista para que las agujas pasen sobre los demás elementos. Selecciona las capas que quedan debajo desde la lista para moverlas. Usa **Dibujar en blanco** sobre fondos oscuros.
+4. Cambia la hora de prueba para revisar la legibilidad. La aguja corta avanza con los minutos. El reloj actualiza la esfera una vez por minuto y al pulsar los botones.
+
+Puedes abrir [Órbita](Plugins/Orbita.altiro) con **Importar .altiro** para editar el ejemplo. Guarda tu diseño antes de cerrar la pestaña con **Exportar .altiro**.
+
+### Configurar los elementos
+
+Selecciona la capa para ver sus opciones. Las guías azules marcan el centro y las rosadas alinean bordes o centros con otras capas. Mantén Alt (Opción en Mac) al arrastrar para moverte libremente o desmarca **Guías y ajuste de alineación**.
+
+| Elemento | Qué puedes configurar |
+|---|---|
+| Fecha | Elige el orden de día, mes y año, un año corto o una sola parte de la fecha. Puedes combinar varias capas para mostrar el día de la semana en otro tamaño. |
+| Círculo | Ajusta el diámetro de 1 a 200 píxeles y elige contorno o relleno. |
+| Fase lunar | Elige hemisferio y escala de 1× a 12×. Cada nivel añade 16 píxeles de diámetro. Desde 3× se ven cráteres y mares. |
+| Progreso Luna | Muestra el porcentaje iluminado. Aumenta hasta la luna llena y disminuye hasta la nueva. |
+| Barra de progreso | Elige pasos respecto de la meta, batería, hora, día, semana, mes, año o iluminación lunar. La semana empieza el lunes. Ajusta ancho y alto. |
+| Pasos de hoy y Meta diaria de pasos | El primero muestra lo que llevas recorrido en pasos y el segundo, el objetivo elegido en Ajustes. |
+| Icono | Elige entre 14 símbolos. La batería refleja la carga. Los demás sirven como etiquetas gráficas. |
+
+**Minutos hasta medianoche**, **Día transcurrido** y **Panel de estado** pueden usarse juntos. El editor ajusta las escalas que ofrece según el espacio que ocuparía el dato más largo. Si superas el límite de dibujo, reduce el tamaño de las capas grandes que se superponen.
+
+Para probar el diseño, usa **Fecha de prueba**, **Hora de prueba** y los botones de avance de día. Comprueba el cambio de AM a PM a mediodía y el inicio del año al pasar del 31 de diciembre al 1 de enero. La vista previa usa valores de ejemplo para pasos, temperatura y batería.
+
+**Importar .altiro** abre esferas independientes V1 y extrae una esfera de paquetes V3. Studio guarda una esfera independiente. Al extraerla de un paquete, dale un identificador nuevo para instalarla junto al original. Una imagen reimportada ya está convertida en blanco y negro. Para cambiar el tramado vuelve a cargar la foto original.
 
 ## Brisa y Ritmo
 

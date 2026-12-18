@@ -92,8 +92,8 @@ Catalog catalog{};
 RTC_DATA_ATTR uint16_t counts94[physicalSlots];
 #include "Hashes94.h"
 static bool approved(const uint8_t *p,size_t n){
- if(n<44||n>65535||memcmp(p,"ALTR\2\3",6)||!p[14]||p[14]>4)return false;
- return psa_crypto_init()==PSA_SUCCESS&&psa_hash_compare(PSA_ALG_SHA_256,p,n,hashes94[p[14]-1],32)==PSA_SUCCESS;
+ if(n<44||n>65535||memcmp(p,"ALTR",4)||(p[4]!=2&&p[4]!=3)||p[5]!=3||!p[14]||p[14]>4)return false;
+ return psa_crypto_init()==PSA_SUCCESS&&psa_hash_compare(PSA_ALG_SHA_256,p,n,hashes94[p[14]-1+(p[4]==3?4:0)],32)==PSA_SUCCESS;
 }
 static bool openFS(){
  auto part=esp_partition_find_first(ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_SPIFFS,fs09::label);
@@ -173,7 +173,8 @@ static const char *install(uint8_t *b,size_t n,bool factory){
   if(memcmp(&sum,b+n-4,4))return "CRC incorrecto. Descarga el archivo de nuevo.";
  }
  bool bundle=approved(b,n);
- if(!bundle&&b[4]==2)return "El módulo no coincide con la huella de este firmware.";
+ bool multi=b[4]==3&&!bundle;
+ if(!bundle&&(b[4]==2||(b[4]==3&&b[5]==3)))return "El módulo no coincide con la huella de este firmware.";
  if(!bundle&&!(b[4]==3?package98::valid(b,n):plugin091::valid(b,n)))return "Revisa los límites de dibujo, eventos y permisos.";
  int i=-1;
  for(int j=0;j<catalog.length;j++){
@@ -183,18 +184,26 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  if(i<0)i=catalog.length;
  if(!reserve(i+1))return "Sin recursos para ampliar el catálogo.";
  Slot s=i==catalog.length?Slot{}:catalog.slots[i];bool update=s.size;
- if(update&&s.multi()!=(b[4]==3))return "Formato incompatible.";
- if(b[4]==3){
-  if(update){
+ // Cumbre oficial pasa de V1 a V3 conservando ranura, selección e inversión.
+ bool migrate=update&&!s.multi()&&!s.app()&&multi&&!strcmp(s.id,"cumbre")&&b[14]==0&&b[15]==1;
+ if(migrate){
+  auto prev=read(i);if(!prev)return err;
+  const auto part=package98::part(b,n,false,0);
+  bool identical=part.size==s.size&&!memcmp(part.data,prev,s.size);
+  free(prev);if(!identical)return "La esfera anterior necesita una migración manual.";
+ }
+ if(update&&s.multi()!=multi&&!migrate)return "Formato incompatible.";
+ if(multi){
+  if(update&&!migrate){
    if(s.apps()!=b[14]||s.faces()!=b[15])return "Componentes incompatibles.";
    auto prev=read(i);if(!prev)return err;
    bool same=true;
    for(int j=0;j<b[14]+b[15];j++)
     if(memcmp(prev+package98::read16(prev+33+6*j)+16,b+package98::read16(b+33+6*j)+16,16))same=false;
    free(prev);if(!same)return "Componentes incompatibles.";
-  }else{s.flags=130|(b[14]<<3)|(b[15]<<5);s.options=b[32]<<2;}
+  }else{s.flags=(s.flags&5)|130|(b[14]<<3)|(b[15]<<5);s.options=b[32]<<2;}
  }else if(update&&(s.combined()!=(b[5]==4)||bool(s.module())!=bundle||s.app()!=(b[5]>=2)||s.counter()!=(b[15]==129)))return "Tipo de paquete incompatible.";
- if(!update&&b[4]!=3)s.flags=bundle?(factory?38:34):b[5]==4?66:b[5]==2?(b[15]==129?10:2):0;
+ if(!update&&!multi)s.flags=bundle?(factory?38:34):b[5]==4?66:b[5]==2?(b[15]==129?10:2):0;
  if(update&&memcmp(s.version,b+11,3)>=0)return "La actualización requiere una versión superior.";
  fs09::inspect(false);
  if(fs09::report.status!=fs09::Verified)return "En el reloj abre Sistema > Archivos y verifica la memoria.";
@@ -208,8 +217,8 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  if(errno!=ENOENT)return err;
  f=fopen(name,"wb");if(!f)return err;
  bool ok=fwrite(b,1,n,f)==n;
- int seed=bundle?1<<b[14]:!strcmp(s.id,"cumbre")&&!s.app()?32:0;
- int active=factory&&seed==32&&!catalog.active?i+1:catalog.active;
+ int seed=bundle?1<<b[14]:!strcmp(s.id,"cumbre")&&s.faces()==1?32:0;
+ int active=factory&&!update&&seed==32&&!catalog.active?i+1:catalog.active;
  if(fclose(f)||!ok||!matches(name,s,b)||!commit(i,s,active,seed)){remove(name);return err;}
  if(update)remove(old);else counts94[i]=0;
  return "OK";
@@ -247,7 +256,7 @@ bool factoryReady95(){
   bool found=false;
   for(int i=0;i<catalog.length;i++){
    const auto &s=catalog.slots[i];
-   if(s.size&&!strcmp(name,s.id)&&(s.module()||(!s.app()&&!strcmp(name,"cumbre")))){
+   if(s.size&&!strcmp(name,s.id)&&(s.module()||(s.faces()==1&&!strcmp(name,"cumbre")))){
     auto p=read(i);if(p){free(p);found=true;}break;
    }
   }
@@ -258,24 +267,46 @@ bool factoryReady95(){
 void provision(bool missing){
 #if ALTIR_PREINSTALL
  // Los bits 1 a 5 persisten incluso al desinstalar. Nunca reactivar en un reinicio.
- if(blocked||(!missing&&(index94.version&62)==62))return;
+ if(blocked)return;
+ // La migración solo visita paquetes presentes y versiones antiguas.
+ // Una sola pasada. Los módulos V2 oficiales tienen versión 1.0.0.
+ unsigned pending=0;
+ for(int j=0;j<catalog.length;j++){
+  const auto &s=catalog.slots[j];
+  if(!s.size||s.version[0]!=1)continue;
+  switch(s.module()){
+   case 1:pending|=2;break;
+   case 4:pending|=4;break;
+   case 5:pending|=8;break;
+   case 16:pending|=16;break;
+   default:if(!s.app()&&!strcmp(s.id,"cumbre"))pending|=32;
+  }
+ }
+ if(!missing&&!pending&&(index94.version&62)==62)return;
  fs09::inspect(false);
  if(fs09::report.status==fs09::Blank)fs09::inspect(true);
  if(fs09::report.status!=fs09::Verified)return;
  for(int i=0;i<5;i++){
   int bit=2<<i;
-  if(!missing&&(index94.version&bit))continue;
+  if(!missing&&(index94.version&bit)&&!(pending&bit))continue;
   const auto &seed=seeds94[i];
   uint8_t *buf=(uint8_t*)malloc(seed.bytes);
   if(!buf)break;
-  if(tinfl_decompress_mem_to_mem(buf,seed.bytes,seed.data,seed.packed,TINFL_FLAG_PARSE_ZLIB_HEADER)==seed.bytes&&(i==4?plugin091::valid(buf,seed.bytes):approved(buf,seed.bytes))){
+  if(tinfl_decompress_mem_to_mem(buf,seed.bytes,seed.data,seed.packed,TINFL_FLAG_PARSE_ZLIB_HEADER)==seed.bytes&&(i==4?package98::valid(buf,seed.bytes):approved(buf,seed.bytes))){
    bool exists=false;
    for(int j=0;j<catalog.length;j++)if(!strcmp(catalog.slots[j].id,(char*)buf+16)){
     exists=true;
+    const auto &s=catalog.slots[j];
+    if(pending&bit){
+     // La instalación publica el bit solo al confirmar la nueva copia.
+     // Ante un fallo se conserva el paquete anterior para el siguiente arranque.
+     install(buf,seed.bytes,true);
+     break;
+    }
     if(!(index94.version&bit)&&openFS()){Close guard;commit(j,catalog.slots[j],i==4&&!catalog.active&&catalog.slots[j].selectable()?j+1:catalog.active,bit);}
     break;
    }
-   if(!exists)install(buf,seed.bytes,true);
+   if(!exists&&(missing||!(index94.version&bit)))install(buf,seed.bytes,true);
   }
   free(buf);
  }

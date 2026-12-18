@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.3 · Documentación técnica
+# AltirOS 0.9.8-beta.2 · Documentación técnica
 
 ## Plataforma y compilación
 
@@ -11,6 +11,30 @@ arduino-cli compile --fqbn esp32:esp32:watchy:Revision=v20,PartitionScheme=huge_
 ```
 
 La compilación de la 0.9.7 ocupa 1.584.018 de 3.145.728 bytes de aplicación y 58.128 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
+
+## Migración de la 0.9.8-beta.2
+
+La compilación para Watchy v2.0 con Huge APP ocupa 1.602.434 bytes de programa y 58.504 bytes de RAM global.
+
+El formato V3 distingue los paquetes declarativos de tipo 4 y los módulos oficiales de tipo 3. Cumbre agrupa un componente V1 intacto. Mascota, Astro, 18 SEP y Tarot conservan su ABI RV32, manifiesto de componentes, recursos y permisos; la revisión del contenedor es 3 y la versión del paquete 2.0.0. Las ocho huellas de Hashes94.h reconocen las cuatro imágenes V2 antiguas y las cuatro V3 nuevas. No se ejecuta código RV32 de terceros.
+
+Storage09.cpp migra los paquetes de fábrica presentes mediante el banco alternativo y el mismo identificador persistente. Los componentes declarativos externos no requieren migración. La actualización de Cumbre exige coincidencia byte a byte del componente anterior para proteger las modificaciones. Los registros de preferencias y el esquema de particiones permanecen compatibles. Se conserva Berry para Pulso y el trabajo de scripts residente.
+
+El subtipo oficial se puede inspeccionar y validar con el SDK, y reconstruir con Plugins/modulos/build.py. Studio edita las esferas declarativas como Cumbre. Los módulos oficiales continúan desarrollándose en C++ por sus necesidades de datos y rendimiento.
+
+## Studio de la 0.9.8-beta.1.1
+
+La compilación para Watchy v2.0 y Huge APP ocupa 1.601.722 bytes de programa y 58.504 bytes de RAM global. El validador limita cada componente a 96 instrucciones, 240.000 píxeles de área acumulada y 8192 bytes. Son límites de trabajo y memoria. Las imágenes se empaquetan por filas.
+
+[StudioWidgets.h](AltirOS/src/StudioWidgets.h) usa la hora civil para las barras y la fecha, y convierte a UTC para calcular la fase lunar. El dial analógico usa el minuto del día para situar ambas agujas y admite 32 a 200 píxeles de diámetro. La textura de 96 × 96 se comparte entre tamaños. Los indicadores se dibujan durante los refrescos ordinarios de la esfera. Las operaciones 13, 14 y 17 se calculan en C++ y los literales históricos de 13 y 14 siguen validándose. Pulso conserva el motor Berry.
+
+La cabecera almacena la versión numérica 0.9.8. Las revisiones alfa y beta se distinguen por las instrucciones que reconoce el firmware. Un rechazo de dibujo, eventos o permisos puede indicar que el reloj usa una revisión anterior.
+
+## Studio de la 0.9.8-beta.1
+
+Studio se ejecuta dentro de AltirOS.html. Convierte las imágenes a un bit y usa las dimensiones de la fuente clásica Adafruit GFX. La licencia de los glifos se incluye en el HTML. El editor comprueba los límites del formato antes de descargar la esfera. La vista previa y los estados simulados se procesan en el navegador. El reloj dibuja los indicadores durante los refrescos habituales.
+
+La compilación Watchy v2.0 con Huge APP ocupa 1.594.798 bytes de programa y 58.504 bytes de RAM global.
 
 ## SDK de la 0.9.8-alpha.3
 

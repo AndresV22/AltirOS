@@ -2,6 +2,32 @@
 
 Cada sección describe las funciones y los límites de esa versión. Para instalar la versión actual, consulta la [guía de instalación](README.md#instalación-en-el-reloj). Las funciones previstas figuran en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.8-beta.2 · Migración de los paquetes oficiales
+
+- Cumbre utiliza V3 declarativo con una esfera interna editable. Mascota, Astro, 18 SEP y Tarot utilizan un subtipo V3 de módulos oficiales verificados por SHA-256. Conservan sus programas RV32 y sus recursos.
+- Los cinco paquetes de fábrica pasan a la versión 2.0.0. Al actualizar AltirOS, el gestor migra los paquetes antiguos instalados y conserva su ranura, activación, esfera seleccionada e inversión de tono. Respeta las desinstalaciones y usa el índice transaccional existente.
+- Tanto el SDK como el portal y el simulador reconocen el subtipo oficial. Los paquetes anteriores siguen siendo aceptados por el firmware. Para actualizar usa Huge APP y desactiva el borrado completo de flash.
+- La revisión de beta 2 protege las huellas aprobadas durante la generación de módulos. El simulador respeta las modificaciones de Cumbre durante la migración. El panel web identifica Cumbre como esfera y oculta el contador de aplicaciones en paquetes sin aplicaciones.
+- Pruebas locales de almacenamiento, recuperación, migración y validación de 17 paquetes. Se comprobaron el reintento tras fallos de escritura y falta de espacio, y la conservación de una Cumbre modificada. Pendiente comprobar en el reloj físico la migración de cada módulo, sus datos y su autonomía.
+
+## 0.9.8-beta.1.1 · Elementos configurables de Studio
+
+- Studio exige un identificador para las esferas nuevas y admite recorte circular de imágenes con zoom y posición ajustables.
+- Studio permite redimensionar elementos desde las cuatro esquinas, con deshacer y escalas compatibles.
+- Studio crea esferas analógicas, digitales o mixtas. Incluye un dial configurable y el ejemplo [Órbita](Plugins/Orbita.altiro).
+
+- Añade guías de alineación, fechas y horas de prueba, círculos, fase lunar por hemisferio, 14 iconos, ocho fuentes de progreso y más formatos de fecha y hora. Incluye la esfera [Selene](Plugins/Selene.altiro).
+- El reloj calcula directamente los minutos restantes, el porcentaje del día y los indicadores del panel de estado. Las tres capas se pueden combinar. El máximo por componente pasa a 96 capas y 240.000 píxeles de dibujo acumulado. El tamaño sigue limitado a 8 KiB.
+- Actualiza el firmware antes de cargar esferas nuevas. Usa Huge APP y mantén desactivado el borrado completo. Los archivos previos siguen siendo compatibles.
+- Compilación para Watchy v2.0 y pruebas locales del SDK, el simulador, la validación y el almacenamiento. Pendiente la prueba en hardware de esta actualización.
+
+## 0.9.8-beta.1 · AltirOS Studio
+
+- Studio identifica las capas Berry en la lista y el selector, indica cuál está en uso y evita añadir una segunda. Los avisos de validación distinguen los problemas de hora y dimensiones.
+- El simulador incorpora un editor de esferas por capas con vista previa monocroma, fotos, tipografía Pixel o LCD para la hora, importación V1 y extracción de esferas V3. Exporta archivos V1 independientes.
+- El firmware, el simulador y el SDK incorporan cuatro iconos independientes de estado. Para usarlos actualiza con Huge APP y borrado completo desactivado. Los paquetes existentes se conservan.
+- Brisa y Ritmo se comprobaron en Watchy durante la alfa 3. En esta beta se verificaron compilación, dibujo local, exportación, reimportación y validación de paquetes. Quedan pendientes la revisión visual en navegador y la prueba física de las nuevas esferas.
+
 ## 0.9.8-alpha.3 · SDK para crear plugins
 
 - El SDK crea proyectos JSON, genera archivos V3 y permite validar e inspeccionar paquetes V1, V2 oficiales y V3. Incluye el ejemplo editable Brisa con la aplicación Ritmo.

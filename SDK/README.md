@@ -27,7 +27,7 @@ Cada proyecto contiene `id`, `version` (tres enteros de 0 a 255, al menos uno po
 
 - Una **esfera** usa `"tipo":"esfera"` y una lista `capas` que debe incluir hora o lcd. El reloj la actualiza al cambiar de minuto.
 - Una **aplicación** usa `"tipo":"app"` y `paginas`, una lista de una a cuatro listas de capas. El campo opcional `icono` recibe 32 cadenas de 32 caracteres. Cada # enciende un píxel y cada punto lo deja libre.
-- Cada capa lleva `tipo`, `x` e `y`. Los textos y datos usan `escala` de 1 a 6, con 2 como valor inicial. Cada carácter reserva 6 × 8 píxeles multiplicados por la escala.
+- Cada capa lleva `tipo`, `x` e `y`. Los textos y datos usan `escala` de 1 a 12, con 2 como valor inicial. Cada carácter reserva 6 × 8 píxeles multiplicados por la escala.
 
 | Tipo | Campos y comportamiento |
 |---|---|
@@ -39,11 +39,49 @@ Cada proyecto contiene `id`, `version` (tres enteros de 0 a 255, al menos uno po
 | imagen | ancho, alto y filas con puntos y #, igual que en los iconos |
 | lcd | Hora de siete segmentos de 174 × 49 píxeles |
 | contador | Aplicación de una página. Las flechas cambian el valor y OK lo guarda |
-| minutos, dia | Minutos hasta medianoche o porcentaje transcurrido del día mediante Berry |
+| minutos, dia | Minutos hasta medianoche o porcentaje transcurrido del día |
+| alarma, cronometro, temporizador, senal | Indicadores independientes de esfera desde beta 1. Escala de 1 a 12, con 8 × 8 píxeles de base |
 | estado | Indicadores de alarma, cronómetro, temporizador y señal horaria en una esfera. Reserva 144 × 38 píxeles |
 
-El SDK deriva los permisos de las capas. Cada componente admite un programa Berry de la lista anterior, hasta 48 capas, 120.000 píxeles de dibujo acumulado y 8 KiB. V3 admite hasta tres aplicaciones y tres esferas. El paquete completo tiene un máximo de 65.535 bytes. El tamaño disponible en el reloj depende de los archivos instalados.
+El SDK deriva los permisos de las capas. Cada componente admite hasta 96 capas, 240.000 píxeles de dibujo acumulado y 8 KiB. V3 admite hasta tres aplicaciones y tres esferas. El paquete completo tiene un máximo de 65.535 bytes. El tamaño disponible en el reloj depende de los archivos instalados.
 
 Si una capa sale de la pantalla, revisa la página y la posición indicadas en el error. Para calcular el ancho de la hora a escala 6, multiplica sus cinco caracteres por 6 píxeles y por 6 de escala. Ocupa 180 píxeles, así que x puede ir de 0 a 20.
 
-Consulta el [formato binario](../Plugins/Formato.md) y la [API de los programas Berry residentes](API-alpha.1.md). Esta versión admite los programas Berry predefinidos. El editor visual está previsto para la beta.
+Consulta el [formato binario](../Plugins/Formato.md) y la [API de los programas Berry residentes](API-alpha.1.md). Esta versión admite los programas Berry predefinidos. El [editor visual](../Manual.md#altiros-studio) está integrado en el simulador.
+
+## Paquetes oficiales desde beta 2
+
+Cumbre se distribuye en V3 declarativo con su componente de esfera original. Los módulos oficiales Mascota, Astro, 18 SEP y Tarot se distribuyen en V3 de tipo 3. Sus imágenes RV32 están verificadas con SHA-256 y tienen herramientas de desarrollo propias en Plugins/modulos. El SDK permite inspeccionarlas y validarlas con las mismas huellas del reloj. Los cuatro módulos conservan su interfaz y recursos históricos. Studio puede extraer y editar Cumbre desde su contenedor V3.
+
+## Opciones de esfera desde beta 1.1
+
+Estas opciones se aplican dentro de `capas`. Cada esfera requiere una capa de hora digital o analógica. AM/PM por sí solo es un indicador.
+
+| tipo | Parámetros adicionales |
+|---|---|
+| hora | `formato` opcional entre `24h`, `12h`, `12h AM/PM`, `lcd24`, `lcd12` y `AM/PM`. LCD ocupa 174 × 49 y usa tamaño fijo. |
+| fecha | `formato` opcional entre DD/MM/AAAA, MM/DD/AAAA, DD/MM, MM/DD, AAAA-MM-DD, DDD, DD, MMM, AAAA, DD MMM, DD/MM/AA, MM/DD/AA y MM |
+| analogico | `diametro` de 32 a 200, `marcas` de 0, 4, 12 o 60, `manecillas` finas, clasicas o contrapeso y `borde` booleano |
+| circulo | `diametro` de 1 a 200 y `relleno` opcional, true o false |
+| fase_lunar | `hemisferio` sur o norte y `escala` de 1 a 12 |
+| progreso | `ancho`, `alto` y `fuente` entre pasos, bateria, dia, semana, mes, anio, luna y hora |
+| icono | `simbolo` entre bateria, actividad, arbol, corazon, calendario, gota, sol, nube, wifi, rayo, diana, ubicacion, paraguas y flecha. Escala de 1 a 12. |
+
+Se pueden combinar minutos, dia y estado en una sola esfera. Los formatos anteriores de hora y fecha siguen el ajuste del reloj y el diseño abreviado original, respectivamente.
+
+Para crear una esfera analógica, guarda este contenido como `agujas.json` y ejecuta `python3 SDK/altiro.py compilar agujas.json` desde la raíz del proyecto.
+
+```json
+{
+  "id": "agujas",
+  "version": [1, 0, 0],
+  "componentes": [{
+    "tipo": "esfera",
+    "id": "agujas",
+    "capas": [
+      {"tipo": "fecha", "formato": "DD", "x": 132, "y": 92},
+      {"tipo": "analogico", "x": 4, "y": 4, "diametro": 192, "marcas": 60, "manecillas": "clasicas", "borde": true}
+    ]
+  }]
+}
+```

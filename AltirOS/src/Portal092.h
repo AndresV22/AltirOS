@@ -19,9 +19,9 @@ async function run(body){
  room=c.ready?c.available:0;el('space').textContent=c.ready?'En uso '+c.used+' / '+c.total+' KiB · Disponible para instalar '+Math.floor(room/1024)+' KiB'+(room<65536?' · Poco espacio. Elimina paquetes antes de instalar uno que supere el margen.':''):'Antes de instalar, verifica Ajustes → Sistema → Archivos en el reloj.';
  el('list').replaceChildren();
  for(let [i,id,v,n,on,inv,app,step,module,combined,apps,faces98,val,current] of c.items){
- let card=document.createElement('article');card.textContent=(apps>=0?apps+' apps · '+faces98+' esferas · ':combined?'App + esfera · ':app?'App · ':'Esfera · ')+id+' · '+v+(on?(c.safe?' · Pausada':' · Activa'):' · Inactiva');
+ let card=document.createElement('article');card.textContent=(module?'App con esferas · ':apps===0&&faces98===1?'Esfera · ':apps>=0?apps+' apps · '+faces98+' esferas · ':combined?'App + esfera · ':app?'App · ':'Esfera · ')+id+' · '+v+(on?(c.safe?' · Pausada':' · Activa'):' · Inactiva');
  let info=document.createElement('small');info.textContent=n+' bytes · '+(inv?'Invertida':'Normal')+(current?' · En uso':'');card.append(info);
- if(val>=0){
+ if(val>=0&&apps>0){
   let input=document.createElement('input'),save=document.createElement('button');
   input.type='number';input.min=0;input.max=63;input.required=true;input.value=val;
   save.textContent='Guardar valor';save.onclick=()=>{if(input.reportValidity())run(new TextEncoder().encode('P'+i+':'+id+'@'+v+'='+String(input.valueAsNumber).padStart(2,'0')))};
@@ -42,7 +42,7 @@ el('send').onclick=async()=>{
  let perms=['reloj','batería','actividad',b[5]===4||b[4]===1?'clima guardado':'ubicación'].filter((x,i)=>b[6]&(1<<i));
  const faces=['Minimal','Terminal','Analógica','Mascota','18 SEP','','Principal','Clásica','Resumen','Pixel','Lunar','Actividad','Tarot','Cumbre'];
  const exports=b[5]===3?'\nEsferas: '+[...b.slice(34,34+Math.min(b[33],2))].map(i=>faces[i]).join(', '):'';
- if(confirm('¿Instalar '+(b[4]===3?b[14]+' apps y '+b[15]+' esferas de ':b[5]===4?'app + esfera ':b[5]===3?'app con esferas ':b[5]===2?'app ':'esfera ')+id+' '+b.slice(11,14).join('.')+'?\n'+f.size+' bytes · AltirOS mínimo '+b.slice(8,11).join('.')+'\nDatos solicitados: '+perms.join(', ')+exports))run(b)
+ if(confirm('¿Instalar '+(b[4]===3&&b[5]===4?b[14]+' apps y '+b[15]+' esferas de ':b[5]===4?'app + esfera ':b[5]===3?'app con esferas ':b[5]===2?'app ':'esfera ')+id+' '+b.slice(11,14).join('.')+'?\n'+f.size+' bytes · AltirOS mínimo '+b.slice(8,11).join('.')+'\nDatos solicitados: '+perms.join(', ')+exports))run(b)
 };run()
 </script></html>)web";
 static esp_err_t catalog092(httpd_req_t*r){

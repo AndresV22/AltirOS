@@ -1,4 +1,4 @@
-# AltirOS 0.9.8-alpha.3
+# AltirOS 0.9.8-beta.2
 
 AltirOS es un sistema en español para el reloj Watchy. Puedes cambiar la esfera, consultar el tiempo, contar pasos, programar alarmas y cuidar una mascota virtual con cuatro botones. La pantalla de tinta electrónica conserva la imagen mientras el reloj duerme.
 
@@ -101,9 +101,27 @@ Al encender el reloj por primera vez, verás **Cumbre**. Si ya usabas otra esfer
 
 [Gestión y solución de problemas](Manual.md#gestionar-plugins-desde-el-reloj)
 
+### Diseña tu esfera sin programar
+
+Descarga el proyecto y abre [AltirOS.html](AltirOS.html) en tu navegador. Pulsa **Abrir Studio**. Puedes arrastrar la hora, colocar una foto de fondo y añadir indicadores. Elige **Probar en reloj virtual** para ver la esfera en el simulador. **Exportar .altiro** guarda el archivo que puedes instalar desde el celular. [Guía paso a paso](Manual.md#altiros-studio).
+
+Pulsa **Nueva analógica** para empezar con agujas o añade la capa **Reloj analógico** a tu diseño. [Órbita](Plugins/Orbita.altiro) combina manecillas, fecha, batería y Luna. Puedes mover cada elemento desde la lista de capas.
+
+![Órbita con tres posiciones de las manecillas y fases de la Luna](Orbita.png)
+
+Prueba [Selene](Plugins/Selene.altiro) en **Abrir Studio → Importar .altiro**. Cambia la fecha de prueba y observa cómo varían la fase lunar, el porcentaje de iluminación y la barra. Para instalar los nuevos elementos en el reloj, usa el firmware 0.9.8-beta.1.1.
+
+![Selene con la Luna creciente, llena y menguante](Selene.png)
+
 ### Crea tu propio plugin
 
 Para probar un ejemplo, instala [Brisa](SDK/brisa.altiro) desde el teléfono y elige **brisa** en Esferas. En el menú encontrarás **ritmo**, con tu meta de pasos y el porcentaje del día transcurrido. Si quieres cambiar el diseño, la [guía del SDK](SDK/README.md) explica cómo editar una plantilla y convertirla en un archivo instalable.
+
+### Actualización desde una versión anterior
+
+Al arrancar, la beta 2 actualiza los paquetes de fábrica que siguen instalados si hay espacio para una copia temporal. Comprueba la versión 2.0.0 en **Ajustes → Plugins**. Mascota, Astro, 18 SEP y Tarot conservan sus funciones. Cumbre puede abrirse como una esfera editable en Studio. Las extensiones que hayas eliminado siguen fuera del catálogo.
+
+Conserva Huge APP y el borrado completo desactivado al cargar el firmware. Los nuevos archivos de los cinco paquetes requieren beta 2. Para más información consulta el [manual](Manual.md).
 
 ### Descargas opcionales
 

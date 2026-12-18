@@ -54,6 +54,10 @@ draw(10,10,172,180,3,inverse=True)
 header=pack('<4s12B16s',b'ALTR',1,1,7,15,0,9,1,1,0,0,len(ops),0,b'cumbre')
 body=header+b''.join(ops)+assets
 package=body+pack('<I',crc32(body))
+# V3 declarativo, un componente V1 editable y su CRC.
+outer=pack('<4s12B16s',b'ALTR',3,4,7,15,0,9,8,2,0,0,0,1,b'cumbre')
+body=outer+bytes(1)+pack('<HHH',39,len(package),0)+package
+package=body+pack('<I',crc32(body))
 (root/'Cumbre.altiro').write_bytes(package)
 import runpy
 runpy.run_path(str(root/'modulos/factory.py'))

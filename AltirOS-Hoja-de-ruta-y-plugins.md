@@ -31,17 +31,20 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
   - [ ] Añadir comentarios breves y precisos para facilitar la lectura del código a desarrolladores y asistentes de IA.
     - Al inicio de cada archivo, resumir en una o dos líneas su objetivo y su responsabilidad dentro de AltirOS.
     - Antes de cada función o método, indicar qué hace y qué significan sus parámetros. Aclarar unidades, valor de retorno y efectos secundarios cuando sean relevantes. Evitar repetir lo evidente.
-  - [ ] Integrar en el simulador un editor web para crear esferas sin programar, con un lienzo de 200 × 200 píxeles y vista previa en tiempo real a 1 bit.
-  - [ ] Permitir arrastrar y ordenar por capas la hora, textos, imágenes, figuras e indicadores de batería, pasos, clima y astronomía. Ofrecer selección de tipografías y tamaños.
+  - [x] Integrar en el simulador un editor web para crear esferas sin programar, con un lienzo de 200 × 200 píxeles y vista previa en tiempo real a 1 bit.
+  - [x] Permitir arrastrar y ordenar por capas la hora, textos, imágenes, figuras e indicadores de batería, pasos, clima y astronomía. Ofrecer selección de tipografías y tamaños.
   - [x] **Alpha 1 · Estados para widgets.** La esfera experimental Estado consulta si hay al menos una alarma habilitada, si el cronómetro está en marcha, si el temporizador está en marcha y si la señal horaria está habilitada.
   - [x] **Alpha 1 · API de programas residentes.** Dibujo, texto normal y negrita, páginas y botones de Pulso, vibración limitada y recuperación tras errores de ejecución. Los cuatro indicadores de Estado se validaron en el Watchy. Pulso también se validó en el Watchy.
   - [x] **Alpha 2 · Señal horaria.** Ajustes → Señal horaria guarda el modo y el intervalo, incluidos tramos nocturnos. Apagada por defecto, con horario inicial de 08 a 21.
   - [x] **Alpha 2 · Catálogo y V3 experimental.** Activación múltiple, selección independiente, iconos, permisos y contador por paquete. Dúo disponible para pruebas físicas.
-  - [x] **Alpha 3 · SDK.** Generador de proyectos JSON, compilación V3, validación e inspección de paquetes, guía y ejemplo Brisa con Ritmo.
+  - [x] **Alpha 3 · SDK.** Generador de proyectos JSON, compilación V3, validación e inspección de paquetes, guía y ejemplo Brisa con Ritmo, comprobados en Watchy.
 
-  - [ ] **Beta 1 · Indicadores en el editor visual.** Añadir cuatro widgets opcionales para mostrar esos estados en las esferas de AltirOS Studio y permitir simularlos en la vista previa.
-  - [ ] Convertir imágenes a 1 bit y mostrar el tamaño estimado del paquete.
-  - [ ] Importar, editar, validar y exportar archivos `.altiro`.
+  - [x] **Beta 1 · Indicadores en el editor visual.** Añadir cuatro widgets opcionales para mostrar esos estados en las esferas de AltirOS Studio y permitir simularlos en la vista previa.
+  - [x] Convertir imágenes a 1 bit y mostrar el tamaño estimado del paquete.
+  - [x] Importar y editar esferas V1 o extraídas de V3, validar y exportar esferas independientes V1.
+  - [x] **Beta 1.1 · Studio.** Guías, formatos de fecha y hora, fase lunar, círculos, iconos, barras y capas de estado combinables. Dial analógico configurable y ejemplos Selene y Órbita disponibles para probar en el reloj.
+  - [x] **Beta 2 · Migración.** Cumbre en V3 declarativo. Mascota, Astro, 18 SEP y Tarot en V3 oficial con verificación SHA-256. Migración transaccional sin alterar estados, preferencias ni recursos. Pruebas locales de falta de espacio, fallo de escritura y conservación de Cumbre personalizada. Prueba física pendiente.
+  - [ ] **Beta 3 · Auditoría y documentación.** Revisar seguridad, rendimiento, comentarios de archivos y funciones, pruebas de regresión y compatibilidad.
 - [ ] **0.9.9 · Candidato estable.** Medir estabilidad, autonomía, suspensión, compatibilidad y recuperación en el reloj físico.
   - [ ] Retirar los plugins experimentales creados para validar el motor, la API y el formato de paquetes. Revisar cuáles deben conservarse como ejemplos del SDK y actualizar la documentación y las descargas.
 - [ ] **1.0.0 · Primera versión estable.** Cerrar la API compatible, distribuir el núcleo, los plugins validados, el manual y las instrucciones de actualización y recuperación.

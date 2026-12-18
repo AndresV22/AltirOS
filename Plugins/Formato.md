@@ -1,6 +1,6 @@
 # Esferas .altiro · formato experimental 1
 
-Cumbre es un paquete binario declarativo de 1.941 bytes. El núcleo interpreta instrucciones acotadas y entrega los datos autorizados. Las esferas carecen de acceso directo a memoria, red, almacenamiento o GPIO. CRC-32 detecta alteraciones accidentales. La autenticación de autores queda pendiente.
+Cumbre contiene un componente declarativo V1 de 1.941 bytes. A partir de beta 2 se distribuye dentro de un contenedor V3 de 1.984 bytes. El núcleo interpreta instrucciones acotadas y entrega los datos autorizados. Las esferas carecen de acceso directo a memoria, red, almacenamiento o GPIO. CRC-32 detecta alteraciones accidentales. La autenticación de autores queda pendiente.
 
 ## Probar y modificar
 
@@ -20,7 +20,7 @@ Usa enteros sin signo, little endian, posiciones desde cero y un máximo de 8.19
 | 7 | Eventos admitidos. Se exigen los cuatro | 15 |
 | 8–10 | Versión mínima de AltirOS, mayor, menor y parche | 0, 9, 1 |
 | 11–13 | Versión del paquete, distinta de 0.0.0 | 1, 0, 0 |
-| 14, 15 | Cantidad de instrucciones de 1 a 48 y reservado a cero | 12, 0 |
+| 14, 15 | Cantidad de instrucciones de 1 a 96 y reservado a cero | 12, 0 |
 | 16–31 | Identificador de 1 a 15 caracteres, inicial a–z, resto a–z, cifras o guion. Relleno nulo | cumbre |
 
 Siguen las instrucciones, los recursos concatenados y cuatro bytes de CRC-32 IEEE de todo lo anterior, compatible con zlib.crc32.
@@ -45,7 +45,7 @@ Cada registro ocupa ocho bytes. Los seis primeros son operación, máscara de ev
 
 La operación 11 requiere el permiso de reloj y AltirOS 0.9.3 como mínimo. Cubre los mismos eventos que la operación 3. Ejecuta `python3 Plugins/digitales.py` para regenerar Principal y Clásica.
 
-Escala de 1 a 6 con celdas de 6 × 8 píxeles. Lienzo de 200 × 200, origen arriba a la izquierda. Se rechazan permisos desconocidos, recursos fuera del paquete, operaciones incompatibles, dimensiones inválidas y áreas acumuladas superiores a 120.000 píxeles. El diseño debe prever posibles superposiciones. El motor valida antes de dibujar. En caso de error muestra la hora de respaldo y permite salir a Esferas.
+Escala de 1 a 12 con celdas de 6 × 8 píxeles. Lienzo de 200 × 200, origen arriba a la izquierda. Se rechazan permisos desconocidos, recursos fuera del paquete, operaciones incompatibles, dimensiones inválidas y áreas acumuladas superiores a 240.000 píxeles. El diseño debe prever posibles superposiciones. El motor valida antes de dibujar. En caso de error muestra la hora de respaldo y permite salir a Esferas.
 
 ## Aplicaciones desde 0.9.4
 
@@ -68,7 +68,7 @@ Para regenerar usa `python3 Plugins/modulos/build.py` con el compilador de Espre
 
 ## Operación 13 en 0.9.6
 
-BerryMinutes requiere permiso 1, versión mínima declarada 0.9.6 o 0.9.7, escala 1 a 6 y espacio para cuatro dígitos. Solo se admite una operación por paquete. El campo b contiene la longitud y el desplazamiento apunta al texto ASCII exacto `return 1440-minute` sin terminador. El reloj valida el texto y ejecuta su propia copia revisada. Ver [generador de Medianoche](medianoche.py).
+BerryMinutes requiere permiso 1, versión mínima declarada 0.9.6 o 0.9.7, escala 1 a 6 y espacio para cuatro dígitos. Desde la beta 1.1 se pueden combinar estas operaciones. El campo b contiene la longitud y el desplazamiento apunta al texto ASCII exacto `return 1440-minute` sin terminador. El reloj valida el texto y ejecuta su propia copia revisada. Ver [generador de Medianoche](medianoche.py).
 
 ## Paquetes combinados de la 0.9.7
 
@@ -83,7 +83,7 @@ El formato 1, tipo 4, requiere la versión mínima 0.9.7. El byte 15 declara de 
 
 El segundo byte de cada instrucción mantiene el bit 7 de inversión. Los bits 4–6 indican destino. El valor 0 usa la máscara inferior para elegir páginas de app. El valor 16 la usa para los eventos de esfera. El valor 32 comparte la instrucción entre las páginas elegidas y todos los eventos de esfera. La hora debe cubrir los cuatro eventos y cada página debe tener contenido.
 
-La operación 14 requiere reloj y la expresión literal `return minute*100/1440`. Se permite como máximo una expresión Berry por archivo. La operación 15 reserva seis caracteres para la temperatura (permiso 8) y la 16 cuatro para la iluminación lunar (permiso 1). Las tres también se pueden usar en esferas o apps independientes con mínimo 0.9.7. Consulta [el generador de Horizonte](horizonte.py).
+La operación 14 requiere reloj y la expresión literal `return minute*100/1440`. Desde la beta 1.1 este cálculo se ejecuta de forma nativa. La operación 15 reserva seis caracteres para la temperatura (permiso 8) y la 16 cuatro para la iluminación lunar (permiso 1). Las tres también se pueden usar en esferas o apps independientes con mínimo 0.9.7. Consulta [el generador de Horizonte](horizonte.py).
 
 ## V3 experimental de la 0.9.8-alpha.2
 
@@ -101,3 +101,31 @@ La operación 14 requiere reloj y la expresión literal `return minute*100/1440`
 Cada entrada contiene tres enteros de 16 bits que indican posición absoluta del componente, longitud y posición del icono. Cero en el último campo usa el icono genérico. Tras la tabla se escribe cada componente V1 completo con CRC propio, seguido de su icono nuevo de 32 × 32 a un bit, 128 bytes por filas con el bit más significativo a la izquierda. También se puede apuntar al icono de una entrada previa. No se admiten huecos, identificadores repetidos dentro del paquete ni paquetes anidados.
 
 La actualización conserva el contador y la esfera elegida si el identificador del paquete coincide, la versión aumenta y se mantienen los tipos, el orden y los identificadores de los componentes. El contador se comparte entre componentes de tipo contador del mismo paquete. No se admite almacenamiento arbitrario de scripts.
+
+## Indicadores de la beta 1
+
+Las instrucciones 19, 20, 21 y 22 dibujan alarma habilitada, cronómetro en marcha, temporizador en marcha y señal horaria habilitada. Solo se aceptan en esferas con permiso de reloj y versión mínima 0.9.8. A indica escala de 1 a 4. B y el desplazamiento valen cero. Cada indicador ocupa 8 × 8 píxeles multiplicados por la escala. Si está inactivo deja visible el fondo. Requieren la beta 1 o posterior aunque la cabecera solo almacena la versión numérica.
+
+## Elementos de esfera de la beta 1.1
+
+Las operaciones nuevas usan desplazamiento cero. El orden de los formatos de fecha, hora e iconos coincide con las listas del [SDK](../SDK/README.md#opciones-de-esfera-desde-beta-11), empezando por cero. Los archivos declaran 0.9.8 como versión mínima numérica.
+
+| Operación | A y B | Permisos |
+|---|---|---|
+| 23 | Diámetro y relleno 0 o 1 | Ninguno |
+| 24 | Escala y hemisferio 0 sur o 1 norte | Reloj |
+| 25 | Escala e índice del icono | Batería para el índice 0 |
+| 26 | Escala e índice de fecha | Reloj |
+| 27 | Escala e índice de hora. En LCD A vale 174. El índice 5 solo imprime AM/PM. | Reloj |
+| 28 | Ancho y alto de la barra de batería | Batería |
+| 29 a 34 | Ancho y alto para día, semana, mes, año, iluminación lunar y hora, respectivamente | Reloj |
+
+La operación 35 cuenta como hora en los eventos de la esfera y requiere permiso de reloj. A es el diámetro de 32 a 200 píxeles. Los bits 0 y 1 de B seleccionan 0, 4, 12 o 60 marcas. Los bits 2 y 3 seleccionan manecillas finas, clásicas o con contrapeso, con el valor 3 reservado. El bit 4 activa el borde. Los bits superiores deben valer cero.
+
+Los indicadores 19 a 22 admiten escalas hasta 12 desde esta revisión. El dispositivo valida los límites geométricos de cada capa.
+
+## Módulos oficiales V3 desde beta 2
+
+El subtipo 3 de V3 mantiene la estructura del módulo oficial V2. Los bytes 4 y 10 pasan a 3 y 8, y la versión del paquete pasa de 1.0.0 a 2.0.0. El identificador, la descripción de las pantallas y el binario desde el byte 40 permanecen iguales. El validador utiliza SHA-256 de todo el archivo según su formato y número de módulo. Las huellas oficiales V2 se mantienen para la actualización de instalaciones existentes. Las huellas aprobadas se mantienen en AltirOS/src/Hashes94.h. Tanto build.py como migrate.py comprueban las imágenes antes de publicar los módulos. Si la compilación produce bytes distintos, revisa las fuentes y la cadena de compilación antes de aprobar otra huella.
+
+Los paquetes V3 declarativos de tipo 4 siguen usando su tabla de componentes y CRC-32. Cumbre es un contenedor de este tipo con una sola esfera V1.

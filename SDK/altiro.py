@@ -22,6 +22,7 @@ WIDGETS = {
 }
 SCRIPTS = {'minutos': b'return 1440-minute', 'dia': b'return minute*100/1440'}
 SHAPES = {'rectangulo': (1, 0), 'progreso': (10, 4), 'imagen': (7, 0)}
+INDICATORS = {'alarma': 19, 'cronometro': 20, 'temporizador': 21, 'senal': 22}
 FIXED = {'lcd': (11, 1, 174, 49), 'estado': (17, 15, 144, 38)}
 
 
@@ -70,6 +71,20 @@ def bitmap(rows, width, height):
     return bytes(out)
 
 
+# El orden coincide con los índices del manifiesto binario.
+DATES = ('DD/MM/AAAA', 'MM/DD/AAAA', 'DD/MM', 'MM/DD', 'AAAA-MM-DD',
+         'DDD', 'DD', 'MMM', 'AAAA', 'DD MMM', 'DD/MM/AA', 'MM/DD/AA', 'MM')
+CLOCKS = ('24h', '12h', '12h AM/PM', 'lcd24', 'lcd12', 'AM/PM')
+ICONS = ('bateria', 'actividad', 'arbol', 'corazon', 'calendario', 'gota', 'sol',
+         'nube', 'wifi', 'rayo', 'diana', 'ubicacion', 'paraguas', 'flecha')
+BARS = ('pasos', 'bateria', 'dia', 'semana', 'mes', 'anio', 'luna', 'hora')
+
+
+def choice(options, value):
+    require(value in options, f"Opción {value!r} fuera de la lista {', '.join(map(str, options))}")
+    return options.index(value)
+
+
 def layer(obj, mask, assets):
     """Codifica una capa y calcula el área máxima que dibujará en pantalla."""
     kind = obj['tipo']
@@ -78,10 +93,60 @@ def layer(obj, mask, assets):
     require(type(inverse) is bool, 'inverso debe ser true o false')
     allowed = 'tipo x y inverso'
     payload = b''
-    if kind in WIDGETS:
+    if kind == 'analogico':
+        allowed += ' diametro marcas manecillas borde'
+        op, perm = 35, 1
+        width = height = a = number(obj.get('diametro', 160), 32, 200)
+        marks = choice((0, 4, 12, 60), number(obj.get('marcas', 12), 0, 60))
+        hands = choice(('finas', 'clasicas', 'contrapeso'), obj.get('manecillas', 'clasicas'))
+        require(type(obj.get('borde', True)) is bool, 'borde debe ser true o false')
+        b = marks | (hands << 2) | (int(obj.get('borde', True)) << 4)
+    elif kind == 'circulo':
+        allowed += ' diametro relleno'
+        require(type(obj.get('relleno', False)) is bool, 'relleno debe ser true o false')
+        op, perm = 23, 0
+        width = height = a = number(obj['diametro'], 1, 200)
+        b = int(obj.get('relleno', False))
+    elif kind == 'fase_lunar':
+        allowed += ' escala hemisferio'
+        op, perm = 24, 1
+        a = number(obj.get('escala', 4), 1, 12)
+        b = choice(('sur', 'norte'), obj.get('hemisferio', 'sur'))
+        width = height = 16*a
+    elif kind == 'icono':
+        allowed += ' escala simbolo'
+        b = choice(ICONS, obj['simbolo'])
+        op, perm = 25, int(b == 0)*2
+        a = number(obj.get('escala', 3), 1, 12)
+        width = height = 8*a
+    elif kind in ('fecha', 'hora') and 'formato' in obj:
+        allowed += ' formato'
+        op, perm = (26 if kind == 'fecha' else 27), 1
+        b = choice(DATES if kind == 'fecha' else CLOCKS, obj['formato'])
+        if op == 27 and b in (3, 4):
+            width = a = 174
+            height = 49
+        else:
+            allowed += ' escala'
+            a = number(obj.get('escala', 2), 1, 12)
+            chars = len(DATES[b]) if op == 26 else (5, 5, 8, 0, 0, 2)[b]
+            width, height = 6*a*chars, 8*a
+    elif kind == 'progreso' and 'fuente' in obj:
+        allowed += ' ancho alto fuente'
+        source = choice(BARS, obj['fuente'])
+        op = 27+source if source else 10
+        perm = (4, 2, 1, 1, 1, 1, 1, 1)[source]
+        width = a = number(obj['ancho'], 1, 200)
+        height = b = number(obj['alto'], 1, 200)
+    elif kind in INDICATORS:
+        allowed += ' escala'
+        op, perm = INDICATORS[kind], 1
+        a, b = number(obj.get('escala', 2), 1, 12), 0
+        width = height = 8*a
+    elif kind in WIDGETS:
         allowed += ' escala'
         op, perm, chars = WIDGETS[kind]
-        a = number(obj.get('escala', 2), 1, 6)
+        a = number(obj.get('escala', 2), 1, 12)
         if kind == 'texto':
             allowed += ' valor'
             require(isinstance(obj['valor'], str) and re.fullmatch('[ -~]{1,33}', obj['valor']),
@@ -122,7 +187,8 @@ def component(obj, version):
     pages = obj['paginas'] if app else [obj['capas']]
     require(isinstance(pages, list) and 1 <= len(pages) <= 4, 'Se requieren de 1 a 4 páginas')
     records, assets = bytearray(), bytearray()
-    permissions = work = scripts = 0
+    permissions = work = 0
+    has_time = False
     ops = set()
     for page, layers in enumerate(pages):
         require(isinstance(layers, list) and layers, 'Hay una página vacía')
@@ -133,15 +199,17 @@ def component(obj, version):
                 raise ValueError(f"Página {page+1}, capa {index+1} — {error}") from error
             operation = record[0]
             ops.add(operation)
-            scripts += operation in (13, 14, 17)
+            require(not app or operation < 23, 'Este widget requiere una esfera')
+            if operation in (3, 11, 35) or (operation == 27 and record[5] != 5):
+                has_time = True
             work += area
             permissions |= perm
             records.extend(record)
-    require(scripts <= 1, 'Usa solo un programa Berry por componente')
+    require(not app or not ops.intersection(INDICATORS.values()), 'Los indicadores requieren una esfera')
     require(not app or 17 not in ops, 'Estado requiere una esfera')
-    require(app or ops.intersection({3, 11}), 'La esfera requiere hora o lcd')
+    require(app or has_time, 'La esfera requiere hora, lcd o analogico')
     require(12 not in ops or (app and len(pages) == 1), 'Contador requiere una app de una página')
-    require(len(records) <= 48*8 and work <= 120000, 'Máximo de 48 capas y 120000 píxeles dibujados')
+    require(len(records) <= 96*8 and work <= 240000, 'Máximo de 96 capas y 240000 píxeles dibujados')
     mode = 129 if 12 in ops else len(pages) if app else 0
     data = header(1, 2 if app else 1, permissions, version, len(records)//8, mode, obj['id'])
     result = checksum(data + records + assets)
@@ -186,12 +254,12 @@ def build(manifest):
 def validate(data, temp):
     """Comprueba la integridad y aplica las reglas del reloj antes de publicar."""
     require(44 <= len(data) <= 65535 and data[:4] == b'ALTR', 'Cabecera o tamaño inválidos')
-    if data[4] == 2:
+    if data[4] in (2, 3) and data[5] == 3:
         source = (SDK.parent/'AltirOS/src/Hashes94.h').read_text(encoding='utf8')
         rows = re.findall(r'[{]([0-9, ]+)[}]', source)
-        require(data[5] == 3 and 1 <= data[14] <= len(rows), 'Módulo V2 desconocido')
-        expected = bytes(map(int, rows[data[14]-1].split(',')))
-        require(hashlib.sha256(data).digest() == expected, 'Huella V2 desconocida')
+        require(data[5] == 3 and 1 <= data[14] <= 4 and len(rows) == 8, 'Módulo oficial desconocido')
+        expected = bytes(map(int, rows[data[14]-1+(4 if data[4]==3 else 0)].split(',')))
+        require(hashlib.sha256(data).digest() == expected, 'Huella oficial desconocida')
         return
     require(checksum(data[:-4]) == data, 'CRC incorrecto')
     binary = temp/'validar'
@@ -204,7 +272,7 @@ def describe(data):
     name = data[16:32].rstrip(b'\0').decode()
     version = '.'.join(map(str, data[11:14]))
     print(f'{name} {version} · V{data[4]} · {len(data)} bytes')
-    if data[4] == 2:
+    if data[4] in (2, 3) and data[5] == 3:
         print('Módulo oficial reconocido')
         return
     print('Permisos —', ', '.join(label for bit, label in PERMISSIONS.items() if data[6] & bit) or 'ninguno')

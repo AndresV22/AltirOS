@@ -42,10 +42,12 @@ static void apply98(const BerryFrame98 &frame,bool inverse){
   }
  }
 }
+#include "StudioWidgets.h"
 // manager092::read ya comprobó el CRC y los límites de cada instrucción.
 bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool app=false){
  if(!p||size<44||p[4]!=1)return false;
  const auto assets=p+32+8*p[14]+(p[5]==4?8:0);
+ const int minuteOfDay=stamp.Hour*60+stamp.Minute;
  int steps=(p[6]&ActivityData)?daily.count(today05):-1;
  for(int i=0;i<p[14];i++){
   const auto q=p+32+8*i;
@@ -60,7 +62,29 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
   const auto data=assets+offset(q);
   String s;
   switch(q[0]){
-   case BerryApp:case BerryStatus:{
+   case AlarmIcon:case ChronoIcon:case TimerIcon:case ChimeIcon:{
+    // Los indicadores inactivos dejan visible la capa inferior.
+    static const uint8_t icons[4][8]={
+     {24,60,66,66,66,126,0,24}, {60,24,126,153,153,129,66,60},
+     {126,66,36,24,24,36,90,126}, {0,36,90,90,90,90,36,0}
+    };
+    bool active=false;
+    if(q[0]==AlarmIcon){
+     for(const auto &alarm:schedule04.alarms)active|=alarm.enabled;
+    }else if(q[0]==ChronoIcon)active=tools04.chrono.running;
+    else if(q[0]==TimerIcon)active=tools04.timer.running;
+    else active=schedule04.chime!=0;
+    if(active)for(int row=0;row<8;row++)for(int col=0;col<8;col++)
+     if(icons[q[0]-AlarmIcon][row]&(128>>col))surface().fillRect(x+col*a,y+row*a,a,a,color);
+    continue;}
+   case BerryStatus:{
+    bool alarm=false;
+    for(const auto &entry:schedule04.alarms)alarm|=entry.enabled;
+    String row=String(alarm?"A":"-")+" "+(tools04.chrono.running?"C":"-")+" "+(tools04.timer.running?"T":"-")+" "+(schedule04.chime?"S":"-");
+    label(row,x,y,a,inverse);
+    label(net06.weather.updated?String(int(net06.weather.temp))+" C":String("Luna ")+String(lunarPercent())+"%",x,y+22,a,inverse);
+    continue;}
+   case BerryApp:{
     bool alarm=false;
     for(const auto &item:schedule04.alarms)alarm|=item.enabled;
     const auto &weather=net06.weather;
@@ -77,11 +101,27 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
     for(int row=0;row<2;row++)if(frame.mask&(1u<<row))label(frame.rows[row],x,y+row*22,a,inverse);
     continue;}
    case Temperature:s=net06.weather.updated?String(constrain(int(net06.weather.temp),-999,999))+" C":String("-- C");break;
-   case MoonLight:s=String(int(round(50*(1-light07((double(makeTime(stamp))-zone07())/86400-10957.5)))))+"%";break;
-   case DayPercent:{int v=dayPercent97(stamp.Hour*60+stamp.Minute);if(v<0)return false;s=String(v)+"%";break;}
-   case BerryMinutes:{
-    int v=minutes96(stamp.Hour*60+stamp.Minute);
-    if(v<0)return false;s=two(v/100)+two(v%100);break;}
+   case MoonLight:s=String(lunarPercent())+"%";break;
+   case DayPercent:s=String(minuteOfDay*100/1440)+"%";break;
+   case BerryMinutes:s=two((1440-minuteOfDay)/100)+two((1440-minuteOfDay)%100);break;
+   case AnalogClock:
+    analogDial98(x,y,a,b,minuteOfDay,color);
+    continue;
+   case CalendarText:s=calendarLabel(b);break;
+   case ClockText:{
+    int hour=(b==0||b==3)?stamp.Hour:(stamp.Hour+11)%12+1;
+    if(b==3||b==4){lcd093(x,y,hour,stamp.Minute,color);continue;}
+    String period=stamp.Hour<12?"AM":"PM";
+    s=b==5?period:two(hour)+":"+two(stamp.Minute);
+    if(b==2)s+=" "+period;
+    break;}
+   case Symbol:drawSymbol(x,y,a,b,color);continue;
+   case CircleShape:case MoonDisk:
+    disk(x,y,q[0]==MoonDisk?a*16:a,b,q[0]==MoonDisk,color,inverse?fg:bg);continue;
+   case PowerBar:case DayBar:case WeekBar:case MonthBar:case YearBar:case MoonBar:case HourBar:{
+    int filled=barWidth(q[0],a,minuteOfDay);
+    if(filled)surface().fillRect(x,y,filled,b,color);
+    continue;}
    case Counter:s=two(count/100)+two(count%100);break;
    case Rect:surface().fillRect(x,y,a,b,color);continue;
    case Text:{char t[34];memcpy(t,data,b);t[b]=0;s=String(t);break;}
