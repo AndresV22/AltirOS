@@ -1,4 +1,4 @@
-# AltirOS 0.9.6 · Documentación técnica
+# AltirOS 0.9.8-alpha.1 · Documentación técnica
 
 ## Plataforma y compilación
 
@@ -10,7 +10,19 @@ Con las dependencias GxEPD2, Adafruit GFX, Time, DS3232RTC y Rtc_Pcf8563 instala
 arduino-cli compile --fqbn esp32:esp32:watchy:Revision=v20,PartitionScheme=huge_app,UploadSpeed=115200 AltirOS
 ```
 
-La compilación final ocupa 1.582.358 de 3.145.728 bytes de aplicación y 58.128 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
+La compilación de la 0.9.7 ocupa 1.584.018 de 3.145.728 bytes de aplicación y 58.128 de 327.680 bytes de RAM estática. La RAM indicada no incluye las reservas dinámicas de TLS, WiFi o JSON. Rtc_Pcf8563 declara arquitectura AVR y genera una advertencia en ESP32.
+
+## API inicial de la 0.9.8-alpha.1
+
+La compilación para Watchy v2.0 con Huge APP ocupa 1.589.934 bytes de aplicación y 58.488 bytes de RAM global. [La API de prueba](SDK/API-alpha.1.md) documenta las consultas y el dibujo de Estado. Se usa un programa residente y las filas se aplican después de que Berry termina correctamente. Las 16 combinaciones de estados pasaron en el banco local. Los cuatro indicadores se verificaron en el reloj. Pulso se probó localmente y queda pendiente la validación física.
+
+## Componentes compartidos de la 0.9.7
+
+La compilación añade 1660 bytes y conserva la RAM estática de la 0.9.6. Quedan 1.561.710 bytes de aplicación. El binario ocupa 1.589.328 bytes.
+
+El [manifiesto CMP1](Plugins/Formato.md#paquetes-combinados-de-la-097) declara las dependencias de widgets del núcleo. Los recursos se comparten dentro del archivo. No hay referencias a otros paquetes instalados. La ranura sigue ocupando 24 bytes. El bit 6 identifica el tipo combinado. Activar habilita ambas entradas y seleccionar la esfera es una operación independiente. Desactivar o retirar limpia la selección en la misma transacción. El modo seguro omite ambas vistas.
+
+La temperatura lee la caché del reloj y la iluminación lunar usa el cálculo del núcleo. Se añade una segunda expresión fija de Berry para el avance diario, con los mismos límites. No se añaden despertares ni conexiones. Las cifras de los apartados siguientes son históricas.
 
 ## Berry en la 0.9.6
 

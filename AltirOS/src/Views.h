@@ -167,7 +167,10 @@ void paint(){
   if(!b){homeView();break;}
   auto &slot=manager092::catalog.slots[id];
   if(slot.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
-  plugin091::renderVerified(b,slot.size,plugin091::event);
+  if(!plugin091::checked98(id,b,slot.size,plugin091::event)){
+   fg=dataOS.dark?GxEPD_WHITE:GxEPD_BLACK;bg=dataOS.dark?GxEPD_BLACK:GxEPD_WHITE;
+   surface().fillScreen(bg);homeView();
+  }
   free(b);break;}
 
  case Plugins94:{
@@ -181,7 +184,7 @@ void paint(){
   auto &s=manager092::catalog.slots[i];
   bool on=active94(i),confirm=ui.field==Confirm94;
   mid(s.id,43);
-  mid(s.app()?(on?"App activa":"App desactivada"):(on?"Esfera activa":"Esfera inactiva"),69,1);
+  mid(s.combined()?(on?"App + esfera ON":"App + esfera OFF"):s.app()?(on?"App activa":"App desactivada"):(on?"Esfera activa":"Esfera inactiva"),69,1);
   if(ui.field==Browse94){
    mid(String("v")+String(int(s.version[0]))+"."+String(int(s.version[1]))+"."+String(int(s.version[2]))+"   "+String(int(s.size))+" B",91,1);
    mid(String(int(ui.pos)+1)+" / "+String(n),123);
@@ -209,10 +212,12 @@ void paint(){
   }
   auto b=manager092::read(i);
   if(!b){mid("Error al leer",80);mid("Atras para salir",124,1);break;}
-  ui.values[1]=b[15]&7;ui.field%=ui.values[1];
+  ui.values[2]=b[32]==plugin091::BerryApp;ui.values[1]=b[15]&7;ui.field%=ui.values[1];
   if(s.inverted()){uint16_t tmp=fg;fg=bg;bg=tmp;surface().fillScreen(bg);}
   if(!clockOK&&(b[6]&1))mid("Revisar RTC",82);
-  else plugin091::renderVerified(b,s.size,plugin091::Event(1<<ui.field),manager092::counts94[i]);
+  else if(!plugin091::checked98(i,b,s.size,plugin091::Event(1<<ui.field),manager092::counts94[i],true)){
+   ui.go(Home);surface().fillScreen(bg);mid("Error de plugin",80);mid("Volver al reloj",116,1);
+  }
   free(b);break;}
  case Menu:launcher();break;
 
@@ -225,7 +230,7 @@ void paint(){
   mid("OK guardar",149);mid("Atrás cancelar",179,1);break;
  case VisibilityPage:visibility05();break;
 
- case Credits:mid("AltiroOS 0.9.6",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
+ case Credits:mid("AltiroOS 0.9.8-alpha.1",56);mid("Creado por Relojes Altiro",100,1);mid("Chatgpt Astra 6.3",134,1);break;
  default:homeView();break;
  }
  if(failed){surface().fillRect(0,180,200,20,bg);mid("Error al guardar",183);}

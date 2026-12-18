@@ -11,6 +11,8 @@ struct Slot {char id[16]; uint8_t version[3],bank,flags; uint16_t size;
   return !strcmp(id,"mascota")?1:!strcmp(id,"astro")?4:!strcmp(id,"18-sep")?5:!strcmp(id,"tarot")?16:0;
  }
  bool enabled()const{return app()&&!(flags&4);}
+ bool combined()const{return flags&64;}
+ bool selectable()const{return size&&(!app()||(combined()&&enabled()));}
  bool counter()const{return flags&8;}
  bool inverted()const{return flags&1;}
  int step()const{return flags&16?5:1;}

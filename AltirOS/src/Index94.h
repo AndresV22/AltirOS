@@ -44,12 +44,12 @@ static bool validIndex(){
  for(int i=0;i<catalog.length;i++){
   auto &s=catalog.slots[i];
   if(!s.size){if(s.flags||s.id[0])return false;continue;}
-  if(s.id[15]||(!s.module()&&(s.id[0]<'a'||s.id[0]>'z'))||(s.flags&32?(!s.module()||!s.app()||s.counter()||s.size<44):(s.size<44||s.size>8192))||s.bank>1||s.flags>63||(!s.app()&&s.flags>1))return false;
+  if(s.id[15]||(!s.module()&&(s.id[0]<'a'||s.id[0]>'z'))||(s.flags&32?(!s.module()||!s.app()||s.counter()||s.size<44):(s.size<44||s.size>8192))||s.bank>1||s.flags>127||(s.combined()&&(!s.app()||(s.flags&56)))||(!s.app()&&s.flags>1))return false;
   for(int j=0;j<16&&s.id[j];j++){
    char x=s.id[j];if(!(x>='a'&&x<='z')&&!(x>='0'&&x<='9')&&x!='-')return false;
   }
  }
- return !catalog.active||(catalog.slots[catalog.active-1].size&&!catalog.slots[catalog.active-1].app());
+ return !catalog.active||(catalog.slots[catalog.active-1].selectable());
 }
 static bool restore(bool first){
  if(catalog.slots!=cache94)free(catalog.slots);

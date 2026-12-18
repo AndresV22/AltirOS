@@ -67,7 +67,7 @@ static dirent *nextEntry95(DIR *d){
 
 int main(int argc,char **argv){
  using namespace manager092;
- assert(argc==2);
+ assert(argc==3);
  load();foreign=true;provision();assert(!formats&&!catalog.length);
  foreign=false;provision();assert(factoryReady95()&&catalog.length==5&&catalog.active==5);
  // Sin publicación no se debe sembrar, migrar ni limpiar sobre los archivos vivos.
@@ -98,7 +98,7 @@ int main(int argc,char **argv){
  assert(bytes.size()>44);
  auto p=(uint8_t*)bytes.data();size_t n=bytes.size();
  used=599*1024;assert(strstr(command(p,n),"Espacio"));used=0;
- p[10]=7;assert(strstr(command(p,n),"posterior"));p[10]=5;
+ p[10]=9;assert(strstr(command(p,n),"posterior"));p[10]=5;
  p[6]|=8;assert(strstr(command(p,n),"Permisos"));p[6]&=7;
  assert(strstr(command(p,n-2),"CRC"));
  auto sign=[&](){uint32_t c=plugin091::crc(p,n-4);memcpy(p+n-4,&c,4);};
@@ -109,6 +109,22 @@ int main(int argc,char **argv){
  assert(!strcmp(webCommand95(p,n),"OK"));
  assert(strcmp(web("X"+oldToken),"OK")&&catalog.slots[5].size);
  assert(!strcmp(web("X"+token(5)),"OK"));
+ // Un paquete mixto comparte una ranura y conserva la esfera al reiniciar.
+ std::ifstream mix(argv[2],std::ios::binary);
+ bytes.assign(std::istreambuf_iterator<char>(mix),{});
+ p=(uint8_t*)bytes.data();n=bytes.size();
+ assert(n>44&&plugin091::valid(p,n));
+ for(int off:{6,32+8*p[14],32+8*p[14]+4,32+8*p[14]+6,int(bytes.find("return minute"))}){
+  p[off]^=1;sign();assert(!plugin091::valid(p,n));p[off]^=1;sign();
+ }
+ assert(!strcmp(webCommand95(p,n),"OK")&&catalog.length==6);
+ assert(catalog.slots[5].enabled()&&catalog.slots[5].selectable()&&catalog.active!=6);
+ assert(!strcmp(action('F',5),"OK"));load();
+ assert(healthy()&&catalog.active==6);
+ assert(!strcmp(action('D',5),"OK")&&!catalog.active&&!catalog.slots[5].selectable());
+ assert(strcmp(action('F',5),"OK"));
+ assert(!strcmp(action('A',5),"OK")&&!catalog.active);
+ assert(!strcmp(action('F',5),"OK")&&!strcmp(action('X',5),"OK")&&!catalog.active);
  std::ofstream("os92_121.altiro")<<"fragmento";
  std::ofstream("os92_991.altiro")<<"fragmento";
  std::ofstream("otro.altiro")<<"conservar";

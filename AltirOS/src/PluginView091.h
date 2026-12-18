@@ -2,25 +2,86 @@
 #include "Plugin091.h"
 
 #include "LCD093.h"
+#include "Berry98.h"
 namespace plugin091 {
 static Event event=Open;
+static uint8_t appKey98;
+RTC_DATA_ATTR static uint64_t pulseAt98;
+RTC_DATA_ATTR static int failedSlot98;
+RTC_DATA_ATTR static uint8_t consecutive98;
+
+// A failed script never publishes a partial frame or a vibration.
+static void apply98(const BerryFrame98 &frame,bool inverse){
+ auto &g=surface();
+ auto color=inverse?bg:fg;
+ static const uint8_t icon[]={0x18,0x3c,0x7e,0xdb,0x18,0x18,0x3c,0x7e};
+ for(int i=0;i<frame.count;i++){
+  const auto &d=frame.draw[i];
+  switch(d.kind){
+   case 1:g.drawPixel(d.x,d.y,color);break;
+   case 2:g.fillRect(d.x,d.y,d.a,d.b,color);break;
+   case 3:{
+    bool prior=bold08;bold08=false;
+    label(d.text,d.x,d.y,d.a,inverse);
+    if(d.value)label(d.text,d.x+1,d.y,d.a,inverse);
+    bold08=prior;break;}
+   case 4:g.drawLine(d.x,d.y,d.a,d.b,color);break;
+   case 5:g.drawRect(d.x,d.y,d.a,d.b,color);break;
+   case 6:g.drawCircle(d.x,d.y,d.a,color);break;
+   case 7:g.fillCircle(d.x,d.y,d.a,color);break;
+   case 8:if(d.value)g.fillRect(d.x,d.y,d.a*d.value/100,d.b,color);break;
+   case 9:g.drawBitmap(d.x,d.y,icon,8,8,color);break;
+  }
+ }
+ if(frame.pulse&&cfg.vibe&&appKey98==Accept&&!tools04.ring){
+  uint64_t now=elapsedClock04();
+  if(!pulseAt98||now<pulseAt98||now-pulseAt98>=1000){
+   pulseAt98=now;
+   pinMode(VIB_MOTOR_PIN,OUTPUT);digitalWrite(VIB_MOTOR_PIN,HIGH);
+   delay(frame.pulse);digitalWrite(VIB_MOTOR_PIN,LOW);
+  }
+ }
+}
 // manager092::read ya comprobó el CRC y los límites de cada instrucción.
-bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0){
+bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool app=false){
  if(!p||size<44||p[4]!=1)return false;
- const auto assets=p+32+8*p[14];
+ const auto assets=p+32+8*p[14]+(p[5]==4?8:0);
  int steps=(p[6]&ActivityData)?daily.count(today05):-1;
  for(int i=0;i<p[14];i++){
   const auto q=p+32+8*i;
-  if(!(q[1]&reason))continue;
+  if(p[5]==4){
+   int target=q[1]&112;
+   if(app?target==16:target==0)continue;
+   if((app||target!=32)&&!(q[1]&reason))continue;
+  }else if(!(q[1]&reason))continue;
   int x=q[2],y=q[3],a=q[4],b=q[5];
   bool inverse=q[1]&128;
   auto color=inverse?bg:fg;
   const auto data=assets+offset(q);
   String s;
   switch(q[0]){
+   case BerryApp:case BerryStatus:{
+    bool alarm=false;
+    for(const auto &item:schedule04.alarms)alarm|=item.enabled;
+    const auto &weather=net06.weather;
+    int moon=int(round(50*(1-light07((double(makeTime(stamp))-zone07())/86400-10957.5))));
+    BerrySnapshot98 inputs={stamp.Hour,stamp.Minute,stamp.Day,stamp.Month,batteryPercent(),steps,
+     int(daily.goal),weather.updated?constrain(int(weather.temp),-999,999):0,moon,reason,
+     uint8_t(alarm),uint8_t(tools04.chrono.running),uint8_t(tools04.timer.running),
+     uint8_t(schedule04.chime!=0),uint8_t(weather.updated!=0)};
+    inputs.app=app;inputs.page=app?ui.field:0;inputs.key=app?appKey98:0;
+    if(app)inputs.event=appKey98?Button:Open;
+    BerryFrame98 frame{};
+    if(!berryFrame98(&inputs,&frame))return false;
+    apply98(frame,inverse);
+    for(int row=0;row<2;row++)if(frame.mask&(1u<<row))label(frame.rows[row],x,y+row*22,a,inverse);
+    continue;}
+   case Temperature:s=net06.weather.updated?String(constrain(int(net06.weather.temp),-999,999))+" C":String("-- C");break;
+   case MoonLight:s=String(int(round(50*(1-light07((double(makeTime(stamp))-zone07())/86400-10957.5)))))+"%";break;
+   case DayPercent:{int v=dayPercent97(stamp.Hour*60+stamp.Minute);if(v<0)return false;s=String(v)+"%";break;}
    case BerryMinutes:{
     int v=minutes96(stamp.Hour*60+stamp.Minute);
-    s=v<0?String("----"):two(v/100)+two(v%100);break;}
+    if(v<0)return false;s=two(v/100)+two(v%100);break;}
    case Counter:s=two(count/100)+two(count%100);break;
    case Rect:surface().fillRect(x,y,a,b,color);continue;
    case Text:{char t[34];memcpy(t,data,b);t[b]=0;s=String(t);break;}
@@ -48,5 +109,19 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0){
   label(s,x,y,a,inverse);
  }
  return true;
+}
+
+static bool checked98(int slot,const uint8_t *p,size_t size,Event reason,int count=0,bool app=false){
+ if(renderVerified(p,size,reason,count,app)){
+  if(failedSlot98==slot+1)consecutive98=0;
+  return true;
+ }
+ if(failedSlot98!=slot+1){failedSlot98=slot+1;consecutive98=0;}
+ if(++consecutive98>=3){
+  if(strcmp(manager092::action('D',slot),"OK"))manager092::safe95=true;
+  consecutive98=0;
+ }
+ failed=true;
+ return false;
 }
 }

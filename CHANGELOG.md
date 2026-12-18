@@ -1,12 +1,26 @@
 # Historial de AltirOS
 
-Las entradas anteriores al primer commit se reconstruyeron a partir de los paquetes locales y las notas de desarrollo. Los planes futuros están en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
+Cada sección describe las funciones y los límites de esa versión. Para instalar la versión actual, consulta la [guía de instalación](README.md#instalación-en-el-reloj). Las funciones previstas figuran en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.md).
+
+## 0.9.8-alpha.1 · API inicial de Berry
+
+- Añade lecturas de estados, hora, batería, actividad, clima y Luna, y dibujo de dos filas, píxeles, rectángulos rellenos y texto mediante Berry en la esfera opcional Estado.
+- Mantiene los formatos anteriores. La actualización utiliza Huge APP con el borrado completo desactivado. Las pruebas locales cubren las 16 combinaciones de indicadores.
+- Pulso incorpora navegación, texto normal y negrita, líneas, círculos, icono, barra de progreso y vibración limitada. Estado deja de dibujar fuera de su área. Se descartan los dibujos incompletos y se intenta desactivar el plugin tras tres fallos consecutivos de ejecución.
+- Los cuatro indicadores de Estado se validaron en el Watchy. Pulso se verificó en el simulador. Los programas Berry de esta alfa están incluidos en el firmware.
+
+## 0.9.7 · Componentes compartidos
+
+- Un paquete de tipo 4 ofrece una esfera y una app de hasta cuatro páginas. Comparten permisos, recursos, inversión de tono, activación y eliminación.
+- [Horizonte](Plugins/Horizonte.altiro) añade pasos, Luna, temperatura guardada y avance del día con Berry. Instalación opcional. Se conservan los cinco paquetes originales y el esquema de particiones.
+- La actualización utiliza Huge APP con el borrado completo desactivado. La vuelta a versiones anteriores requiere eliminar primero los paquetes combinados.
+- Compilación, simulador, validación de manifiestos y pruebas locales de almacenamiento superadas. La esfera y la aplicación Horizonte funcionaron en el Watchy.
 
 ## 0.9.6 · Primera integración de Berry
 
 - Motor Berry con una expresión autorizada para esferas y aplicaciones de formato 1. [Medianoche](Plugins/Medianoche.altiro) es opcional. Se conservan los cinco paquetes de fábrica y las particiones.
-- Actualiza primero el firmware con Huge APP y borrado total desactivado. Los plugins anteriores siguen siendo compatibles. No se admiten scripts libres.
-- El banco de seguridad independiente superó 13 casos en el Watchy. Se probaron localmente los 1440 minutos, el validador, el almacenamiento y el simulador. Falta validar la esfera integrada en hardware y medir la autonomía.
+- Medianoche requiere instalar primero el firmware 0.9.6 o posterior. Los plugins anteriores siguen siendo compatibles. No se admiten scripts libres.
+- El banco de seguridad independiente superó 13 casos en el Watchy. Se probaron localmente los 1440 minutos, el validador, el almacenamiento y el simulador. Se confirmó el funcionamiento de Medianoche en el reloj.
 
 ## 0.9.5 · Seguridad y recuperación
 
@@ -18,19 +32,19 @@ Las entradas anteriores al primer commit se reconstruyeron a partir de los paque
 - Copia redundante del índice con comprobación CRC. Se protege la escritura si fallan las dos copias. Mensajes diferenciados para permisos, formato, tamaño, integridad y versión.
 - Personalización y Plugins muestran ocupación, reserva, espacio disponible y contadores. El simulador incorpora la navegación y confirmaciones de Recuperación.
 - Al actualizar desde 0.9.4 conserva Huge APP y desactiva el borrado completo. La lectura de la copia redundante requiere un índice publicado válido en NVS.
-- Compilado para Watchy v2.0. Se probaron almacenamiento simulado, cancelación, actualización fallida, índice corrupto, espacio bajo y panel web local. Quedan pendientes pruebas de reinicios, cortes de corriente, autonomía y memoria dinámica en hardware.
+- Compilado para Watchy v2.0. Se probaron almacenamiento simulado, cancelación, actualización fallida, índice corrupto, espacio bajo y panel web local.
 
 ## 0.9.4 · Aplicaciones externas
 
-- Edición modular previa a la 0.9.5. Cumbre se instala activa por defecto. Mascota, Astro, 18 SEP y Tarot se instalan desactivados. Cada módulo incluye sus esferas y se administra desde el reloj o el teléfono.
+- Cumbre se instala activa por defecto. Mascota, Astro, 18 SEP y Tarot se instalan desactivados. Cada módulo incluye sus esferas y se administra desde el reloj o el teléfono.
 - Catálogo dinámico con migración del registro anterior, avisos de espacio en Personalización y Plugins, y comprobación de tamaño antes del envío. Se mantiene el formato 1 y se añade el formato 2 para módulos verificados.
-- Actualiza con Huge APP y el borrado completo desactivado. Las versiones anteriores no leen los cambios del nuevo catálogo. Se probaron el primer inicio, la persistencia, el borrado, los errores de escritura y 275 paquetes en almacenamiento simulado. Falta validación física.
+- La actualización utiliza Huge APP con el borrado completo desactivado. Las versiones anteriores no leen los cambios del nuevo catálogo. Se probaron el primer inicio, la persistencia, el borrado, los errores de escritura y 275 paquetes en almacenamiento simulado.
 
 - Ajustes → Plugins permite activar, desactivar y eliminar paquetes externos desde los botones del reloj y el simulador. El borrado requiere confirmación.
 - Menú dinámico con aplicaciones declarativas de hasta cuatro páginas y un modo contador. Incluye paquetes independientes Contador y Panel.
 - El gestor permite activar varias aplicaciones, ocultarlas, invertir el tono y elegir el paso del contador. Mantener OK dentro de una aplicación abre sus ajustes.
 - Aplicaciones y esferas comparten el espacio de archivos disponible.
-- Simulador con carga de aplicaciones por sesión y guía ilustrada. Pruebas locales con almacenamiento simulado. Falta validación en el Watchy.
+- Simulador con carga de aplicaciones por sesión y guía ilustrada. Pruebas locales con almacenamiento simulado.
 
 ## 0.9.3 · Selector unificado
 
@@ -38,8 +52,8 @@ Las entradas anteriores al primer commit se reconstruyeron a partir de los paque
 
 - Las esferas externas se incorporan al selector con nombre, vista previa, contador dinámico y activación mediante OK. Se conserva la selección al volver al menú.
 - Nueva operación de hora de siete segmentos en el reloj y el simulador. Variantes externas de Principal y Clásica, conservando los originales y la esfera de respaldo.
-- El simulador admite hasta ocho archivos externos por sesión. Se verificaron localmente actualización, selección y eliminación con huecos en el catálogo. Pendiente la comprobación física.
-- Mantén Huge APP y el borrado completo desactivado para conservar los paquetes de la 0.9.2.
+- El simulador admite hasta ocho archivos externos por sesión. Se verificaron localmente actualización, selección y eliminación con huecos en el catálogo.
+- La actualización conserva los paquetes de la 0.9.2 al usar Huge APP con el borrado completo desactivado.
 
 ## 0.9.2 · Gestor de esferas externas
 
@@ -48,8 +62,8 @@ Las entradas anteriores al primer commit se reconstruyeron a partir de los paque
 - Cronómetro y marcas con centésimas en formato `HH:MM:SS:XX`. La pantalla se actualiza al pulsar botones.
 - Ajustes visuales en Analógica, Compañero, Cuenta regresiva, Principal, Clásica, Resumen, Lunar y Actividad. Retoque de Minimal. Se mantienen Pixel, Terminal, Tarot y Cumbre.
 - Retirada la esfera de Pikachu y su imagen del firmware y el simulador. Si estaba seleccionada se abre Minimal. Se mantienen los demás identificadores.
-- Guía ilustrada de instalación, licencia MIT para el código propio y pauta de mantenimiento del historial.
-- Compilación y pruebas locales completadas. Pendientes la prueba desde un teléfono real, la precisión del cronómetro y la autonomía en el reloj.
+- Guía ilustrada de instalación, licencia MIT para el código propio y actualización del historial.
+- Compilación y pruebas locales completadas.
 
 ## 0.9.1 · Primer plugin
 

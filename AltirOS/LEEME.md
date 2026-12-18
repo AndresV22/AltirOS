@@ -1,7 +1,24 @@
-# AltirOS 0.9.6 · Watchy v2.0
+# AltirOS 0.9.8-alpha.1 para Watchy v2.0
 
-Abre AltirOS.ino y conserva la carpeta src a su lado. En Arduino IDE usa esp32 de Espressif 4.0.0, placa Watchy, revisión Watchy v2.0, Huge APP sin OTA y velocidad 115200. Deja desactivado el borrado completo de la flash para conservar preferencias y plugins.
+Esta carpeta contiene el programa del reloj. Para instalarlo por primera vez, sigue la [guía de instalación de Arduino IDE y sus bibliotecas](../README.md#instalación-en-el-reloj). La carga sustituye el programa que hay en el reloj.
 
-Conserva ALTIR_PREINSTALL en 1 en src/Factory94.h para disponer del instalador de fábrica. Al actualizar desde 0.9.4 conserva la selección existente. Si hay reinicios, mantén Atrás y OK al arrancar para abrir el modo seguro.
+## Configuración de Arduino IDE
 
-[Guía de instalación](../README.md) · [Recuperación](../Manual.md#recuperación) · [Cambios](../CHANGELOG.md)
+Abre [AltirOS.ino](AltirOS.ino) con la carpeta `src` a su lado. El paquete de placas utilizado es **esp32 by Espressif Systems 4.0.0**.
+
+| Opción en Herramientas | Valor |
+|---|---|
+| Board | Watchy |
+| Board Revision | Watchy v2.0 |
+| Partition Scheme | Huge APP (3MB No OTA/1MB SPIFFS) |
+| Upload Speed | 115200 |
+| Erase All Flash Before Sketch Upload | Disabled |
+| Port | El que aparece al conectar el reloj con un cable USB de datos |
+
+Pulsa **Verificar** y después **Subir**. Mantén el reloj conectado hasta que termine la carga. Si actualizas una instalación de AltirOS con las mismas particiones, dejar el borrado completo desactivado permite conservar los ajustes y los plugins.
+
+## Al encender el reloj
+
+En una instalación nueva, Cumbre es la esfera inicial. Mantén **OK** para abrir Ajustes. En **Plugins** puedes activar Mascota, Astro, Tarot y 18 SEP. Si el reloj se reinicia repetidamente, mantén pulsados los dos botones de la izquierda al arrancar para entrar en modo seguro.
+
+[Manual de usuario](../Manual.md) · [Recuperación](../Manual.md#recuperación) · [Cambios por versión](../CHANGELOG.md)

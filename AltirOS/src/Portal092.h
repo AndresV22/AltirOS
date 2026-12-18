@@ -18,8 +18,8 @@ async function run(body){
  stats.textContent=c.ready?(c.safe?'Modo seguro · Plugins en pausa · ':'')+c.items.length+' instalados · '+(c.safe?0:c.items.filter(v=>v[4]).length)+' activos · '+Math.max(0,c.total-c.used-Math.floor(c.available/1024))+' KiB de reserva':'';
  room=c.ready?c.available:0;el('space').textContent=c.ready?'En uso '+c.used+' / '+c.total+' KiB · Disponible para instalar '+Math.floor(room/1024)+' KiB'+(room<65536?' · Poco espacio. Elimina paquetes antes de instalar uno que supere el margen.':''):'Antes de instalar, verifica Ajustes → Sistema → Archivos en el reloj.';
  el('list').replaceChildren();
- for(let [i,id,v,n,on,inv,app,step,module] of c.items){
- let card=document.createElement('article');card.textContent=(app?'App · ':'Esfera · ')+id+' · '+v+(on?(c.safe?' · Pausada':' · Activa'):' · Inactiva');
+ for(let [i,id,v,n,on,inv,app,step,module,combined] of c.items){
+ let card=document.createElement('article');card.textContent=(combined?'App + esfera · ':app?'App · ':'Esfera · ')+id+' · '+v+(on?(c.safe?' · Pausada':' · Activa'):' · Inactiva');
  let info=document.createElement('small');info.textContent=n+' bytes · '+(inv?'Invertida':'Normal');card.append(info);
  for(let [op,name] of [[on?'D':'A',on?'Desactivar':'Activar'],...(module?[]:[['I','Invertir tono']]),...(step?[['S','Paso '+step+' · cambiar']]:[]),['X','Eliminar']]){
  let b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(op!=='X'||confirm('¿Eliminar '+id+' del reloj?'))run(new TextEncoder().encode(op+i+':'+id+'@'+v))};card.append(b)}
@@ -33,10 +33,10 @@ el('send').onclick=async()=>{
  if(f.size>room){el('msg').textContent='Espacio insuficiente. Faltan '+Math.ceil((f.size-room)/1024)+' KiB. Elimina un paquete y vuelve a intentar.';return}
  let b=new Uint8Array(await f.arrayBuffer()),id=String.fromCharCode(...b.slice(16,32)).split('\0')[0];
  if(b[4]===1&&f.size>8192){el('msg').textContent='El formato 1 admite hasta 8 KiB.';return}
- let perms=['reloj','batería','actividad','ubicación'].filter((x,i)=>b[6]&(1<<i));
+ let perms=['reloj','batería','actividad',b[5]===4||b[4]===1?'clima guardado':'ubicación'].filter((x,i)=>b[6]&(1<<i));
  const faces=['Minimal','Terminal','Analógica','Mascota','18 SEP','','Principal','Clásica','Resumen','Pixel','Lunar','Actividad','Tarot','Cumbre'];
  const exports=b[5]===3?'\nEsferas: '+[...b.slice(34,34+Math.min(b[33],2))].map(i=>faces[i]).join(', '):'';
- if(confirm('¿Instalar '+(b[5]===3?'app con esferas ':b[5]===2?'app ':'esfera ')+id+' '+b.slice(11,14).join('.')+'?\n'+f.size+' bytes · AltirOS mínimo '+b.slice(8,11).join('.')+'\nDatos solicitados: '+perms.join(', ')+exports))run(b)
+ if(confirm('¿Instalar '+(b[5]===4?'app + esfera ':b[5]===3?'app con esferas ':b[5]===2?'app ':'esfera ')+id+' '+b.slice(11,14).join('.')+'?\n'+f.size+' bytes · AltirOS mínimo '+b.slice(8,11).join('.')+'\nDatos solicitados: '+perms.join(', ')+exports))run(b)
 };run()
 </script></html>)web";
 static esp_err_t catalog092(httpd_req_t*r){
@@ -52,7 +52,7 @@ static esp_err_t catalog092(httpd_req_t*r){
   }
   auto &v=c.slots[i];if(!v.size)continue;
   if(!first)s+=",";first=false;
-  s+="["+String(i)+",\""+v.id+"\",\""+String(int(v.version[0]))+"."+String(int(v.version[1]))+"."+String(int(v.version[2]))+"\","+String(v.size)+","+String(int(v.app()?v.enabled():c.active==i+1))+","+String(int(v.inverted()))+","+String(int(v.app()))+","+String(v.counter()?v.step():0)+","+String(v.module())+"]";
+  s+="["+String(i)+",\""+v.id+"\",\""+String(int(v.version[0]))+"."+String(int(v.version[1]))+"."+String(int(v.version[2]))+"\","+String(v.size)+","+String(int(v.app()?v.enabled():c.active==i+1))+","+String(int(v.inverted()))+","+String(int(v.app()))+","+String(v.counter()?v.step():0)+","+String(v.module())+","+String(int(v.combined()))+"]";
  }
  s+="]}";
  if(httpd_resp_send_chunk(r,s.c_str(),s.length())!=ESP_OK)return ESP_FAIL;

@@ -1,4 +1,4 @@
-// AltirOS 0.9.6, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
+// AltirOS 0.9.8-alpha.1, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
 #include <Arduino.h>
 #include <sys/time.h>
 #include "src/TimeTools.h"
@@ -222,7 +222,10 @@ void setup(){
   }
   bool feedback=k==Accept&&ui.page!=Settings&&ui.page!=Tests&&ui.page!=KeysPage;
   if(ui.page!=ChronoPage)now04=elapsedClock04();
-  input(k);if(feedback)buzz(cfg.vibe);
+  bool external=ui.page==External94;
+  input(k);
+  if(external&&ui.page==External94)plugin091::appKey98=k;
+  if(feedback&&(!external||ui.page!=External94))buzz(cfg.vibe);
  }
  if(restart95){guard95=0;ESP.restart();return;}
  if(fs09::requested){

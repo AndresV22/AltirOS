@@ -106,7 +106,7 @@ static bool matches(const char *name,const Slot &s,uint8_t *b){
  FILE *f=fopen(name,"rb");if(!f)return false;
  bool ok=fread(b,1,s.size,f)==s.size&&fgetc(f)==EOF&&!ferror(f);
  fclose(f);
- return ok&&(s.module()?approved(b,s.size):(plugin091::valid(b,s.size)&&s.app()==(b[5]==2)))&&s.counter()==(b[15]==129)&&!memcmp(b+16,s.id,16)&&!memcmp(b+11,s.version,3);
+ return ok&&(s.module()?approved(b,s.size):(plugin091::valid(b,s.size)&&s.app()==(b[5]==2||b[5]==4)&&s.combined()==(b[5]==4)))&&s.counter()==(b[15]==129)&&!memcmp(b+16,s.id,16)&&!memcmp(b+11,s.version,3);
 }
 uint8_t *read(int i){
  if(i<0||i>=catalog.length||!catalog.slots[i].size||!openFS())return nullptr;
@@ -121,12 +121,17 @@ const char *action(char op,int i){
  if(blocked||i<0||i>=catalog.length)return err;
  Slot s=catalog.slots[i];int active=catalog.active;
   if(!s.size)return "Ranura vacía.";
+  if(op=='F'){
+   if(safe95||!s.selectable())return err;
+   auto data=read(i);if(!data)return err;free(data);
+   return activate(i+1)?"OK":err;
+  }
   if((op=='A'&&s.enabled())||(op=='D'&&s.app()&&!s.enabled()))return "OK";
   if(op=='A'&&s.app()){
    auto p=read(i);if(!p)return "No se pudo validar la aplicación.";free(p);
   }
   if(s.app()&&(op=='A'||op=='D')){
-   if(op=='A')s.flags&=~4;else s.flags|=4;
+   if(op=='A')s.flags&=~4;else{s.flags|=4;if(active==i+1)active=0;}
   }else if(op=='S'&&s.counter())s.flags^=16;
   else if(op=='A'){
    auto p=read(i);if(!p)return err;free(p);active=i+1;
@@ -154,11 +159,11 @@ static const char *install(uint8_t *b,size_t n,bool factory){
   return action(b[0],i);
  }
  if(n<44||n>65535||memcmp(b,"ALTR",4))return "Cabecera o tamaño inválido.";
- if(b[8]||b[9]>9||(b[9]==9&&b[10]>6))return "El paquete necesita una versión posterior de AltirOS.";
+ if(b[8]||b[9]>9||(b[9]==9&&b[10]>8))return "El paquete necesita una versión posterior de AltirOS.";
  if(b[4]!=1&&b[4]!=2)return "Formato desconocido.";
  if(b[4]==1){
   if(n>8192)return "El formato 1 admite hasta 8 KiB.";
-  if(b[6]&~7)return "Permisos no admitidos.";
+  if(b[6]&~(b[9]==9&&b[10]>=7?15:7))return "Permisos no admitidos.";
   uint32_t sum=plugin091::crc(b,n-4);
   if(memcmp(&sum,b+n-4,4))return "CRC incorrecto. Descarga el archivo de nuevo.";
  }
@@ -173,8 +178,8 @@ static const char *install(uint8_t *b,size_t n,bool factory){
  if(i<0)i=catalog.length;
  if(!reserve(i+1))return "Sin recursos para ampliar el catálogo.";
  Slot s=i==catalog.length?Slot{}:catalog.slots[i];bool update=s.size;
- if(update&&(bool(s.module())!=bundle||s.app()!=(b[5]>=2)||s.counter()!=(b[15]==129)))return "Tipo de paquete incompatible.";
- if(!update)s.flags=bundle?(factory?38:34):b[5]==2?(b[15]==129?10:2):0;
+ if(update&&(s.combined()!=(b[5]==4)||bool(s.module())!=bundle||s.app()!=(b[5]>=2)||s.counter()!=(b[15]==129)))return "Tipo de paquete incompatible.";
+ if(!update)s.flags=bundle?(factory?38:34):b[5]==4?66:b[5]==2?(b[15]==129?10:2):0;
  if(update&&memcmp(s.version,b+11,3)>=0)return "La actualización requiere una versión superior.";
  fs09::inspect(false);
  if(fs09::report.status!=fs09::Verified)return "En el reloj abre Sistema > Archivos y verifica la memoria.";

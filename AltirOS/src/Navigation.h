@@ -9,7 +9,7 @@ int currentFace093(){
  return i>=0&&i<manager092::catalog.length&&manager092::catalog.slots[i].size?faceCount+i:dataOS.face;
 }
 bool listed093(int id){
- return id<faceCount?faceAvailable94(id):!manager092::safe95&&id<faceCount+manager092::catalog.length&&manager092::catalog.slots[id-faceCount].size&&!manager092::catalog.slots[id-faceCount].app();
+ return id<faceCount?faceAvailable94(id):!manager092::safe95&&id<faceCount+manager092::catalog.length&&manager092::catalog.slots[id-faceCount].selectable();
 }
 // Recorre el índice sin reservar una lista proporcional al número de paquetes.
 template<typename Visitor> int visit94(Visitor visit){
@@ -159,7 +159,7 @@ void input(Key k){
   else if(k==HoldOK||(!step&&s.counter())){ui.values[0]=0;ui.go(Options94,i);}
   else if(s.counter()){
    auto &v=manager092::counts94[i];v=constrain(v-step*s.step(),0,9999);
-  }else ui.field=cycle(ui.field,step?step:1,ui.values[1]?ui.values[1]:1);
+  }else if(step||!ui.values[2])ui.field=cycle(ui.field,step?step:1,ui.values[1]?ui.values[1]:1);
   return;
  }
  if(k==HoldOK){openApp(2,true);return;}

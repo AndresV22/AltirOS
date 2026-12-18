@@ -68,4 +68,19 @@ Para regenerar usa `python3 Plugins/modulos/build.py` con el compilador de Espre
 
 ## Operación 13 en 0.9.6
 
-BerryMinutes requiere permiso 1, versión mínima declarada 0.9.6, escala 1 a 6 y espacio para cuatro dígitos. Solo se admite una operación por paquete. El campo b contiene la longitud y el desplazamiento apunta al texto ASCII exacto `return 1440-minute` sin terminador. El reloj valida el texto y ejecuta su propia copia revisada. Ver [generador de Medianoche](medianoche.py).
+BerryMinutes requiere permiso 1, versión mínima declarada 0.9.6 o 0.9.7, escala 1 a 6 y espacio para cuatro dígitos. Solo se admite una operación por paquete. El campo b contiene la longitud y el desplazamiento apunta al texto ASCII exacto `return 1440-minute` sin terminador. El reloj valida el texto y ejecuta su propia copia revisada. Ver [generador de Medianoche](medianoche.py).
+
+## Paquetes combinados de la 0.9.7
+
+El formato 1, tipo 4, requiere la versión mínima 0.9.7. El byte 15 declara de 1 a 4 páginas. El contador especial 129 queda reservado a apps independientes. Tras las instrucciones se añaden ocho bytes antes de los recursos. Los desplazamientos de texto, scripts e imágenes se cuentan desde el final del manifiesto.
+
+| Bytes relativos | Significado |
+|---|---|
+| 0–3 | ASCII CMP1 |
+| 4 | Número de páginas igual al de la cabecera |
+| 5 | Permisos iguales a la cabecera. Reloj 1, batería 2, actividad 4, clima almacenado 8 |
+| 6–7 | Máscara little endian exacta de widgets usados. Bit igual a operación menos uno, excluyendo rectángulo, texto y mapa de bits |
+
+El segundo byte de cada instrucción mantiene el bit 7 de inversión. Los bits 4–6 indican destino. El valor 0 usa la máscara inferior para elegir páginas de app. El valor 16 la usa para los eventos de esfera. El valor 32 comparte la instrucción entre las páginas elegidas y todos los eventos de esfera. La hora debe cubrir los cuatro eventos y cada página debe tener contenido.
+
+La operación 14 requiere reloj y la expresión literal `return minute*100/1440`. Se permite como máximo una expresión Berry por archivo. La operación 15 reserva seis caracteres para la temperatura (permiso 8) y la 16 cuatro para la iluminación lunar (permiso 1). Las tres también se pueden usar en esferas o apps independientes con mínimo 0.9.7. Consulta [el generador de Horizonte](horizonte.py).

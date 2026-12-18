@@ -1,6 +1,6 @@
 # AltirOS · Hoja de ruta y sistema de plugins
 
-**17 de diciembre de 2026 · Base 0.9.6 en pruebas · Meta 1.0.0**
+**17 de diciembre de 2026 · Base 0.9.7 en pruebas · Meta 1.0.0**
 
 Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. El gestor de la 0.9.2 admite esferas declarativas. Las demás familias de plugins siguen en planificación. Las casillas permiten seguir el avance.
 
@@ -10,7 +10,7 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
 
 ## Hoja de ruta
 
-[Historial por versión](CHANGELOG.md). La 0.9.6 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
+[Historial por versión](CHANGELOG.md). La 0.9.7 está implementada y pendiente de validación física. La nueva esfera original que reemplazará al diseño retirado queda sin versión asignada.
 
 - [x] **0.8.1 · Estabilización.** Corregir errores, auditar la flash y medir la RAM libre durante el portal, las consultas HTTPS y el dibujo. Registrar autonomía de referencia.
 - [x] **0.9.0 · Arquitectura modular.** Separar el núcleo de los módulos y habilitar el sistema de archivos. Verificar espacio útil y recuperación antes de decidir si se cambian las particiones.
@@ -25,14 +25,18 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
 - [ ] **0.9.3 · Esferas.** Registro dinámico y selector unificado con vista previa. Migración gradual a archivos independientes, con Minimal integrada como respaldo. Verificar consumo y legibilidad en el reloj.
 - [ ] **0.9.4 · Aplicaciones.** Aplicaciones externas, menús dinámicos y ajustes por plugin implementados. Incluye paquetes con aplicación y esferas, catálogo dinámico, alertas de espacio y preinstalación de Cumbre activa junto a Mascota, Astro, 18 SEP y Tarot desactivados. Validar Contador y Panel en el reloj y probar la activación, desactivación y eliminación desde Ajustes → Plugins.
 - [ ] **0.9.5 · Seguridad y recuperación.** Implementados modo seguro, índice redundante, comprobación de paquetes, restauración y limpieza. Pruebas locales completadas. Validar en el reloj los arranques, cortes de energía, tiempos, memoria dinámica y autonomía antes de cerrar.
-- [ ] **0.9.6 · Scripts.** Berry seleccionado por memoria y latencia. Pruebas aisladas superadas en Watchy. Integración inicial limitada a una expresión aprobada. Pendiente validar Medianoche en hardware. La medición eléctrica se pospone.
-- [ ] **0.9.7 · Componentes compartidos.** Incorporar widgets, recursos y paquetes que aporten varios componentes mediante un manifiesto.
+- [x] **0.9.6 · Scripts.** Berry seleccionado por memoria y latencia. Pruebas aisladas superadas en Watchy. Integración inicial limitada a una expresión aprobada. El usuario confirmó el funcionamiento en hardware. La medición eléctrica se pospone.
+- [ ] **0.9.7 · Componentes compartidos.** Implementados manifiesto, recursos y widgets compartidos para una app y una esfera por paquete. Falta validar Horizonte en hardware.
 - [ ] **0.9.8 · SDK, documentación y editor visual de esferas.** Publicar la especificación del formato, la API, ejemplos, herramientas de validación y una guía para desarrolladores.
   - [ ] Añadir comentarios breves y precisos para facilitar la lectura del código a desarrolladores y asistentes de IA.
     - Al inicio de cada archivo, resumir en una o dos líneas su objetivo y su responsabilidad dentro de AltirOS.
     - Antes de cada función o método, indicar qué hace y qué significan sus parámetros. Aclarar unidades, valor de retorno y efectos secundarios cuando sean relevantes. Evitar repetir lo evidente.
   - [ ] Integrar en el simulador un editor web para crear esferas sin programar, con un lienzo de 200 × 200 píxeles y vista previa en tiempo real a 1 bit.
   - [ ] Permitir arrastrar y ordenar por capas la hora, textos, imágenes, figuras e indicadores de batería, pasos, clima y astronomía. Ofrecer selección de tipografías y tamaños.
+  - [x] **Alpha 1 · Estados para widgets.** La esfera experimental Estado consulta si hay al menos una alarma habilitada, si el cronómetro está en marcha, si el temporizador está en marcha y si la señal horaria está habilitada.
+  - [x] **Alpha 1 · API de programas residentes.** Dibujo, texto normal y negrita, páginas y botones de Pulso, vibración limitada y recuperación tras errores de ejecución. Los cuatro indicadores de Estado se validaron en el Watchy. Pendiente la prueba física de Pulso.
+  - [ ] **Alpha 2 · Horario de la señal horaria.** Permitir editar y guardar la hora de inicio y la de fin. Ubicación propuesta en Ajustes → Personalización → Señal horaria. Usar el tramo actual de 08:00 a 21:00 como valor inicial y mantener la señal desactivada por defecto.
+  - [ ] **Beta 1 · Indicadores en el editor visual.** Añadir cuatro widgets opcionales para mostrar esos estados en las esferas de AltirOS Studio y permitir simularlos en la vista previa.
   - [ ] Convertir imágenes a 1 bit y mostrar el tamaño estimado del paquete.
   - [ ] Importar, editar, validar y exportar archivos `.altiro`.
 - [ ] **0.9.9 · Candidato estable.** Medir estabilidad, autonomía, suspensión, compatibilidad y recuperación en el reloj físico.
