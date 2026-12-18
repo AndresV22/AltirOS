@@ -2,7 +2,7 @@
 
 [English](AltirOS-Hoja-de-ruta-y-plugins.md) | **Español**
 
-**Base 0.9.9 en pruebas · Meta 1.0.0**
+**Base 0.9.10-alpha.1 en pruebas · Meta 1.0.0**
 
 Documento de planificación para Watchy v2.0 con ESP32-PICO-D4, pantalla de tinta electrónica de 200 × 200 y 4 MiB de flash. El gestor admite esferas, aplicaciones, paquetes con varios componentes y módulos oficiales. Las casillas permiten seguir el avance.
 
@@ -52,6 +52,9 @@ Instalar y actualizar esferas, aplicaciones y recursos desde el celular, sin con
   - [x] Días, meses y fechas localizados. Catálogos reutilizables, textos bilingües en Studio y SDK, Brisa 1.1.0.
   - [x] Trasladar los cinco paquetes experimentales a pruebas internas y actualizar descargas y documentación.
   - [ ] Probar en Watchy el cambio de idioma tras reiniciar, el panel móvil y las dos vistas de Brisa.
+- [x] **0.9.10-alpha.1** Scripts Berry restringidos, API de aplicaciones, SDK y Vasos. Pruebas físicas pendientes.
+- [ ] **0.9.10-alpha.2** Editor visual de aplicaciones y simulador interactivo.
+- [ ] **0.9.10-beta.1** Rendimiento, controles de seguridad, ejemplos y documentación de desarrollo.
 - [ ] **1.0.0 · Primera versión estable.** Cerrar la API compatible, distribuir el núcleo, los plugins validados, el manual y las instrucciones de actualización y recuperación.
 
 ### Después de la 1.0.0 · Sin versión asignada

@@ -1,0 +1,7 @@
+{
+  "id": "vasos-berry",
+  "version": [1, 0, 0],
+  "componentes": [
+    {"id": "vasos", "tipo": "app", "berry": "vasos.be", "permisos": ["bateria"]}
+  ]
+}

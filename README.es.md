@@ -1,6 +1,8 @@
-# AltirOS 0.9.9
+# AltirOS 0.9.10-alpha.1
 
 [English](README.md) | **Español**
+
+**Versión experimental.** Instala el firmware antes de probar [Vasos](SDK/vasos.altiro). Esta pequeña aplicación Berry cuenta vasos de agua. El simulador del navegador todavía no ejecuta scripts personalizados. [Guía de desarrollo](SDK/API10.es.md).
 
 AltirOS es un sistema en inglés y español para el reloj Watchy. Puedes cambiar la esfera, consultar el tiempo, contar pasos, programar alarmas y cuidar una mascota virtual con cuatro botones. La pantalla de tinta electrónica conserva la imagen mientras el reloj duerme.
 
@@ -117,7 +119,7 @@ Pulsa **Nueva analógica** para empezar con agujas o añade la capa **Reloj anal
 
 ![Órbita con tres posiciones de las manecillas y fases de la Luna](Orbita.png)
 
-Prueba [Selene](Plugins/Selene.altiro) en **Abrir Studio → Importar .altiro**. Cambia la fecha de prueba y observa cómo varían la fase lunar, el porcentaje de iluminación y la barra. Para instalar los nuevos elementos en el reloj, usa el firmware 0.9.9.
+Prueba [Selene](Plugins/Selene.altiro) en **Abrir Studio → Importar .altiro**. Cambia la fecha de prueba y observa cómo varían la fase lunar, el porcentaje de iluminación y la barra. Para instalar los nuevos elementos en el reloj, usa el firmware 0.9.10-alpha.1.
 
 ![Selene con la Luna creciente, llena y menguante](Selene.png)
 
@@ -127,7 +129,7 @@ Para probar un ejemplo, instala [Brisa](SDK/brisa.altiro) desde el teléfono y e
 
 ### Actualización desde una versión anterior
 
-Para pasar a 0.9.9, conserva **Huge APP** y deja **Erase All Flash Before Sketch Upload** en **Disabled**. No necesitas reinstalar tus paquetes. Al abrir otra vez el panel WiFi, verás el idioma elegido en el reloj.
+Para pasar a 0.9.10-alpha.1, conserva **Huge APP** y deja **Erase All Flash Before Sketch Upload** en **Disabled**. No necesitas reinstalar tus paquetes. Al abrir otra vez el panel WiFi, verás el idioma elegido en el reloj.
 
 Prueba [Brisa 1.1.0](SDK/brisa.altiro) para ver cómo una esfera y una aplicación cambian sus textos al cambiar de idioma. Para ver en ambos idiomas los rótulos de Contador, Panel o Principal, instala la versión 1.1.0 de cada paquete desde las descargas de abajo. Los paquetes antiguos que ofrecen un solo texto lo conservan. En Studio puedes añadir una segunda versión en español a cada capa de texto libre.
 

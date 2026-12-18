@@ -194,6 +194,16 @@ def component(obj, version):
     kind = obj['tipo']
     require(kind in ('app', 'esfera'), 'Usa app o esfera')
     app = kind == 'app'
+    if app and 'berry' in obj:
+        fields(obj, 'id tipo icono berry permisos')
+        grants = obj.get('permisos', [])
+        bits = {'reloj': 1, 'bateria': 2, 'actividad': 4, 'clima': 8}
+        require(isinstance(grants, list) and all(isinstance(g, str) and g in bits for g in grants),
+                'Usa permisos reloj, bateria, actividad o clima')
+        source = obj['berry']
+        require(isinstance(source, bytes) and 0 < len(source) <= 768, 'Script Berry de 1 a 768 bytes')
+        data = header(1, 2, sum(bits[g] for g in set(grants)), version, 1, 1, obj['id'])
+        return checksum(data[:10]+bytes([10])+data[11:]+bytes([37,1,0,0,1,0,0,0])+source+bytes(1))
     fields(obj, 'id tipo icono paginas' if app else 'id tipo capas')
     pages = obj['paginas'] if app else [obj['capas']]
     require(isinstance(pages, list) and 1 <= len(pages) <= 4, 'Se requieren de 1 a 4 páginas')
@@ -328,7 +338,18 @@ def main():
     if compiling:
         target = args.salida or path.with_suffix('.altiro')
         require(target.suffix == '.altiro' and target.resolve() != path.resolve(), 'Usa una salida .altiro distinta del original')
-        data = build(json.loads(path.read_text(encoding='utf8')))
+        manifest = json.loads(path.read_text(encoding='utf8'))
+        for part in manifest['componentes']:
+            if 'berry' not in part:
+                continue
+            filename = part['berry']
+            require(isinstance(filename, str) and re.fullmatch(r'[a-zA-Z0-9_-]+[.]be', filename),
+                    'Usa un archivo .be junto al JSON')
+            script = path.parent / filename
+            require(not script.is_symlink() and script.is_file() and script.stat().st_size <= 1536,
+                    'Archivo Berry inválido')
+            part['berry'] = script.read_text(encoding='ascii').encode('ascii')
+        data = build(manifest)
     else:
         with path.open('rb') as stream:
             data = stream.read(65536)

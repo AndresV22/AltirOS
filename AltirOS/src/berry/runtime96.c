@@ -48,7 +48,13 @@ static int row98(bvm *vm){
  be_return_nil(vm);
 }
 #include "graphics98.h"
-int berryFrame98(const BerrySnapshot98 *snapshot,BerryFrame98 *frame){
+static int stateGet10(bvm *vm){be_pushint(vm,pending98.state);be_return(vm);}
+static int stateSet10(bvm *vm){
+ if(!integers98(vm,1)||be_toint(vm,1)>63)return invalid98(vm);
+ pending98.state=be_toint(vm,1);be_return_nil(vm);
+}
+// Only called with source checked by Script10.h in a validated V3 component.
+int berryScript10(const BerrySnapshot98 *snapshot,BerryFrame98 *frame,const char *script){
  if(!snapshot||!frame||used96||input98)return 0;
  static const struct {const char *name;bntvfunc call;} api[]={
   {"clock_hour",hour98},{"clock_minute",minute98},{"clock_day",day98},{"clock_month",month98},
@@ -69,8 +75,16 @@ int berryFrame98(const BerrySnapshot98 *snapshot,BerryFrame98 *frame){
  font98=0;input98=snapshot;
  be_set_obs_hook(vm,guard96);
  for(size_t i=0;i<sizeof api/sizeof *api;i++)be_regfunc(vm,api[i].name,api[i].call);
- int ok=!be_loadstring(vm,snapshot->app?appSource98:source)&&!be_pcall(vm,0);
+ if(script){
+  pending98.state=snapshot->state;
+  be_regfunc(vm,"state_get",stateGet10);
+  be_regfunc(vm,"state_set",stateSet10);
+ }
+ int ok=!be_loadstring(vm,script?script:(snapshot->app?appSource98:source))&&!be_pcall(vm,0);
  be_vm_delete(vm);input98=NULL;
- if(ok&&!used96){*frame=pending98;return 1;}
+ if(ok&&!used96&&!denied96&&(!script||pending98.count)){*frame=pending98;return 1;}
  return 0;
+}
+int berryFrame98(const BerrySnapshot98 *snapshot,BerryFrame98 *frame){
+ return berryScript10(snapshot,frame,NULL);
 }

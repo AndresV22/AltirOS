@@ -1,6 +1,10 @@
-# AltirOS 0.9.9 · User Manual
+# AltirOS 0.9.10-alpha.1 · User Manual
 
 **English** | [Español](Manual.es.md)
+
+## Test Vasos on the watch
+
+Transfer [Vasos](SDK/vasos.altiro) to your phone. Install it in the WiFi panel under Plugins. Enable the package vasos-berry if necessary. Open vasos from the watch menu. The thin bar shows battery charge. Up and Down change the count between 0 and 63. Press OK to save, then Back to exit. Reopen the app to check the value. Exit without pressing OK to discard changes. The count does not reset at midnight.
 
 From the watch face, tap **OK** to open the menu or hold it pressed to enter settings. Use the buttons on the right to move and the top left to return.
 
@@ -8,7 +12,7 @@ From the watch face, tap **OK** to open the menu or hold it pressed to enter set
 
 ## Change language
 
-On first startup, 0.9.9 uses English unless a language has already been saved. The Spanish edition of this manual uses the Spanish menu names.
+On first startup, 0.9.10-alpha.1 uses English unless a language has already been saved. The Spanish edition of this manual uses the Spanish menu names.
 
 1. From the watch face, hold **OK** (lower left) to open **Settings**.
 2. From the first row tap **↑** once. The last row is **Language**.

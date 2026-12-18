@@ -66,7 +66,7 @@ static int pulse98(bvm *vm){
  if(input98->app&&input98->key==3&&!pending98.pulse)pending98.pulse=be_toint(vm,1);
  be_return_nil(vm);
 }
-static int language98(bvm *vm){be_pushstring(vm,"es");be_return(vm);}
+static int language98(bvm *vm){be_pushstring(vm,input98->language?"es":"en");be_return(vm);}
 NUMBER98(key98,key)
 NUMBER98(page98,page)
 static const char appSource98[]=

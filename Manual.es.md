@@ -1,6 +1,10 @@
-# AltirOS 0.9.9 · Manual de usuario
+# AltirOS 0.9.10-alpha.1 · Manual de usuario
 
 [English](Manual.md) | **Español**
+
+## Probar Vasos en el reloj
+
+Transfiere [Vasos](SDK/vasos.altiro) al teléfono. Instálalo desde Plugins en el panel WiFi. Activa el paquete vasos-berry si es necesario. Abre vasos desde el menú del reloj. La barra fina muestra la carga de la batería. Arriba y Abajo modifican el contador entre 0 y 63. Pulsa OK para guardar y Atrás para salir. Vuelve a abrir la aplicación para comprobar el valor. Sal sin pulsar OK para descartar cambios. El contador se mantiene al pasar la medianoche.
 
 Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar en Ajustes. Usa los botones de la derecha para desplazarte y el superior izquierdo para volver.
 
@@ -8,7 +12,7 @@ Desde la esfera, pulsa **OK** para abrir el menú o mantenlo pulsado para entrar
 
 ## Cambiar el idioma
 
-La primera vez que inicias la versión 0.9.9, el idioma es inglés si no hay una elección guardada. Los pasos de este manual usan los nombres en español.
+La primera vez que inicias la versión 0.9.10-alpha.1, el idioma es inglés si no hay una elección guardada. Los pasos de este manual usan los nombres en español.
 
 1. Desde la esfera, mantén pulsado **OK** (abajo a la izquierda) para abrir **Settings**.
 2. Desde la primera fila pulsa **↑** una vez. La última fila es **Language**.

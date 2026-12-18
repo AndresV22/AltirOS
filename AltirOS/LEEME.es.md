@@ -1,6 +1,8 @@
-# AltirOS 0.9.9 para Watchy v2.0
+# AltirOS 0.9.10-alpha.1 para Watchy v2.0
 
 [English](LEEME.md) | **Español**
+
+**Versión experimental.** Instala el firmware antes de probar [Vasos](../SDK/vasos.altiro). Esta pequeña aplicación Berry cuenta vasos de agua. El simulador del navegador todavía no ejecuta scripts personalizados.
 
 Esta carpeta contiene el programa del reloj. Para instalarlo por primera vez, sigue la [guía de instalación de Arduino IDE y sus bibliotecas](../README.es.md#instalación-en-el-reloj). La carga sustituye el programa que hay en el reloj.
 
@@ -35,9 +37,9 @@ El [SDK opcional](../SDK/README.md) permite crear plugins en el ordenador. Para 
 
 Para crear una esfera con una foto, abre AltirOS.html y pulsa **Abrir Studio**. Los cuatro indicadores independientes requieren el firmware beta 1 o posterior. [Manual de Studio](../Manual.es.md#altiros-studio).
 
-Para usar Órbita, Selene y las nuevas capas de Studio, comprueba que Ajustes → Sistema indique 0.9.9. Abre [el manual de Studio](../Manual.es.md#altiros-studio) para configurar las capas.
+Para usar Órbita, Selene y las nuevas capas de Studio, comprueba que Ajustes → Sistema indique 0.9.10-alpha.1. Abre [el manual de Studio](../Manual.es.md#altiros-studio) para configurar las capas.
 
-La 0.9.9 conserva los paquetes y ajustes anteriores. Abre el panel en el navegador completo del teléfono desde http://192.168.4.1/ para guardar cambios.
+La 0.9.10-alpha.1 conserva los paquetes y ajustes anteriores. Abre el panel en el navegador completo del teléfono desde http://192.168.4.1/ para guardar cambios.
 
 Desde la beta 2, el reloj migra los paquetes oficiales instalados a v2.0.0 si hay espacio temporal. Comprueba las versiones en Ajustes → Plugins. Conserva Huge APP y mantén el borrado completo desactivado. Si ya eliminaste un paquete, la migración no lo reinstala.
 

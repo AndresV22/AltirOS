@@ -1,4 +1,6 @@
-# Crear plugins para AltirOS · 0.9.9
+# Crear plugins para AltirOS · 0.9.10-alpha.1
+
+[Berry app API](API10.md) · [API de aplicaciones Berry](API10.es.md)
 
 ## Texto en dos idiomas
 
@@ -57,7 +59,7 @@ El SDK deriva los permisos de las capas. Cada componente admite hasta 96 capas, 
 
 Si una capa sale de la pantalla, revisa la página y la posición indicadas en el error. Para calcular el ancho de la hora a escala 6, multiplica sus cinco caracteres por 6 píxeles y por 6 de escala. Ocupa 180 píxeles, así que x puede ir de 0 a 20.
 
-Consulta el [formato binario](../Plugins/Formato.md) y la [API de los programas Berry residentes](API-alpha.1.md). Esta versión admite los programas Berry predefinidos. El [editor visual](../Manual.es.md#altiros-studio) está integrado en el simulador.
+Consulta el [formato binario](../Plugins/Formato.md) y la [API de los programas Berry residentes](API-alpha.1.md). La alfa admite también aplicaciones con scripts Berry restringidos. El [editor visual](../Manual.es.md#altiros-studio) está integrado en el simulador.
 
 ## Paquetes oficiales desde beta 2
 

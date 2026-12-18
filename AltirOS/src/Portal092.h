@@ -13,7 +13,7 @@ function preview98(b,id){
  const v=b[4],kind=b[5],official=kind===3&&(v===2||v===3);
  if(b.slice(0,4).join()!=='65,76,84,82'||!(official||v===1&&[1,2,4].includes(kind)||v===3&&kind===4))
   return 'Formato desconocido. Selecciona un archivo .altiro compatible.';
- if(b[8]||b[9]>9||b[9]===9&&b[10]>9)return 'Este paquete requiere una versión posterior de AltirOS.';
+ if(b[8]||b[9]>9||b[9]===9&&b[10]>10)return 'Este paquete requiere una versión posterior de AltirOS.';
  if(!official){
   let sum=-1;
   for(let i=0;i<b.length-4;i++){

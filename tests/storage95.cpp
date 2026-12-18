@@ -67,7 +67,7 @@ static dirent *nextEntry95(DIR *d){
 
 int main(int argc,char **argv){
  using namespace manager092;
- assert(argc==5);
+ assert(argc==6);
  load();foreign=true;provision();assert(!formats&&!catalog.length);
  foreign=false;provision();assert(factoryReady95()&&catalog.length==5&&catalog.active==5);
  // Without a published index, leave live files untouched.
@@ -98,7 +98,7 @@ int main(int argc,char **argv){
  assert(bytes.size()>44);
  auto p=(uint8_t*)bytes.data();size_t n=bytes.size();
  used=599*1024;assert(strstr(command(p,n),"Espacio"));used=0;
- p[10]=10;assert(strstr(command(p,n),"posterior"));p[10]=5;
+ p[10]=11;assert(strstr(command(p,n),"posterior"));p[10]=5;
  p[6]|=8;assert(strstr(command(p,n),"Permisos"));p[6]&=7;
  assert(strstr(command(p,n-2),"CRC"));
  auto sign=[&](){uint32_t c=plugin091::crc(p,n-4);memcpy(p+n-4,&c,4);};
@@ -205,6 +205,14 @@ int main(int argc,char **argv){
  auto kept=read(slot);
  assert(kept&&!catalog.active&&!catalog.slots[slot].enabled()&&catalog.slots[slot].size==custom.size());
  assert(!memcmp(kept,custom.data(),custom.size()));free(kept);
+ // Install a real Berry package and recover its state after reloading the index.
+ std::ifstream berryFile(argv[5],std::ios::binary);
+ std::vector<uint8_t> script((std::istreambuf_iterator<char>(berryFile)),{});
+ assert(!strcmp(command(script.data(),script.size()),"OK"));
+ int idx=0;while(idx<catalog.length&&strcmp(catalog.slots[idx].id,"vasos-berry"))idx++;
+ assert(idx<catalog.length&&!strcmp(action('P',idx,42),"OK"));
+ load();assert((catalog.slots[idx].options>>2)==42);
+ auto saved=read(idx);assert(saved&&!memcmp(saved,script.data(),script.size()));free(saved);
  for(int bank:{0,1})std::ofstream(indexPath(bank))<<"corrupto";
  load();assert(!healthy()&&!retire95(true)&&orphans95(true)<0);
  puts("OK · recuperación y almacenamiento");

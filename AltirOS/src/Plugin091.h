@@ -1,13 +1,14 @@
 #pragma once
 // V1 instructions and validation shared by the firmware and SDK.
 #include "Berry96.h"
+#include "Script10.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
 namespace plugin091 {
 enum Event:uint8_t {Open=1,Minute=2,Button=4,Preview=8};
 enum Op:uint8_t {Rect=1,Text,Time,Date,Battery,Steps,Bitmap,Period,Goal,Progress,LCDTime,Counter,BerryMinutes,DayPercent,Temperature,MoonLight,BerryStatus,BerryApp,AlarmIcon,ChronoIcon,TimerIcon,ChimeIcon,
- CircleShape,MoonDisk,Symbol,CalendarText,ClockText,PowerBar,DayBar,WeekBar,MonthBar,YearBar,MoonBar,HourBar,AnalogClock,LocalizedText};
+ CircleShape,MoonDisk,Symbol,CalendarText,ClockText,PowerBar,DayBar,WeekBar,MonthBar,YearBar,MoonBar,HourBar,AnalogClock,LocalizedText,ScriptApp};
 // Share the maximum glyph count between validation and right alignment.
 inline int variableCells99(int op){
  switch(op){
@@ -40,9 +41,9 @@ inline uint32_t crc(const uint8_t *p,size_t len){
 }
 inline unsigned offset(const uint8_t *q){return q[6]+256u*q[7];}
 // The app and watch face share a resource table.
-inline bool valid(const uint8_t *p,size_t n){
+inline bool valid(const uint8_t *p,size_t n,bool singleApp=false){
  if(!p||n<44||n>8192||memcmp(p,"ALTR\1",5)||(p[5]!=1&&p[5]!=2&&p[5]!=4)||p[6]>15||p[7]!=15||
-    p[8]||p[9]>9||(p[9]==9&&p[10]>9)||!(p[11]|p[12]|p[13])||
+    p[8]||p[9]>9||(p[9]==9&&p[10]>10)||!(p[11]|p[12]|p[13])||
     !p[14]||p[14]>96||!p[16]||p[31])return false;
  bool combined=p[5]==4,modern=p[9]==9&&p[10]>=7;
  if((combined||p[6]>7)&&!modern)return false;
@@ -59,6 +60,11 @@ inline bool valid(const uint8_t *p,size_t n){
  if(base>n-4)return false;
  uint32_t sum=crc(p,n-4);
  for(int i=0;i<4;i++)if(p[n-4+i]!=uint8_t(sum>>(8*i)))return false;
+ if(p[9]==9&&p[10]==10){
+  static const uint8_t record[]={ScriptApp,1,0,0,1,0,0,0};
+  return singleApp&&p[5]==2&&p[14]==1&&p[15]==1&&!memcmp(p+32,record,8)&&
+   script10::valid(p+base,n-4-base,p[6]);
+ }
  const auto manifest=p+base;
  if(combined){
   if(base+8>n-4||memcmp(manifest,"CMP1",4)||manifest[4]!=p[15]||manifest[5]!=p[6])return false;

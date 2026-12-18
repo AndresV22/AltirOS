@@ -4,7 +4,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDES = ('README', 'Manual', 'CHANGELOG', 'Documentacion-tecnica',
+GUIDES = ('SDK/API10', 'README', 'Manual', 'CHANGELOG', 'Documentacion-tecnica',
           'AltirOS-Hoja-de-ruta-y-plugins', 'AltirOS/LEEME', 'INFORME-REVISION-0.9.9')
 errors = []
 

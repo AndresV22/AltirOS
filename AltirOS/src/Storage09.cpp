@@ -168,7 +168,7 @@ static const char *install(uint8_t *b,size_t n,bool factory){
   return action(b[0],i);
  }
  if(n<44||n>65535||memcmp(b,"ALTR",4))return "Cabecera o tamaño inválido.";
- if(b[8]||b[9]>9||(b[9]==9&&b[10]>9))return "El paquete necesita una versión posterior de AltirOS.";
+ if(b[8]||b[9]>9||(b[9]==9&&b[10]>10))return "El paquete necesita una versión posterior de AltirOS.";
  if(b[4]!=1&&b[4]!=2&&b[4]!=3)return "Formato desconocido.";
  if(b[4]==1){
   if(n>8192)return "El formato 1 admite hasta 8 KiB.";

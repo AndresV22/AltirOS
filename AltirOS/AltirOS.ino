@@ -1,4 +1,4 @@
-// AltirOS 0.9.9, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
+// AltirOS 0.9.10-alpha.1, Watchy v2.0 (ESP32-PICO-D4). USB upload only.
 #include <Arduino.h>
 #include <sys/time.h>
 #include "src/TimeTools.h"

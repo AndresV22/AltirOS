@@ -112,7 +112,7 @@ void settingsView(){
 #include "AuditViews081.h"
 void diagnostics(){
  if(ui.pos){auditView081();return;}
- mid("AltirOS 0.9.9",8,1);
+ mid("AltirOS 0.9.10-alpha.1",8,1);
  surface().drawFastHLine(8,26,184,fg);
  const int id=accelId();
  label("RTC",9,39,1);label(chip.rtcType==PCF8563?"PCF8563":chip.rtcType==DS3231?"DS3231":"Sin RTC",9,51);

@@ -4,6 +4,12 @@
 
 Each section describes the functions and limits of that version. To install the current version, see the [installation guide](README.md#installation). Planned features are listed in the [road map](AltirOS-Hoja-de-ruta-y-plugins.md).
 
+## 0.9.10-alpha.1 · Berry
+
+- The SDK packages a restricted Berry script with declared data permissions. The watch validates the script before execution and publishes the frame only after success.
+- Vasos demonstrates keys, language, battery and saved state. Existing packages remain supported. Keep Huge APP and disable full flash erase when updating.
+- Local VM and storage tests only. Physical Watchy testing is pending. Custom scripts require the watch until the simulator supports them.
+
 ## 0.9.9 · English and Spanish
 
 - The steps widget reserves five digits and displays up to 99999. Studio previews that value. The recorded count is unchanged.

@@ -85,7 +85,7 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
     label(row,x,y,a,inverse);
     label(net06.weather.updated?String(int(net06.weather.temp))+" C":String("Luna ")+String(lunarPercent())+"%",x,y+22,a,inverse);
     continue;}
-   case BerryApp:{
+   case ScriptApp:case BerryApp:{
     bool alarm=false;
     for(const auto &item:schedule04.alarms)alarm|=item.enabled;
     const auto &weather=net06.weather;
@@ -97,7 +97,14 @@ bool renderVerified(const uint8_t *p,size_t size,Event reason,int count=0,bool a
     inputs.app=app;inputs.page=app?ui.field:0;inputs.key=app?appKey98:0;
     if(app)inputs.event=appKey98?Button:Open;
     BerryFrame98 frame{};
-    if(!berryFrame98(&inputs,&frame))return false;
+    inputs.language=language99;
+    if(q[0]==ScriptApp){
+     if(!app||size<46||!script10::valid(data,size-44,p[6]))return false;
+     inputs.state=count;
+     if(!berryScript10(&inputs,&frame,(const char*)data))return false;
+     if(appKey98==Accept&&strcmp(manager092::action('P',ui.pos/3,frame.state),"OK"))return false;
+     ui.values[4]=frame.state;
+    }else if(!berryFrame98(&inputs,&frame))return false;
     apply98(frame,inverse);
     for(int row=0;row<2;row++)if(frame.mask&(1u<<row))label(frame.rows[row],x,y+row*22,a,inverse);
     continue;}

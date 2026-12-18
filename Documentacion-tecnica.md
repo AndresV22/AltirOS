@@ -1,10 +1,14 @@
-# AltirOS 0.9.9 · Technical documentation
+# AltirOS 0.9.10-alpha.1 · Technical documentation
 
 **English** | [Español](Documentacion-tecnica.es.md)
 
+## Berry apps
+
+A V3 package can carry a single scripted app alongside watch faces. Its V1 component uses operation 37, minimum 0.9.10, one record and a null-terminated ASCII asset. The SDK and firmware share the grammar in Script10.h. The 6 state bits belong to the package. Only OK commits them. See the [API](SDK/API10.md).
+
 ## Localization in 0.9.9
 
-The firmware occupies 1,644,058 bytes of program and 58,440 of global RAM in Watchy v2.0 with Huge APP. The NVS choice uses the independent key `altir02/lang99`. The value 0 corresponds to English and 1 to Spanish. If the key is missing or its value is unknown, English is used. The sleep cycles retain the identifier in RTC memory. The boot again associates the names of days and months without saving pointers in NVS.
+The 0.9.10-alpha.1 firmware occupies 1,646,502 bytes of program and 58,440 of global RAM in Watchy v2.0 with Huge APP. The NVS choice uses the independent key `altir02/lang99`. The value 0 corresponds to English and 1 to Spanish. If the key is missing or its value is unknown, English is used. The sleep cycles retain the identifier in RTC memory. The boot again associates the names of days and months without saving pointers in NVS.
 
 The simulator and Studio use `altir.language` in browser storage. The watch portal selects its pages when responding to each request. Catalogs translate the labels without changing application identifiers or the order of their options. Automatic dates follow the language convention and explicit date layers respect its format.
 

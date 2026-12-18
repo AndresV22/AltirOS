@@ -4,6 +4,12 @@
 
 Cada sección describe las funciones y los límites de esa versión. Para instalar la versión actual, consulta la [guía de instalación](README.es.md#instalación-en-el-reloj). Las funciones previstas figuran en la [hoja de ruta](AltirOS-Hoja-de-ruta-y-plugins.es.md).
 
+## 0.9.10-alpha.1 · Berry
+
+- El SDK empaqueta un script Berry restringido con permisos declarados para los datos. El reloj valida el script antes de ejecutarlo y solo dibuja el resultado si termina correctamente.
+- Vasos demuestra botones, idioma, batería y estado guardado. Los paquetes existentes siguen siendo compatibles. Conserva Huge APP y desactiva el borrado completo de la flash al actualizar.
+- Pruebas locales de máquina virtual y almacenamiento. Falta probar en el Watchy físico. Los scripts propios requieren el reloj hasta que el simulador los admita.
+
 ## 0.9.9 · Inglés y español
 
 - El widget de pasos reserva cinco cifras y muestra como máximo 99999. Studio usa ese valor como ejemplo. El recuento real no cambia.

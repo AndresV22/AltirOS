@@ -1,10 +1,14 @@
-# AltirOS 0.9.9 · Documentación técnica
+# AltirOS 0.9.10-alpha.1 · Documentación técnica
 
 [English](Documentacion-tecnica.md) | **Español**
 
+## Aplicaciones Berry
+
+Un paquete V3 puede incluir una única aplicación con script junto con esferas. Su componente V1 usa la operación 37, mínimo 0.9.10, un registro y un recurso ASCII terminado en cero. El SDK y el firmware comparten la gramática de Script10.h. Los 6 bits de estado pertenecen al paquete. Solo OK los guarda. Consulta la [API](SDK/API10.es.md).
+
 ## Localización en 0.9.9
 
-El firmware ocupa 1.644.058 bytes de programa y 58.440 de RAM global en Watchy v2.0 con Huge APP. La elección en NVS usa la clave independiente `altir02/lang99`. El valor 0 corresponde al inglés y el 1 al español. Si falta la clave o su valor es desconocido, se usa inglés. Los ciclos de suspensión conservan el identificador en memoria RTC. El arranque vuelve a asociar los nombres de días y meses sin guardar punteros en NVS.
+El firmware 0.9.10-alpha.1 ocupa 1.646.502 bytes de programa y 58.440 de RAM global en Watchy v2.0 con Huge APP. La elección en NVS usa la clave independiente `altir02/lang99`. El valor 0 corresponde al inglés y el 1 al español. Si falta la clave o su valor es desconocido, se usa inglés. Los ciclos de suspensión conservan el identificador en memoria RTC. El arranque vuelve a asociar los nombres de días y meses sin guardar punteros en NVS.
 
 El simulador y Studio usan `altir.language` en el almacenamiento del navegador. El portal del reloj selecciona sus páginas al atender cada solicitud. Los catálogos traducen los rótulos sin cambiar identificadores de aplicaciones ni el orden de sus opciones. Las fechas automáticas siguen la convención del idioma y las capas de fecha explícitas respetan su formato.
 

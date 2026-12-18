@@ -13,7 +13,9 @@ with TemporaryDirectory() as tmp:
 #include <cassert>
 #include <fstream>
 #include <vector>
+#include "app10.h"
 int main(int argc,char **argv){
+ check10(argv[4]);
  std::ifstream f(argv[1],std::ios::binary);
  std::vector<unsigned char> b((std::istreambuf_iterator<char>(f)),{});
  auto valid=[&](){return plugin091::valid(b.data(),b.size());};
@@ -57,8 +59,8 @@ int main(int argc,char **argv){
 }
 ''')
     sp.run(['cc','-O2','-I',berry,'-c',*berry.glob('*.c')],cwd=tmp,check=True)
-    sp.run(['c++','-std=c++17','-I',src,test,*Path(tmp).glob('*.o'),'-o','test'],cwd=tmp,check=True)
-    sp.run(['./test',root/'tests/fixtures/Medianoche.altiro',root/'tests/fixtures/Estado.altiro',root/'tests/fixtures/Pulso.altiro'],cwd=tmp,timeout=10,check=True)
+    sp.run(['c++','-std=c++17','-I',src,'-I',root/'tests',test,*Path(tmp).glob('*.o'),'-o','test'],cwd=tmp,check=True)
+    sp.run(['./test',root/'tests/fixtures/Medianoche.altiro',root/'tests/fixtures/Estado.altiro',root/'tests/fixtures/Pulso.altiro',root/'SDK/vasos.altiro'],cwd=tmp,timeout=10,check=True)
     # Force a failure after staging a frame and check the next VM.
     runtime=(berry/'runtime96.c').read_text().replace(
         'snapshot->app?appSource98:source',
