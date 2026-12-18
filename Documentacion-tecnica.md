@@ -1,6 +1,12 @@
-# AltirOS 0.9.10-alpha.1 · Technical documentation
+# AltirOS 0.9.10-alpha.2 · Technical documentation
 
 **English** | [Español](Documentacion-tecnica.es.md)
+
+## Simulator sources
+
+Edit simulator/index.html and the files it includes. The views and styles folders contain the interface. Controllers handle input. Components share drawing code and the pixel font. The berry folder interprets the API subset in JavaScript and packages V3 files. The watch runs Berry itself. The simulator models the buttons and state, while memory limits and physical timing require hardware tests.
+
+Run `python3 simulator/build.py` to regenerate AltirOS.html and `python3 simulator/build.py --check` to verify it. The builder embeds the language catalogs and SDK/vasos.be. Run `python3 i18n/build.py` after translating the firmware.
 
 ## Berry apps
 
@@ -8,7 +14,7 @@ A V3 package can carry a single scripted app alongside watch faces. Its V1 compo
 
 ## Localization in 0.9.9
 
-The 0.9.10-alpha.1 firmware occupies 1,646,502 bytes of program and 58,440 of global RAM in Watchy v2.0 with Huge APP. The NVS choice uses the independent key `altir02/lang99`. The value 0 corresponds to English and 1 to Spanish. If the key is missing or its value is unknown, English is used. The sleep cycles retain the identifier in RTC memory. The boot again associates the names of days and months without saving pointers in NVS.
+The 0.9.10-alpha.2 firmware occupies 1,646,502 bytes of program and 58,440 of global RAM in Watchy v2.0 with Huge APP. The NVS choice uses the independent key `altir02/lang99`. The value 0 corresponds to English and 1 to Spanish. If the key is missing or its value is unknown, English is used. The sleep cycles retain the identifier in RTC memory. The boot again associates the names of days and months without saving pointers in NVS.
 
 The simulator and Studio use `altir.language` in browser storage. The watch portal selects its pages when responding to each request. Catalogs translate the labels without changing application identifiers or the order of their options. Automatic dates follow the language convention and explicit date layers respect its format.
 

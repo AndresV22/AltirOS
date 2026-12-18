@@ -1,0 +1,72 @@
+<main><section class="stage">
+<div class="bar"><span id="title">Reloj</span><span class="tag">200 × 200 · 1 bit</span></div>
+<div class="device"><div class="case"><i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+<canvas id="screen" width="200" height="200" aria-label="Pantalla del reloj"></canvas>
+<button class="side" data-key="back" aria-label="Atrás"><span><kbd>Esc</kbd>Atrás</span></button>
+<button class="side right" data-key="up" aria-label="Arriba"><span><kbd>↑</kbd>Subir</span></button>
+<button class="side low" data-key="ok" aria-label="Menú o aceptar"><span><kbd>Enter</kbd>Menú</span></button>
+<button class="side low right" data-key="down" aria-label="Abajo"><span><kbd>↓</kbd>Bajar</span></button></div></div>
+<div class="keys"><button data-key="back">‹ Atrás</button><button data-key="ok">Menú / OK</button><button data-key="up">↑ Subir</button><button data-key="down">↓ Bajar</button></div>
+<div class="row status"><span><i class="dot"></i><span id="reason"></span></span><span id="count" class="mono"></span></div>
+</section>
+<section class="panel"><nav><button class="active">Ajustes</button><button>Pruebas</button><button>Guía</button></nav>
+<div class="tab"><h2>Personaliza tu reloj</h2><p class="sub">WiFi, Pruebas, Sistema y Fecha y hora están en Ajustes.</p>
+<form id="config"><label>Esfera<select id="face"></select></label>
+<div class="pair"><label>Formato<select id="fmt"><option>24 horas</option><option>12 horas</option></select></label><label>Tema<select id="theme"><option>Claro</option><option>Oscuro</option></select></label></div>
+<div class="pair"><label>Acceso ↑<select id="up"></select></label><label>Acceso ↓<select id="down"></select></label></div>
+<label>Acceso Atrás<select id="back"></select></label>
+<div class="pair"><label>Vibración<select id="vibe"><option>Apagada</option><option>Corta</option><option>Doble</option><option>Larga</option></select></label><label>Refresco completo<select id="rate"><option>5 min</option><option>15 min</option><option>30 min</option><option>60 min</option></select></label></div>
+<div class="pair"><label>Raza activa<select id="breed"><option>Gato</option><option>Conejo</option><option>Dragón</option></select></label><label>Meta de pasos<input type="number" id="goal" min="100" max="99999" required></label></div>
+<div class="pair"><label>Peso en kg (opcional)<input type="number" id="weight05" min="20" max="250" placeholder="Sin definir"></label><label>Paso en cm<input type="number" id="stride05" min="40" max="120" required></label></div>
+<small>Las kcal activas se estiman con los pasos, el peso y la longitud del paso.</small>
+<small>Para ponerle nombre, abre Mascota → Nombre en el reloj.</small>
+<label class="row check">Mostrar batería en la esfera principal<input id="battery" type="checkbox"></label>
+<button class="primary">Guardar y mostrar esfera</button><small id="saved" role="status">Elige una esfera y pulsa el botón para verla en el reloj.</small></form><section id="studio">
+<style>
+{{styles/preferences.css}}
+</style>
+<h2>Personalización</h2><progress id="meter95" max="816" style="width:100%;accent-color:#126b58" aria-label="Uso simulado"></progress><p id="space94"></p>
+<label>Esfera activa<select id="sf"></select></label>
+<small>Elige una esfera para editar su diseño. Cada una conserva sus ajustes.</small>
+<label>Contraste<select id="si"><option>Original</option><option>Invertido</option></select></label>
+<label>Tipografía digital<select id="sb"><option>Normal</option><option>Negrita</option></select></label>
+<label>Franja inferior<select id="sw"><option>Sin franja</option><option>Batería</option><option>Pasos</option><option>Clima guardado</option><option>Iluminación lunar</option></select></label>
+<h3>Tarot</h3><select id="st"></select>
+<h3>Atajos desde la esfera</h3>
+<label>Arriba<select id="su"></select></label><label>Abajo<select id="sd"></select></label><label>Atrás<select id="sa"></select></label>
+<h3>Orden del menú</h3><select id="so" size="4"></select>
+<div class="duo"><button id="before08">↑ Subir</button><button id="after08">↓ Bajar</button></div>
+<small>Los cambios de orden respetan las aplicaciones ocultas.</small>
+<button id="store08">Guardar personalización</button>
+<button id="reset08" style="background:white;color:#16483e">Restablecer diseño y atajos</button>
+<div role="status" id="msg08"></div></section>
+</div>
+<div class="tab" hidden><h2>Plugins de esfera y aplicaciones</h2><div class="actions"><button id="try091">Probar Cumbre</button></div><label>Vista previa local de un archivo .altiro<input type="file" accept=".altiro" id="load091"></label><p class="note" id="result091" role="status">Mascota, Astro, 18 SEP y Tarot ya están instalados. Actívalos desde Ajustes → Plugins. Cumbre empieza activa. Recargar restaura los cinco paquetes de fábrica.</p><h2>Archivos simulados</h2><label>Estado de la partición<select id="fs09"><option>Sin inicializar</option><option>Disponible</option><option>Escritura interrumpida</option><option>Protegido</option><option>Poco espacio</option></select></label><p class="note">En Ajustes → Sistema pulsa ↑ y luego OK. El simulador usa datos ficticios y no accede al reloj.</p><h2>Actividad simulada</h2><div class="pair"><label>Pasos de hoy<input id="steps05" type="number" min="0" max="99999" value="6842"></label><label>Batería (%)<input id="level05" type="number" min="0" max="100" value="77"></label></div><div class="actions"><button id="viewSteps05">Ver actividad</button><button id="viewBattery05">Ver batería</button></div><h2>Tiempo y cuidados</h2><div class="row"><b id="petInfo"></b><button class="quiet" id="viewPet">Ver mascota</button></div>
+<small id="trial"></small><div class="actions"><button id="daily">Dar comida y limpiar</button></div>
+<h2>Ciudad para Clima y Astro</h2>
+<label>Ciudad de Chile<input id="city071" list="names071" placeholder="Escribe tu ciudad" maxlength="16"></label>
+<datalist id="names071"><option value="Antofagasta"></option><option value="Arica"></option><option value="Castro"></option><option value="Chillán"></option><option value="Concepción"></option><option value="Copiapó"></option><option value="Coquimbo"></option><option value="Coyhaique"></option><option value="Curarrehue"></option><option value="Iquique"></option><option value="La Serena"></option><option value="Lican Ray"></option><option value="Loncoche"></option><option value="Osorno"></option><option value="Panguipulli"></option><option value="Puerto Montt"></option><option value="Pucón"></option><option value="Punta Arenas"></option><option value="Rancagua"></option><option value="Santiago"></option><option value="Talca"></option><option value="Temuco"></option><option value="Valdivia"></option><option value="Valparaíso"></option><option value="Villarrica"></option><option value="Viña del Mar"></option></datalist>
+<button class="quiet" id="setCity071">Usar ciudad en el simulador</button>
+<p class="sub" role="status" id="location071">La simulación admite las 26 sugerencias locales. El clima usa datos de ejemplo.</p>
+<div class="row"><b id="dateLabel"></b><button id="viewMoon" class="quiet">Abrir Astro</button></div>
+<div class="row" style="color:var(--teal);font-size:14px"><span id="phase"></span><b id="lit"></b></div>
+<div class="actions"><button data-days="-7">−7 días</button><button data-days="-1">−1 día</button><button data-days="1">+1 día</button><button data-days="7">+7 días</button></div>
+<p class="sub">En Astro usa ↑ y ↓ para cambiar de vista y OK para avanzar hasta 7 días. Se usa la ciudad elegida y el desfase UTC de tu navegador. Fase e iluminación aproximadas. Sur arriba. Relieve simplificado.</p><button class="quiet" id="fullMoon">Ver próxima luna llena →</button>
+<p class="note"><b>Último aviso de vibración</b><br><span id="signal04" role="status">Sin avisos</span></p><div class="line row">Hora simulada <b id="time"></b></div><div class="line row">Próximo refresco <b id="next"></b></div><div class="line row">Retorno al inicio <b id="remain"></b></div>
+<div class="actions"><button data-jump="60">+1 min</button><button data-jump="119">+119 s</button><button data-jump="120">+2 min</button><button data-jump="3600">+1 hora</button></div>
+<div class="row"><button id="pause">Pausar tiempo</button><button id="reset" class="quiet">Volver a hoy</button></div>
+<p class="note">Pausa el tiempo, abre el menú y avanza 119 s. La imagen debe seguir igual. Avanza un segundo más para volver al reloj.</p>
+<div class="row"><b>Últimos refrescos</b><button class="quiet" data-jump="1">+1 segundo</button></div><div id="log"></div></div>
+<div class="tab" hidden><h2>Cómo navegar</h2><p class="sub">Recorre la cuadrícula con ↑ y ↓. En Esferas, OK guarda y Atrás cancela. El simulador no configura el reloj físico.</p>
+<div class="line row">Menú / elegir<b>Enter</b></div><div class="line row">Volver<b>Esc</b></div><div class="line row">Navegar / acceso rápido<b>↑ y ↓</b></div><div class="line row">Inicio directo<b>Mantén Atrás</b></div><div class="line row">Ajustes<b>Mantén Menú</b></div>
+<p class="note"><b>Mascota</b><br>En Menú → Mascota, usa ↑ y ↓ para elegir Alimentar, Limpiar o Cambiar raza y pulsa OK. Cada raza conserva su edad y cuidados mientras está en pausa. La activa pasa a joven a los 3 días y adulta a los 7. Al cambiar el día local, cada cuidado omitido suma una falta. Comer o limpiar borra las faltas correspondientes. Cuatro días seguidos sin uno de los cuidados provocan la muerte. Elige Nombre o, si murió, Adoptar. Pulsa ↑ o ↓ para seleccionar una letra y OK para ingresarla. Cuando veas FIN, pulsa OK para guardar o continúa con ↑ ↓ hasta completar cinco letras. Atrás borra o cancela.</p>
+<p class="sub">Los saltos de tiempo usan una copia de las mascotas. Al retroceder de día se recalcula desde el estado guardado. Volver a hoy descarta la prueba.</p>
+<p class="note"><b>Sistema</b><br>En Ajustes → Sistema pulsa ↑ para abrir Archivos o ↑ dos veces para abrir Autonomía. OK inicia o termina la prueba. Usa la pestaña Pruebas para variar el nivel de batería y avanzar la hora. La RAM real se mide solo en el reloj.</p>
+<p class="note"><b>WiFi y clima</b><br>Abre Ajustes → WiFi → Configurar. En Configurar, ↑ muestra el QR de ejemplo. Atrás vuelve a la clave y otra pulsación cierra la red. Elige la ciudad en Pruebas para simular el guardado. Sincronizar genera un ejemplo local. En Clima pulsa ↑ para ver los tres días siguientes. No introduzcas claves. En el reloj real, conéctate a AltirOS con el QR del reloj o la clave de pantalla, abre http://192.168.4.1 y guarda la red. Pulsa Atrás en el reloj y elige Sincronizar. La red sigue activa hasta que pulses Atrás. Cada sesión usa una clave nueva de 12 caracteres. Al terminar la sincronización pulsa OK para ver segundos y otra vez para actualizar la lectura, sin reconectar.</p>
+<p class="note"><b>Actividad</b><br>Personaliza tu peso, longitud de paso y meta en Ajustes. En la aplicación, OK alterna entre hoy y siete días. Las métricas de Pruebas son ejemplos. ALM indica alarma, TMR temporizador y CRO cronómetro.</p>
+<p class="note"><b>Calendario</b><br>Las flechas cambian de mes y OK vuelve a hoy. Ajustes → Menú visible permite ocultar aplicaciones.</p>
+<p class="note"><b>Alarmas</b><br>Elige una de ocho alarmas y pulsa OK. Ajusta hora, minutos, repetición y estado con las flechas. OK avanza y guarda al final. Cuando vibre, pulsa cualquier botón para ver el aviso. OK pospone cinco minutos y Atrás descarta. En Ajustes puedes activar la señal horaria.</p>
+<p class="note"><b>Cronómetro</b><br>OK inicia o pausa. En marcha, ↑ consulta y ↓ registra una marca. En pausa, ↑ recorre las ocho últimas marcas y ↓ reinicia.</p>
+<p class="note"><b>Temporizador</b><br>Pulsa ↓ para editar. Usa ↑ y ↓ para ajustar cada cifra y OK para pasar de horas a minutos y segundos. El último OK guarda. Atrás retrocede un campo y cancela desde las horas.<br><br>OK inicia, pausa o reanuda. Durante la cuenta, ↑ consulta el tiempo. En pausa, ↓ edita el tiempo restante y ↑ recupera la duración guardada. Al finalizar, en Pruebas verás tres pares de pulsos con medio segundo entre pares. Cualquier botón del reloj silencia el aviso, incluso durante las pausas. Si sigues en Timer, aparece OK repetir.</p>
+<p class="sub">Funcionan la navegación, las esferas, el calendario, la mascota y los contadores de tiempo. Los pasos, el clima, los horarios solares, las conexiones y las notificaciones son simulados. Los avisos de vibración se muestran solo en el panel Pruebas.</p><button id="defaults" class="quiet">Restablecer preferencias</button></div>
+</section></main>

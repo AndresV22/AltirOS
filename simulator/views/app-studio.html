@@ -1,0 +1,21 @@
+<dialog id="appStudio">
+<style>
+{{styles/app-studio.css}}
+</style>
+<div class="tools10"><h2>Aplicaciones Berry</h2><button id="appNew">Nueva</button><button id="appExample">Vasos</button><button id="appImport">Importar .altiro</button><button id="appClose">Cerrar</button></div>
+<div class="workspace10">
+<div>
+<div class="tools10"><label>ID<input id="appName" size="15" maxlength="15" required></label><label>Versión<input id="appVersion" size="8" value="1.0.0"></label></div>
+<canvas id="appArt" width="200" height="200"></canvas>
+<div class="tools10"><button id="appBack">Atrás</button><button id="appOK" class="primary">OK</button><button id="appUp">↑</button><button id="appDown">↓</button></div>
+<output id="appStatus" translate="no" aria-live="polite"></output>
+<span>Arrastra los elementos para moverlos. Atrás vuelve a abrir la aplicación con el último valor guardado.</span>
+</div>
+<div>
+<div class="tools10"><select id="appType"><option value="text">Texto libre</option><option value="count">Contador</option><option value="line">Línea</option><option value="rect">Rectángulo</option><option value="circle">Círculo</option><option value="progress">Barra de batería</option><option value="steps">Pasos de hoy</option></select><button id="appAdd">Añadir</button><button id="appRemove">Quitar selección</button></div>
+<textarea id="appCode" aria-label="Berry" spellcheck="false" translate="no"></textarea>
+<div class="tools10"><button id="appFace">Añadir esfera</button><button id="appClear">Quitar esferas</button><button id="appExport" class="primary">Exportar .altiro</button></div>
+<output id="appInfo" translate="no"></output>
+</div></div>
+<input type="file" id="appInput" accept=".altiro" hidden>
+</dialog>

@@ -14,3 +14,13 @@ Escribir los comentarios en inglés, incluidos los docstrings y los comentarios 
 ## Bilingual documentation
 
 Keep English as the default and Spanish in matching .es.md files for README, Manual, AltirOS/LEEME, Documentacion-tecnica, AltirOS-Hoja-de-ruta-y-plugins and CHANGELOG. Update both languages together in every release. Translate every section in full, including examples, links, images, warnings, limits and historical details. Preserve reciprocal language links. Run `python3 tests/docs_parity.py` and review meaning and terminology manually. Structural checks alone cannot establish translation accuracy.
+
+## Branch workflow
+
+- Start each version on feature/<version> from develop. Merge into develop only after Andrés approves the version.
+- Use bugfix/<name> for fixes to changes already merged into develop. Use hotfix/<name> for urgent release fixes.
+- The first merge from develop into release is planned for 1.0.0 after validation.
+
+## Simulator
+
+Edit simulator/ sources. Run `python3 simulator/build.py` to regenerate AltirOS.html for offline use and `python3 simulator/build.py --check` to verify it. The API examples and translations come from SDK/vasos.be and i18n/.

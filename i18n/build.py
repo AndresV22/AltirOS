@@ -1,5 +1,5 @@
 """Embed translation catalogs in the standalone simulator and firmware."""
-import json,re
+import json,re,subprocess,sys
 from pathlib import Path
 base=Path(__file__).resolve().parent
 root=base.parent
@@ -33,8 +33,4 @@ for file,name in [('Online.cpp','form06'),('Studio.h','studioHtml'),('Portal092.
     code=re.sub(r'"([^"\n]*)"',lambda m:'"'+text(m[1])+'"',code)
     pages.append('static const char '+name+'EN[]=R"en99('+head+'<script>'+code+')en99";')
 (src/'PortalEN99.h').write_text('\n'.join(pages)+'\n')
-html=root/'AltirOS.html'
-s=html.read_text()
-if '// BEGIN LOCALE' in s:
-    payload='// BEGIN LOCALE\nconst catalog99='+dump(web).replace('</','<\\/')+';\n// END LOCALE'
-    html.write_text(re.sub('// BEGIN LOCALE.*?// END LOCALE',lambda _:payload,s,flags=re.S))
+subprocess.run([sys.executable, root/'simulator/build.py'], check=True)

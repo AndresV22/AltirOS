@@ -2,7 +2,7 @@
 
 **English** | [Español](AltirOS-Hoja-de-ruta-y-plugins.es.md)
 
-**Baseline 0.9.10-alpha.1 in tests · Target 1.0.0**
+**Baseline 0.9.10-alpha.2 in tests · Target 1.0.0**
 
 Planning document for Watchy v2.0 with ESP32-PICO-D4, electronic ink display 200 × 200 and 4 MiB flash. The manager supports watch faces, applications, packages with various components and official modules. The boxes allow to follow the progress.
 
@@ -52,8 +52,8 @@ Install and update watch faces, applications and resources from the phone, witho
   - [x] Days, months and dates located. Reusable catalogues, bilingual texts in Studio and SDK, Brisa 1.1.0.
   - [x] Transfer the five experimental packages to internal testing and update downloads and documentation.
   - [ ] Test the Watchy language change after restarting, the mobile panel and the two views of Brisa.
-- [x] **0.9.10-alpha.1** Restricted Berry scripts, app API, SDK and Vasos. Physical tests pending.
-- [ ] **0.9.10-alpha.2** Visual app editor and interactive simulator.
+- [x] **0.9.10-alpha.1** Restricted Berry scripts, app API, SDK and Vasos. Vasos worked on the physical Watchy.
+- [x] **0.9.10-alpha.2** Visual app editor and interactive simulator.
 - [ ] **0.9.10-beta.1** Performance, safety checks, examples and developer documentation.
 - [ ] **1.0.0 · First stable version.** Close the supported API, distribute the kernel, validated plugins, manual, and update and recovery instructions.
 

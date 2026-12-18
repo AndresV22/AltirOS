@@ -14,7 +14,7 @@ function boot(){
  const document={documentElement:{nodeType:1,matches:()=>false,hasAttribute:()=>false,childNodes:[label]},
   getElementById:id=>nodes[id]??=stub(),createElement:stub,querySelectorAll:()=>[],addEventListener(){}};
  const instrumented=source.replace(' initial()\n}', ' initial();globalThis.__studio={encode,decode,restore,sample};\n}')
-  .replace(/\}\)\(\);\s*$/, `globalThis.__sim={date,shortDate99,tr99,act,setPage,check091,unpack98,select091,draw091,alignedX99,start,end,revealEgg,
+  .replace(/\}\)\(\);\s*$/, `globalThis.__sim={program10,buildApp10,plugins94,launch,date,shortDate99,tr99,act,setPage,check091,unpack98,select091,draw091,alignedX99,start,end,revealEgg,
    state(){return [page,idx,confirmPower99,acceptPower99,pressed.size]},
    expire(){timer={start:now-1000,total:0};timerMax=1;signals04(now-1000,now);return [timer.start,remaining(),timerNotified]},
    repeat(){timerKey("ok");return [timer.start!==null,remaining()]},
@@ -142,3 +142,27 @@ for(const [op,cells,short] of [[6,5,'6230'],[9,5,'8000'],[14,4,'3%'],[15,6,'9 C'
 }
 assert.equal(power.alignedX99(10,2,'DAY',36,5),34);
 assert.equal(power.alignedX99(10,2,'10:58',3),10);
+
+// Compare the browser export with the SDK and exercise the installed app.
+const demo=boot();
+const ui=demo.nodes;
+ui.appOpen.onclick();
+ui.appExample.onclick();
+ui.appUp.onclick();
+ui.appOK.onclick();
+ui.appDown.onclick();
+ui.appBack.onclick();
+assert.match(ui.appStatus.textContent,/1.*1/);
+const appBytes=demo.sim.buildApp10(ui.appCode.value,'vasos-berry','1.0.0',0,[],'vasos');
+assert.deepEqual(Buffer.from(appBytes),fs.readFileSync('SDK/vasos.altiro'));
+const classic=Uint8Array.from(fs.readFileSync('Plugins/Clasica.altiro'));
+const mix10=demo.sim.buildApp10(ui.appCode.value,'testmix','1.0.0',0,[classic]);
+assert.equal(demo.sim.unpack98(mix10).length,2);
+demo.sim.select091(mix10);
+const index10=demo.sim.plugins94.findIndex(a=>a.id==='testmix');
+assert(index10>=0);
+demo.sim.launch(100+index10);
+demo.sim.act('up');demo.sim.act('ok');
+assert.equal(demo.sim.plugins94[index10].p.owner98.count,1);
+assert.throws(()=>demo.sim.program10('import os',0,0,new Date()));
+console.log('OK Berry app editor, export, buttons and combined package');
